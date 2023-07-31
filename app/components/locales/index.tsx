@@ -1,0 +1,55 @@
+import LocalizedStrings from "react-native-localization";
+const strings = new LocalizedStrings({
+    en: {
+        homeLabel: "Home",
+        profileLabel: "Profile",
+        challengesLabel: "Challenges",
+        contentLabel: "Content",
+        continue: "Continue",
+        usernameLabel: "Username",
+        notInHighSchool: "I am not in High School",
+        playerSignUp: "Player Sign up",
+        alreadySignIn: "Already a member? Sign in here",
+        finishLabel: "Finish",
+        welcome:"Skully!",
+        SignIn:"Sign In",
+        SignUp:'Sign Up',
+        ForgetPassword:"Forgot Password?",
+        DontHaveAccount:"Don't have an account?",
+        Email: 'Email',
+        Password:"Password",
+        photoLibraryLabel: "Photo library Permission Required",
+        cameraLibraryLabel: "Camera Permission Required",
+        photoLibraryDescriptionLabel: "App needs access to your Photo library for profile. Please go to app settings and grant permission.",
+        cameraLibraryDescriptionLabel: "App needs access to your camera for profile. Please go to app settings and grant permission.",
+        openSettings: "Open Settings",
+        cancelLabel: "Cancel",
+        searchLabel: "Search",
+        sellLabel: "Sell",
+        chatLabel: "Chat",
+        emailIsRequired: "email is a required field",
+        passwordIsRequired: "password is a required field",
+        userNameLabel: "Username",
+        noWhiteSpaceAllowed: "Spaces are not allowed in the User Name. Try again",
+        usernameRequired: "enter a user name",
+        nameLabel: "Name",
+        firstNameRequired: "enter your first name",
+        firstNameLimit: "The name must have at least 2 letters",
+        dobError: "date of birth is required",
+        dateofBirth: "Date of birth",
+        continueWithGoogle: "Continue with Google",
+        sendEmailLabel: "Send Email",
+        newPasswordLabel: "New Password",
+        confirmNewPasswordLabel: "Confirm Password",
+        confirmNewPasswordRequired: "confirm password is required",
+        newPasswordRequired: "new password is required",
+        passwordMatch: "Passwords do not match",
+    },
+    fr: {
+        continue: "test"
+    },
+    de: {
+        continue: "test2"
+    }
+})
+export default strings;

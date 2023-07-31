@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "493442743875",
+    "project_id": "skully-a4ed6",
+    "storage_bucket": "skully-a4ed6.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:493442743875:android:107c02eaa8f40fe8c71ef6",
+        "android_client_info": {
+          "package_name": "com.skully"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "493442743875-hd1fvib8846mmls1e5b9cnqmc72krhsn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.skully",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "493442743875-terdadphii78q6gia27gmhs4v3pg8qm3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBTUVlm2Qj2NswnuzjoUXAfdsSwLTDXsXU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "493442743875-terdadphii78q6gia27gmhs4v3pg8qm3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "493442743875-9f4nv5g3oi6uf1skjb0ke1p5tle1iop4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.reactjs.native.example.skully"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
