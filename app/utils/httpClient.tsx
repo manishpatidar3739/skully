@@ -59,53 +59,6 @@ export async function apiCall(method: string, url: string, data: any = null, hea
         });
     } catch (error: any) {
         console.log("~ error.response:", error)
-
-        // if (error.response) {
-        //     if (error.response.status === 401) {
-        //         return error.response;
-        //     }
-        //     if (error.response.status === 400) {
-        //         return error.response;
-        //     }
-        //     if (error.response.status === 404) {
-        //         return error.response;
-        //     }
-        //     if (error.response.status == 405) {
-        //         return error.response;
-        //     }
-        //     if (error.response.status == 502) {
-        //         return error.response;
-        //     }
-        //     const errorJson = await error.response.json();
-        //     return { message: errorJson?.message };
-        // } else if (error.request) {
-        //     console.log('Error request : ', error.request);
-        // } else {
-        //     console.log('Error message : ', error.message);
-        // }
         return error
     }
 }
-
-// const apiCall = async (endpoint, method = 'GET', data = null, headers = {}) => {
-//   try {
-//     const url = `${BASE_UR}${endpoint}`;
-
-//     const config = {
-//       method: method,
-//       url: url,
-//       data: data,
-//       headers: {
-//         ...headers,
-//         'Content-Type': 'application/json', // Set the content type as per your API requirements
-//       },
-//     };
-
-//     const response = await axios(config);
-//     return response.data;
-//   } catch (error) {
-//     throw error;
-//   }
-// };
-
-// export default apiCall;
