@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>493442743875-9f4nv5g3oi6uf1skjb0ke1p5tle1iop4.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.493442743875-9f4nv5g3oi6uf1skjb0ke1p5tle1iop4</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>493442743875-hd1fvib8846mmls1e5b9cnqmc72krhsn.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCAE7qU--JiNO7hTh3000rx3C29HASBF9c</string>
+	<key>GCM_SENDER_ID</key>
+	<string>493442743875</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>org.reactjs.native.example.skully</string>
+	<key>PROJECT_ID</key>
+	<string>skully-a4ed6</string>
+	<key>STORAGE_BUCKET</key>
+	<string>skully-a4ed6.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:493442743875:ios:5bbdb9568d317308c71ef6</string>
+</dict>
+</plist>

@@ -1,0 +1,31 @@
+import { showMessage } from "react-native-flash-message";
+
+export function showCustomAlertMessage(
+    message: string,
+    description: string,
+    type: 'success' | 'danger' | 'info' | 'warning' | 'default',
+    color?: string,
+    position?: 'top' | 'bottom' | 'center',
+    backgroundColor?:string,
+    duration?: number
+  ) {
+    showMessage({
+      message: message,
+      description: description,
+      type: type,
+      backgroundColor:backgroundColor,
+      position: position ? position : 'bottom',
+      duration: duration ? duration : 2500,
+      textStyle: { textAlign: 'left' },
+      titleStyle: { textAlign: 'left' },
+      color: color != undefined ? color : '#FFFFFF',
+      animated: true,
+      style: {
+        height: 85,
+        // paddingVertical:35,
+        // alignContent: 'center',
+        // justifyContent: 'center',
+        // opacity:0.8
+      }
+    });
+  }
