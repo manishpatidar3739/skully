@@ -80,7 +80,7 @@ export default function DateTimePicker(props: RNDatePickerProps) {
               {textDatePicker}
             </Text>
             <View style={[styles.pickerMainContain]}>
-              <TouchableOpacity onPress={showDatePicker} style={[styles.pickerContainer, pickerContainer]}>
+              <TouchableOpacity onPress={showDatePicker} style={[styles.pickerContainer, pickerContainer,{borderColor: props.error.length > 0 ? 'red' : colors.commonWhiteColor }]}>
                 <Text style={styles.selectedDateTimeStyle}>{date ? moment(date).format('MM/DD/YYYY') : props.value}</Text>
               </TouchableOpacity>
               <Image style={styles.pickerIconStyle} source={CALENDER_ICON} />
@@ -94,7 +94,7 @@ export default function DateTimePicker(props: RNDatePickerProps) {
             </Text>
             <View style={[styles.pickerMainContain]}>
 
-              <TouchableOpacity onPress={showTimePicker} style={[styles.pickerContainer, pickerContainer]}>
+              <TouchableOpacity onPress={showTimePicker} style={[styles.pickerContainer, pickerContainer,{borderColor: props.error.length > 0 ? 'red' : colors.commonWhiteColor }]}>
                 <Text style={styles.selectedDateTimeStyle}>{time ? moment(time).format("hh:mm A") : 'Select time'}</Text>
               </TouchableOpacity>
               <Image style={styles.pickerIconStyle} source={CLOCK_ICON} />

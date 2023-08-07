@@ -31,7 +31,7 @@ const RNTextInput = (Props: RNTextInputProps) => {
     return (
         <View testID={Props.testID} style={[styles.container, Props.containerStyle]}>
             {!Props.isTextLabel && <Text style={[styles.textStyle, Props.textStylelabel]}>{Props.textName}</Text>}
-           <View style={[styles.mainInputContainer, Props.mainContainerInput]}>
+           <View style={[styles.mainInputContainer, Props.mainContainerInput,{borderColor: Props.isError ? 'red' : colors.commonWhiteColor }]}>
             {Props.showLeftImage &&
                 <Image style={[styles.leftImageStyle, Props.leftIconStyle]} source={Props.leftImage} />
             }
