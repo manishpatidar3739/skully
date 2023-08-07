@@ -152,7 +152,7 @@ const Home = (props: any) => {
     setIsLoading(true);
     setTimeout(() => {
       setIsLoading(false);
-    }, 7000);
+    }, 3000);
   }, []);
 
   function handleMostPopularHats({ item, index }: any) {

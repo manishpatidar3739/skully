@@ -37,12 +37,12 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   },
   headerContainer: {
-    flex: 0.5,
+    flex: 0.4,
     justifyContent: "center",
     backgroundColor: colors.primaryThemeGradient
   },
   secondContainer: {
-    flex: 5,
+    flex: 5.6,
     width: "100%",
     alignItems: "center",
     backgroundColor: colors.secondaryThemeColor
