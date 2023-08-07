@@ -1,18 +1,30 @@
 
 import React from "react";
-import { Keyboard, Platform, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, FlatList } from "react-native";
+import { Keyboard, Platform, Text, Image, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, FlatList, GestureResponderEvent, ListRenderItem } from "react-native";
 import strings from "../../../../components/locales";
 import styles from "./styles";
 import Button from "../../../../components/Button";
 import Header from "../../../../components/Header";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
-import { PASSWORD_HIDE, PASSWORD_SHOW } from "../../../../theme/constantImages";
+import { PASSWORD_HIDE, PASSWORD_SHOW, BACK_ICON, LINE_IMAGE } from "../../../../theme/constantImages";
 import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
 import DateTimePicker from "../../../../components/DateTimePicker";
+import { fonts } from "../../../../theme/Fonts";
 
-const SignUpView = (props: any) => {
+interface signUpInterface {
+  handlebackButton: ((event: GestureResponderEvent) => void) | undefined;
+  registrationData: any;
+  setRegistrationData(arg0: any): unknown;
+  handleRegistration(email: any, password: any, username: any, name: any, date: any): unknown;
+  registrationValidationSchema: any;
+  setShowPassword(arg0: boolean): unknown;
+  showPassword: any;
+  interestList: readonly any[] | null | undefined;
+  handleRenderItem: ListRenderItem<any> | null | undefined;
+}
+const SignUpView = (props: signUpInterface) => {
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -27,12 +39,21 @@ const SignUpView = (props: any) => {
           <View style={styles.headerContainer}>
             <Header
               HeaderText={''}
-              isGoBack={true}
-            />
+              leftImg={false} />
           </View>
           <View style={styles.secondContainer}>
             <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
               <View style={styles.scrollContainer} onStartShouldSetResponder={() => true}>
+                <View style={styles.backIconContainer}>
+                  <View style={styles.headerImageView}>
+                    <TouchableOpacity onPress={props.handlebackButton}>
+                    <Image style={styles.backIconStyle} source={BACK_ICON} />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={styles.headerTextView}>
+                    <Text style={styles.headerMainText}>{strings.SignUpLabel}</Text>
+                  </View>
+                </View>
                 <Formik
                   enableReinitialize
                   initialValues={{
@@ -66,54 +87,7 @@ const SignUpView = (props: any) => {
                     setFieldValue,
                     setFieldError,
                   }) => (
-
                     <>
-                      <RNTextInput
-                        textName={strings.Email}
-                        editable={true}
-                        placeholder="name@school.edu"
-                        keyboardType="default"
-                        showLeftImage={true}
-                        autoCapitalize="none"
-                        value={values.email}
-                        onChangeText={handleChange('email')}
-                        onBlur={handleBlur('email')}
-                        placeholderTextColor={colors.bluePrimary}
-                        error={String(errors.email || undefined)}
-                        isError={touched.email && errors.email}
-                      />
-                      <RNTextInput
-                        textName={strings.Password}
-                        editable={true}
-                        placeholder="Password"
-                        keyboardType="default"
-                        onChangeText={handleChange('password')}
-                        onBlur={handleBlur('password')}
-                        value={values.password}
-                        placeholderTextColor={colors.bluePrimary}
-                        error={String(errors.password || undefined)}
-                        isError={touched.password && errors.password}
-                        showRightImage={true}
-                        handleRightImage={() => props.setShowPassword(!props.showPassword)}
-                        secureTextEntry={!props.showPassword}
-                        textInputContainer={{ paddingRight: verticalScale(50) }}
-                        rightIconStyle={{ tintColor: colors.commonGreyColor }}
-                        rightImage={!props.showPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
-                      />
-                      <RNTextInput
-                        textName={strings.userNameLabel}
-                        editable={true}
-                        placeholder="User name"
-                        keyboardType="default"
-                        showLeftImage={true}
-                        autoCapitalize="none"
-                        value={values.username}
-                        onChangeText={handleChange('username')}
-                        onBlur={handleBlur('username')}
-                        placeholderTextColor={colors.bluePrimary}
-                        error={String(errors.username || undefined)}
-                        isError={touched.username && errors.username}
-                      />
                       <RNTextInput
                         textName={strings.nameLabel}
                         editable={true}
@@ -124,45 +98,85 @@ const SignUpView = (props: any) => {
                         value={values.name}
                         onChangeText={handleChange('name')}
                         onBlur={handleBlur('name')}
-                        placeholderTextColor={colors.bluePrimary}
                         error={String(errors.name || undefined)}
                         isError={touched.name && errors.name}
                       />
-                      <DateTimePicker
+                       <RNTextInput
+                        textName={strings.userNameLabel}
+                        editable={true}
+                        placeholder="User name"
+                        keyboardType="default"
+                        showLeftImage={true}
+                        autoCapitalize="none"
+                        value={values.username}
+                        onChangeText={handleChange('username')}
+                        onBlur={handleBlur('username')}
+                        error={String(errors.username || undefined)}
+                        isError={touched.username && errors.username}
+                      />
+                       <DateTimePicker
                         error={String(errors.date || '')}
                         renderDate={(date: any) => {
                           setFieldValue('date', date);
                           setFieldError('date', '');
-                          // handleChange('date')(date);
-                        }
-                        }
+                        }}
                         maximumDate={new Date()}
                         value={strings.dateofBirth}
                         isDatePicker={true}
                         renderTime={(time: any) => { }}
                         textDatePicker={'Date of birth'}
+                        // isTimePicker={true}
                         pickerContainer={{
-                          height: 55,
                           width: '100%',
                         }}
                       />
+                      <RNTextInput
+                        textName={strings.Email}
+                        editable={true}
+                        placeholder="name@school.edu"
+                        keyboardType="default"
+                        showLeftImage={true}
+                        autoCapitalize="none"
+                        value={values.email}
+                        onChangeText={handleChange('email')}
+                        onBlur={handleBlur('email')}
+                        error={String(errors.email || undefined)}
+                        isError={touched.email && errors.email}
+                      />
+                      <RNTextInput
+                        textName={strings.Password}
+                        editable={true}
+                        placeholder="Min 8 alpha numeric"
+                        keyboardType="default"
+                        onChangeText={handleChange('password')}
+                        onBlur={handleBlur('password')}
+                        value={values.password}
+                        error={String(errors.password || undefined)}
+                        isError={touched.password && errors.password}
+                        showRightImage={true}
+                        handleRightImage={() => props.setShowPassword(!props.showPassword)}
+                        secureTextEntry={!props.showPassword}
+                        textInputContainer={{ paddingRight: verticalScale(50) }}
+                        rightImage={!props.showPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
+                      />
+                      <Text style={styles.selectHatText}>{strings.selectHatLabel}<Text style={styles.minInterestLabel}> {'(Min 3)'}</Text></Text>
                       <FlatList
                         data={props.interestList}
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
                         keyExtractor={(_item, index) => `_key${index.toString()}`}
                         contentContainerStyle={styles.listContainerStyle}
                         renderItem={props.handleRenderItem}
                       />
-
+                      <Image style={styles.borderStyles}  source={LINE_IMAGE} />
                       <Button
                         buttonText={strings.finishLabel}
-                        onPress={handleSubmit}
-                      />
+                        onPress={handleSubmit} 
+                        />
                     </>
                   )}
-
                 </Formik>
               </View>
-
             </ScrollView>
           </View>
         </View>

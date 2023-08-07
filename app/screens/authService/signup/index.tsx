@@ -9,18 +9,18 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { useAuth } from "../../../contexts/Auth";
 import { TouchableOpacity } from "react-native";
 import styles from "./components/styles";
-import { GALLERY_ICON } from "../../../theme/constantImages";
+import { HAT_ICON,HAT_ICON_1,HAT_ICON_2 } from "../../../theme/constantImages";
 import { colors } from "../../../theme/colors";
 
 const SignUp = ({ props }: any) => {
     const auth = useAuth();
     const [interestList, setInterestList] = useState([
-        { id: '1', isSelected: false },
-        { id: '2', isSelected: false },
-        { id: '3', isSelected: false },
-        { id: '3', isSelected: false },
-        { id: '3', isSelected: false },
-        { id: '3', isSelected: false },
+        { id: '1', isSelected: false, image: HAT_ICON  },
+        { id: '2', isSelected: false, image: HAT_ICON_1  },
+        { id: '3', isSelected: false, image: HAT_ICON_2  },
+        { id: '3', isSelected: false, image: HAT_ICON  },
+        { id: '3', isSelected: false, image: HAT_ICON_2  },
+        { id: '3', isSelected: false, image: HAT_ICON_1  },
     ]);
 
     const navigation: any = useNavigation();
@@ -91,22 +91,25 @@ const SignUp = ({ props }: any) => {
             <>
                 <TouchableOpacity onPress={() => handleInterest(item, index)} style={styles.mainContainList}>
                     <View
-                        style={[styles.imageViewStyle, { backgroundColor: item.isSelected ? colors.darkGreyColor : colors.commonLightGreyColor }]}>
-                        <Image style={styles.mainImageStyle} source={GALLERY_ICON} />
+                        style={[styles.imageViewStyle, { borderColor: item.isSelected ? colors.primaryTextColor : 'transparent' }]}>
+                        <Image resizeMethod={'auto'} resizeMode="contain" style={styles.mainImageStyle} source={item.image} />
                     </View>
                 </TouchableOpacity>
             </>
         )
     }
+    function handlebackButton() {
+        navigation.goBack(null);
+    }
     return (
         <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
             <SignUpView
+                handlebackButton={handlebackButton}
                 showPassword={showPassword}
                 setShowPassword={setShowPassword}
                 handleRegistration={handleRegistration}
                 registrationData={registrationData}
                 setRegistrationData={setRegistrationData}
-                navigation={navigation}
                 interestList={interestList}
                 handleRenderItem={handleRenderItem}
                 registrationValidationSchema={registrationValidationSchema}

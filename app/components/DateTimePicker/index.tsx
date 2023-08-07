@@ -1,14 +1,11 @@
-import { StyleSheet, Text, View, Platform, TouchableOpacity, Image, Modal } from 'react-native';
-
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import { useState } from 'react';
-import { DimensionsScale } from '../../theme/Dimensions';
 import { colors } from '../../theme/colors';
 import { CALENDER_ICON, CLOCK_ICON } from '../../theme/constantImages';
 import moment from 'moment';
 import { verticalScale } from '../../utils/scale';
 import { fonts } from '../../theme/Fonts';
-import strings from '../locales';
 
 interface RNDatePickerProps {
   pickerContainer?: any,
@@ -16,7 +13,7 @@ interface RNDatePickerProps {
   renderTime?: any,
   isDatePicker?: any,
   isTimePicker?: any,
-  textDatePicker?:any,
+  textDatePicker?: any,
   textlabelStyle?: any,
   error?: any,
   maximumDate?: any,
@@ -24,9 +21,7 @@ interface RNDatePickerProps {
 }
 
 export default function DateTimePicker(props: RNDatePickerProps) {
-
-  const { pickerContainer, renderDate, renderTime, isDatePicker, isTimePicker, textDatePicker, textlabelStyle, error,maximumDate } = props;
-
+  const { pickerContainer, renderDate, renderTime, isDatePicker, isTimePicker, textDatePicker, textlabelStyle, error, maximumDate } = props;
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
   const [date, setDate] = useState('');
@@ -52,67 +47,71 @@ export default function DateTimePicker(props: RNDatePickerProps) {
     hideDatePicker();
   };
   const handleTimeConfirm = (date: any) => {
-    console.log("date",date)
+    console.log("date", date)
     setTime(date);
     renderTime(date);
     hideTimePicker();
   };
-
   return (
     <>
-    <View style={{
-       width: "100%",
-       paddingHorizontal:15
-    }}>
-      <DateTimePickerModal
-        isVisible={isDatePickerVisible}
-        mode="date"
-        onConfirm={handleDateConfirm}
-        onCancel={hideDatePicker}
-        maximumDate={maximumDate}
-        {...props}
-      />
-      <DateTimePickerModal
-        isVisible={isTimePickerVisible}
-        mode="time"
-        maximumDate={maximumDate}
-        onConfirm={handleTimeConfirm}
-        onCancel={hideTimePicker}
-        {...props}
-      />
-      {isDatePicker &&
-       <View>
-        <Text style={[styles.textstyle, textlabelStyle]}>
-          {textDatePicker}
-        </Text>
-         <View style={[styles.pickerMainContain]}>
-          <TouchableOpacity onPress={showDatePicker} style={[styles.pickerContainer, pickerContainer]}>
-            <Text style={styles.selectedDateTimeStyle}>{date ? moment(date).format('MM/DD/YYYY') : props.value}</Text>
-          </TouchableOpacity>
-          {/* <Image style={styles.pickerIconStyle} source={CALENDER_ICON} /> */}
-        </View>
-       </View>
-      }
-      {isTimePicker &&
-        <View style={[styles.pickerMainContain]}>
-          <TouchableOpacity onPress={showTimePicker} style={[styles.pickerContainer, pickerContainer]}>
-            <Text style={styles.selectedDateTimeStyle}>{time ? moment(time).format("hh:mm A"): 'Select time'}</Text>
-          </TouchableOpacity>
-          <Image style={styles.pickerIconStyle} source={CLOCK_ICON} />
-        </View>
-      }
+      <View style={{
+        width: "100%",
+        paddingHorizontal: 15
+      }}>
+        <DateTimePickerModal
+          isVisible={isDatePickerVisible}
+          mode="date"
+          onConfirm={handleDateConfirm}
+          onCancel={hideDatePicker}
+          maximumDate={maximumDate}
+          {...props}
+        />
+        <DateTimePickerModal
+          isVisible={isTimePickerVisible}
+          mode="time"
+          maximumDate={maximumDate}
+          onConfirm={handleTimeConfirm}
+          onCancel={hideTimePicker}
+          {...props}
+        />
+        {isDatePicker &&
+          <View style={{ marginVertical: 4 }}>
+            <Text style={[styles.textstyle, textlabelStyle]}>
+              {textDatePicker}
+            </Text>
+            <View style={[styles.pickerMainContain]}>
+              <TouchableOpacity onPress={showDatePicker} style={[styles.pickerContainer, pickerContainer]}>
+                <Text style={styles.selectedDateTimeStyle}>{date ? moment(date).format('MM/DD/YYYY') : props.value}</Text>
+              </TouchableOpacity>
+              <Image style={styles.pickerIconStyle} source={CALENDER_ICON} />
+            </View>
+          </View>
+        }
+        {isTimePicker &&
+          <View style={{ marginVertical: 4 }}>
+            <Text style={[styles.textstyle, textlabelStyle]}>
+              {textDatePicker}
+            </Text>
+            <View style={[styles.pickerMainContain]}>
+
+              <TouchableOpacity onPress={showTimePicker} style={[styles.pickerContainer, pickerContainer]}>
+                <Text style={styles.selectedDateTimeStyle}>{time ? moment(time).format("hh:mm A") : 'Select time'}</Text>
+              </TouchableOpacity>
+              <Image style={styles.pickerIconStyle} source={CLOCK_ICON} />
+            </View>
+          </View>
+        }
         {
-                props.error.length > 0 &&
-                <Text style={styles.error}>{error}</Text>
-            }
-    </View>
+          props.error.length > 0 &&
+          <Text style={styles.error}>{error}</Text>
+        }
+      </View>
 
     </>
   );
 }
 DateTimePicker.propTypes = {
 }
-
 const styles = StyleSheet.create({
   pickerMainContain: {
     flexDirection: 'row',
@@ -124,12 +123,12 @@ const styles = StyleSheet.create({
     marginLeft: 7,
     marginTop: 4,
     fontFamily: fonts.medium,
-},
-  textstyle:{
-    color: "#000",
-    paddingVertical: verticalScale(6),
-    fontWeight:"bold",
+  },
+  textstyle: {
+    color: colors.commonWhiteColor,
+    paddingVertical: verticalScale(8),
     fontFamily: fonts.medium,
+    fontSize: verticalScale(17)
   },
   datePicker: {
     justifyContent: 'center',
@@ -137,36 +136,26 @@ const styles = StyleSheet.create({
     display: 'flex',
   },
   pickerContainer: {
-    // width: DimensionsScale.width * 0.3,
-    // paddingHorizontal: 10,
-    // backgroundColor: 'transparent',
-    // borderColor: colors.commonGreyColor,
-    // height: 44,
-    // justifyContent: 'center',
-    // alignItems: 'center',
-    // borderWidth: 2,
-    // borderRadius: 7,
-
     paddingLeft: verticalScale(20),
+    paddingVertical: verticalScale(12),
     fontSize: verticalScale(18),
-    fontWeight: 'bold',
-    color: colors.blackColorCode,
-    borderWidth: 2,
-    borderColor: colors.commonGreyColor,
-    borderRadius: 7,
+    color: colors.darkGreyColor,
+    borderWidth: 1.3,
+    borderColor: colors.commonWhiteColor,
+    borderRadius: 30,
     flexDirection: "row",
     alignItems: "center",
   },
   selectedDateTimeStyle: {
     fontSize: verticalScale(18),
-    fontWeight: 'bold',
-    color: colors.bluePrimary,
+    color: colors.darkGreyColor,
   },
   pickerIconStyle: {
-    width: 20,
-    height: 20,
-    left: 10,
-    tintColor: '#4B5C6B'
+    width: verticalScale(25),
+    height: verticalScale(25),
+    tintColor: colors.commonWhiteColor,
+    position: 'absolute',
+    right: verticalScale(15)
   },
   modalContainer: {
     justifyContent: 'flex-end',
@@ -185,6 +174,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
   }
-
 });
 

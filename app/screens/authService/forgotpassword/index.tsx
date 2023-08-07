@@ -9,7 +9,6 @@ import strings from "../../../components/locales";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import apiEndPoints from "../../../utils/apiEndPoints";
-import { BASEURL } from "../../../services/config";
 import { apiCall } from "../../../utils/httpClient";
 import { colors } from "../../../theme/colors";
 
@@ -22,10 +21,10 @@ const ForgotPassword = (props: any) => {
   });
 
   const forgotPasswordValidationSchema = yup.object().shape({
-     email: yup
-        .string()
-        .matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please enter valid email')
-        .required(strings.emailIsRequired),
+    email: yup
+      .string()
+      .matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please enter valid email')
+      .required(strings.emailIsRequired),
   });
 
   async function handleForgotPassword(email: string) {
@@ -39,7 +38,7 @@ const ForgotPassword = (props: any) => {
       // const res = await apiCall('POST', apiEndPoints.USER_SIGN_IN, params, header);
       // console.log("🚀 ~ file: index.tsx:49 ~ handleForgotPassword ~ res:", res)
       setLoading(true);
-      setTimeout(async() => {
+      setTimeout(async () => {
         setLoading(false);
         showCustomAlertMessage('Success !!', 'Email successfully send to your email address', 'success');
         navigation.navigate("ResetPassword")
@@ -53,11 +52,16 @@ const ForgotPassword = (props: any) => {
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
-  
+
+  function handlebackButton() {
+    navigation.goBack(null);
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       <ForgotPasswordView
         handleForgotPassword={handleForgotPassword}
+        handlebackButton={handlebackButton}
         forgotPasswordData={forgotPasswordData}
         setForgotPasswordData={setForgotPasswordData}
         navigation={navigation}

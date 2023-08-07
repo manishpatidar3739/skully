@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, Text, StyleSheet, StyleProp, ViewStyle, TextInput, TextInputProps, Image, TouchableOpacity } from 'react-native'
+import { View, Text, StyleSheet, StyleProp, ViewStyle, TextInput, TextInputProps, Image, TouchableOpacity, Platform } from 'react-native'
 import { verticalScale } from '../../utils/scale'
 import { colors } from '../../theme/colors';
 import { fonts } from '../../theme/Fonts';
@@ -24,22 +24,23 @@ interface RNTextInputProps extends TextInputProps {
     handleRightImage?: any,
     textStyleProps?: any
     isTextLabel?: boolean,
-    textStylelabel?: any
+    textStylelabel?: any,
+    mainContainerInput?: any,
 }
-
 const RNTextInput = (Props: RNTextInputProps) => {
     return (
         <View testID={Props.testID} style={[styles.container, Props.containerStyle]}>
             {!Props.isTextLabel && <Text style={[styles.textStyle, Props.textStylelabel]}>{Props.textName}</Text>}
+           <View style={[styles.mainInputContainer, Props.mainContainerInput]}>
             {Props.showLeftImage &&
                 <Image style={[styles.leftImageStyle, Props.leftIconStyle]} source={Props.leftImage} />
             }
             <TextInput
                 style={[styles.textInput, Props.textInputContainer]}
-                placeholderTextColor={colors.bluePrimary}
+                placeholderTextColor={colors.darkGreyColor}
                 editable
                 secureTextEntry={Props.secureTextEntry}
-                selectionColor={colors.commonGreyColor}
+                selectionColor={colors.darkGreyColor}
                 {...Props}
             />
             {Props.showRightImage ?
@@ -47,6 +48,8 @@ const RNTextInput = (Props: RNTextInputProps) => {
                     <Image style={[styles.rightImageStyle, Props.rightIconStyle]} source={Props.rightImage} />
                 </TouchableOpacity> : null
             }
+           </View>
+
             {
                 Props.isError &&
                 <Text style={styles.error}>{Props?.error}</Text>
@@ -60,7 +63,15 @@ export default React.memo(RNTextInput);
 const styles = StyleSheet.create({
     container: {
         width: "100%",
-        paddingHorizontal: 15
+        paddingHorizontal: 15,
+        marginVertical: 4,
+    },
+    mainInputContainer: {
+        borderWidth: 1.3,
+        borderColor: colors.commonWhiteColor,
+        borderRadius: 30,
+        paddingLeft: verticalScale(20),
+        paddingVertical: Platform.OS == 'ios' ? verticalScale(12) : 0,
     },
     error: {
         fontSize: verticalScale(15),
@@ -70,35 +81,29 @@ const styles = StyleSheet.create({
         fontFamily: fonts.medium,
     },
     textStyle: {
-        color: "#000",
-        paddingVertical: verticalScale(6),
-        fontWeight: "bold",
+        color: colors.commonWhiteColor,
+        paddingVertical: verticalScale(8),
         fontFamily: fonts.medium,
+        fontSize: verticalScale(17)
     },
     textInput: {
-        paddingLeft: verticalScale(20),
-        paddingVertical: verticalScale(15),
         fontSize: verticalScale(18),
-        fontWeight: 'bold',
-        color: colors.blackColorCode,
-        borderWidth: 2,
-        borderColor: colors.commonGreyColor,
-        borderRadius: 7,
+        color: colors.darkGreyColor,
         flexDirection: "row",
         alignItems: "center",
     },
     leftImageStyle: {
-        height: 20,
-        width: 20,
+        height: verticalScale(25),
+        width: verticalScale(25),
         position: 'absolute',
-        top: verticalScale(40),
-        left: 10
+        top: verticalScale(35),
+        left: 10,
     },
     rightImageStyle: {
-        height: 20,
-        width: 20,
+        height: verticalScale(25),
+        width: verticalScale(25),
         position: 'absolute',
-        top: verticalScale(25),
-        right: 15
+        top: 5,
+        right: verticalScale(7)
     }
 })

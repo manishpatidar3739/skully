@@ -7,7 +7,7 @@ import Home from '../screens/appService/home';
 import SignIn from '../screens/authService/signin/index';
 import Signup from '../screens/authService/signup';
 import { useAuth } from '../contexts/Auth';
-import { ActivityIndicator, AppState, Linking, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, AppState, Platform, Text, TouchableOpacity, View } from 'react-native';
 import ChatScreen from '../screens/appService/chatscreen';
 import Profile from '../screens/appService/profile';
 import SellScreen from '../screens/appService/sellscreen';
@@ -19,7 +19,12 @@ import ResetPassword from '../screens/authService/resetpassword';
 import NetInfo from '@react-native-community/netinfo';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification, { Importance } from 'react-native-push-notification';
-import dynamicLinks from '@react-native-firebase/dynamic-links';
+import { fonts } from '../theme/Fonts';
+import AnimatedLottieView from 'lottie-react-native';
+import { SPLASH_LOGO } from '../theme/lottiejson';
+import { verticalScale } from '../utils/scale';
+import { colors } from '../theme/colors';
+import styles from './styles';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -34,6 +39,7 @@ const HomeStack: any = () => {
     </HomeS.Navigator>
   );
 };
+
 const SearchStack: any = () => {
   return (
     <HomeS.Navigator screenOptions={{ headerShown: false }}>
@@ -41,6 +47,7 @@ const SearchStack: any = () => {
     </HomeS.Navigator>
   );
 };
+
 const SellStack: any = () => {
   return (
     <HomeS.Navigator screenOptions={{ headerShown: false }}>
@@ -48,6 +55,7 @@ const SellStack: any = () => {
     </HomeS.Navigator>
   );
 };
+
 const ChatStack: any = () => {
   return (
     <HomeS.Navigator screenOptions={{ headerShown: false }}>
@@ -55,6 +63,7 @@ const ChatStack: any = () => {
     </HomeS.Navigator>
   );
 };
+
 const ProfileStack: any = () => {
   return (
     <HomeS.Navigator screenOptions={{ headerShown: false }}>
@@ -62,6 +71,7 @@ const ProfileStack: any = () => {
     </HomeS.Navigator>
   );
 };
+
 const resetStackActions = ({ navigation }: any) => ({
   tabPress: () => {
     navigation.dispatch(
@@ -69,6 +79,7 @@ const resetStackActions = ({ navigation }: any) => ({
     );
   },
 });
+
 const TabStack = () => {
   return (
     <Tab.Navigator
@@ -84,6 +95,7 @@ const TabStack = () => {
     </Tab.Navigator>
   );
 };
+
 const AppStackScreen = () => {
   return (
     <AppStack.Navigator screenOptions={{ headerShown: false }}>
@@ -91,10 +103,10 @@ const AppStackScreen = () => {
     </AppStack.Navigator>
   );
 };
+
 const AuthStackScreen = () => {
   return (
     <AuthStack.Navigator screenOptions={{ headerShown: false }}>
-      {/* <AuthStack.Screen component={SplashView} name="SplashView" /> */}
       <AuthStack.Screen component={SignIn} name="SignIn" />
       <AuthStack.Screen component={Signup} name="Signup" />
       <AuthStack.Screen component={ForgotPasswordView} name="ForgotPassword" />
@@ -107,18 +119,22 @@ const Route = () => {
   const { authData, loading } = useAuth();
   const { setUserData }: any = useContext(UserContext);
   const [isConnected, toggleConnection] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [isInternetReachable, toggleIsInternetReachable] = useState(true);
   const [appState, setAppState] = useState(AppState.currentState);
   useEffect(() => {
   }, []);
+
   // logged in user data from asyncstorage
   useEffect(() => {
     handleToken()
   }, []);
+
   async function handleToken() {
     const result: any = await AsyncStorage.getItem('userData');
     await setUserData(JSON.stringify(JSON.parse(result)));
-  }
+  };
+
   // handle internet is on or not
   useEffect(() => {
     AppState.addEventListener('change', _handleAppStateChange);
@@ -136,6 +152,7 @@ const Route = () => {
       // AppState.removeEventListener('change', _handleAppStateChange);
     };
   }, []);
+
   const isNetworkAvailable = async () => {
     const response: any = await NetInfo.fetch();
     toggleConnection(response.isConnected);
@@ -143,6 +160,7 @@ const Route = () => {
       toggleIsInternetReachable(response.isInternetReachable);
     }
   };
+
   const _handleAppStateChange = async (nextAppState: any) => {
     isNetworkAvailable();
     setAppState(nextAppState);
@@ -166,7 +184,7 @@ const Route = () => {
     if (enabled || authStatus) {
       getFcmToken()
     }
-  }
+  };
 
   async function getFcmToken() {
     try {
@@ -211,7 +229,6 @@ const Route = () => {
         }
       });
   }, []);
-
 
   PushNotification.createChannel(
     {
@@ -326,6 +343,12 @@ const Route = () => {
   };
 
 
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false);
+    }, 5000);
+  }, [])
+
   return (
     loading ?
       <View
@@ -338,22 +361,37 @@ const Route = () => {
       :
       isConnected && isInternetReachable ?
         <NavigationContainer>
-          <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false }}>
-            {authData ?
-              <Stack.Screen name="App" component={AppStackScreen} />
-              :
-              <Stack.Screen name="Auth" component={AuthStackScreen} />
-            }
-          </Stack.Navigator>
+          {isLoading ?
+            <View style={{
+              width: "100%",
+              height: "100%",
+              justifyContent: 'center',
+              alignItems: 'center',
+              backgroundColor: colors.primaryThemeGradient
+            }}>
+                <AnimatedLottieView
+                  style={styles.splashcontainer}
+                  source={SPLASH_LOGO} autoPlay loop />
+            </View>
+            :
+            <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false }}>
+              {authData ?
+                <Stack.Screen name="App" component={AppStackScreen} />
+                :
+                <Stack.Screen name="Auth" component={AuthStackScreen} />
+              }
+            </Stack.Navigator>
+          }
         </NavigationContainer> :
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={{ paddingVertical: 20 }}>No Internet</Text>
+          <Text style={{ paddingVertical: 20, fontFamily: fonts.medium }}>No Internet</Text>
           <TouchableOpacity onPress={() => isNetworkAvailable()}>
             <Text>Retry</Text>
           </TouchableOpacity>
         </View>
   );
 };
+
 export default Route;
 
 

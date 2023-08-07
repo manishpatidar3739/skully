@@ -3,7 +3,7 @@ import {
   Platform,
   StatusBar,
   View,
-  SafeAreaView
+  LogBox
 } from 'react-native';
 import Navigation from './app/navigation/navigation';
 import { AuthProvider } from './app/contexts/Auth';
@@ -13,7 +13,9 @@ import FlashMessage from 'react-native-flash-message';
 import { colors } from './app/theme/colors';
 
 const App = () => {
-
+  LogBox.ignoreLogs(['Warning: ...']); // Ignore log notification by message
+  LogBox.ignoreAllLogs();//Ignore all log notifications
+ 
   useEffect(() => {
     if (Platform.OS === 'android') {
       SplashScreen.show();
@@ -25,19 +27,17 @@ const App = () => {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
-      <StatusBar
+      {Platform.OS === 'android' && <StatusBar
         translucent
-        backgroundColor={colors.commonWhiteColor}
+        backgroundColor={colors.primaryThemeGradient}
         barStyle="dark-content"
-      />
-      <SafeAreaView style={{ flex: 1, paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0, paddingBottom: Platform.OS === 'android' ? StatusBar.currentHeight : 0 }}>
-        <AuthProvider>
-          <UserProvider>
-            <Navigation />
-            <FlashMessage />
-          </UserProvider>
-        </AuthProvider>
-      </SafeAreaView>
+      />}
+      <AuthProvider>
+        <UserProvider>
+          <Navigation />
+          <FlashMessage />
+        </UserProvider>
+      </AuthProvider>
     </View>
 
   );

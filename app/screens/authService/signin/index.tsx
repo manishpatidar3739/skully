@@ -1,7 +1,7 @@
 
 import React, { useContext, useEffect, useState } from "react";
 import { Share, View } from 'react-native';
-import SignInView from "./components/signin";
+import SignInView, { loginDataOb } from "./components/signin";
 import { useNavigation } from "@react-navigation/native";
 import * as yup from 'yup';
 import { useAuth } from "../../../contexts/Auth";
@@ -9,11 +9,9 @@ import strings from "../../../components/locales";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import apiEndPoints from "../../../utils/apiEndPoints";
-import { BASEURL } from "../../../services/config";
 import { apiCall } from "../../../utils/httpClient";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import dynamicLinks from '@react-native-firebase/dynamic-links';
-
 import {
   GoogleSignin,
   statusCodes,
@@ -45,7 +43,7 @@ const SignInLogin = ({navigation}:any) => {
       .required(strings.passwordIsRequired),
   });
 
-  async function handleLogin(username: string, password: string) {
+  async function handleLogin(val: loginDataOb) {
     try {
       // let params: any = {
       //   username: username,
@@ -147,7 +145,7 @@ const SignInLogin = ({navigation}:any) => {
       
     }
   }
-  
+
   return (
     <View style={{ flex: 1, backgroundColor:colors.commonWhiteColor }}>
       <SignInView

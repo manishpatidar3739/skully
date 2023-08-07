@@ -80,11 +80,11 @@ const styles = StyleSheet.create({
         color: "red",
         marginLeft: 7,
         marginTop: 4,
+        fontFamily : fonts.medium
     },
     itemLabelStyle: {
         fontSize: verticalScale(16),
         fontFamily: fonts.medium,
-
     },
     contentHorizontalStyle: {
         justifyContent: 'space-between',

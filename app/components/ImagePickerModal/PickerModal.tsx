@@ -15,6 +15,7 @@ import Modal, { ModalProps } from "react-native-modal";
  */
 import Divider from "./divider/Divider";
 import ActionButton, { IActionButtonProps } from "./action-button/ActionButton";
+import { fonts } from "../../theme/Fonts";
 
 type CustomStyleProp = StyleProp<ViewStyle> | Array<StyleProp<ViewStyle>>;
 type CustomTextStyleProp = StyleProp<TextStyle> | Array<StyleProp<TextStyle>>;
@@ -134,9 +135,9 @@ const styles = StyleSheet.create<Style>({
   titleTextStyle: {
     color: "#fff",
     fontSize: 12,
-    fontWeight: "500",
     textAlign: "center",
     paddingBottom: 16,
+    fontFamily: fonts.medium, 
   },
   titleTextContainer: {
     width: ScreenWidth * 0.7,
@@ -156,7 +157,7 @@ const styles = StyleSheet.create<Style>({
   cancelButtonTextStyle: {
     fontSize: 16,
     color: "#fff",
-    fontWeight: "500",
+    fontFamily: fonts.medium, 
   },
 });
 

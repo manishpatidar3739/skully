@@ -7,19 +7,17 @@ const BaseStyle = StyleSheet.create({
     button: {
         alignItems: 'center',
         justifyContent: 'center',
-        paddingLeft: 20,
-        paddingRight: 20,
-        borderRadius: 5,
-        paddingVertical: verticalScale(12),
-        width: '93%',
+        paddingHorizontal:20,
+        borderRadius: 30,
+        paddingVertical: verticalScale(10),
+        width: '100%',
         flexDirection:'row'
     },
     buttonLabel: {
-        fontSize: verticalScale(16),
+        fontSize: verticalScale(18),
         color: colors.commonWhiteColor,
         fontFamily: fonts.medium
     },
-
 });
 
 const Styles = StyleSheet.create({
@@ -39,7 +37,7 @@ const Styles = StyleSheet.create({
 export const ButtonStyle = StyleSheet.create({
     primaryButton: {
         ...BaseStyle.button,
-        backgroundColor: colors.primaryButtonColor,
+        // backgroundColor: colors.primaryButtonColor,
     },
 
     primaryButtonLabel: {
@@ -49,17 +47,18 @@ export const ButtonStyle = StyleSheet.create({
 
     terButton: {
         ...BaseStyle.button,
-        // backgroundColor: colors.commonWhiteColor,
+        backgroundColor: colors.commonWhiteColor,
         borderWidth: 1.5,
     },
 
     terButtonLabel: {
         ...BaseStyle.buttonLabel,
     },
-
     secondaryButton: {
         ...BaseStyle.button,
-        backgroundColor: colors.secondaryButtonColor,
+        backgroundColor: colors.secondaryThemeColor,
+        borderWidth: 1.3,
+        borderColor: colors.commonWhiteColor,
     },
 
     secondaryButtonLabel: {

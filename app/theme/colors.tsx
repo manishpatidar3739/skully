@@ -1,15 +1,17 @@
 export const colors = {
   //define colors here
-  commonThemeColor: '#6558F5',
-  primaryButtonColor: '#6558F5',
-  secondaryButtonColor:'#e04f67',
-  secondaryThemeColor: '#EE8E9D',
-  primaryThemeGradient: '#cf1f33',
+  commonThemeColor: '#FBF6BD',
+  primaryButtonColor: '#F2B448',
+  primaryTextColor: '#F2B448',
+  primaryOrangeColor: '#FEA203',
+  secondaryButtonColor:'#282625',
+  secondaryThemeColor: '#282625',
+  primaryThemeGradient: '#FBF6BD',
   commonWhiteColor:"#ffffff",
   commonGreyColor:"#bab8b9",
   blackColorCode:"#293845",
   commonLightGreyColor:"#E3E8ED",
-  darkGreyColor:"#bbb",
+  darkGreyColor:"#696867",
   secondaryGreyColor:'#9EADBA',
-  bluePrimary:'#00000040'
+  teritaryCommonGreyColor :'#302B26',
 };

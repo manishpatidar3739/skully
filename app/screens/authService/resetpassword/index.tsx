@@ -1,5 +1,5 @@
 
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { View } from 'react-native';
 import ResetPasswordView, { resetPasswordOb } from "./components/resetpassword";
 import { useNavigation } from "@react-navigation/native";
@@ -7,10 +7,6 @@ import * as Yup from 'yup';
 import { useAuth } from "../../../contexts/Auth";
 import strings from "../../../components/locales";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
-import { UserContext } from "../../../utils/UserContext";
-import apiEndPoints from "../../../utils/apiEndPoints";
-import { BASEURL } from "../../../services/config";
-import { apiCall } from "../../../utils/httpClient";
 import { colors } from "../../../theme/colors";
 
 const ResetPassword = () => {
@@ -55,10 +51,14 @@ const ResetPassword = () => {
     //   showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     // }
   };
+  function handlebackButton() {
+    navigation.goBack(null);
+  };
   
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       <ResetPasswordView
+        handlebackButton={handlebackButton}
         handleResetPassword={handleResetPassword}
         resetPasswordData={resetPasswordData}
         setResetPasswordData={setResetPasswordData}

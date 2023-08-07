@@ -1,4 +1,5 @@
 import { I18nManager, StyleSheet } from 'react-native';
+import { fonts } from '../../../../../theme/Fonts';
 
 export const styles = StyleSheet.create({
   mainWrap: {
@@ -56,6 +57,7 @@ export const styles = StyleSheet.create({
   textItem: {
     flex: 1,
     fontSize: 16,
+    fontFamily: fonts.medium,    
     writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
   },
   icon: {

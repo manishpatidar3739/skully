@@ -1,42 +1,62 @@
 //*> Home
 export const HEADER_BACK_ICON = require('../assets/Header/back.png');
 export const NO_IMAGE_PROFILE = require('../assets/Header/noImage.png');
+export const HAT_SLIDER = require('../assets/Home/heros.png');
+export const SEE_ALL_ARROW = require('../assets/Home/back.png');
+export const LIKE_IMAGE = require('../assets/Home/like.png');
+export const UN_LIKE_IMAGE = require('../assets/Home/unlike.png');
+export const HAT_IMAGE = require('../assets/Home/hat.png');
+export const HAT1_IMAGE = require('../assets/Home/hat1.png');
+export const HAT2_IMAGE = require('../assets/Home/hat-8.png');
+export const HAT3_IMAGE = require('../assets/Home/hat-6.png');
+export const HAT4_IMAGE = require('../assets/Home/hat-3.png');
+export const HAT5_IMAGE = require('../assets/Home/hat-5.png');
+export const HAT6_IMAGE = require('../assets/Home/hat-7.png');
+export const OTHER_HATS1 = require('../assets/Home/otheroption1.png');
+export const OTHER_HATS2 = require('../assets/Home/otheroption2.png');
+export const OTHER_HATS3 = require('../assets/Home/otheroption3.png');
+export const RIGHT_ARROW = require('../assets/Home/rightarrow.png');
+export const LINE_IMAGE = require('../assets/Home/Line.png');
 
 export const DRAWER_ICON = require('../assets/Header/menu.png');
 export const CLOSE_ICON = require('../assets/Header/close.png');
 export const INFORMATION_ICON = require('../assets/Home/question.png');
 export const SEARCH_ICON = require('../assets/Home/searchIcon.png');
 export const VOLUME_ICON = require('../assets/Home/volume.png');
-
-
-// settings
-export const USER_ICON = require('../assets/Settings/user.png');
-export const INVITE_FRIEND_ICON = require('../assets/Settings/add-friend.png');
-export const HELP_ICON = require('../assets/Settings/chat.png');
-export const NOTIFICATION_ICON = require('../assets/Settings/bell.png');
-export const ABOUT_ICON = require('../assets/Settings/info.png');
-export const LOGOUT_ICON = require('../assets/Settings/logout.png');
-
-// accounts
-export const RIGHT_ARROW = require('../assets/Accounts/right-arrow.png');
+export const CART_IMAGE = require('../assets/Home/cart.png');
 
 // dropdown
 export const DROPDOWN_ICON = require('../assets/Dropdown/sort-arrows.png');
 
 // content
 export const VIDEO_ICON = require('../assets/Content/youtube.png');
-export const GALLERY_ICON = require('../assets/Content/gallery.png');
 
 // signIn
 export const PASSWORD_SHOW = require('../assets/SignIn/show.png');
 export const PASSWORD_HIDE = require('../assets/SignIn/hide.png');
+export const APP_LOGO = require('../assets/SignIn/skullylogo.png');
+export const APPLE_LOGO = require('../assets/SignIn/apple.png');
+export const GOOGLE_LOGO = require('../assets/SignIn/google.png');
+
+// signUp
+export const BACK_ICON = require('../assets/SignUp/back.png');
+export const HAT_ICON = require('../assets/SignUp/hat.png');
+export const HAT_ICON_1 = require('../assets/SignUp/hat1.png');
+export const HAT_ICON_2 = require('../assets/SignUp/hat2.png');
+
+// Profile
+export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');
+export const SETTINGS_ICON = require('../assets/Profile/settings.png');
+export const RATING_STAR = require('../assets/Profile/rating.png');
+export const RATING_STAR_2 = require('../assets/Profile/ratingstar.png');
 
 
 // tabbar 
-export const USER_ICON_TAB_BAR = require('../assets/TabBar/user.png');
+export const USER_ICON_TAB_BAR = require('../assets/TabBar/profile.png');
 export const HOME_ICON_TAB_BAR = require('../assets/TabBar/home.png');
-export const STORY_ICON_TAB_BAR = require('../assets/TabBar/story.png');
-export const STACK_ICON_TAB_BAR = require('../assets/TabBar/stack.png');
+export const CHAT_ICON_TAB_BAR = require('../assets/TabBar/chat.png');
+export const SEARCH_ICON_TAB_BAR = require('../assets/TabBar/search.png');
+export const SELL_ICON_TAB_BAR = require('../assets/TabBar/sell.png');
 
 // checkbox component
 export const CHECKED_BOX = require('../assets/CheckBox/checkbox.png');

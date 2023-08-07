@@ -10,11 +10,14 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  welcomeStyle: {
-    fontSize: 25,
-    color: "#000",
-    marginHorizontal: 100,
-    fontWeight: "bold",
+  backIconStyle: {
+    width: verticalScale(35),
+    height: verticalScale(35)
+  },
+  minInterestLabel: {
+    fontSize: verticalScale(14),
+    color: colors.darkGreyColor,
+    fontFamily: fonts.medium
   },
   Image: {
     width: "90%",
@@ -36,41 +39,79 @@ const styles = StyleSheet.create({
   headerContainer: {
     flex: 0.5,
     justifyContent: "center",
+    backgroundColor: colors.primaryThemeGradient
   },
   secondContainer: {
     flex: 5,
     width: "100%",
     alignItems: "center",
+    backgroundColor: colors.secondaryThemeColor
   },
   mainContainList: {
     alignItems: "center",
+    marginRight: verticalScale(15),
   },
   scrollContainer: {
     flex: 1,
     width: '100%',
-    alignItems: "center"
+    alignItems: "center",
+    backgroundColor: colors.secondaryThemeColor,
+    paddingBottom: verticalScale(30),
+    paddingHorizontal: verticalScale(35),
+  },
+  borderStyles: {
+    width: '100%',
+    height: 1.5,
+    marginHorizontal: verticalScale(20),
+    marginVertical: verticalScale(10)
   },
   listContainerStyle: {
     flexDirection: "row",
     flexWrap: "wrap",
     justifyContent: "center",
     alignItems: "center",
-    marginVertical: verticalScale(20)
+    marginVertical: verticalScale(20),
+    paddingHorizontal: 20
   },
   imageViewStyle: {
-    width: verticalScale(110),
-    height: verticalScale(90),
-    backgroundColor: colors.commonLightGreyColor,
+    width: verticalScale(80),
+    height: verticalScale(80),
+    backgroundColor: colors.darkGreyColor,
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
+    borderRadius: 8,
     flexDirection: "row",
   },
   mainImageStyle: {
-    tintColor: colors.secondaryGreyColor,
-    width: verticalScale(45),
-    height: verticalScale(45),
+    width: verticalScale(76),
+    height: verticalScale(76),
   },
+  backIconContainer: {
+    flexDirection: 'row',
+    paddingVertical: verticalScale(20)
+  },
+  headerTextView: {
+    flex: 3.5,
+    justifyContent: 'center'
+  },
+  headerMainText: {
+    fontSize: verticalScale(23),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.medium
+  },
+  headerImageView: {
+    flex: 2.5
+  },
+  selectHatText: {
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.medium,
+    fontSize: verticalScale(17),
+    paddingTop: verticalScale(10),
+    textAlign: 'left',
+    width: '90%'
+  },
+
 });
 
 export default styles;

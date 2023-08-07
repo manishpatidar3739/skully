@@ -6,21 +6,21 @@ import styles from "./styles";
 import Button from "../../../../components/Button";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
-import { colors } from "../../../../theme/colors";
+import Header from "../../../../components/Header";
+import { BACK_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
-import { RESET_PASSWORD } from "../../../../theme/lottiejson";
-import LottieView from 'lottie-react-native';
 
 export interface resetPasswordOb {
   newPassword: string,
   confirmPassword: string
 }
 interface ResetPassword {
-  resetPasswordData:resetPasswordOb,
-  setResetPasswordData:(value:resetPasswordOb) => void,
-  handleResetPassword:(value:resetPasswordOb) => void
-  resetPasswordValidationSchema:any
-  loading:boolean
+  resetPasswordData: resetPasswordOb,
+  setResetPasswordData: (value: resetPasswordOb) => void,
+  handleResetPassword: (value: resetPasswordOb) => void
+  handlebackButton: () => void
+  resetPasswordValidationSchema: any
+  loading: boolean
 }
 
 const ResetPasswordView = (props: ResetPassword) => {
@@ -31,20 +31,28 @@ const ResetPasswordView = (props: ResetPassword) => {
       onPress={() => Keyboard.dismiss()}
     >
       <KeyboardAvoidingView
-        keyboardVerticalOffset={50}
+        keyboardVerticalOffset={5}
         behavior={Platform.OS === 'ios' ? "padding" : undefined}
         style={styles.signUpContain}
       >
-        <ScrollView style={styles.signUpContain} showsVerticalScrollIndicator={false}>
-          <View onStartShouldSetResponder={() => true}>
+        <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }}>
           <View style={styles.headerContainer}>
-            <LottieView
-              style={styles.Image}
-              source={RESET_PASSWORD}
-              autoPlay
-              loop />
+            <Header
+              HeaderText={''}
+              leftImg={false}
+            />
           </View>
           <View style={styles.secondContainer}>
+            <View style={styles.backIconContainer}>
+              <View style={styles.headerImageView}>
+                <TouchableOpacity onPress={props.handlebackButton}>
+                  <Image style={styles.backIconStyle} source={BACK_ICON} />
+                </TouchableOpacity>
+              </View>
+              <View style={styles.headerTextView}>
+                <Text style={styles.headerMainText}>{strings.resetPasswordLabel}</Text>
+              </View>
+            </View>
             <Formik
               enableReinitialize
               initialValues={{
@@ -52,8 +60,8 @@ const ResetPasswordView = (props: ResetPassword) => {
                 confirmPassword: props.resetPasswordData.confirmPassword,
               }}
               onSubmit={(values, action) => {
-                props.setResetPasswordData({confirmPassword:values.confirmPassword,newPassword:values.newPassword});
-                props.handleResetPassword({confirmPassword:values.confirmPassword,newPassword:values.newPassword});
+                props.setResetPasswordData({ confirmPassword: values.confirmPassword, newPassword: values.newPassword });
+                props.handleResetPassword({ confirmPassword: values.confirmPassword, newPassword: values.newPassword });
               }}
               validationSchema={props.resetPasswordValidationSchema}
             >
@@ -77,7 +85,6 @@ const ResetPasswordView = (props: ResetPassword) => {
                     value={values.newPassword}
                     onChangeText={handleChange('newPassword')}
                     onBlur={handleBlur('newPassword')}
-                    placeholderTextColor={colors.bluePrimary}
                     error={String(errors.newPassword || undefined)}
                     isError={touched.newPassword && errors.newPassword}
                   />
@@ -91,7 +98,6 @@ const ResetPasswordView = (props: ResetPassword) => {
                     value={values.confirmPassword}
                     onChangeText={handleChange('confirmPassword')}
                     onBlur={handleBlur('confirmPassword')}
-                    placeholderTextColor={colors.bluePrimary}
                     error={String(errors.confirmPassword || undefined)}
                     isError={touched.confirmPassword && errors.confirmPassword}
                   />
@@ -105,7 +111,6 @@ const ResetPasswordView = (props: ResetPassword) => {
               )}
             </Formik>
           </View>
-        </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </TouchableOpacity >

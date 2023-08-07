@@ -6,6 +6,7 @@ import { Dropdown, MultiSelect } from './components';
 import { verticalScale } from '../../utils/scale';
 import { colors } from '../../theme/colors';
 import { DimensionsScale } from '../../theme/Dimensions';
+import { fonts } from '../../theme/Fonts';
 interface RNDropDownProps {
   dropDownMainStyle?: any,
   placeholder?: any,
@@ -117,8 +118,8 @@ const styles = StyleSheet.create({
   },
   text:{
     fontSize:verticalScale(15),
-    fontWeight:"bold",
-    color:"#000"
+    color:"#000",
+    fontFamily: fonts.medium    
   },
 });
 export default React.memo(DropDownView)

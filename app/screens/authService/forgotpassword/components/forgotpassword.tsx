@@ -8,10 +8,21 @@ import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
 import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
-import { FORGOT_PASSWORD } from "../../../../theme/lottiejson";
 import LottieView from 'lottie-react-native';
+import Header from "../../../../components/Header";
+import { BACK_ICON } from "../../../../theme/constantImages";
+import { GestureResponderEvent } from "react-native-modal";
 
-const ForgotPasswordView = (props: any) => {
+interface ForgotPasswordInerface {
+  handlebackButton: ((event: GestureResponderEvent) => void) | undefined;
+  forgotPasswordData: any;
+  setForgotPasswordData(arg0: any): unknown;
+  handleForgotPassword(email: any): unknown;
+  forgotPasswordValidationSchema: any;
+  loading: any;
+}
+
+const ForgotPasswordView = (props: ForgotPasswordInerface) => {
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -19,21 +30,28 @@ const ForgotPasswordView = (props: any) => {
       onPress={() => Keyboard.dismiss()}
     >
       <KeyboardAvoidingView
-        keyboardVerticalOffset={50}
+        keyboardVerticalOffset={5}
         behavior={Platform.OS === 'ios' ? "padding" : undefined}
         style={styles.signUpContain}
       >
-        <ScrollView style={styles.signUpContain} showsVerticalScrollIndicator={false}>
-          <View onStartShouldSetResponder={() => true}>
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
           <View style={styles.headerContainer}>
-            <LottieView
-              style={styles.Image}
-              source={FORGOT_PASSWORD}
-              autoPlay
-              loop />
-            <Text style={styles.welcomeStyle} >{strings.welcome}</Text>
+            <Header
+              HeaderText={''}
+              leftImg={false}
+            />
           </View>
           <View style={styles.secondContainer}>
+            <View style={styles.backIconContainer}>
+              <View style={styles.headerImageView}>
+                <TouchableOpacity onPress={props.handlebackButton}>
+                  <Image style={styles.backIconStyle} source={BACK_ICON} />
+                </TouchableOpacity>
+              </View>
+              <View style={styles.headerTextView}>
+                <Text style={styles.headerMainText}>{strings.ForgetPassword}</Text>
+              </View>
+            </View>
             <Formik
               enableReinitialize
               initialValues={{
@@ -68,7 +86,6 @@ const ForgotPasswordView = (props: any) => {
                     value={values.email}
                     onChangeText={handleChange('email')}
                     onBlur={handleBlur('email')}
-                    placeholderTextColor={colors.bluePrimary}
                     error={String(errors.email || undefined)}
                     isError={touched.email && errors.email}
                   />
@@ -82,8 +99,7 @@ const ForgotPasswordView = (props: any) => {
               )}
             </Formik>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
       </KeyboardAvoidingView>
     </TouchableOpacity >
   );
