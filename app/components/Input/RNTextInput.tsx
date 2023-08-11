@@ -26,29 +26,30 @@ interface RNTextInputProps extends TextInputProps {
     isTextLabel?: boolean,
     textStylelabel?: any,
     mainContainerInput?: any,
+    notValidWithFormik?: any,
 }
 const RNTextInput = (Props: RNTextInputProps) => {
     return (
         <View testID={Props.testID} style={[styles.container, Props.containerStyle]}>
             {!Props.isTextLabel && <Text style={[styles.textStyle, Props.textStylelabel]}>{Props.textName}</Text>}
-           <View style={[styles.mainInputContainer, Props.mainContainerInput,{borderColor: Props.isError ? 'red' : colors.commonWhiteColor }]}>
-            {Props.showLeftImage &&
-                <Image style={[styles.leftImageStyle, Props.leftIconStyle]} source={Props.leftImage} />
-            }
-            <TextInput
-                style={[styles.textInput, Props.textInputContainer]}
-                placeholderTextColor={colors.darkGreyColor}
-                editable
-                secureTextEntry={Props.secureTextEntry}
-                selectionColor={colors.darkGreyColor}
-                {...Props}
-            />
-            {Props.showRightImage ?
-                <TouchableOpacity style={[styles.rightImageStyle, Props.rightIconStyle]} onPress={() => Props.handleRightImage()}>
-                    <Image style={[styles.rightImageStyle, Props.rightIconStyle]} source={Props.rightImage} />
-                </TouchableOpacity> : null
-            }
-           </View>
+            <View style={[styles.mainInputContainer, Props.mainContainerInput, {  borderColor: Props.notValidWithFormik ? colors.darkGreyColor : Props.isError ? 'red' : colors.commonWhiteColor   }]}>
+                {Props.showLeftImage &&
+                    <Image style={[styles.leftImageStyle, Props.leftIconStyle]} source={Props.leftImage} />
+                }
+                <TextInput
+                    style={[styles.textInput, Props.textInputContainer]}
+                    placeholderTextColor={colors.darkGreyColor}
+                    editable
+                    secureTextEntry={Props.secureTextEntry}
+                    selectionColor={colors.darkGreyColor}
+                    {...Props}
+                />
+                {Props.showRightImage ?
+                    <TouchableOpacity style={[styles.rightImageStyle, Props.rightIconStyle]} onPress={() => Props.handleRightImage()}>
+                        <Image style={[styles.rightImageStyle, Props.rightIconStyle]} source={Props.rightImage} />
+                    </TouchableOpacity> : null
+                }
+            </View>
 
             {
                 Props.isError &&
@@ -57,25 +58,25 @@ const RNTextInput = (Props: RNTextInputProps) => {
         </View>
     )
 }
-
+RNTextInput.defaultProps = {
+    notValidWithFormik: false
+};
 export default React.memo(RNTextInput);
 
 const styles = StyleSheet.create({
     container: {
         width: "100%",
-        paddingHorizontal: 15,
         marginVertical: 4,
     },
     mainInputContainer: {
         borderWidth: 1.3,
-        borderColor: colors.commonWhiteColor,
-        borderRadius: 30,
+        borderRadius: verticalScale(6),
         paddingLeft: verticalScale(20),
-        paddingVertical: Platform.OS == 'ios' ? verticalScale(12) : 0,
+        paddingVertical: Platform.OS == 'ios' ? verticalScale(13) : 0,
     },
     error: {
-        fontSize: verticalScale(15),
-        color: "red",
+        fontSize: verticalScale(14),
+        color: colors.commonRedColor,
         marginLeft: 7,
         marginTop: 4,
         fontFamily: fonts.medium,
@@ -84,10 +85,10 @@ const styles = StyleSheet.create({
         color: colors.commonWhiteColor,
         paddingVertical: verticalScale(8),
         fontFamily: fonts.medium,
-        fontSize: verticalScale(17)
+        fontSize: verticalScale(15)
     },
     textInput: {
-        fontSize: verticalScale(18),
+        fontSize: verticalScale(15),
         color: colors.darkGreyColor,
         flexDirection: "row",
         alignItems: "center",
@@ -104,6 +105,7 @@ const styles = StyleSheet.create({
         width: verticalScale(25),
         position: 'absolute',
         top: 5,
-        right: verticalScale(7)
+        right: verticalScale(7),
+        tintColor: colors.commonWhiteColor
     }
 })

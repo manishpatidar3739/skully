@@ -26,11 +26,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.secondaryThemeColor
   },
-  alreadySignInText: {
-    color: colors.primaryTextColor,
+  orLineStyle: {
+    color: colors.darkGreyColor,
     paddingVertical: 10,
-    fontSize:verticalScale(17),
-    fontFamily: fonts.heavy,
+    fontFamily: fonts.medium
+  },
+  alreadySignInText: {
+    color: colors.commonWhiteColor,
+    paddingVertical: 10,
+    fontSize: verticalScale(17),
   },
   headerContainer: {
     flex: 1,
@@ -42,7 +46,7 @@ const styles = StyleSheet.create({
   secondContainer: {
     flex: 5,
     width: "100%",
-    paddingHorizontal:verticalScale(35),
+    paddingHorizontal: verticalScale(20),
     alignItems: "center",
     backgroundColor: colors.secondaryThemeColor
   },

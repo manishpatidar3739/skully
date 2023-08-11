@@ -35,6 +35,7 @@ const HomeView = (props: HomeViewInterface) => {
               style={{
                 width: '82%',
               }}
+              notValidWithFormik={true}
               rightIconStyle={styles.rightIconStylesInput}
             />
           </View>

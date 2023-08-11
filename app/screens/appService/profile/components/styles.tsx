@@ -34,10 +34,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: verticalScale(15)
   },
-  profileViewContainer:{
-    borderWidth: 2, 
-    borderRadius: 40, 
-    borderColor: colors.primaryOrangeColor 
+  profileViewContainer: {
+    borderWidth: 2,
+    borderRadius: 40,
+    borderColor: colors.primaryRedColor
   },
   helloUserTextStyle: {
     fontSize: verticalScale(16),
@@ -54,6 +54,12 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(20),
     fontFamily: fonts.medium
   },
+  userNameReviewTextStyle: {
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(14),
+    fontFamily: fonts.normal,
+    paddingTop: verticalScale(4)
+  },
   tabContain: {
     flex: 1,
     alignItems: 'center',
@@ -68,6 +74,10 @@ const styles = StyleSheet.create({
   userProfileStyle: {
     width: verticalScale(55),
     height: verticalScale(55)
+  },
+  profileStyle: {
+    width: verticalScale(37),
+    height: verticalScale(37)
   },
   dateOfBirthText: {
     fontSize: verticalScale(12),
@@ -144,6 +154,76 @@ const styles = StyleSheet.create({
     color: colors.primaryTextColor,
     fontFamily: fonts.medium
   },
+
+  // Reviews
+  reviewMainContainer: {
+    flex: 1,
+    paddingHorizontal: verticalScale(20)
+  },
+  reviewContain: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: verticalScale(20)
+  },
+  ratingTextStyle: {
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(22),
+    fontFamily: fonts.medium
+  },
+  rateProfileView: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  reviewCountContainer: {
+    right: verticalScale(10)
+  },
+  reviewCountText: {
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(21),
+    fontFamily: fonts.medium
+  },
+  reviewTextStyle: {
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(13),
+    fontFamily: fonts.normal,
+    paddingTop: verticalScale(4)
+  },
+  rightArrowImage: {
+    width: verticalScale(25),
+    height: verticalScale(25)
+  },
+  mostRecentText: {
+    paddingVertical: verticalScale(10),
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(16),
+    fontFamily: fonts.normal,
+    paddingTop: verticalScale(4)
+  },
+  reviewsItemContainer: {
+    flexDirection: 'row',
+    paddingTop: verticalScale(10),
+  },
+  ratingReviewsContain: {
+    flexDirection:'row',
+    justifyContent:'space-between',
+    width:'100%',
+  },
+  starRatingView: {
+    paddingLeft: verticalScale(10),
+    width: '88%'
+  },
+  dateTextStyle: {
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(14),
+    fontFamily: fonts.normal,
+    paddingTop: verticalScale(4),
+  },
+  reviewDescription: {
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(13),
+    fontFamily: fonts.normal,
+    paddingTop: verticalScale(4)
+  }
 });
 
 export default styles;

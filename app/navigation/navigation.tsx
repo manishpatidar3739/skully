@@ -7,7 +7,7 @@ import Home from '../screens/appService/home';
 import SignIn from '../screens/authService/signin/index';
 import Signup from '../screens/authService/signup';
 import { useAuth } from '../contexts/Auth';
-import { ActivityIndicator, AppState, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, AppState, Image, Platform, Text, TouchableOpacity, View } from 'react-native';
 import ChatScreen from '../screens/appService/chatscreen';
 import Profile from '../screens/appService/profile';
 import SellScreen from '../screens/appService/sellscreen';
@@ -25,6 +25,7 @@ import { SPLASH_LOGO } from '../theme/lottiejson';
 import { verticalScale } from '../utils/scale';
 import { colors } from '../theme/colors';
 import styles from './styles';
+import Otpverification from '../screens/authService/otpverification';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -111,6 +112,7 @@ const AuthStackScreen = () => {
       <AuthStack.Screen component={Signup} name="Signup" />
       <AuthStack.Screen component={ForgotPasswordView} name="ForgotPassword" />
       <AuthStack.Screen component={ResetPassword} name="ResetPassword" />
+      <AuthStack.Screen component={Otpverification} name="OtpVerification" />
     </AuthStack.Navigator>
   );
 };
@@ -346,7 +348,7 @@ const Route = () => {
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(false);
-    }, 5000);
+    }, 7000);
   }, [])
 
   return (
@@ -369,9 +371,7 @@ const Route = () => {
               alignItems: 'center',
               backgroundColor: colors.primaryThemeGradient
             }}>
-                <AnimatedLottieView
-                  style={styles.splashcontainer}
-                  source={SPLASH_LOGO} autoPlay loop />
+                  <Image resizeMode={"contain"} source={SPLASH_LOGO}  style={styles.splashcontainer} />
             </View>
             :
             <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false }}>

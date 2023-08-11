@@ -18,10 +18,11 @@ interface RNDatePickerProps {
   error?: any,
   maximumDate?: any,
   value?: any,
+  handleCancel?: any,
 }
 
 export default function DateTimePicker(props: RNDatePickerProps) {
-  const { pickerContainer, renderDate, renderTime, isDatePicker, isTimePicker, textDatePicker, textlabelStyle, error, maximumDate } = props;
+  const { pickerContainer, renderDate, handleCancel, renderTime, isDatePicker, isTimePicker, textDatePicker, textlabelStyle, error, maximumDate } = props;
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
   const [date, setDate] = useState('');
@@ -35,6 +36,7 @@ export default function DateTimePicker(props: RNDatePickerProps) {
   };
 
   const hideDatePicker = () => {
+    // handleCancel()
     setDatePickerVisibility(false);
   };
   const hideTimePicker = () => {
@@ -56,7 +58,6 @@ export default function DateTimePicker(props: RNDatePickerProps) {
     <>
       <View style={{
         width: "100%",
-        paddingHorizontal: 15
       }}>
         <DateTimePickerModal
           isVisible={isDatePickerVisible}
@@ -119,7 +120,7 @@ const styles = StyleSheet.create({
   },
   error: {
     fontSize: verticalScale(15),
-    color: "red",
+    color: colors.commonRedColor,
     marginLeft: 7,
     marginTop: 4,
     fontFamily: fonts.medium,
@@ -128,7 +129,7 @@ const styles = StyleSheet.create({
     color: colors.commonWhiteColor,
     paddingVertical: verticalScale(8),
     fontFamily: fonts.medium,
-    fontSize: verticalScale(17)
+    fontSize: verticalScale(15)
   },
   datePicker: {
     justifyContent: 'center',
@@ -137,17 +138,17 @@ const styles = StyleSheet.create({
   },
   pickerContainer: {
     paddingLeft: verticalScale(20),
-    paddingVertical: verticalScale(12),
+    paddingVertical: verticalScale(13),
     fontSize: verticalScale(18),
     color: colors.darkGreyColor,
     borderWidth: 1.3,
     borderColor: colors.commonWhiteColor,
-    borderRadius: 30,
+    borderRadius: verticalScale(6),
     flexDirection: "row",
     alignItems: "center",
   },
   selectedDateTimeStyle: {
-    fontSize: verticalScale(18),
+    fontSize: verticalScale(15),
     color: colors.darkGreyColor,
   },
   pickerIconStyle: {

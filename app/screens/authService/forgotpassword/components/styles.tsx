@@ -44,8 +44,10 @@ const styles = StyleSheet.create({
     flex: 5.6,
     width: "100%",
     alignItems: "center",
-    backgroundColor: colors.secondaryThemeColor,
-    paddingHorizontal: verticalScale(35)
+    paddingHorizontal: verticalScale(20),
+    // backgroundColor: colors.commonGreyColor,
+    // borderTopLeftRadius: 15,
+    // borderTopRightRadius: 15,
   },
   backIconContainer: {
     flexDirection: 'row',
@@ -56,17 +58,25 @@ const styles = StyleSheet.create({
     justifyContent: 'center'
   },
   backIconStyle: {
-    width: verticalScale(35),
-    height: verticalScale(35)
+    width: verticalScale(28),
+    height: verticalScale(28)
   },
   headerMainText: {
-    fontSize: verticalScale(23),
+    fontSize: verticalScale(20),
     color: colors.commonWhiteColor,
     fontFamily: fonts.medium
   },
   headerImageView: {
     flex: 1.5
   },
+  descriptionTextStyle: {
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(13),
+    fontFamily: fonts.normal,
+    textAlign: 'center',
+    paddingVertical: verticalScale(20),
+    paddingTop: verticalScale(5)
+  }
 });
 
 export default styles;

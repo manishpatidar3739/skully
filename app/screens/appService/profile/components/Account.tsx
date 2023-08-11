@@ -28,11 +28,11 @@ const AccountView = (props: AccountViewInterface) => {
           </View>
         </View>
         <View>
-          <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => console.log("test", e)} />
+          <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => {}} />
           <View style={styles.followingViewContainer}>
-            <Text style={{ color: colors.commonWhiteColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }}>14k <Text style={{ color: colors.primaryOrangeColor }}>Followers</Text></Text>
+            <Text style={{ color: colors.commonWhiteColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }}>14k <Text style={{ color: colors.primaryRedColor }}>Followers</Text></Text>
             <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(18) }}> | </Text>
-            <Text style={{ color: colors.commonWhiteColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }} >14k <Text style={{ color: colors.primaryOrangeColor }}>Followers</Text></Text>
+            <Text style={{ color: colors.commonWhiteColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }} >14k <Text style={{ color: colors.primaryRedColor }}>Followers</Text></Text>
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />

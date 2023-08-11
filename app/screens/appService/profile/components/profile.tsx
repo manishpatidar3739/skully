@@ -18,6 +18,7 @@ interface ProfileViewInterface {
   handleSuggestedList: any;
   likesData: any;
   handleLikesData: any;
+  handleReviewList: any;
 }
 
 const ProfileView = (props: ProfileViewInterface) => {
@@ -37,14 +38,14 @@ const ProfileView = (props: ProfileViewInterface) => {
       </View>
       <View style={styles.secondContainer}>
         <View style={styles.tabContainerStyle}>
-          <TouchableOpacity onPress={() => props.handleSelectTab(1)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 1 ? 1 : 0, borderBottomColor: props.selectedTab == 1 ? colors.primaryOrangeColor : colors.darkGreyColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryOrangeColor : colors.commonWhiteColor }]}>Account</Text>
+          <TouchableOpacity onPress={() => props.handleSelectTab(1)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 1 ? 1 : 0, borderBottomColor: props.selectedTab == 1 ? colors.primaryRedColor : colors.darkGreyColor }]}>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryRedColor : colors.commonWhiteColor }]}>Account</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => props.handleSelectTab(2)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 2 ? 1 : 0, borderBottomColor: props.selectedTab == 2 ? colors.primaryOrangeColor : colors.darkGreyColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryOrangeColor : colors.commonWhiteColor }]}>Likes</Text>
+          <TouchableOpacity onPress={() => props.handleSelectTab(2)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 2 ? 1 : 0, borderBottomColor: props.selectedTab == 2 ? colors.primaryRedColor : colors.darkGreyColor }]}>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryRedColor : colors.commonWhiteColor }]}>Likes</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => props.handleSelectTab(3)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 3 ? 1 : 0, borderBottomColor: props.selectedTab == 3 ? colors.primaryOrangeColor : colors.darkGreyColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 3 ? colors.primaryOrangeColor : colors.commonWhiteColor }]}>Reviews</Text>
+          <TouchableOpacity onPress={() => props.handleSelectTab(3)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 3 ? 1 : 0, borderBottomColor: props.selectedTab == 3 ? colors.primaryRedColor : colors.darkGreyColor }]}>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 3 ? colors.primaryRedColor : colors.commonWhiteColor }]}>Reviews</Text>
           </TouchableOpacity>
         </View>
         {props.selectedTab == 1 &&
@@ -62,7 +63,9 @@ const ProfileView = (props: ProfileViewInterface) => {
           />
         }
         {props.selectedTab == 3 &&
-          <ReviewView />
+          <ReviewView
+          handleReviewList={props.handleReviewList}
+          />
         }
       </View>
     </View>

@@ -2,6 +2,7 @@ import { Dimensions, StyleSheet } from "react-native";
 import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
 import { fonts } from "../../../../theme/Fonts";
+import { DimensionsScale } from "../../../../theme/Dimensions";
 
 export const windowWidth = Dimensions.get("window").width;
 export const windowHeight = Dimensions.get("window").height;
@@ -10,9 +11,24 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
+  modalContainer: {
+    justifyContent: 'flex-end',
+    width: '100%',
+    margin: 0
+  },
+  mainModalContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    backgroundColor: colors.secondaryThemeColor,
+    alignItems: 'center',
+    height: DimensionsScale.height / 1.1
+  },
+  mainView: {
+    alignItems: 'center'
+  },
   backIconStyle: {
-    width: verticalScale(35),
-    height: verticalScale(35)
+    width: verticalScale(28),
+    height: verticalScale(28)
   },
   minInterestLabel: {
     fontSize: verticalScale(14),
@@ -57,7 +73,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: colors.secondaryThemeColor,
     paddingBottom: verticalScale(30),
-    paddingHorizontal: verticalScale(35),
+    paddingHorizontal: verticalScale(20),
   },
   borderStyles: {
     width: '100%',
@@ -65,52 +81,80 @@ const styles = StyleSheet.create({
     marginHorizontal: verticalScale(20),
     marginVertical: verticalScale(10)
   },
-  listContainerStyle: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    alignItems: "center",
-    marginVertical: verticalScale(20),
-    paddingHorizontal: 20
-  },
   imageViewStyle: {
-    width: verticalScale(80),
-    height: verticalScale(80),
+    width: DimensionsScale.width / 2.4,
+    height: DimensionsScale.height / 4.8,
+    marginBottom: verticalScale(10),
     backgroundColor: colors.darkGreyColor,
     justifyContent: "center",
     alignItems: "center",
-    borderWidth: 1,
     borderRadius: 8,
-    flexDirection: "row",
+  },
+  itemTitleStyle: {
+    fontSize: verticalScale(15),
+    color: colors.secondaryThemeColor,
+    fontFamily: fonts.medium
+  },
+  imageItemContainer: {
+    flex: 4.8,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  crossIconStyle: {
+    width: verticalScale(22),
+    height: verticalScale(22),
+  },
+  crossIconView: {
+    position: 'absolute',
+    right: 10,
+    zIndex: 999999,
+    top: 10
   },
   mainImageStyle: {
-    width: verticalScale(76),
-    height: verticalScale(76),
+    width: verticalScale(95),
+    height: verticalScale(95),
+  },
+  continueButtonStyle: {
+    flex: 0.8,
+    width: '100%',
+    justifyContent: 'center'
+  },
+  selectHatGridStyle: {
+    marginTop: verticalScale(25),
+    flex: 5.2
   },
   backIconContainer: {
     flexDirection: 'row',
-    paddingVertical: verticalScale(20)
+    paddingVertical: verticalScale(20),
   },
   headerTextView: {
     flex: 3.5,
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   headerMainText: {
-    fontSize: verticalScale(23),
+    fontSize: verticalScale(20),
     color: colors.commonWhiteColor,
     fontFamily: fonts.medium
   },
   headerImageView: {
-    flex: 2.5
+    flex: 2.5,
   },
   selectHatText: {
     color: colors.commonWhiteColor,
     fontFamily: fonts.medium,
-    fontSize: verticalScale(17),
+    fontSize: verticalScale(15),
     paddingTop: verticalScale(10),
     textAlign: 'left',
-    width: '90%'
+    width: '100%',
   },
+  selectHatBackView: {
+    flex: 2.2,
+    justifyContent: 'center',
+  },
+  selectHatView: {
+    flex: 3.8,
+    justifyContent: 'center',
+  }
 
 });
 

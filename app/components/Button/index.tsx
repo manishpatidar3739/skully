@@ -2,7 +2,6 @@ import React, { ReactNode } from 'react';
 import { Text, TouchableOpacity, StyleSheet, Image, ActivityIndicator, View, Alert, Falsy, GestureResponderEvent, ImageSourcePropType, ImageStyle, RecursiveArray, RegisteredStyle, TextStyle, ViewStyle } from 'react-native';
 import { ButtonStyle } from './styles';
 import { verticalScale } from '../../utils/scale';
-import LinearGradient from 'react-native-linear-gradient';
 import { colors } from '../../theme/colors';
 
 interface ButtonInterface {
@@ -38,27 +37,18 @@ const Button = (props: ButtonInterface) => {
             btnLabelStyle = ButtonStyle.primaryButtonLabel;
             break;
     };
-    const isColor = props.buttonType === 'secondary' ?
-        [colors.secondaryButtonColor, colors.secondaryButtonColor, colors.secondaryButtonColor] :
-        [colors.primaryButtonColor, '#AF5B0E'];
     return (
         <TouchableOpacity
             {...props}
-            disabled={true}
-            style={[btnStyle, props.style, { borderWidth: 0 }]}
+            onPress={props.onPress}
+            style={[btnStyle, props.style, { opacity: props.loading ? 0.7 : 1 }]}
         >
-            <LinearGradient
-                {...props}
-                onTouchStart={props.onPress}
-                style={props.buttonType === 'secondary' ? [btnStyle] : [btnStyle, props.style, { opacity: props.loading ? 0.7 : 1 }]}
-                colors={isColor}
-            >
-                <View style={{ flex: props.leftBtnImage ? 1.5 : 0, alignItems: 'flex-end' }}>
+                <View style={{ flex: props.leftBtnImage ? 1.8 : 0, alignItems: 'flex-end' }}>
                     {props.leftBtnImage &&
                         <Image resizeMode='contain' style={[styles.leftImageButton, props.leftIconStyle]} source={props.leftIconImage} />
                     }
                 </View>
-                <View style={{ flex: props.leftBtnImage ? 4.5 : 0 }}>
+                <View style={{ flex: props.leftBtnImage ? 4.2 : 0 }}>
                     {props.loading ? <ActivityIndicator size="small" color="white" /> :
                         <Text
                             style={[btnLabelStyle, props.buttonLabelStyle]}>
@@ -66,7 +56,6 @@ const Button = (props: ButtonInterface) => {
                         </Text>
                     }
                 </View>
-            </LinearGradient>
         </TouchableOpacity>
     );
 }
@@ -89,9 +78,9 @@ const styles = StyleSheet.create({
         letterSpacing: 10
     },
     leftImageButton: {
-        width: verticalScale(32),
-        height: verticalScale(32),
-        right: 8
+        width: verticalScale(25),
+        height: verticalScale(25),
+        right: verticalScale(8)
     }
 })
 export default Button;

@@ -30,89 +30,81 @@ const ResetPasswordView = (props: ResetPassword) => {
       style={styles.signUpContain}
       onPress={() => Keyboard.dismiss()}
     >
-      <KeyboardAvoidingView
-        keyboardVerticalOffset={5}
-        behavior={Platform.OS === 'ios' ? "padding" : undefined}
-        style={styles.signUpContain}
-      >
-        <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }}>
-          <View style={styles.headerContainer}>
-            <Header
-              HeaderText={''}
-              leftImg={false}
-            />
+      <View style={styles.headerContainer}>
+        <Header
+          HeaderText={''}
+          leftImg={false}
+        />
+      </View>
+      <View style={styles.secondContainer}>
+        <View style={styles.backIconContainer}>
+          <View style={styles.headerImageView}>
+            <TouchableOpacity onPress={props.handlebackButton}>
+              <Image style={styles.backIconStyle} source={BACK_ICON} />
+            </TouchableOpacity>
           </View>
-          <View style={styles.secondContainer}>
-            <View style={styles.backIconContainer}>
-              <View style={styles.headerImageView}>
-                <TouchableOpacity onPress={props.handlebackButton}>
-                  <Image style={styles.backIconStyle} source={BACK_ICON} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.headerTextView}>
-                <Text style={styles.headerMainText}>{strings.resetPasswordLabel}</Text>
-              </View>
-            </View>
-            <Formik
-              enableReinitialize
-              initialValues={{
-                newPassword: props.resetPasswordData.newPassword,
-                confirmPassword: props.resetPasswordData.confirmPassword,
-              }}
-              onSubmit={(values, action) => {
-                props.setResetPasswordData({ confirmPassword: values.confirmPassword, newPassword: values.newPassword });
-                props.handleResetPassword({ confirmPassword: values.confirmPassword, newPassword: values.newPassword });
-              }}
-              validationSchema={props.resetPasswordValidationSchema}
-            >
-              {({
-                handleChange,
-                handleBlur,
-                handleSubmit,
-                values,
-                errors,
-                touched,
-                isValid,
-              }) => (
-                <>
-                  <RNTextInput
-                    textName={strings.newPasswordLabel}
-                    editable={true}
-                    placeholder="New Password"
-                    keyboardType="default"
-                    showLeftImage={true}
-                    autoCapitalize="none"
-                    value={values.newPassword}
-                    onChangeText={handleChange('newPassword')}
-                    onBlur={handleBlur('newPassword')}
-                    error={String(errors.newPassword || undefined)}
-                    isError={touched.newPassword && errors.newPassword}
-                  />
-                  <RNTextInput
-                    textName={strings.confirmNewPasswordLabel}
-                    editable={true}
-                    placeholder="Confirm Password"
-                    keyboardType="default"
-                    showLeftImage={true}
-                    autoCapitalize="none"
-                    value={values.confirmPassword}
-                    onChangeText={handleChange('confirmPassword')}
-                    onBlur={handleBlur('confirmPassword')}
-                    error={String(errors.confirmPassword || undefined)}
-                    isError={touched.confirmPassword && errors.confirmPassword}
-                  />
-                  <Button
-                    buttonText={strings.continue}
-                    style={{ marginVertical: verticalScale(20) }}
-                    onPress={handleSubmit}
-                    loading={props.loading}
-                  />
-                </>
-              )}
-            </Formik>
+          <View style={styles.headerTextView}>
+            <Text style={styles.headerMainText}>{strings.resetPasswordLabel}</Text>
           </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+        </View>
+        <Formik
+          enableReinitialize
+          initialValues={{
+            newPassword: props.resetPasswordData.newPassword,
+            confirmPassword: props.resetPasswordData.confirmPassword,
+          }}
+          onSubmit={(values, action) => {
+            props.setResetPasswordData({ confirmPassword: values.confirmPassword, newPassword: values.newPassword });
+            props.handleResetPassword({ confirmPassword: values.confirmPassword, newPassword: values.newPassword });
+          }}
+          validationSchema={props.resetPasswordValidationSchema}
+        >
+          {({
+            handleChange,
+            handleBlur,
+            handleSubmit,
+            values,
+            errors,
+            touched,
+            isValid,
+          }) => (
+            <>
+              <RNTextInput
+                textName={strings.newPasswordLabel}
+                editable={true}
+                placeholder="New Password"
+                keyboardType="default"
+                showLeftImage={true}
+                autoCapitalize="none"
+                value={values.newPassword}
+                onChangeText={handleChange('newPassword')}
+                onBlur={handleBlur('newPassword')}
+                error={String(errors.newPassword || undefined)}
+                isError={touched.newPassword && errors.newPassword}
+              />
+              <RNTextInput
+                textName={strings.confirmNewPasswordLabel}
+                editable={true}
+                placeholder="Confirm Password"
+                keyboardType="default"
+                showLeftImage={true}
+                autoCapitalize="none"
+                value={values.confirmPassword}
+                onChangeText={handleChange('confirmPassword')}
+                onBlur={handleBlur('confirmPassword')}
+                error={String(errors.confirmPassword || undefined)}
+                isError={touched.confirmPassword && errors.confirmPassword}
+              />
+              <Button
+                buttonText={strings.continue}
+                onPress={handleSubmit}
+                loading={props.loading}
+                style={{ marginTop: verticalScale(20) }}
+              />
+            </>
+          )}
+        </Formik>
+      </View>
     </TouchableOpacity >
   );
 };

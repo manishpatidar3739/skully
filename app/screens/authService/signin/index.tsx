@@ -43,31 +43,36 @@ const SignInLogin = ({navigation}:any) => {
       .required(strings.passwordIsRequired),
   });
 
-  async function handleLogin(val: loginDataOb) {
-    try {
-      // let params: any = {
-      //   username: username,
-      //   password: password
-      // }
-      // const header = {
-      //   'Content-Type': 'application/json'
-      // }
-      // const res = await apiCall('POST', apiEndPoints.USER_SIGN_IN, params, header);
-      // console.log("🚀 ~ file: index.tsx:49 ~ handleLogin ~ res:", res)
-      setLoading(true);
-      setTimeout(async() => {
-        setLoading(false);
-        showCustomAlertMessage('Success !!', 'Successfully login', 'success');
-        await auth.signIn('@token');
-      }, 2000);
-      // await auth.signIn(res.token);
-      // await AsyncStorage.setItem('userData', JSON.stringify(res));
-      // await AsyncStorage.setItem('userToken', JSON.stringify(res.token));
-      // await setUserData(res);
-    } catch (error: any) {
-      console.log("🚀 ~ file: index.tsx:62 ~ handleLogin ~ error:", error)
-      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    }
+  async function handleLogin(username:string,password:string) {
+    // try {
+    //   try {
+    //     setLoading(true);
+    //     let data = {
+    //         "email": username,
+    //         "password": password
+    //     }
+    //     const header = {
+    //         'Content-Type': 'application/json'
+    //     }
+    //     try {
+    //         const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
+    //         console.log("🚀 ~ file: index.tsx:80 ~ handleLogin ~ res:", res)
+    //         if (res.status == 'success') {
+    //             setLoading(false);
+    //         }
+    //         setLoading(false);
+    //     } catch (error:any) {
+    //         setLoading(false);
+    //         showCustomAlertMessage('Error', error.errors[0], 'danger');
+    //     }
+    // } catch (error: any) {
+    //     console.log("🚀 ~ file: index.tsx:88 ~ handleLogin ~ error:", error)
+    //     showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    // }
+    // } catch (error: any) {
+    //   console.log("🚀 ~ file: index.tsx:62 ~ handleLogin ~ error:", error)
+    //   showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    // }
   };
 
   GoogleSignin.configure({
@@ -114,14 +119,6 @@ const SignInLogin = ({navigation}:any) => {
   }
 
   async function handleForgotPassword() {
-    // try {
-    // const data:any = await generateLink()
-    //    Share.share({
-    //     message: data
-    //    })
-    // } catch (error) {
-    //   console.log("error:", error)
-    // }
     navigation.navigate("ForgotPassword")
   };
 
@@ -145,6 +142,9 @@ const SignInLogin = ({navigation}:any) => {
       
     }
   }
+  function handleSignUp(params:any) {
+   navigation.navigate('Signup')
+  }
 
   return (
     <View style={{ flex: 1, backgroundColor:colors.commonWhiteColor }}>
@@ -154,12 +154,12 @@ const SignInLogin = ({navigation}:any) => {
         handleLogin={handleLogin}
         loginData={loginData}
         setLoginData={setLoginData}
-        navigation={navigation}
         loading={loading}
         loginValidationSchema={loginValidationSchema}
         handleForgotPassword={handleForgotPassword}
         handleGoogleLogin={handleGoogleLogin}
-      />
+        handleSignUp={handleSignUp} 
+         />
     </View>
   );
 };

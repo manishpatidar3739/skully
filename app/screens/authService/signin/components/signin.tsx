@@ -21,11 +21,11 @@ interface SignInInterface {
   loading: any;
   handleForgotPassword: ((event: GestureResponderEvent) => void) | undefined;
   handleGoogleLogin: any;
-  navigation: any;
   loginData: loginDataOb,
   loginValidationSchema: any,
   setLoginData: (value: loginDataOb) => void,
   handleLogin: any,
+  handleSignUp: any,
 }
 
 const SignInView = (props: SignInInterface) => {
@@ -44,6 +44,7 @@ const SignInView = (props: SignInInterface) => {
           <View onStartShouldSetResponder={() => true}>
             <View style={styles.headerContainer}>
               <Image
+                resizeMode={'contain'}
                 style={styles.imageStyle}
                 source={APP_LOGO}
               />
@@ -106,15 +107,16 @@ const SignInView = (props: SignInInterface) => {
                       rightImage={!props.showPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
                     />
                     <Button
-                      buttonText={strings.SignIn}
+                      buttonText={strings.submitLabel}
                       onPress={handleSubmit}
                       loading={props.loading}
-                      style={{ marginTop: 5 }}
+                      buttonType={'primary'}
+                      style={{ marginTop: verticalScale(20) }}
                     />
                     <TouchableOpacity onPress={props.handleForgotPassword}>
-                      <Text style={styles.alreadySignInText}>{strings.ForgetPassword}</Text>
+                      <Text style={[styles.alreadySignInText, { fontFamily: fonts.medium }]}>{strings.ForgetPassword}?</Text>
                     </TouchableOpacity>
-                    <Text numberOfLines={1} style={{ color: colors.darkGreyColor, paddingVertical: 10, fontFamily: fonts.medium  }}>───────── <Text style={{ color: colors.commonWhiteColor }}>  or  </Text> ─────────</Text>
+                    <Text numberOfLines={1} style={styles.orLineStyle}>───────── <Text style={{ color: colors.commonWhiteColor }}>  or  </Text> ─────────</Text>
                     <Button
                       buttonText={strings.continueWithApple}
                       buttonType={'secondary'}
@@ -131,9 +133,9 @@ const SignInView = (props: SignInInterface) => {
                   </>
                 )}
               </Formik>
-              <TouchableOpacity style={{ paddingTop: verticalScale(35), flexDirection: 'row', alignItems: 'center' }} onPress={() => props.navigation.navigate('Signup')}>
-                <Text style={[styles.alreadySignInText, { paddingVertical: 0, color: colors.commonWhiteColor }]}>{strings.DontHaveAccount}</Text>
-                <Text style={[styles.alreadySignInText, { color: colors.primaryTextColor, textDecorationLine: 'underline' }]}> {strings.SignUp}</Text>
+              <TouchableOpacity style={{ paddingTop: verticalScale(35), flexDirection: 'row', alignItems: 'center' }} onPress={props.handleSignUp}>
+                <Text style={[styles.alreadySignInText, { paddingVertical: 0 }]}>{strings.DontHaveAccount}</Text>
+                <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline' }]}> {strings.SignUp}</Text>
               </TouchableOpacity>
             </View>
           </View>

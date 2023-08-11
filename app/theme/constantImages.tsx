@@ -44,11 +44,17 @@ export const HAT_ICON = require('../assets/SignUp/hat.png');
 export const HAT_ICON_1 = require('../assets/SignUp/hat1.png');
 export const HAT_ICON_2 = require('../assets/SignUp/hat2.png');
 
+// selectHat
+export const CAP_ICON = require('../assets/SelectHat/cap.png');
+export const RIGHT_ICON = require('../assets/SelectHat/right.png');
+export const CROSS_ICON = require('../assets/SelectHat/cross.png');
+
 // Profile
 export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');
 export const SETTINGS_ICON = require('../assets/Profile/settings.png');
 export const RATING_STAR = require('../assets/Profile/rating.png');
 export const RATING_STAR_2 = require('../assets/Profile/ratingstar.png');
+export const RIGHT_IMAGE_ARROW = require('../assets/Profile/backicon.png');
 
 
 // tabbar 

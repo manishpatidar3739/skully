@@ -7,13 +7,12 @@ import Button from "../../../../components/Button";
 import Header from "../../../../components/Header";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
-import { PASSWORD_HIDE, PASSWORD_SHOW, BACK_ICON, LINE_IMAGE } from "../../../../theme/constantImages";
-import { colors } from "../../../../theme/colors";
+import { PASSWORD_HIDE, PASSWORD_SHOW, BACK_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import DateTimePicker from "../../../../components/DateTimePicker";
-import { fonts } from "../../../../theme/Fonts";
 
 interface signUpInterface {
+  loading: boolean | undefined;
   handlebackButton: ((event: GestureResponderEvent) => void) | undefined;
   registrationData: any;
   setRegistrationData(arg0: any): unknown;
@@ -21,8 +20,6 @@ interface signUpInterface {
   registrationValidationSchema: any;
   setShowPassword(arg0: boolean): unknown;
   showPassword: any;
-  interestList: readonly any[] | null | undefined;
-  handleRenderItem: ListRenderItem<any> | null | undefined;
 }
 const SignUpView = (props: signUpInterface) => {
   return (
@@ -42,12 +39,12 @@ const SignUpView = (props: signUpInterface) => {
               leftImg={false} />
           </View>
           <View style={styles.secondContainer}>
-            <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+            <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
               <View style={styles.scrollContainer} onStartShouldSetResponder={() => true}>
                 <View style={styles.backIconContainer}>
                   <View style={styles.headerImageView}>
                     <TouchableOpacity onPress={props.handlebackButton}>
-                    <Image style={styles.backIconStyle} source={BACK_ICON} />
+                      <Image style={styles.backIconStyle} source={BACK_ICON} />
                     </TouchableOpacity>
                   </View>
                   <View style={styles.headerTextView}>
@@ -86,6 +83,7 @@ const SignUpView = (props: signUpInterface) => {
                     isValid,
                     setFieldValue,
                     setFieldError,
+                    setFieldTouched,
                   }) => (
                     <>
                       <RNTextInput
@@ -101,7 +99,7 @@ const SignUpView = (props: signUpInterface) => {
                         error={String(errors.name || undefined)}
                         isError={touched.name && errors.name}
                       />
-                       <RNTextInput
+                      <RNTextInput
                         textName={strings.userNameLabel}
                         editable={true}
                         placeholder="User name"
@@ -114,11 +112,16 @@ const SignUpView = (props: signUpInterface) => {
                         error={String(errors.username || undefined)}
                         isError={touched.username && errors.username}
                       />
-                       <DateTimePicker
-                        error={String(errors.date || '')}
+                      <DateTimePicker
+                        error={touched.date ? String(errors.date || '') : ""}
                         renderDate={(date: any) => {
                           setFieldValue('date', date);
+                          setFieldTouched('date', false, true);
+                          setFieldError('date', undefined);
+                        }}
+                        handleCancel={() => {
                           setFieldError('date', '');
+                          setFieldTouched('date', true, true)
                         }}
                         maximumDate={new Date()}
                         value={strings.dateofBirth}
@@ -159,20 +162,12 @@ const SignUpView = (props: signUpInterface) => {
                         textInputContainer={{ paddingRight: verticalScale(50) }}
                         rightImage={!props.showPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
                       />
-                      <Text style={styles.selectHatText}>{strings.selectHatLabel}<Text style={styles.minInterestLabel}> {'(Min 3)'}</Text></Text>
-                      <FlatList
-                        data={props.interestList}
-                        horizontal
-                        showsHorizontalScrollIndicator={false}
-                        keyExtractor={(_item, index) => `_key${index.toString()}`}
-                        contentContainerStyle={styles.listContainerStyle}
-                        renderItem={props.handleRenderItem}
-                      />
-                      <Image style={styles.borderStyles}  source={LINE_IMAGE} />
                       <Button
-                        buttonText={strings.finishLabel}
-                        onPress={handleSubmit} 
-                        />
+                        buttonText={strings.nextLabel}
+                        onPress={handleSubmit}
+                        loading={props.loading}
+                        style={{ marginTop: verticalScale(40) }}
+                      />
                     </>
                   )}
                 </Formik>
@@ -180,7 +175,6 @@ const SignUpView = (props: signUpInterface) => {
             </ScrollView>
           </View>
         </View>
-
       </KeyboardAvoidingView>
     </TouchableOpacity>
   );

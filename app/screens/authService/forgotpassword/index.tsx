@@ -1,6 +1,6 @@
 
 import React, { useContext, useState } from "react";
-import { View } from 'react-native';
+import { Keyboard, View } from 'react-native';
 import ForgotPasswordView from "./components/forgotpassword";
 import { useNavigation } from "@react-navigation/native";
 import * as yup from 'yup';
@@ -41,7 +41,8 @@ const ForgotPassword = (props: any) => {
       setTimeout(async () => {
         setLoading(false);
         showCustomAlertMessage('Success !!', 'Email successfully send to your email address', 'success');
-        navigation.navigate("ResetPassword")
+        Keyboard.dismiss();
+        navigation.navigate("OtpVerification")
       }, 3000);
       // await auth.signIn(res.token);
       // await AsyncStorage.setItem('userData', JSON.stringify(res));
@@ -64,7 +65,6 @@ const ForgotPassword = (props: any) => {
         handlebackButton={handlebackButton}
         forgotPasswordData={forgotPasswordData}
         setForgotPasswordData={setForgotPasswordData}
-        navigation={navigation}
         loading={loading}
         forgotPasswordValidationSchema={forgotPasswordValidationSchema}
       />

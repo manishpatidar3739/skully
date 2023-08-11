@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     flex: 5.6,
     width: "100%",
     alignItems: "center",
-    paddingHorizontal: verticalScale(35),
+    paddingHorizontal: verticalScale(20),
   },
   backIconContainer: {
     flexDirection: 'row',
@@ -50,11 +50,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center'
   },
   backIconStyle: {
-    width: verticalScale(35),
-    height: verticalScale(35)
+    width: verticalScale(28),
+    height: verticalScale(28)
   },
   headerMainText: {
-    fontSize: verticalScale(23),
+    fontSize: verticalScale(20),
     color: colors.commonWhiteColor,
     fontFamily: fonts.medium
   },

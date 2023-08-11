@@ -36,7 +36,8 @@ const styles = StyleSheet.create({
   },
   mainInputContainer: {
     borderColor: colors.darkGreyColor,
-    width: '100%'
+    width: '100%',
+    borderWidth: 1.3,
   },
   rightIconStylesInput: {
     top: Platform.OS == 'ios' ? verticalScale(5) : verticalScale(7),

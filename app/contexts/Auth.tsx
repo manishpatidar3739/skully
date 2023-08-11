@@ -14,7 +14,7 @@ type AuthContextData = {
 //and a empty object
 const AuthContext = createContext<AuthContextData>({} as AuthContextData);
 
-const AuthProvider: React.FC = ({children}:any) => {
+const AuthProvider = ({children}:any) => {
   const [authData, setAuthData] = useState<AuthData>();
 
   //the AuthContext start with loading equals true
