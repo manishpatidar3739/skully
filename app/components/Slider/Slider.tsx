@@ -17,7 +17,7 @@ import { fonts } from '../../theme/Fonts';
 
 const styles = StyleSheet.create({
   imageSliderContainer: {
-    height: verticalScale(160),
+    height: verticalScale(350),
     width: DimensionsScale.width
   },
   overlay: {
@@ -27,10 +27,12 @@ const styles = StyleSheet.create({
     left: 0,
   },
   container: {
+    height: verticalScale(350),
     width: DimensionsScale.width
   },
   contentTxtView: {
     height: 50,
+    backgroundColor:'red'
   },
   contentTxt: {
     fontSize: verticalScale(18),
@@ -43,13 +45,13 @@ const styles = StyleSheet.create({
     width: '100%',
     position: 'absolute',
     flexDirection: 'row',
-    bottom: 1,
+    bottom: verticalScale(5),
     alignItems: 'flex-end',
     justifyContent: 'center',
   },
   gradientContainer: {
     width: '100%',
-    height: 160,
+    // height: 160,
   },
 });
 const Slider = (props: any) => {
@@ -79,10 +81,12 @@ const Slider = (props: any) => {
             <LinearGradient 
               colors={['rgba(0, 0, 0, 0.1)', 'rgba(0, 0, 0, 0.2)']}
               >
-              <View style={styles.gradientContainer} />
               <View style={styles.contentTxtView}>
                 <Text numberOfLines={1} style={styles.contentTxt}>
-                  {item.content_title}
+                  {'test'}
+                </Text>
+                <Text numberOfLines={1} style={styles.contentTxt}>
+                  {'test'}
                 </Text>
               </View>
             </LinearGradient>
@@ -123,11 +127,12 @@ const Slider = (props: any) => {
             <View
               key={imageIndex}
               style={{
-                height: currentIndex === imageIndex ? 8 : 7,
+                height: currentIndex === imageIndex ? 8 : 6,
                 margin: 4,
-                width: currentIndex === imageIndex ? 8 : 7,
+                width: currentIndex === imageIndex ? 8 : 6,
                 borderRadius: 5,
-                backgroundColor: currentIndex === imageIndex ? '#ffffff' : '#05445e',
+                backgroundColor: '#ffffff',
+                opacity: currentIndex === imageIndex ? 2 : 0.6,
                 bottom: 5
               }}
             />

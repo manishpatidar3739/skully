@@ -9,7 +9,6 @@ interface MyProps {
   onOtpCodeFilled?: (val: string) => void;
   code: string;
   touchedOtp: boolean | undefined;
-  validOtp: string;
 }
 
 export default function OtpComponent(props: MyProps) {
@@ -24,14 +23,13 @@ export default function OtpComponent(props: MyProps) {
         props?.onChangeOtpCode(code)
       }
       code={props?.code}
-      pinCount={6}
+      pinCount={4}
       autoFocusOnLoad={false}
       codeInputFieldStyle={{
         height: verticalScale(48),
         width: verticalScale(35),
         borderColor:
-          props.touchedOtp &&
-            props.code !== props.validOtp
+          props.touchedOtp 
             ? colors.commonRedColor
             : colors.commonWhiteColor,
         borderRadius: 6,

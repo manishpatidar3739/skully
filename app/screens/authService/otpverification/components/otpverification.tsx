@@ -54,7 +54,7 @@ const OtpverificationView = (props: otpverificationInerface) => {
             otp: props.otpverificationData.otp,
           }}
           onSubmit={(values, action) => {
-            if (values.otp === '555555') {
+            if (values.otp.length === 4) {
               props.setotpverificationData({
                 ...props.otpverificationData,
                 otp: values.otp,
@@ -83,7 +83,7 @@ const OtpverificationView = (props: otpverificationInerface) => {
                     code={values.otp}
                     onChangeOtpCode={(val: string) => setFieldValue("otp", val)}
                     onOtpCodeFilled={(val: string) => {
-                      if (val === '555555') {
+                      if (val.length === 4) {
                         setFieldError("otp", "");
                       } else {
                         setFieldTouched("otp", true);
@@ -91,26 +91,24 @@ const OtpverificationView = (props: otpverificationInerface) => {
                       }
                     }}
                     touchedOtp={Boolean(touched.otp)}
-                    validOtp={'555555'}
                   />
                 </View>
               </View>
-
-              <View style={{ flex: 5,width:'100%',alignItems:'center' }}>
-                {touched.otp && values.otp !== '555555' &&
+              <View style={{ flex: 5, width: '100%', alignItems: 'center' }}>
+                {touched.otp && values.otp.length !== 4 &&
                   <Text style={styles.error}>{strings.invalidOTPLabel}</Text>
                 }
                 <Button
                   buttonText={strings.verifyLabel}
-                  style={{ opacity: isValid && values.otp === '555555' ? 1 : 0.7 }}
+                  style={{ backgroundColor: isValid && values.otp.length === 4 ? colors.primaryButtonColor : colors.secondaryGreyColor }}
                   onPress={handleSubmit}
                   loading={props.loading}
-                  disabled={false}
+                  disabled={isValid && values.otp.length === 4 ? false : true}
                 />
-                 <TouchableOpacity style={{ paddingTop: verticalScale(35), flexDirection: 'row', alignItems: 'center' }} >
-                <Text style={[styles.alreadySignInText, { paddingVertical: 0 }]}>{strings.didntreceiveOtp}</Text>
-                <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline' }]}> {strings.resendOtpLabel}</Text>
-              </TouchableOpacity>
+                <TouchableOpacity style={{ paddingTop: verticalScale(35), flexDirection: 'row', alignItems: 'center' }} >
+                  <Text style={[styles.alreadySignInText, { paddingVertical: 0 }]}>{strings.didntreceiveOtp}</Text>
+                  <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline' }]}> {strings.resendOtpLabel}</Text>
+                </TouchableOpacity>
               </View>
             </>
           )}

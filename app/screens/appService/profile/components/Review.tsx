@@ -25,7 +25,7 @@ const ReviewView = (props: reviewInterface) => {
         </View>
       </View>
       <Image style={styles.borderStyles} source={LINE_IMAGE} />
-      <Text style={styles.mostRecentText}>Most Recent</Text>
+      {/* <Text style={styles.mostRecentText}>Most Recent</Text> */}
       <FlatList
         showsVerticalScrollIndicator={false}
         data={[1, 2, 3, 4, 5, 6, 7, 8]}

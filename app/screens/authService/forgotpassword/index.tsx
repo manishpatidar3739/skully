@@ -43,7 +43,7 @@ const ForgotPassword = (props: any) => {
         showCustomAlertMessage('Success !!', 'Email successfully send to your email address', 'success');
         Keyboard.dismiss();
         navigation.navigate("OtpVerification")
-      }, 3000);
+      }, 2000);
       // await auth.signIn(res.token);
       // await AsyncStorage.setItem('userData', JSON.stringify(res));
       // await AsyncStorage.setItem('userToken', JSON.stringify(res.token));

@@ -106,6 +106,6 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: 5,
         right: verticalScale(7),
-        tintColor: colors.commonWhiteColor
+        // tintColor: colors.commonWhiteColor
     }
 })

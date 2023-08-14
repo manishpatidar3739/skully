@@ -2,7 +2,7 @@ import React, { ReactNode } from 'react';
 import { Text, StyleSheet, Image, View, StatusBar, TouchableOpacity, Falsy, ImageStyle, RegisteredStyle, TextStyle, ViewStyle, RecursiveArray } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { verticalScale } from '../../utils/scale';
-import { HEADER_BACK_ICON } from '../../theme/constantImages';
+import { APP_ICON_HEADER, HAT_ICON, HEADER_BACK_ICON } from '../../theme/constantImages';
 import { colors } from '../../theme/colors';
 import { fonts } from '../../theme/Fonts';
 
@@ -33,7 +33,7 @@ interface HeaderInterface {
 const Header = (props: HeaderInterface) => {
     const navigation = useNavigation();
     const {
-        HeaderView, HeaderMiddleView, container, MainHeadTxt, leftRightImage
+        HeaderView, HeaderMiddleView, container, MainHeadTxt, leftRightImage, MainHeaderLogo
     } = styles;
     const {
       
@@ -60,9 +60,11 @@ const Header = (props: HeaderInterface) => {
                     </TouchableOpacity>
                 </View>
                 <View style={[HeaderMiddleView, props.HeaderMiddleTxt]}>
-                    {!props.noMiddleLabel && <Text  style={[MainHeadTxt, props.MainHeadStyle]}>
+                    {!props.noMiddleLabel ? <Text  style={[MainHeadTxt, props.MainHeadStyle]}>
                         {props.HeaderText}
-                    </Text>}
+                    </Text>:
+                    <Image resizeMode='contain' style={MainHeaderLogo} source={APP_ICON_HEADER} />
+                    }
                 </View>
                 <View
                     style={[HeaderView, props.rightHeaderContainer]}>
@@ -118,6 +120,10 @@ const styles = StyleSheet.create({
         fontSize: verticalScale(19),
         color: 'black',
         fontFamily: fonts.medium
+    },
+    MainHeaderLogo: {
+        height: verticalScale(33),
+        width: verticalScale(79),
     },
     leftRightImage: {
         height: verticalScale(28),

@@ -20,12 +20,11 @@ import NetInfo from '@react-native-community/netinfo';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification, { Importance } from 'react-native-push-notification';
 import { fonts } from '../theme/Fonts';
-import AnimatedLottieView from 'lottie-react-native';
 import { SPLASH_LOGO } from '../theme/lottiejson';
-import { verticalScale } from '../utils/scale';
 import { colors } from '../theme/colors';
 import styles from './styles';
 import Otpverification from '../screens/authService/otpverification';
+import Setting from '../screens/appService/settingscreen';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -101,6 +100,7 @@ const AppStackScreen = () => {
   return (
     <AppStack.Navigator screenOptions={{ headerShown: false }}>
       <AppStack.Screen component={TabStack} name="HomeTab" />
+      <AppStack.Screen component={Setting} name="Settings" />
     </AppStack.Navigator>
   );
 };
@@ -358,7 +358,7 @@ const Route = () => {
           flex: 1,
           justifyContent: 'center',
         }}>
-        <ActivityIndicator color={'#000'} animating={true} size="small" />
+        <ActivityIndicator color={colors.blackCommonColor} animating={true} size="small" />
       </View>
       :
       isConnected && isInternetReachable ?

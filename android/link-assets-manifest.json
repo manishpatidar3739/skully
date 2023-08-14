@@ -6,6 +6,22 @@
       "sha1": "b4c5167411013bd90279a8565ac24bd3da268c52"
     },
     {
+      "path": "app/assets/fonts/DIN-Black.ttf",
+      "sha1": "bc5bb3d244ebce6b7b78f2669ec9cc8644987c9b"
+    },
+    {
+      "path": "app/assets/fonts/DIN-Bold.ttf",
+      "sha1": "48088e2ba2a530f048329d22501b020a8136aefc"
+    },
+    {
+      "path": "app/assets/fonts/DIN-Medium.ttf",
+      "sha1": "f61c73ac72b7cc5bddb72695986bc1fc851a3aa4"
+    },
+    {
+      "path": "app/assets/fonts/DIN.ttf",
+      "sha1": "258b8bc17cab5c8a6cb55b6b8d0d8ebfff20ec33"
+    },
+    {
       "path": "app/assets/fonts/LICENSE.txt",
       "sha1": "47b573e3824cd5e02a1a3ae99e2735b49e0256e4"
     },

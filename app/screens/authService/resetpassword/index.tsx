@@ -40,6 +40,7 @@ const ResetPassword = () => {
       setLoading(true);
       setTimeout(async() => {
         setLoading(false);
+        navigation.navigate("SignIn")
         showCustomAlertMessage('Success !!', 'Password successfully changed', 'success');
       }, 2000);
     //   // await auth.signIn(res.token);

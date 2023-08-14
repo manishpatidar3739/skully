@@ -5,4 +5,9 @@ export const fonts = {
   normal: 'Roboto-Regular',
   medium:'Roboto-Medium',
   heavy: 'Roboto-Bold',
+
+  // light: 'DIN',
+  // normal: 'Roboto-Regular',
+  // medium:'DIN-Medium',
+  // heavy: 'DIN-Bold',
 };

@@ -11,8 +11,14 @@ import { UserContext } from "../../../utils/UserContext";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { colors } from "../../../theme/colors";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Otpverification = (props: any) => {
+  const params =  props?.route?.params;
+  const { setUserData, userData }: any = useContext(UserContext);
+
+  console.log("🚀 ~ file: index.tsx:17 ~ Otpverification ~ props:", props.route.params)
+  console.log("🚀 ~ file: index.tsx:18 ~ Otpverification ~ params:", params)
   const auth = useAuth();
   const navigation: any = useNavigation();
   const [loading, setLoading] = useState(false);
@@ -28,28 +34,36 @@ const Otpverification = (props: any) => {
 
   async function handleotpverification(otp: string) {
     try {
-      // let params: any = {
-      //   otp: otp,
-      // }
-      // const header = {
-      //   'Content-Type': 'application/json'
-      // }
-      // const res = await apiCall('POST', apiEndPoints.USER_SIGN_IN, params, header);
-      // console.log("🚀 ~ file: index.tsx:49 ~ handleotpverification ~ res:", res)
       setLoading(true);
-      setTimeout(async () => {
-        setLoading(false);
-        showCustomAlertMessage('Success !!', 'Email successfully send to your otp address', 'success');
-        navigation.navigate("ResetPassword")
-      }, 3000);
-      // await auth.signIn(res.token);
-      // await AsyncStorage.setItem('userData', JSON.stringify(res));
-      // await AsyncStorage.setItem('userToken', JSON.stringify(res.token));
-      // await setUserData(res);
-    } catch (error: any) {
-      console.log("🚀 ~ file: index.tsx:62 ~ handleotpverification ~ error:", error)
+      let data = {
+          "otp": "0000",
+          // "otp": otp,
+          "confirmation_token": params?.confirmation_token,
+      }
+      const header = {
+          'Content-Type': 'application/json'
+      }
+      try {
+          const res = await apiCall('POST', apiEndPoints.VERIFY_OTP, data, header);
+          console.log("🚀 ~ file: index.tsx:69 ~ handleotpverification ~ res:", res.headers)
+          if (res.status == 200 || res.status == 204) {
+              setLoading(false);
+              await auth.signIn(res.headers.authorization);
+              await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+              await AsyncStorage.setItem('userData', JSON.stringify(res.data));
+              await setUserData(res.data);
+          }
+      } catch (error:any) {
+          setLoading(false);
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+  } catch (error: any) {
+      setLoading(false);
+      console.log("🚀 ~ file: index.tsx:84 ~ handleRegistration ~ error:", error)
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    }
+  }
+
+
   };
 
   function handlebackButton() {

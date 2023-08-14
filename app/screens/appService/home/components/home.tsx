@@ -44,11 +44,11 @@ const HomeView = (props: HomeViewInterface) => {
           </View>
         </View>
         <View style={styles.mainBodyContainer}>
+          <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
           <Slider
             imageArray={[1, 2, 3]}
             handleDetails={() => console.log("test")}
           />
-          <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
             <View onStartShouldSetResponder={() => true} style={styles.homeContain}>
               <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>Most Popular Hats</Text>

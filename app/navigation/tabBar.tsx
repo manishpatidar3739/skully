@@ -27,8 +27,8 @@ const MyTabBar = ({ state, descriptors, navigation }: any) => {
       <View
         style={{
           flexDirection: 'row',
-          height: DimensionsScale.height * 0.1,
-          backgroundColor: colors.secondaryThemeColor,
+          height: DimensionsScale.height * 0.08,
+          backgroundColor: colors.secondaryTabColor,
           alignItems: 'flex-start',
           justifyContent: 'center',
           paddingHorizontal: 10,
@@ -77,36 +77,36 @@ const MyTabBar = ({ state, descriptors, navigation }: any) => {
               }}
             >
               {label === 'Home' ? (
-                <View style={[styles.tabBarContain, { borderBottomColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]}>
-                  <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]} source={HOME_ICON_TAB_BAR} />
+                <View style={[styles.tabBarContain]}>
+                  {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={HOME_ICON_TAB_BAR} /> */}
                   <Text
                     style={[
                       styles.textName,
-                      { color: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }
+                      { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
                     ]}
                   >
                     {strings.homeLabel}
                   </Text>
                 </View>
               ) : label === 'Search' ? (
-                <View style={[styles.tabBarContain, { borderBottomColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]}>
-                <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]} source={SEARCH_ICON_TAB_BAR} />
+                <View style={[styles.tabBarContain]}>
+                {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={SEARCH_ICON_TAB_BAR} /> */}
                 <Text
                   style={[
                     styles.textName,
-                    { color: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }
+                    { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
                   ]}
                 >
                   {strings.searchLabel}
                 </Text>
               </View>
               ) : label === 'Sell' ? (
-                <View style={[styles.tabBarContain, { borderBottomColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]}>
-                <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]} source={SELL_ICON_TAB_BAR} />
+                <View style={[styles.tabBarContain]}>
+                {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={SELL_ICON_TAB_BAR} /> */}
                 <Text
                   style={[
                     styles.textName,
-                    { color: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }
+                    { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
                   ]}
                 >
                   {strings.sellLabel}
@@ -114,12 +114,12 @@ const MyTabBar = ({ state, descriptors, navigation }: any) => {
               </View>
               ) :
                 label === 'Chat' ? (
-                  <View style={[styles.tabBarContain, { borderBottomColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]}>
-                  <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]} source={CHAT_ICON_TAB_BAR} />
+                  <View style={[styles.tabBarContain]}>
+                  {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={CHAT_ICON_TAB_BAR} /> */}
                   <Text
                     style={[
                       styles.textName,
-                      { color: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }
+                      { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
                     ]}
                   >
                     {strings.chatLabel}
@@ -127,12 +127,12 @@ const MyTabBar = ({ state, descriptors, navigation }: any) => {
                 </View>
                 ) :
                   label === 'Profile' ? (
-                    <View style={[styles.tabBarContain, { borderBottomColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]}>
-                    <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }]} source={USER_ICON_TAB_BAR} />
+                    <View style={[styles.tabBarContain]}>
+                    {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={USER_ICON_TAB_BAR} /> */}
                     <Text
                       style={[
                         styles.textName,
-                        { color: isFocused ? colors.primaryTextColor : colors.commonWhiteColor }
+                        { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
                       ]}
                     >
                       {strings.profileLabel}

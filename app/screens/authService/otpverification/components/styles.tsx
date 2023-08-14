@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     flex: 1.5
   },
   otpContainer: {
-    marginHorizontal: verticalScale(20)
+    marginHorizontal: '25%'
   },
   alreadySignInText: {
     color: colors.commonWhiteColor,

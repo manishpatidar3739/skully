@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, Image, ScrollView, ListRenderItem, FlatList } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
-import { LINE_IMAGE, SEE_ALL_ARROW, USER_ICON_TAB_BAR } from "../../../../theme/constantImages";
+import { LINE_IMAGE, SEE_ALL_ARROW, USER_ICON } from "../../../../theme/constantImages";
 import StarRating from "../../../../components/RatingComponent/Rating";
 import { fonts } from "../../../../theme/Fonts";
 import styles from "./styles";
@@ -24,15 +24,15 @@ const AccountView = (props: AccountViewInterface) => {
             <Text style={styles.dateOfBirthText}>12 May, 2023</Text>
           </View>
           <View style={styles.profileViewContainer}>
-            <Image style={styles.userProfileStyle} source={USER_ICON_TAB_BAR} />
+            <Image style={styles.userProfileStyle} source={USER_ICON} />
           </View>
         </View>
         <View>
           <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => {}} />
           <View style={styles.followingViewContainer}>
-            <Text style={{ color: colors.commonWhiteColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }}>14k <Text style={{ color: colors.primaryRedColor }}>Followers</Text></Text>
+            <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }}>14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.normal }}>Followers</Text></Text>
             <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(18) }}> | </Text>
-            <Text style={{ color: colors.commonWhiteColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }} >14k <Text style={{ color: colors.primaryRedColor }}>Followers</Text></Text>
+            <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }} >14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.normal }}>Followers</Text></Text>
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />

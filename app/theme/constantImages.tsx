@@ -28,6 +28,9 @@ export const CART_IMAGE = require('../assets/Home/cart.png');
 // dropdown
 export const DROPDOWN_ICON = require('../assets/Dropdown/sort-arrows.png');
 
+// Header
+export const APP_ICON_HEADER = require('../assets/Header/main.png');
+
 // content
 export const VIDEO_ICON = require('../assets/Content/youtube.png');
 
@@ -55,6 +58,19 @@ export const SETTINGS_ICON = require('../assets/Profile/settings.png');
 export const RATING_STAR = require('../assets/Profile/rating.png');
 export const RATING_STAR_2 = require('../assets/Profile/ratingstar.png');
 export const RIGHT_IMAGE_ARROW = require('../assets/Profile/backicon.png');
+export const USER_ICON = require('../assets/Profile/userprofile.png');
+
+// Settings
+export const SETTING_BACK_ICON = require('../assets/Settings/cross.png');
+export const ABOUT_ICON = require('../assets/Settings/About.png');
+export const ACCOUNT_SETTING_ICON = require('../assets/Settings/account.png');
+export const NOTIFICATION_SETTING_ICON = require('../assets/Settings/notification.png');
+export const INVITE_FRIENDS_ICON = require('../assets/Settings/inviteFriends.png');
+export const HELP_SETTING_ICON = require('../assets/Settings/Help.png');
+export const PAYMENTS_SETTING_ICON = require('../assets/Settings/Payments.png');
+export const FEEDBACK_SETTING_ICON = require('../assets/Settings/feedback.png');
+export const RIGHT_ARROW_SETTING_ICON = require('../assets/Settings/rightArrow.png');
+export const LOGOUT_SETTING_ICON = require('../assets/Settings/logout.png');
 
 
 // tabbar 

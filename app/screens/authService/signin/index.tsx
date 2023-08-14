@@ -44,35 +44,43 @@ const SignInLogin = ({navigation}:any) => {
   });
 
   async function handleLogin(username:string,password:string) {
-    // try {
-    //   try {
-    //     setLoading(true);
-    //     let data = {
-    //         "email": username,
-    //         "password": password
-    //     }
-    //     const header = {
-    //         'Content-Type': 'application/json'
-    //     }
-    //     try {
-    //         const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
-    //         console.log("🚀 ~ file: index.tsx:80 ~ handleLogin ~ res:", res)
-    //         if (res.status == 'success') {
-    //             setLoading(false);
-    //         }
-    //         setLoading(false);
-    //     } catch (error:any) {
-    //         setLoading(false);
-    //         showCustomAlertMessage('Error', error.errors[0], 'danger');
-    //     }
-    // } catch (error: any) {
-    //     console.log("🚀 ~ file: index.tsx:88 ~ handleLogin ~ error:", error)
-    //     showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    // }
-    // } catch (error: any) {
-    //   console.log("🚀 ~ file: index.tsx:62 ~ handleLogin ~ error:", error)
-    //   showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    // }
+    try {
+      try {
+        setLoading(true);
+        let data = {
+            "email": username,
+            "password": password
+        }
+        const header = {
+            'Content-Type': 'application/json'
+        }
+        try {
+            const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
+            console.log("🚀 ~ file: index.tsx:80 ~ handleLogin ~ res:", res.data)
+            if (res.status == 200) {
+              if (res.data.data.attributes.confirmed) {
+                setLoading(false);
+                await auth.signIn(res.headers.authorization);
+                await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+                await AsyncStorage.setItem('userData', JSON.stringify(res.data));
+                await setUserData(res.data);
+              } else if(res.data.data.attributes.confirmed == null || res.data.data.attributes.confirmed == undefined || res.data.data.attributes.confirmed == "") {
+                navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
+              }
+            }
+            setLoading(false);
+        } catch (error:any) {
+            setLoading(false);
+            showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+    } catch (error: any) {
+        console.log("🚀 ~ file: index.tsx:88 ~ handleLogin ~ error:", error)
+        showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+    } catch (error: any) {
+      console.log("🚀 ~ file: index.tsx:62 ~ handleLogin ~ error:", error)
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
   };
 
   GoogleSignin.configure({
@@ -105,7 +113,6 @@ const SignInLogin = ({navigation}:any) => {
   };
 
 
-
   useEffect(() => {
     const unsubscribe = dynamicLinks().onLink(handleLink);
     return () => { unsubscribe }
@@ -114,7 +121,6 @@ const SignInLogin = ({navigation}:any) => {
 
   const handleLink = async (link: any) => {
     const id = link.url.split('=').pop()
-    console.log("handleLink ~ id:", id);
     navigation.navigate("ResetPassword");
   }
 

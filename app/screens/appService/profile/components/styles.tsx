@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
   },
   secondContainer: {
     flex: 5.2,
-    backgroundColor: colors.teritaryCommonGreyColor
+    backgroundColor: colors.primaryThemeGradient
   },
   tabContainerStyle: {
     flexDirection: 'row',
@@ -32,20 +32,30 @@ const styles = StyleSheet.create({
   profileDetialView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: verticalScale(15)
+    paddingTop: verticalScale(15),
   },
   profileViewContainer: {
     borderWidth: 2,
     borderRadius: 40,
-    borderColor: colors.primaryRedColor
+    borderColor: '#040503',
+    width: verticalScale(65),
+    height: verticalScale(65),
+    justifyContent:'center',
+    alignItems:'center'
+  },
+  reviewProfile: {
+    width: verticalScale(40),
+    height: verticalScale(40),
+    justifyContent:'center',
+    alignItems:'center'
   },
   helloUserTextStyle: {
     fontSize: verticalScale(16),
-    color: colors.commonWhiteColor
+    color: colors.blackCommonColor
   },
   borderStyles: {
     width: '100%',
-    height: 1.5,
+    height: 1,
     marginHorizontal: verticalScale(15),
     alignSelf: 'center',
     marginVertical: verticalScale(10)
@@ -55,7 +65,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium
   },
   userNameReviewTextStyle: {
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontSize: verticalScale(14),
     fontFamily: fonts.normal,
     paddingTop: verticalScale(4)
@@ -80,15 +90,17 @@ const styles = StyleSheet.create({
     height: verticalScale(37)
   },
   dateOfBirthText: {
-    fontSize: verticalScale(12),
-    color: colors.secondaryGreyColor
+    fontSize: verticalScale(13),
+    color: colors.blackCommonColor,
+    fontFamily: fonts.normal,
+    paddingVertical: verticalScale(10),
   },
   listContain: {
     margin: verticalScale(5),
   },
   tabTextStyle: {
     fontSize: verticalScale(17),
-    fontFamily: fonts.medium
+    fontFamily: fonts.normal
   },
   imageMainContain: {
     height: verticalScale(95)
@@ -107,14 +119,14 @@ const styles = StyleSheet.create({
   },
   contentMainTitle: {
     fontSize: verticalScale(13),
-    color: colors.secondaryGreyColor,
-    fontFamily: fonts.medium,
+    color: colors.blackCommonColor,
+    fontFamily: fonts.normal,
     lineHeight: 20,
     paddingTop: verticalScale(5)
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontFamily: fonts.medium
   },
   likesFlatListContentStyle: {
@@ -138,11 +150,12 @@ const styles = StyleSheet.create({
   },
   seeAllIconStyle: {
     width: verticalScale(16),
-    height: verticalScale(16)
+    height: verticalScale(16),
+     tintColor: colors.primaryRedColor
   },
   contentTitleStyle: {
     fontSize: verticalScale(18),
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontFamily: fonts.medium
   },
   seeAllContainer: {
@@ -151,7 +164,7 @@ const styles = StyleSheet.create({
   },
   seeAllTextStyle: {
     fontSize: verticalScale(14),
-    color: colors.primaryTextColor,
+    color: colors.primaryRedColor,
     fontFamily: fonts.medium
   },
 
@@ -166,7 +179,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(20)
   },
   ratingTextStyle: {
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontSize: verticalScale(22),
     fontFamily: fonts.medium
   },
@@ -178,12 +191,12 @@ const styles = StyleSheet.create({
     right: verticalScale(10)
   },
   reviewCountText: {
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontSize: verticalScale(21),
     fontFamily: fonts.medium
   },
   reviewTextStyle: {
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontSize: verticalScale(13),
     fontFamily: fonts.normal,
     paddingTop: verticalScale(4)
@@ -194,7 +207,7 @@ const styles = StyleSheet.create({
   },
   mostRecentText: {
     paddingVertical: verticalScale(10),
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontSize: verticalScale(16),
     fontFamily: fonts.normal,
     paddingTop: verticalScale(4)
@@ -213,16 +226,16 @@ const styles = StyleSheet.create({
     width: '88%'
   },
   dateTextStyle: {
-    color: colors.commonWhiteColor,
-    fontSize: verticalScale(14),
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(12),
     fontFamily: fonts.normal,
     paddingTop: verticalScale(4),
   },
   reviewDescription: {
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontSize: verticalScale(13),
     fontFamily: fonts.normal,
-    paddingTop: verticalScale(4)
+    paddingTop: verticalScale(10)
   }
 });
 

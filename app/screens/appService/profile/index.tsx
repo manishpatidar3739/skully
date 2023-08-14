@@ -7,12 +7,14 @@ import { UserContext } from "../../../utils/UserContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { colors } from "../../../theme/colors";
 import styles from "./components/styles";
-import { HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import StarRating from "../../../components/RatingComponent/Rating";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
+import { useNavigation } from "@react-navigation/native";
 
 const Profile = (props: any) => {
+  const navigation:any = useNavigation();
   const { userData, setUserData, productData, setProductData }: any = useContext(UserContext);
   const [selectedTab, setSelectedTab] = useState(1);
   const [likesData, setLikesData] = useState([
@@ -139,12 +141,13 @@ const Profile = (props: any) => {
 
   const auth = useAuth();
   async function handleLogout(params: any) {
-    auth.signOut()
-    await setUserData([]);
-    await setProductData([]);
-    await AsyncStorage.removeItem('userData');
-    await AsyncStorage.removeItem('userToken');
-    showCustomAlertMessage('Success !!', 'Logout successfully', 'success')
+    // auth.signOut()
+    // await setUserData([]);
+    // await setProductData([]);
+    // await AsyncStorage.removeItem('userData');
+    // await AsyncStorage.removeItem('userToken');
+    // showCustomAlertMessage('Success !!', 'Logout successfully', 'success')
+    navigation.navigate("Settings");
   };
 
   function handleSelectTab(params: number) {
@@ -192,22 +195,16 @@ const Profile = (props: any) => {
     return (
       <>
         <View style={styles.reviewsItemContainer}>
-
-
-          <View style={styles.profileViewContainer}>
-            <Image style={styles.profileStyle} source={USER_ICON_TAB_BAR} />
+          <View style={styles.reviewProfile}>
+            <Image resizeMode={'contain'} style={styles.profileStyle} source={USER_ICON} />
           </View>
-
           <View style={styles.ratingReviewsContain}>
-
             <View style={styles.starRatingView}>
               <StarRating starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
-
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>Rahul Rajput</Text></Text>
                 <Text style={styles.dateTextStyle}>12 May 2023</Text>
               </View>
-
             </View>
           </View>
         </View>

@@ -10,16 +10,20 @@ import { Formik } from "formik";
 import { PASSWORD_HIDE, PASSWORD_SHOW, BACK_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import DateTimePicker from "../../../../components/DateTimePicker";
+import moment from 'moment';
+import { colors } from "../../../../theme/colors";
 
 interface signUpInterface {
   loading: boolean | undefined;
   handlebackButton: ((event: GestureResponderEvent) => void) | undefined;
   registrationData: any;
   setRegistrationData(arg0: any): unknown;
-  handleRegistration(email: any, password: any, username: any, name: any, date: any): unknown;
+  handleRegistration(email: any, password: any, username: any, name: any, date: any, confirmPassword:any): unknown;
   registrationValidationSchema: any;
   setShowPassword(arg0: boolean): unknown;
   showPassword: any;
+  setShowConfirmPassword(arg0: boolean): unknown;
+  showConfirmPassword: any;
 }
 const SignUpView = (props: signUpInterface) => {
   return (
@@ -59,6 +63,7 @@ const SignUpView = (props: signUpInterface) => {
                     username: props.registrationData.username,
                     name: props.registrationData.name,
                     date: props.registrationData.date,
+                    confirmPassword: props.registrationData.confirmPassword,
                   }}
                   onSubmit={(values, action) => {
                     props.setRegistrationData({
@@ -67,9 +72,10 @@ const SignUpView = (props: signUpInterface) => {
                       password: values.password,
                       username: values.username,
                       name: values.name,
-                      date: values.date
+                      date: values.date,
+                      confirmPassword: values.confirmPassword,
                     });
-                    props.handleRegistration(values.email, values.password, values.username, values.name, values.date);
+                    props.handleRegistration(values.email, values.password, values.username, values.name, values.date, values.confirmPassword);
                   }}
                   validationSchema={props.registrationValidationSchema}
                 >
@@ -124,7 +130,7 @@ const SignUpView = (props: signUpInterface) => {
                           setFieldTouched('date', true, true)
                         }}
                         maximumDate={new Date()}
-                        value={strings.dateofBirth}
+                        value={props?.registrationData?.date ?  moment(props?.registrationData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
                         isDatePicker={true}
                         renderTime={(time: any) => { }}
                         textDatePicker={'Date of birth'}
@@ -159,8 +165,26 @@ const SignUpView = (props: signUpInterface) => {
                         showRightImage={true}
                         handleRightImage={() => props.setShowPassword(!props.showPassword)}
                         secureTextEntry={!props.showPassword}
+                        rightIconStyle={{ tintColor: colors.commonWhiteColor }}
                         textInputContainer={{ paddingRight: verticalScale(50) }}
                         rightImage={!props.showPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
+                      />
+                      <RNTextInput
+                        textName={strings.confirmNewPasswordLabel}
+                        editable={true}
+                        placeholder="Min 8 alpha numeric"
+                        keyboardType="default"
+                        onChangeText={handleChange('confirmPassword')}
+                        onBlur={handleBlur('confirmPassword')}
+                        value={values.confirmPassword}
+                        error={String(errors.confirmPassword || undefined)}
+                        isError={touched.confirmPassword && errors.confirmPassword}
+                        showRightImage={true}
+                        handleRightImage={() => props.setShowConfirmPassword(!props.showConfirmPassword)}
+                        secureTextEntry={!props.showConfirmPassword}
+                        rightIconStyle={{ tintColor: colors.commonWhiteColor }}
+                        textInputContainer={{ paddingRight: verticalScale(50) }}
+                        rightImage={!props.showConfirmPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
                       />
                       <Button
                         buttonText={strings.nextLabel}

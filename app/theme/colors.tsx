@@ -6,6 +6,7 @@ export const colors = {
   primaryRedColor: '#9B2220',
   secondaryButtonColor:'#111111',
   secondaryThemeColor: '#111111',
+  secondaryTabColor: '#3B2819',
   primaryThemeGradient: '#FBF9F1',
   commonWhiteColor:"#ffffff",
   commonGreyColor:"#212121",
@@ -15,4 +16,5 @@ export const colors = {
   secondaryGreyColor:'#9EADBA',
   teritaryCommonGreyColor :'#302B26',
   commonRedColor :"#ff413c",
+  blackCommonColor:'#040503'
 };

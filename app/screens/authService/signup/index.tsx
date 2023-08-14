@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Alert, Image, Text, View } from 'react-native';
 import SignUpView from "./components/signupEmail";
 import { useNavigation } from "@react-navigation/native";
@@ -13,9 +13,16 @@ import { colors } from "../../../theme/colors";
 import SelectHatView from "./components/selectHat";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
+import { apiCall } from "../../../utils/httpClient";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import { UserContext } from "../../../utils/UserContext";
 
 const SignUp = ({ props }: any) => {
     const auth = useAuth();
+    const { setUserData, userData }: any = useContext(UserContext);
+
+    // const [interestList, setInterestList] = useState([]);
     const [interestList, setInterestList] = useState([
         { id: '1', isSelected: false, image: CAP_ICON, title: "Fitted" },
         { id: '2', isSelected: false, image: CAP_ICON, title: "Fitted" },
@@ -31,11 +38,13 @@ const SignUp = ({ props }: any) => {
     const [registrationData, setRegistrationData] = useState({
         email: "",
         password: "",
+        confirmPassword: "",
         username: "",
         name: "",
         date: "",
     });
     const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const registrationValidationSchema = yup.object().shape({
         email: yup
@@ -46,6 +55,9 @@ const SignUp = ({ props }: any) => {
             .string()
             .min(8, ({ min }) => `Password must be at least ${min} characters`)
             .required(strings.passwordIsRequired),
+        confirmPassword: yup.string()
+        .oneOf([yup.ref('password')], strings.passwordMatch)
+        .required(strings.confirmNewPasswordRequired),
         username: yup.string()
             .matches(/^\S*$/, strings.noWhiteSpaceAllowed)
             .required(strings.usernameRequired),
@@ -56,49 +68,77 @@ const SignUp = ({ props }: any) => {
             .required(strings.dobError),
     });
 
-    async function handleRegistration(email: string, password: string, username: string, name: string, date: any) {
-        setIsHatSelected(1);
-        // try {
-        //     setLoading(true);
-        //     let data = {
-        //         "email": email,
-        //         "username": username,
-        //         "birthday": date,
-        //         "password": password
-        //     }
-        //     const header = {
-        //         'Content-Type': 'application/json'
-        //     }
-        //     try {
-        //         const res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
-        //     console.log("apiCall res:", res)
+    useEffect(() =>{
+    //  handleHatTypes()
+    },[])
 
-        //         if (res.status == 'success') {
-        //             setLoading(false);
-        //             navigation.navigate("OtpVerification")
-        //         }
-        //     } catch (error:any) {
-        //         setLoading(false);
-        //         showCustomAlertMessage('Error', error.errors[0], 'danger');
-        //     }
-        // } catch (error: any) {
-        //     console.log("🚀 ~ file: index.tsx:84 ~ handleRegistration ~ error:", error)
-        //     showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-        // }
+   async function handleHatTypes() {
+        try {
+            const header = {
+                'Content-Type': 'application/json'
+            }
+            try {
+                const res = await apiCall('GET', apiEndPoints.HAT_TYPES, null, header);
+                if (res.status == 200) {
+                    setInterestList(res?.data?.data)
+                }
+            } catch (error:any) {
+                showCustomAlertMessage('Error', error.errors[0], 'danger');
+            }
+        } catch (error: any) {
+            console.log("🚀 ~ file: index.tsx:84 ~ handleRegistration ~ error:", error)
+            showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+        }
     }
 
-    function handleContinue(params: any) {
+    async function handleRegistration(email: string, password: string, username: string, name: string, date: any) {
+        setIsHatSelected(1);
+    }
 
+   async function handleContinue() {
+         try {
+            setLoading(true);
+            let data = {
+                "email": registrationData.email,
+                "name": registrationData.name,
+                "username": registrationData.username,
+                "birthday": registrationData.date,
+                "password": registrationData.password,
+                "confirm_success_url":"/demo-confirm-success-irl"
+            }
+            const header = {
+                'Content-Type': 'application/json'
+            }
+            try {
+                const res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
+                console.log("🚀 ~ file: index.tsx:87 ~ handleContinue ~ res:", res.headers.confirmation_token)
+                if (res.status == 200) {
+                    setLoading(false);
+                    showCustomAlertMessage('Success !!', 'Email successfully send to your email address', 'success');
+                    navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
+                }
+            } catch (error:any) {
+                setLoading(false);
+                showCustomAlertMessage('Error', error.errors[0], 'danger');
+            }
+        } catch (error: any) {
+            setLoading(false);
+            console.log("🚀 ~ file: index.tsx:84 ~ handleRegistration ~ error:", error)
+            showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+        }
     }
 
 
     function handleInterest(item: any, index: any) {
         const itemsArray = [...interestList];
+        console.log("old itemsArray:", itemsArray)
         itemsArray[index].isSelected = !itemsArray[index].isSelected;
+        console.log("new itemsArray:", itemsArray)
         setInterestList(itemsArray);
-    }
+    };
 
     function handleRenderItem({ item, index }: any) {
+        console.log("🚀 ~ file: index.tsx:141 ~ handleRenderItem ~ item:", item)
         return (
             <>
                 <TouchableOpacity onPress={() => handleInterest(item, index)} style={styles.mainContainList}>
@@ -110,7 +150,7 @@ const SignUp = ({ props }: any) => {
                             <Image resizeMethod={'auto'} resizeMode="contain" style={styles.mainImageStyle} source={item.image} />
                         </View>
                         <View style={{ flex: 1.2 }}>
-                            <Text style={styles.itemTitleStyle}>{item.title}</Text>
+                            <Text style={styles.itemTitleStyle}>{item?.title}</Text>
                         </View>
                     </View>
                 </TouchableOpacity>
@@ -134,11 +174,14 @@ const SignUp = ({ props }: any) => {
                     interestList={interestList}
                     handleRenderItem={handleRenderItem}
                     handleContinue={handleContinue}
+                    loading={loading}
                 /> :
                 <SignUpView
                     handlebackButton={handlebackButton}
                     showPassword={showPassword}
+                    showConfirmPassword={showConfirmPassword}
                     setShowPassword={setShowPassword}
+                    setShowConfirmPassword={setShowConfirmPassword}
                     handleRegistration={handleRegistration}
                     registrationData={registrationData}
                     setRegistrationData={setRegistrationData}

@@ -58,7 +58,7 @@ const SelectHatView = (props: any) => {
               <View style={styles.continueButtonStyle}>
                 <Button
                   buttonText={strings.continue}
-                  onPress={() => props.handleContinue}
+                  onPress={props.handleContinue}
                   loading={props.loading}
                 />
               </View>

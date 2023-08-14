@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
   },
   mainBodyContainer: {
     flex: 5.5,
-    backgroundColor: colors.teritaryCommonGreyColor
+    backgroundColor: colors.primaryThemeGradient
   },
   mainInputContainer: {
     borderColor: colors.darkGreyColor,
@@ -57,8 +57,8 @@ const styles = StyleSheet.create({
   },
   contentTitleStyle: {
     fontSize: verticalScale(18),
-    color: colors.commonWhiteColor,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    color:colors.blackCommonColor
   },
   seeAllContainer: {
     flexDirection: 'row',
@@ -66,12 +66,13 @@ const styles = StyleSheet.create({
   },
   seeAllTextStyle: {
     fontSize: verticalScale(14),
-    color: colors.primaryTextColor,
-    fontFamily: fonts.medium
+    color: colors.primaryRedColor,
+    fontFamily: fonts.light
   },
   seeAllIconStyle: {
     width: verticalScale(16),
-    height: verticalScale(16)
+    height: verticalScale(16),
+    tintColor: colors.primaryRedColor
   },
   flatListContentStyle: {
     flexDirection: "row",
@@ -101,14 +102,14 @@ const styles = StyleSheet.create({
   },
   contentMainTitle: {
     fontSize: verticalScale(13),
-    color: colors.secondaryGreyColor,
+    color: colors.blackCommonColor,
     fontFamily: fonts.medium,
     lineHeight: 20,
     paddingTop: verticalScale(5)
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
-    color: colors.commonWhiteColor,
+    color: colors.blackCommonColor,
     fontFamily: fonts.medium
   },
   borderStyles: {
