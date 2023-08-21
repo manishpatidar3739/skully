@@ -28,13 +28,11 @@ const styles = StyleSheet.create({
   },
   signUpContain: {
     flex: 1,
-    backgroundColor: colors.secondaryThemeColor
   },
   scrollContainer: {
     flex: 1,
     width: '100%',
     alignItems: "center",
-    backgroundColor: 'green',
   },
   headerContainer: {
     flex: 0.4,
@@ -44,8 +42,10 @@ const styles = StyleSheet.create({
     flex: 5.6,
     width: "100%",
     alignItems: "center",
-    backgroundColor: colors.secondaryThemeColor,
-    paddingHorizontal: verticalScale(20)
+    paddingHorizontal: verticalScale(20),
+    borderTopRightRadius: verticalScale(20),
+    borderTopLeftRadius: verticalScale(20),
+    backgroundColor: colors.secondaryThemeColor
   },
   backIconContainer: {
     flexDirection: 'row',

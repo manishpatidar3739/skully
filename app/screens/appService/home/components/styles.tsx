@@ -1,6 +1,5 @@
 import { Dimensions, StyleSheet } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
-import { DimensionsScale } from "../../../../theme/Dimensions";
 import { colors } from "../../../../theme/colors";
 import { fonts } from "../../../../theme/Fonts";
 import { Platform } from "react-native";
@@ -12,13 +11,12 @@ const styles = StyleSheet.create({
     flex: 1
   },
   mainHeaderContainer: {
-    flex: 0.8,
+    flex: 0.7,
     justifyContent: 'center',
-    backgroundColor: colors.primaryThemeGradient,
     paddingHorizontal: verticalScale(15),
     flexDirection: 'row',
-    paddingTop: verticalScale(20),
-    paddingBottom: Platform.OS == 'ios' ? 0 : 20
+    backgroundColor: colors.primaryThemeGradient,
+    paddingTop: verticalScale(25),
   },
   headerFirstContainer: {
     flex: 5.2,
@@ -28,21 +26,24 @@ const styles = StyleSheet.create({
     flex: 0.8,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: verticalScale(30)
+    backgroundColor: 'green',
   },
   mainBodyContainer: {
-    flex: 5.5,
+    flex: 5.3,
     backgroundColor: colors.primaryThemeGradient
   },
   mainInputContainer: {
     borderColor: colors.darkGreyColor,
     width: '100%',
     borderWidth: 1.3,
+    bottom: Platform.OS == 'ios' ? verticalScale(10) : verticalScale(14),
+    height: verticalScale(42),
+    paddingVertical: Platform.OS == 'ios' ? 13 : 0
   },
   rightIconStylesInput: {
-    top: Platform.OS == 'ios' ? verticalScale(5) : verticalScale(7),
-    height: verticalScale(20),
-    width: verticalScale(20),
+    top: verticalScale(6),
+    height: verticalScale(14),
+    width: verticalScale(14),
   },
   cartStyle: {
     width: verticalScale(25),
@@ -56,9 +57,9 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(15)
   },
   contentTitleStyle: {
-    fontSize: verticalScale(18),
-    fontFamily: fonts.medium,
-    color:colors.blackCommonColor
+    fontSize: verticalScale(16),
+    fontFamily: fonts.heavy,
+    color: colors.blackCommonColor
   },
   seeAllContainer: {
     flexDirection: 'row',
@@ -75,12 +76,8 @@ const styles = StyleSheet.create({
     tintColor: colors.primaryRedColor
   },
   flatListContentStyle: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: "space-between",
     paddingHorizontal: verticalScale(10),
-    paddingBottom: verticalScale(10),
   },
   listContain: {
     margin: verticalScale(5)
@@ -103,14 +100,14 @@ const styles = StyleSheet.create({
   contentMainTitle: {
     fontSize: verticalScale(13),
     color: colors.blackCommonColor,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.light,
     lineHeight: 20,
     paddingTop: verticalScale(5)
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
     color: colors.blackCommonColor,
-    fontFamily: fonts.medium
+    fontFamily: fonts.heavy
   },
   borderStyles: {
     width: '90%',
@@ -144,14 +141,10 @@ const styles = StyleSheet.create({
     color: colors.commonWhiteColor
   },
   offerUpToText: {
-    fontSize: verticalScale(10),
-    fontFamily: fonts.medium,
-    color: colors.commonWhiteColor
-  },
-  discountPercentageText: {
-    fontSize: verticalScale(14),
-    fontFamily: fonts.heavy,
-    color: colors.commonWhiteColor
+    fontSize: verticalScale(11),
+    fontFamily: fonts.light,
+    color: colors.commonWhiteColor,
+    width: '50%'
   },
   brandItemView: {
     margin: verticalScale(5),
@@ -165,8 +158,7 @@ const styles = StyleSheet.create({
   },
   otherOptionText: {
     fontSize: verticalScale(15),
-    color: colors.commonWhiteColor,
-    fontFamily: fonts.normal
+    fontFamily: fonts.heavy
   }
 });
 

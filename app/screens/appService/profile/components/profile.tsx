@@ -7,9 +7,18 @@ import AccountView from "./Account";
 import LikesView from "./Likes";
 import ReviewView from "./Review";
 import styles from "./styles";
+import strings from "../../../../components/locales";
+import { fonts } from "../../../../theme/Fonts";
 
 interface ProfileViewInterface {
-  handleLogout:any;
+  isExpanded: any;
+  maxLength: any;
+  longText: any;
+  displayedContent: any;
+  toggleExpand: any;
+  handleFollowFollowing(e: number): void;
+  handleNotification: any;
+  handleLogout: any;
   handleSelectTab(arg0: number): void;
   selectedTab: number;
   yourPurchase: any;
@@ -32,20 +41,20 @@ const ProfileView = (props: ProfileViewInterface) => {
           noMiddleLabel={true}
           RightImage={NOTIFICATION_ICON}
           RightImage2={SETTINGS_ICON}
-          onPressRightImage={() => console.log("Notification")}
+          onPressRightImage={props.handleNotification}
           onPressRightImage2={props.handleLogout}
         />
       </View>
       <View style={styles.secondContainer}>
         <View style={styles.tabContainerStyle}>
           <TouchableOpacity onPress={() => props.handleSelectTab(1)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 1 ? 1 : 0, borderBottomColor: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor }]}>Account</Text>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 1 ? fonts.heavy : fonts.light }]}>{strings.accountLabel}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => props.handleSelectTab(2)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 2 ? 1 : 0, borderBottomColor: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor }]}>Likes</Text>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 2 ? fonts.heavy : fonts.light }]}>{strings.likesLabel}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => props.handleSelectTab(3)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 3 ? 1 : 0, borderBottomColor: props.selectedTab == 3 ? colors.primaryRedColor : colors.blackCommonColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 3 ? colors.primaryRedColor : colors.blackCommonColor }]}>Reviews</Text>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 3 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 3 ? fonts.heavy : fonts.light }]}>{strings.reviewLabel}</Text>
           </TouchableOpacity>
         </View>
         {props.selectedTab == 1 &&
@@ -54,6 +63,12 @@ const ProfileView = (props: ProfileViewInterface) => {
             handleYourPurchase={props.handleYourPurchase}
             suggestedList={props.suggestedList}
             handleSuggestedList={props.handleSuggestedList}
+            handleFollowFollowing={(e) => props.handleFollowFollowing(e)}
+            longText={props.longText}
+            maxLength={props.maxLength}
+            displayedContent={props.displayedContent}
+            toggleExpand={props.toggleExpand}
+            isExpanded={props.isExpanded}
           />
         }
         {props.selectedTab == 2 &&
@@ -64,12 +79,11 @@ const ProfileView = (props: ProfileViewInterface) => {
         }
         {props.selectedTab == 3 &&
           <ReviewView
-          handleReviewList={props.handleReviewList}
+            handleReviewList={props.handleReviewList}
           />
         }
       </View>
     </View>
   );
 };
-
 export default ProfileView;

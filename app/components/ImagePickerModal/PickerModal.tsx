@@ -34,7 +34,7 @@ export interface IPickerModalProps {
   isVisible: boolean;
   TouchableComponent?: any;
   cancelButtonUnderlayColor?: string;
-  onPress: (selectedItem: string | number, index: number) => void;
+  onPress: any;
   onCancelPress: () => void;
   onBackdropPress: () => void;
 }

@@ -26,6 +26,10 @@
 		BCF40F8FA32147F58853766A /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB0D0B85FAF04F04951BB990 /* Roboto-Bold.ttf */; };
 		CDE5E297FA2C48418CDA5333 /* Roboto-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4A3797DA7B234BC2B3CD2E80 /* Roboto-BlackItalic.ttf */; };
 		DF0E71EB2A85DB9D001AFF1C /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DF0E71EA2A85DB9D001AFF1C /* Launch Screen.storyboard */; };
+		DF9132AB2A8CEEE00080EC9D /* DIN-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF9132A72A8CEEDF0080EC9D /* DIN-Black.ttf */; };
+		DF9132AC2A8CEEE10080EC9D /* DIN-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF9132A82A8CEEE00080EC9D /* DIN-Medium.ttf */; };
+		DF9132AD2A8CEEE10080EC9D /* DIN.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF9132A92A8CEEE00080EC9D /* DIN.ttf */; };
+		DF9132AE2A8CEEE10080EC9D /* DIN-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF9132AA2A8CEEE00080EC9D /* DIN-Bold.ttf */; };
 		DFA79A0C2A0108BF0040C91B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = DFA79A0B2A0108BF0040C91B /* Settings.bundle */; };
 		DFA9B29E2A77AE9F004F6DCB /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = DFA9B29D2A77AE9F004F6DCB /* GoogleService-Info.plist */; };
 		E49C20FEFFC5439B9EBF6BA3 /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 85F60056489E448899CFAD47 /* Roboto-Regular.ttf */; };
@@ -71,6 +75,10 @@
 		CB0D0B85FAF04F04951BB990 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Bold.ttf"; path = "../app/assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; };
 		D1535EA3F429442481DC76FB /* Roboto-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Black.ttf"; path = "../app/assets/fonts/Roboto-Black.ttf"; sourceTree = "<group>"; };
 		DF0E71EA2A85DB9D001AFF1C /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
+		DF9132A72A8CEEDF0080EC9D /* DIN-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "DIN-Black.ttf"; path = "fonts/DIN-Black.ttf"; sourceTree = "<group>"; };
+		DF9132A82A8CEEE00080EC9D /* DIN-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "DIN-Medium.ttf"; path = "fonts/DIN-Medium.ttf"; sourceTree = "<group>"; };
+		DF9132A92A8CEEE00080EC9D /* DIN.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = DIN.ttf; path = fonts/DIN.ttf; sourceTree = "<group>"; };
+		DF9132AA2A8CEEE00080EC9D /* DIN-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "DIN-Bold.ttf"; path = "fonts/DIN-Bold.ttf"; sourceTree = "<group>"; };
 		DF9750AE2A73B426005CCFE1 /* skully.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = skully.entitlements; path = skully/skully.entitlements; sourceTree = "<group>"; };
 		DFA79A0B2A0108BF0040C91B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		DFA9B29D2A77AE9F004F6DCB /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "skully/GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -172,6 +180,10 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				DF9132A72A8CEEDF0080EC9D /* DIN-Black.ttf */,
+				DF9132AA2A8CEEE00080EC9D /* DIN-Bold.ttf */,
+				DF9132A82A8CEEE00080EC9D /* DIN-Medium.ttf */,
+				DF9132A92A8CEEE00080EC9D /* DIN.ttf */,
 				DFA79A0B2A0108BF0040C91B /* Settings.bundle */,
 				13B07FAE1A68108700A75B9A /* skully */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
@@ -304,11 +316,14 @@
 				DFA79A0C2A0108BF0040C91B /* Settings.bundle in Resources */,
 				DFA9B29E2A77AE9F004F6DCB /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				DF9132AC2A8CEEE10080EC9D /* DIN-Medium.ttf in Resources */,
 				182A0DA4B15F4F07B8EF6CB8 /* ArabicMedium.ttf in Resources */,
 				14BAE150C84D46648D24254D /* Roboto-Black.ttf in Resources */,
 				CDE5E297FA2C48418CDA5333 /* Roboto-BlackItalic.ttf in Resources */,
 				BCF40F8FA32147F58853766A /* Roboto-Bold.ttf in Resources */,
 				DF0E71EB2A85DB9D001AFF1C /* Launch Screen.storyboard in Resources */,
+				DF9132AD2A8CEEE10080EC9D /* DIN.ttf in Resources */,
+				DF9132AB2A8CEEE00080EC9D /* DIN-Black.ttf in Resources */,
 				567C533618804032A602AA5A /* Roboto-BoldItalic.ttf in Resources */,
 				5C2B744144BE4087AB56429A /* Roboto-Italic.ttf in Resources */,
 				B64ECFF999494B6680FDD324 /* Roboto-Light.ttf in Resources */,
@@ -319,6 +334,7 @@
 				7AD996581CA243D194A608FB /* Roboto-Thin.ttf in Resources */,
 				129EAD8FA7254B4DA69ACE11 /* Roboto-ThinItalic.ttf in Resources */,
 				A65B73486A014E659D6E5640 /* LICENSE.txt in Resources */,
+				DF9132AE2A8CEEE10080EC9D /* DIN-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

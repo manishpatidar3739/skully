@@ -6,14 +6,21 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { UserContext } from "../../../utils/UserContext";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { useAuth } from "../../../contexts/Auth";
+import { useNavigation } from "@react-navigation/native";
+import PickerModal from "../../../components/ImagePickerModal/PickerModal";
 
-const Setting = (props: any) => {
+const Setting = () => {
   const auth = useAuth();
   const [loading, setLoading] = useState(false);
+  const [logoutModal, setLogutModal] = useState(false);
   const { userData, setUserData, productData, setProductData }: any = useContext(UserContext);
+  const navigation: any = useNavigation();
 
-  
-  async function handleLogout(params: any) {
+  async function handleLogout() {
+    setLogutModal(true)
+  };
+  async function handleLogoutConfirmation() {
+    setLogutModal(false)
     setLoading(true);
     setTimeout(async() => {
       setLoading(false)
@@ -24,14 +31,58 @@ const Setting = (props: any) => {
       await AsyncStorage.removeItem('userToken');
       showCustomAlertMessage('Success !!', 'Logout successfully', 'success')
     }, 3000);
-   
   };
+
+  function handleBack() {
+    navigation.goBack(null);
+  }
+  function handleAccount() {
+    navigation.navigate("EditProfile")
+  }
+  function handleNotification() {
+    navigation.navigate("Notification")
+  }
+  function handleInviteFrnds() {
+    navigation.navigate("InviteFriends")
+  }
+  function handleHelpScreen() {
+    navigation.navigate("HelpScreen")
+  }
+  function handleAboutUs() {
+    navigation.navigate("AboutUs")
+  }
+  function handleAppFeedback() {
+    navigation.navigate("AppfeedBack")
+  }
   return (
-    <View style={{ flex: 1, backgroundColor:colors.commonWhiteColor }}>
-      <SettingView 
-      handleLogout={handleLogout}
-      loading={loading}
-       />
+    <View style={{ flex: 1 }}>
+      <SettingView
+        handleLogout={handleLogout}
+        loading={loading}
+        handleBack={handleBack}
+        handleAccount={handleAccount}
+        handleNotification={handleNotification}
+        handleInviteFrnds={handleInviteFrnds}
+        handleAboutUs={handleAboutUs}
+        handleHelpScreen={handleHelpScreen}
+        handleAppFeedback={handleAppFeedback}
+      />
+      <PickerModal
+        title="Are you sure you want to logout?"
+        isVisible={logoutModal}
+        data={["Logout"]}
+        onPress={(selectedItem: string, index: number) => {
+           if (selectedItem == 'Logout') {
+             handleLogoutConfirmation()
+           }
+        }}
+        onCancelPress={() => {
+          setLogutModal(false);
+        }}
+        onBackdropPress={() => {
+          setLogutModal(false);
+        }}
+      />
     </View>
   );
 };

@@ -19,10 +19,12 @@ interface RNDatePickerProps {
   maximumDate?: any,
   value?: any,
   handleCancel?: any,
+  notValidWithFormik?: any,
+  MainCalenderIcon?: any,
 }
 
 export default function DateTimePicker(props: RNDatePickerProps) {
-  const { pickerContainer, renderDate, handleCancel, renderTime, isDatePicker, isTimePicker, textDatePicker, textlabelStyle, error, maximumDate } = props;
+  const { pickerContainer, renderDate, handleCancel,MainCalenderIcon , notValidWithFormik, renderTime, isDatePicker, isTimePicker, textDatePicker, textlabelStyle, error, maximumDate } = props;
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
   const [date, setDate] = useState('');
@@ -81,10 +83,10 @@ export default function DateTimePicker(props: RNDatePickerProps) {
               {textDatePicker}
             </Text>
             <View style={[styles.pickerMainContain]}>
-              <TouchableOpacity onPress={showDatePicker} style={[styles.pickerContainer, pickerContainer,{borderColor: props.error.length > 0 ? 'red' : colors.commonWhiteColor }]}>
+              <TouchableOpacity onPress={showDatePicker} style={[styles.pickerContainer, pickerContainer,{ borderColor: notValidWithFormik ? colors.darkGreyColor : props.error.length > 0  ? colors.commonRedColor : colors.commonWhiteColor  }]}>
                 <Text style={styles.selectedDateTimeStyle}>{date ? moment(date).format('MM/DD/YYYY') : props.value}</Text>
+                <Image style={[styles.pickerIconStyle,MainCalenderIcon]} source={CALENDER_ICON} />
               </TouchableOpacity>
-              <Image style={styles.pickerIconStyle} source={CALENDER_ICON} />
             </View>
           </View>
         }
@@ -94,11 +96,10 @@ export default function DateTimePicker(props: RNDatePickerProps) {
               {textDatePicker}
             </Text>
             <View style={[styles.pickerMainContain]}>
-
               <TouchableOpacity onPress={showTimePicker} style={[styles.pickerContainer, pickerContainer,{borderColor: props.error.length > 0 ? 'red' : colors.commonWhiteColor }]}>
                 <Text style={styles.selectedDateTimeStyle}>{time ? moment(time).format("hh:mm A") : 'Select time'}</Text>
+                <Image style={[styles.pickerIconStyle,,MainCalenderIcon]} source={CLOCK_ICON} />
               </TouchableOpacity>
-              <Image style={styles.pickerIconStyle} source={CLOCK_ICON} />
             </View>
           </View>
         }
@@ -122,7 +123,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(15),
     color: colors.commonRedColor,
     marginLeft: 7,
-    marginTop: 4,
+    marginTop: verticalScale(7),
     fontFamily: fonts.medium,
   },
   textstyle: {
@@ -138,8 +139,9 @@ const styles = StyleSheet.create({
   },
   pickerContainer: {
     paddingLeft: verticalScale(20),
-    paddingVertical: verticalScale(13),
+    height:verticalScale(45),
     fontSize: verticalScale(18),
+    // paddingTop: verticalScale(3),
     color: colors.darkGreyColor,
     borderWidth: 1.3,
     borderColor: colors.commonWhiteColor,
@@ -150,6 +152,7 @@ const styles = StyleSheet.create({
   selectedDateTimeStyle: {
     fontSize: verticalScale(15),
     color: colors.darkGreyColor,
+    fontFamily: fonts.medium,
   },
   pickerIconStyle: {
     width: verticalScale(25),

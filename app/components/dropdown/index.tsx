@@ -1,7 +1,6 @@
 // @ts-ignore
 import React, { useState } from 'react'
 import { View, Text, StyleSheet, Image } from 'react-native'
-import { USER_ICON } from '../../theme/constantImages';
 import { Dropdown, MultiSelect } from './components';
 import { verticalScale } from '../../utils/scale';
 import { colors } from '../../theme/colors';

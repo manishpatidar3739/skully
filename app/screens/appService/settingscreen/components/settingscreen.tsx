@@ -1,32 +1,43 @@
 import React from "react";
-import { Image, Text, View } from "react-native";
+import { GestureResponderEvent, Image, Text, TouchableOpacity, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { colors } from "../../../../theme/colors";
-import { ABOUT_ICON, ACCOUNT_SETTING_ICON, LOGOUT_SETTING_ICON, FEEDBACK_SETTING_ICON, HELP_SETTING_ICON, INVITE_FRIENDS_ICON, NOTIFICATION_SETTING_ICON, PAYMENTS_SETTING_ICON, RIGHT_ARROW_SETTING_ICON, SETTING_BACK_ICON } from "../../../../theme/constantImages";
+import { ABOUT_ICON, ACCOUNT_SETTING_ICON, LOGOUT_SETTING_ICON, FEEDBACK_SETTING_ICON, HELP_SETTING_ICON, INVITE_FRIENDS_ICON, NOTIFICATION_SETTING_ICON, PAYMENTS_SETTING_ICON, RIGHT_ARROW_SETTING_ICON, SETTING_BACK_ICON, BACK_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import { DimensionsScale } from "../../../../theme/Dimensions";
 
-const SettingScreenView = (props: any) => {
+interface settingScreenInterface {
+  handleAppFeedback: ((event: GestureResponderEvent) => void) | undefined;
+  handleAboutUs: ((event: GestureResponderEvent) => void) | undefined;
+  handleHelpScreen: ((event: GestureResponderEvent) => void) | undefined;
+  handleInviteFrnds: ((event: GestureResponderEvent) => void) | undefined;
+  handleBack: ((event: GestureResponderEvent) => void) | undefined;
+  handleAccount: ((event: GestureResponderEvent) => void) | undefined;
+  handleNotification: ((event: GestureResponderEvent) => void) | undefined;
+  loading: any;
+  handleLogout: ((event: GestureResponderEvent) => void) | undefined;
+}
+const SettingScreenView = (props: settingScreenInterface) => {
   const navigation: any = useNavigation();
   return (
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle} />
       <View style={styles.secondContainer}>
         <View style={{ flexDirection: 'row', paddingHorizontal: verticalScale(20), alignItems: 'center', paddingVertical: verticalScale(20) }}>
-          <View style={{ flex: 5.6, alignItems: 'center' }}>
+          <TouchableOpacity onPress={props.handleBack} style={{ flex: 2.2 }}>
+            <Image resizeMode="contain" style={{ width: verticalScale(28), height: verticalScale(28) }} source={BACK_ICON} />
+          </TouchableOpacity>
+          <View style={{ flex: 3.8 }}>
             <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(20) }}>{strings.settingLabel}</Text>
-          </View>
-          <View style={{ flex: 0.4 }}>
-            <Image resizeMode="contain" style={{ width: verticalScale(28), height: verticalScale(28) }} source={SETTING_BACK_ICON} />
           </View>
         </View>
 
         <View style={{ flex: 5 }}>
-          <View style={styles.optionContainer}>
+          <TouchableOpacity onPress={props.handleAccount} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={ACCOUNT_SETTING_ICON} />
               <Text style={styles.optionTextStyle}>{strings.accountLabel}</Text>
@@ -34,8 +45,8 @@ const SettingScreenView = (props: any) => {
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
-          </View>
-          <View style={styles.optionContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={props.handleNotification} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={NOTIFICATION_SETTING_ICON} />
               <Text style={styles.optionTextStyle}>{strings.notificationLabel}</Text>
@@ -43,17 +54,17 @@ const SettingScreenView = (props: any) => {
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
-          </View>
-          <View style={styles.optionContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={props.handleInviteFrnds} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={INVITE_FRIENDS_ICON} />
-              <Text style={styles.optionTextStyle}>{strings.inviteFrndsLabel}</Text>
+              <Text style={styles.optionTextStyle}>{strings.inviteFriendsLabel}</Text>
             </View>
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
-          </View>
-          <View style={styles.optionContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={props.handleHelpScreen} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={HELP_SETTING_ICON} />
               <Text style={styles.optionTextStyle}>{strings.helpLabel}</Text>
@@ -61,8 +72,8 @@ const SettingScreenView = (props: any) => {
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
-          </View>
-          <View style={styles.optionContainer}>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={props.handleAboutUs} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={ABOUT_ICON} />
               <Text style={styles.optionTextStyle}>{strings.aboutLabel}</Text>
@@ -70,7 +81,7 @@ const SettingScreenView = (props: any) => {
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
-          </View>
+          </TouchableOpacity>
           <View style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={PAYMENTS_SETTING_ICON} />
@@ -80,7 +91,7 @@ const SettingScreenView = (props: any) => {
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
           </View>
-          <View style={styles.optionContainer}>
+          <TouchableOpacity onPress={props.handleAppFeedback} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={FEEDBACK_SETTING_ICON} />
               <Text style={styles.optionTextStyle}>{strings.feedbackLabel}</Text>
@@ -88,7 +99,7 @@ const SettingScreenView = (props: any) => {
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
-          </View>
+          </TouchableOpacity>
         </View>
         <View style={{ flex: 1 }}>
           <Button
@@ -98,7 +109,7 @@ const SettingScreenView = (props: any) => {
             loading={props.loading}
             leftIconImage={LOGOUT_SETTING_ICON}
             onPress={props.handleLogout}
-            style={{ width: DimensionsScale.width / 1.9, alignSelf: 'center' }}
+            style={{ width: DimensionsScale.width / 2.4, alignSelf: 'center', paddingVertical: verticalScale(11) }}
           />
         </View>
 

@@ -22,7 +22,6 @@ const styles = StyleSheet.create({
   },
   signUpContain: {
     flex: 1,
-    backgroundColor: colors.secondaryThemeColor
   },
   alreadySignInText: {
     color: colors.commonThemeColor,
@@ -40,6 +39,9 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
     paddingHorizontal: verticalScale(20),
+    borderTopRightRadius: verticalScale(20),
+    borderTopLeftRadius: verticalScale(20),
+    backgroundColor: colors.secondaryThemeColor
   },
   backIconContainer: {
     flexDirection: 'row',

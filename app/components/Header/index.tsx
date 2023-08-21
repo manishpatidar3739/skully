@@ -8,8 +8,8 @@ import { fonts } from '../../theme/Fonts';
 
 
 interface HeaderInterface {
-    mncontainer?: ViewStyle | Falsy | RegisteredStyle<ViewStyle> | RecursiveArray<ViewStyle | Falsy | RegisteredStyle<ViewStyle>> | readonly (ViewStyle | Falsy | RegisteredStyle<ViewStyle>)[];
     leftHeaderContainer?: ViewStyle | Falsy | RegisteredStyle<ViewStyle> | RecursiveArray<ViewStyle | Falsy | RegisteredStyle<ViewStyle>> | readonly (ViewStyle | Falsy | RegisteredStyle<ViewStyle>)[];
+    mncontainer?: ViewStyle | Falsy | RegisteredStyle<ViewStyle> | RecursiveArray<ViewStyle | Falsy | RegisteredStyle<ViewStyle>> | readonly (ViewStyle | Falsy | RegisteredStyle<ViewStyle>)[];
     isGoBack?: any;
     handleBackButton?: any;
     leftImg?: any;
@@ -27,8 +27,9 @@ interface HeaderInterface {
     headerRightTextStyle?: TextStyle | Falsy | RegisteredStyle<TextStyle> | RecursiveArray<TextStyle | Falsy | RegisteredStyle<TextStyle>> | readonly (TextStyle | Falsy | RegisteredStyle<TextStyle>)[];
     headerRightText?: ReactNode;
     onPressRightImage2?: any;
+    isHeaderWithBackBtn?: any;
     RightImage2?: any;
-  
+
 }
 const Header = (props: HeaderInterface) => {
     const navigation = useNavigation();
@@ -36,7 +37,7 @@ const Header = (props: HeaderInterface) => {
         HeaderView, HeaderMiddleView, container, MainHeadTxt, leftRightImage, MainHeaderLogo
     } = styles;
     const {
-      
+
     } = props;
     return (
         <>
@@ -46,29 +47,29 @@ const Header = (props: HeaderInterface) => {
             />
             <View style={[container, props.mncontainer]}>
                 <View style={[HeaderView, props.leftHeaderContainer]}>
-                    <TouchableOpacity onPress={() => props.isGoBack ? navigation.goBack() : props.handleBackButton()}>
-                        {props.leftImg && 
-                        <Image
-                            resizeMode={"contain"}
-                            style={[leftRightImage]}
-                            source={props.leftImg}
-                        />
-                        }
-                        {props.isLeftHeaderText &&
-                            <Text style={styles.leftHeaderLabelText}>{props.leftHeaderText}</Text>
+                    <TouchableOpacity disabled={props.isHeaderWithBackBtn ? false :  props.isLeftHeaderText ? true : false} onPress={() => props.isGoBack ? navigation.goBack() : props.handleBackButton()}>
+                        {props.leftImg &&
+                            <Image
+                                resizeMode={"contain"}
+                                style={[leftRightImage]}
+                                source={props.leftImg}
+                            />
                         }
                     </TouchableOpacity>
+                    {props.isLeftHeaderText &&
+                            <Text style={styles.leftHeaderLabelText}>{props.leftHeaderText}</Text>
+                        }
                 </View>
                 <View style={[HeaderMiddleView, props.HeaderMiddleTxt]}>
-                    {!props.noMiddleLabel ? <Text  style={[MainHeadTxt, props.MainHeadStyle]}>
+                    {!props.noMiddleLabel ? <Text style={[MainHeadTxt, props.MainHeadStyle]}>
                         {props.HeaderText}
-                    </Text>:
-                    <Image resizeMode='contain' style={MainHeaderLogo} source={APP_ICON_HEADER} />
+                    </Text> :
+                        <Image resizeMode='contain' style={MainHeaderLogo} source={APP_ICON_HEADER} />
                     }
                 </View>
                 <View
                     style={[HeaderView, props.rightHeaderContainer]}>
-                    <TouchableOpacity onPress={() => props.onPressRightImage()} style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <TouchableOpacity onPress={props.onPressRightImage} style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {props.RightImage && <Image
                             resizeMode={"contain"}
                             style={[leftRightImage, props.rightImageStyle]}
@@ -80,7 +81,7 @@ const Header = (props: HeaderInterface) => {
 
                         }
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={() => props.onPressRightImage2()} style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <TouchableOpacity onPress={props.onPressRightImage2} style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {props.RightImage2 && <Image
                             resizeMode={"contain"}
                             style={[leftRightImage, props.rightImageStyle]}
@@ -109,7 +110,7 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        flexDirection:'row'
+        flexDirection: 'row',
     },
     HeaderMiddleView: {
         flex: 4,
@@ -119,7 +120,7 @@ const styles = StyleSheet.create({
     MainHeadTxt: {
         fontSize: verticalScale(19),
         color: 'black',
-        fontFamily: fonts.medium
+        fontFamily: fonts.heavy
     },
     MainHeaderLogo: {
         height: verticalScale(33),
@@ -128,12 +129,12 @@ const styles = StyleSheet.create({
     leftRightImage: {
         height: verticalScale(28),
         width: verticalScale(28),
-        paddingHorizontal:20
+        paddingHorizontal: 20
     },
     leftHeaderLabelText: {
-        fontSize: verticalScale(20),
-        color: colors.blackColorCode,
-        fontFamily:fonts.medium
+        color: colors.headerRightTextColor,
+        fontFamily: fonts.heavy,
+        fontSize: verticalScale(18)
     }
 })
 export default Header;

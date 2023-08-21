@@ -20,7 +20,9 @@ const styles = StyleSheet.create({
     },
     secondContainer: {
         flex: 5.7,
-        backgroundColor: colors.secondaryThemeColor
+        backgroundColor: colors.secondaryThemeColor,
+        borderTopLeftRadius: verticalScale(20),
+        borderTopRightRadius: verticalScale(20),
     },
     optionContainer: {
         flexDirection: 'row',

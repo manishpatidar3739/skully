@@ -1,8 +1,7 @@
 
 import React, { useContext, useEffect, useState } from "react";
-import { Share, View } from 'react-native';
-import SignInView, { loginDataOb } from "./components/signin";
-import { useNavigation } from "@react-navigation/native";
+import { View } from 'react-native';
+import SignInView from "./components/signin";
 import * as yup from 'yup';
 import { useAuth } from "../../../contexts/Auth";
 import strings from "../../../components/locales";
@@ -35,8 +34,7 @@ const SignInLogin = ({navigation}:any) => {
     //     .matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please enter valid username')
     //     .required(strings.emailIsRequired),
     username: yup.string()
-      .required(strings.firstNameRequired)
-      .min(2, strings.firstNameLimit),
+      .required(strings.firstNameRequired),
     password: yup
       .string()
       .min(8, ({ min }) => `Password must be at least ${min} characters`)
@@ -44,9 +42,9 @@ const SignInLogin = ({navigation}:any) => {
   });
 
   async function handleLogin(username:string,password:string) {
+    setLoading(true);
     try {
       try {
-        setLoading(true);
         let data = {
             "email": username,
             "password": password
@@ -56,7 +54,6 @@ const SignInLogin = ({navigation}:any) => {
         }
         try {
             const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
-            console.log("🚀 ~ file: index.tsx:80 ~ handleLogin ~ res:", res.data)
             if (res.status == 200) {
               if (res.data.data.attributes.confirmed) {
                 setLoading(false);
@@ -65,20 +62,21 @@ const SignInLogin = ({navigation}:any) => {
                 await AsyncStorage.setItem('userData', JSON.stringify(res.data));
                 await setUserData(res.data);
               } else if(res.data.data.attributes.confirmed == null || res.data.data.attributes.confirmed == undefined || res.data.data.attributes.confirmed == "") {
+                showCustomAlertMessage('Success !!', "Please verify your account", 'success');
                 navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
               }
-            }
+            };
             setLoading(false);
         } catch (error:any) {
             setLoading(false);
             showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
     } catch (error: any) {
-        console.log("🚀 ~ file: index.tsx:88 ~ handleLogin ~ error:", error)
+        setLoading(false);
         showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
     } catch (error: any) {
-      console.log("🚀 ~ file: index.tsx:62 ~ handleLogin ~ error:", error)
+      setLoading(false);
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
@@ -92,14 +90,14 @@ const SignInLogin = ({navigation}:any) => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
-      console.log("🚀 ~ file: index.tsx:78 ~ handleGoogleLogin ~ userInfo:", userInfo)
+      console.log("userInfo:", userInfo)
       if (userInfo) {
           GoogleSignin.signOut();
           await auth.signIn('@token');
           showCustomAlertMessage('Success !!', 'Successfully login', 'success');
       }
     } catch (error: any) {
-      console.log("🚀 ~ file: index.tsx:84 ~ handleGoogleLogin ~ error:", error)
+      console.log("error:", error)
       if (error.code === statusCodes.SIGN_IN_CANCELLED) {
         showCustomAlertMessage('Error', 'User cancelled the login flow', 'danger');
       } else if (error.code === statusCodes.IN_PROGRESS) {
@@ -141,10 +139,10 @@ const SignInLogin = ({navigation}:any) => {
           bundleId:'org.reactjs.native.example.$(skully:rfc1034identifier)'
         }
       },dynamicLinks.ShortLinkType.DEFAULT)
-      console.log("🚀 ~ file: index.tsx:143 ~ link ~ link:", link)
+      console.log("link:", link)
       // return link;
     } catch (error) {
-      console.log("🚀 ~ file: index.tsx:120 ~ generateLink ~ error:", error)
+      console.log("error:", error)
       
     }
   }

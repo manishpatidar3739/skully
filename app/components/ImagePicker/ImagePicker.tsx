@@ -6,12 +6,13 @@ import {
 } from "react-native";
 import ImageResizer from '@bam.tech/react-native-image-resizer';
 import RNFS from "react-native-fs";
-import * as ImagePicker from "react-native-image-picker"
+// import * as ImagePicker from "react-native-image-picker"
 import strings from "../locales";
-import { PermissionsAndroid } from "react-native";
 import { Linking } from "react-native";
 import { check, PERMISSIONS, RESULTS, request, checkMultiple } from 'react-native-permissions';
 import PickerModal from "../ImagePickerModal/PickerModal";
+import ImageCropPicker from "react-native-image-crop-picker";
+import { showCustomAlertMessage } from "../showAlertMessage";
 
 const options: any = {
   title: "Select Avatar",
@@ -34,32 +35,10 @@ const FormImagePicker = ({
   ...rest
 }: any) => {
   const [isVisible, setVisible] = useState(false);
-
-
   const selectImage = () => {
     return (
       setVisible(true)
     )
-    // Alert.alert(
-    //   //This is title
-    //   '',
-    //   //This is body text
-    //   strings.selectImageLabel,
-    //   [
-    //     {
-    //       text: strings.takePhotoLabel, onPress: async () => {
-
-    //       }
-    //     },
-    //     {
-    //       text: strings.chooseFromLibrary, onPress: async () => {
-
-
-    //       }
-    //     },
-    //   ],
-    //   { cancelable: true }
-    // );
   };
 
   const openSettings = () => {
@@ -72,136 +51,47 @@ const FormImagePicker = ({
 
 
   async function handleCamera() {
-    ImagePicker.launchCamera(options, (response: any) => {
-      if (response.didCancel) {
-        console.log("User cancelled image picker");
-      } else if (response.error) {
-        console.log("ImagePicker Error: ", response.error);
-      } else if (response.customButton) {
-        console.log("User tapped custom button: ", response.customButton);
-      } else {
-        let path = response.uri;
-        console.log("path", path)
-        if (Platform.OS === "ios") {
-          path = path ? `~${path.substring(path.indexOf("/Documents"))}` : "";
-        }
-        if (!response.fileName) response.fileName = path?.split("/").pop();
-        if (response.width > 1000 || response.height > 1000) {
-          let fileType: any = "JPEG";
-
-          if (response.type === "image/png") {
-            fileType = "PNG";
-          }
-          ImageResizer.createResizedImage(
-            response.uri,
-            1000,
-            1000,
-            fileType,
-            80,
-            0,
-            // null,
-            // true
-          )
-            .then(async (res: any) => {
-              // res.uri is the URI of the new image that can now be displayed, uploaded...
-              // res.path is the path of the new image
-              // res.name is the name of the new image with the extension
-              // res.size is the size of the new image
-              let base64image;
-              try {
-                base64image = await RNFS.readFile(res.path, "base64");
-              } catch (error) { }
-              onImageChange({
-                data: base64image,
-                uri: res.uri,
-                fileName: res.name,
-                type: response.type
-              });
-            })
-            .catch((err: any) => {
-              // Oops, something went wrong. Check that the filename is correct and
-              // inspect err to get more details.
-              console.log("error reduce", err);
-            });
-        } else {
-          // You can also display the image using data:
-          // const source = { uri: 'data:image/jpeg;base64,' + response.data };
+    try {
+      setTimeout(() => {
+        ImageCropPicker.openCamera({
+          cropping: true,
+          mediaType: "photo",
+        }).then((image: any) => {
           onImageChange({
-            uri: response?.assets && response?.assets[0].uri,
-            data: response?.assets && response?.assets[0].base64,
-            fileName: response?.assets && response?.assets[0].fileName,
-            type: response?.assets && response?.assets[0].type
+            uri: image.path,
+            fileName: image.filename,
+            type: image.mime
           });
-        }
-      }
-    });
-  }
+        }).catch((error) => {
+          console.log("error--", error)
+        })
+      }, 1000);
+    } catch (error) {
+      console.log("error open camera", error)
+    }
+  };
 
   function handleImageLibrary() {
-    ImagePicker.launchImageLibrary(options, (response: any) => {
-      if (response.didCancel) {
-        console.log("User cancelled image picker");
-      } else if (response.error) {
-        console.log("ImagePicker Error: ", response.error);
-      } else if (response.customButton) {
-        console.log("User tapped custom button: ", response.customButton);
-      } else {
-        let path = response.uri;
-        if (Platform.OS === "ios") {
-          path = path ? `~${path.substring(path.indexOf("/Documents"))}` : "";
-        }
-        if (!response.fileName) response.fileName = path?.split("/").pop();
-        if (response.width > 1000 || response.height > 1000) {
-          let fileType: any = "JPEG";
-
-          if (response.type === "image/png") {
-            fileType = "PNG";
-          }
-          ImageResizer.createResizedImage(
-            response.uri,
-            1000,
-            1000,
-            fileType,
-            80,
-            0,
-            // null,
-            // true
-          )
-            .then(async (res: any) => {
-              // res.uri is the URI of the new image that can now be displayed, uploaded...
-              // res.path is the path of the new image
-              // res.name is the name of the new image with the extension
-              // res.size is the size of the new image
-              let base64image;
-              try {
-                base64image = await RNFS.readFile(res.path, "base64");
-              } catch (error) { }
-              onImageChange({
-                data: base64image,
-                uri: res.uri,
-                fileName: res.name,
-                type: response.type
-              });
-            })
-            .catch((err: any) => {
-              // Oops, something went wrong. Check that the filename is correct and
-              // inspect err to get more details.
-              console.log("error reduce", err);
-            });
-        } else {
-          // You can also display the image using data:
-          // const source = { uri: 'data:image/jpeg;base64,' + response.data };
+    try {
+      setTimeout(() => {
+        ImageCropPicker.openPicker({
+          cropping: true,
+          mediaType: "photo",
+        }).then((image: any) => {
           onImageChange({
-            uri: response.assets[0].uri,
-            data: response.assets[0].base64,
-            fileName: response.assets[0].fileName,
-            type: response.assets[0].type
+            uri: image.path,
+            fileName: image.filename,
+            type: image.mime
           });
-        }
-      }
-    });
-  }
-  const errors = error && touched ? error : undefined;
+        }).catch((error) => {
+          console.log("error--", error)
+        })
+      }, 1000);
+    } catch (error) {
+      console.log("error open album", error)
+    }
+  };
+  // const errors = error && touched ? error : undefined;
   return (
     <>
       {renderTrigger(selectImage)}
@@ -227,7 +117,7 @@ const FormImagePicker = ({
                           [
                             { text: strings.cancelLabel, style: 'cancel' },
                             { text: strings.openSettings, onPress: openSettings },
-                          ],
+                          ]
                         );
                       }
                     });
@@ -248,7 +138,7 @@ const FormImagePicker = ({
                           [
                             { text: strings.cancelLabel, style: 'cancel' },
                             { text: strings.openSettings, onPress: openSettings },
-                          ],
+                          ]
                         );
                       }
                     });
@@ -256,7 +146,7 @@ const FormImagePicker = ({
                 }
               })
               .catch((error) => {
-                console.log("error", error)
+                console.log("error", error);
               });
           } else {
             if (Platform.OS == 'ios') {
@@ -271,7 +161,7 @@ const FormImagePicker = ({
                           [
                             { text: strings.cancelLabel, style: 'cancel' },
                             { text: strings.openSettings, onPress: openSettings },
-                          ],
+                          ]
                         );
                       }
                       break;
@@ -284,7 +174,7 @@ const FormImagePicker = ({
                             [
                               { text: strings.cancelLabel, style: 'cancel' },
                               { text: strings.openSettings, onPress: openSettings },
-                            ],
+                            ]
                           );
                         }
                       });
@@ -298,7 +188,7 @@ const FormImagePicker = ({
                             [
                               { text: strings.cancelLabel, style: 'cancel' },
                               { text: strings.openSettings, onPress: openSettings },
-                            ],
+                            ]
                           );
                         }
                       });
@@ -316,7 +206,7 @@ const FormImagePicker = ({
                             [
                               { text: strings.cancelLabel, style: 'cancel' },
                               { text: strings.openSettings, onPress: openSettings },
-                            ],
+                            ]
                           );
                         }
                       });
@@ -324,7 +214,7 @@ const FormImagePicker = ({
                   }
                 })
                 .catch((error) => {
-                  console.log("error", error)
+                  console.log("error", error);
                 });
             } else {
               check(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
@@ -342,7 +232,7 @@ const FormImagePicker = ({
                             [
                               { text: strings.cancelLabel, style: 'cancel' },
                               { text: strings.openSettings, onPress: openSettings },
-                            ],
+                            ]
                           );
                         }
                       });
@@ -362,7 +252,7 @@ const FormImagePicker = ({
                             [
                               { text: strings.cancelLabel, style: 'cancel' },
                               { text: strings.openSettings, onPress: openSettings },
-                            ],
+                            ]
                           );
                         }
                       });
@@ -370,7 +260,7 @@ const FormImagePicker = ({
                   }
                 })
                 .catch((error) => {
-                  console.log("error", error)
+                  console.log("error", error);
                 });
             }
           }

@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   },
   signUpContain: {
     flex: 1,
-    backgroundColor: colors.secondaryThemeColor
+    backgroundColor: colors.secondaryThemeColor,
   },
   orLineStyle: {
     color: colors.darkGreyColor,
@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
     color: colors.commonWhiteColor,
     paddingVertical: 10,
     fontSize: verticalScale(17),
+    fontFamily: fonts.medium
   },
   headerContainer: {
     flex: 1,
@@ -45,10 +46,12 @@ const styles = StyleSheet.create({
   },
   secondContainer: {
     flex: 5,
-    width: "100%",
     paddingHorizontal: verticalScale(20),
     alignItems: "center",
-    backgroundColor: colors.secondaryThemeColor
+    borderTopLeftRadius: verticalScale(20),
+    borderTopRightRadius: verticalScale(20),
+    backgroundColor: colors.secondaryThemeColor,
+    paddingTop: verticalScale(20)
   },
 });
 

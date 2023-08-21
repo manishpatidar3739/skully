@@ -7,7 +7,7 @@ import { HAT_IMAGE, HAT2_IMAGE, UN_LIKE_IMAGE, HAT5_IMAGE, HAT1_IMAGE, RIGHT_ARR
 import { verticalScale } from "../../../utils/scale";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
-const Home = (props: any) => {
+const Home = () => {
   const [mostPopular, setMostPopular] = useState([
     {
       id: 0,
@@ -146,13 +146,14 @@ const Home = (props: any) => {
   }
 
   const [isLoading, setIsLoading] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
 
   useEffect(() => {
     // Simulate loading delay
     setIsLoading(true);
     setTimeout(() => {
       setIsLoading(false);
-    }, 3000);
+    }, 1000);
   }, []);
 
   function handleMostPopularHats({ item, index }: any) {
@@ -218,8 +219,7 @@ const Home = (props: any) => {
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
           <Text style={styles.offerMainBoldHeading}>{item.title}</Text>
-          <Text style={styles.offerUpToText}>up to</Text>
-          <Text style={styles.discountPercentageText}>20% OFF</Text>
+          <Text style={styles.offerUpToText}>sheets containing Lorem Ipsum passages, and more recently</Text>
         </View>
       </TouchableOpacity>
     )
@@ -248,8 +248,11 @@ const Home = (props: any) => {
       </TouchableOpacity>
     )
   }
+  function handleSearch() {
+    setIsSearching(!isSearching)
+  }
   return (
-    <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
+    <View style={{ flex: 1 }}>
       <HomeView
         handleMostPopularHats={handleMostPopularHats}
         handleYourLikes={handleYourLikes}
@@ -259,6 +262,8 @@ const Home = (props: any) => {
         yourLikes={yourLikes}
         lookingForData={lookingForData}
         otherOption={otherOption}
+        handleSearch={handleSearch}
+        isSearching={isSearching}
       />
     </View>
   );

@@ -14,6 +14,7 @@ import { verticalScale } from '../../utils/scale';
 import { HAT_SLIDER } from '../../theme/constantImages';
 import { DimensionsScale } from '../../theme/Dimensions';
 import { fonts } from '../../theme/Fonts';
+import { colors } from '../../theme/colors';
 
 const styles = StyleSheet.create({
   imageSliderContainer: {
@@ -23,22 +24,23 @@ const styles = StyleSheet.create({
   overlay: {
     position: 'absolute',
     right: 0,
-    bottom: 0,
+    bottom: verticalScale(40),
     left: 0,
+    marginHorizontal: verticalScale(20)
   },
   container: {
     height: verticalScale(350),
     width: DimensionsScale.width
   },
-  contentTxtView: {
-    height: 50,
-    backgroundColor:'red'
-  },
   contentTxt: {
     fontSize: verticalScale(18),
-    color: '#315072',
-    marginHorizontal: '5%',
-    fontFamily: fonts.medium, 
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.heavy, 
+  },
+  contentTxt2: {
+    fontSize: verticalScale(15),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.light, 
   },
   indicatorContainer: {
     height: 10,
@@ -54,8 +56,12 @@ const styles = StyleSheet.create({
     // height: 160,
   },
 });
-const Slider = (props: any) => {
-  const { imageArray, handleDetails } = props;
+
+interface sliderInterface {
+  handleDetails(item: any, index: any): void;
+  imageArray: readonly any[] | null | undefined;
+}
+const Slider = (props: sliderInterface) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const scrollX = new Animated.Value(0);
   const flatListRef: any = useRef();
@@ -70,7 +76,7 @@ const Slider = (props: any) => {
 
   const renderItem = (item: any, index: any) => {
     return (
-      <TouchableOpacity onPress={() => handleDetails(item, index)}>
+      <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
         <View key={index} style={styles.imageSliderContainer}>
           <Image
             source={HAT_SLIDER}
@@ -78,18 +84,12 @@ const Slider = (props: any) => {
             style={styles.imageSliderContainer}
           />
           <View style={styles.overlay}>
-            <LinearGradient 
-              colors={['rgba(0, 0, 0, 0.1)', 'rgba(0, 0, 0, 0.2)']}
-              >
-              <View style={styles.contentTxtView}>
                 <Text numberOfLines={1} style={styles.contentTxt}>
-                  {'test'}
+                  {'Hat of the week'}
                 </Text>
-                <Text numberOfLines={1} style={styles.contentTxt}>
-                  {'test'}
+                <Text numberOfLines={1} style={styles.contentTxt2}>
+                  {'when an unknown printer took a galley'}
                 </Text>
-              </View>
-            </LinearGradient>
           </View>
         </View>
 
@@ -102,7 +102,7 @@ const Slider = (props: any) => {
         ref={flatListRef}
         onViewableItemsChanged={onViewRef.current}
         viewabilityConfig={viewConfigRef.current}
-        data={imageArray}
+        data={props.imageArray}
         renderItem={({ item, index }) => renderItem(item, index)}
         keyExtractor={(item, index) => index.toString()}
         horizontal
@@ -122,7 +122,7 @@ const Slider = (props: any) => {
         )}
       />
       <View style={styles.indicatorContainer}>
-        {imageArray?.map((image: any, imageIndex: any) => {
+        {props.imageArray?.map((image: any, imageIndex: any) => {
           return (
             <View
               key={imageIndex}

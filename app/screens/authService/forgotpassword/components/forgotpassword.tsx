@@ -23,6 +23,10 @@ interface ForgotPasswordInerface {
   loading: any;
 }
 
+const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+const phoneRegex = /^[0-9]{10}$/; // Assuming a 10-digit phone number format
+
+
 const ForgotPasswordView = (props: ForgotPasswordInerface) => {
   return (
     <TouchableOpacity
@@ -73,6 +77,8 @@ const ForgotPasswordView = (props: ForgotPasswordInerface) => {
                 email: values.email,
               });
               props.handleForgotPassword(values.email);
+
+
             }}
             validationSchema={props.forgotPasswordValidationSchema}
           >

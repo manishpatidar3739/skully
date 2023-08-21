@@ -30,6 +30,7 @@ export const DROPDOWN_ICON = require('../assets/Dropdown/sort-arrows.png');
 
 // Header
 export const APP_ICON_HEADER = require('../assets/Header/main.png');
+export const SEARCH_ICON_HEADER = require('../assets/Header/Icon.png');
 
 // content
 export const VIDEO_ICON = require('../assets/Content/youtube.png');
@@ -46,11 +47,16 @@ export const BACK_ICON = require('../assets/SignUp/back.png');
 export const HAT_ICON = require('../assets/SignUp/hat.png');
 export const HAT_ICON_1 = require('../assets/SignUp/hat1.png');
 export const HAT_ICON_2 = require('../assets/SignUp/hat2.png');
+export const DOWN_ARROW_ICON = require('../assets/SignUp/codearrow.png');
+export const CROSS_MODAL_ICON = require('../assets/SignUp/close.png');
 
 // selectHat
 export const CAP_ICON = require('../assets/SelectHat/cap.png');
 export const RIGHT_ICON = require('../assets/SelectHat/right.png');
 export const CROSS_ICON = require('../assets/SelectHat/cross.png');
+
+// Chatting
+export const CHAT_EDIT_ICON = require('../assets/Chat/editchat.png');
 
 // Profile
 export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');
@@ -59,6 +65,11 @@ export const RATING_STAR = require('../assets/Profile/rating.png');
 export const RATING_STAR_2 = require('../assets/Profile/ratingstar.png');
 export const RIGHT_IMAGE_ARROW = require('../assets/Profile/backicon.png');
 export const USER_ICON = require('../assets/Profile/userprofile.png');
+
+// Notifications
+export const NOTIFICATION_TOGGLE_DISABLE = require('../assets/Notifications/radio-btn.png');
+export const NOTIFICATION_TOGGLE = require('../assets/Notifications/toggle-button.png');
+export const NOTIFICATION_MENU_ICON = require('../assets/Notifications/Icon.png');
 
 // Settings
 export const SETTING_BACK_ICON = require('../assets/Settings/cross.png');
@@ -83,6 +94,9 @@ export const SELL_ICON_TAB_BAR = require('../assets/TabBar/sell.png');
 // checkbox component
 export const CHECKED_BOX = require('../assets/CheckBox/checkbox.png');
 export const UN_CHECKED_BOX = require('../assets/CheckBox/unchecked.png');
+
+// invite friends
+export const RIGHT_ARROW_ICON = require('../assets/InviteFriends/right-arrow.png');
 
 // date time picker component
 export const CALENDER_ICON = require('../assets/DateTimePicker/calendar.png');

@@ -7,7 +7,7 @@ const BaseStyle = StyleSheet.create({
     button: {
         alignItems: 'center',
         justifyContent: 'center',
-        paddingHorizontal:20,
+        paddingHorizontal:verticalScale(20),
         borderRadius: verticalScale(6),
         paddingVertical: verticalScale(15),
         width: '100%',
@@ -46,17 +46,19 @@ export const ButtonStyle = StyleSheet.create({
     },
     terButton: {
         ...BaseStyle.button,
-        backgroundColor: colors.commonWhiteColor,
-        borderWidth: 1.5,
+        backgroundColor: colors.primaryThemeGradient,
+        borderWidth: 1,
     },
     terButtonLabel: {
         ...BaseStyle.buttonLabel,
+        color: colors.blackCommonColor,
     },
     secondaryButton: {
         ...BaseStyle.button,
         backgroundColor: colors.secondaryThemeColor,
         borderWidth: 1.3,
         borderColor: colors.commonWhiteColor,
+        paddingVertical: verticalScale(13),
     },
     secondaryButtonLabel: {
         ...BaseStyle.buttonLabel,

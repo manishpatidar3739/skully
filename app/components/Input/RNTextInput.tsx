@@ -32,7 +32,7 @@ const RNTextInput = (Props: RNTextInputProps) => {
     return (
         <View testID={Props.testID} style={[styles.container, Props.containerStyle]}>
             {!Props.isTextLabel && <Text style={[styles.textStyle, Props.textStylelabel]}>{Props.textName}</Text>}
-            <View style={[styles.mainInputContainer, Props.mainContainerInput, {  borderColor: Props.notValidWithFormik ? colors.darkGreyColor : Props.isError ? 'red' : colors.commonWhiteColor   }]}>
+            <View style={[styles.mainInputContainer, Props.mainContainerInput, { borderColor: Props.notValidWithFormik ? colors.darkGreyColor : Props.isError ? colors.commonRedColor : colors.commonWhiteColor   }]}>
                 {Props.showLeftImage &&
                     <Image style={[styles.leftImageStyle, Props.leftIconStyle]} source={Props.leftImage} />
                 }
@@ -45,7 +45,7 @@ const RNTextInput = (Props: RNTextInputProps) => {
                     {...Props}
                 />
                 {Props.showRightImage ?
-                    <TouchableOpacity style={[styles.rightImageStyle, Props.rightIconStyle]} onPress={() => Props.handleRightImage()}>
+                    <TouchableOpacity style={[styles.rightImageStyle, Props.rightIconStyle]} onPress={Props.handleRightImage}>
                         <Image style={[styles.rightImageStyle, Props.rightIconStyle]} source={Props.rightImage} />
                     </TouchableOpacity> : null
                 }
@@ -72,13 +72,12 @@ const styles = StyleSheet.create({
         borderWidth: 1.3,
         borderRadius: verticalScale(6),
         paddingLeft: verticalScale(20),
-        paddingVertical: Platform.OS == 'ios' ? verticalScale(13) : 0,
     },
     error: {
         fontSize: verticalScale(14),
         color: colors.commonRedColor,
         marginLeft: 7,
-        marginTop: 4,
+        marginTop: verticalScale(7),
         fontFamily: fonts.medium,
     },
     textStyle: {
@@ -92,6 +91,8 @@ const styles = StyleSheet.create({
         color: colors.darkGreyColor,
         flexDirection: "row",
         alignItems: "center",
+        fontFamily: fonts.light,
+        height:verticalScale(42),
     },
     leftImageStyle: {
         height: verticalScale(25),

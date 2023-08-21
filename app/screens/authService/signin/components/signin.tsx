@@ -40,8 +40,8 @@ const SignInView = (props: SignInInterface) => {
         behavior={Platform.OS === 'ios' ? "padding" : undefined}
         style={styles.signUpContain}
       >
-        <ScrollView bounces={false} style={styles.signUpContain} showsVerticalScrollIndicator={false}>
-          <View onStartShouldSetResponder={() => true}>
+        <ScrollView bounces={false} style={styles.signUpContain} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+          <View style={{ flex: 1, backgroundColor: colors.primaryThemeGradient }} onStartShouldSetResponder={() => true}>
             <View style={styles.headerContainer}>
               <Image
                 resizeMode={'contain'}
@@ -77,9 +77,9 @@ const SignInView = (props: SignInInterface) => {
                 }) => (
                   <>
                     <RNTextInput
-                      textName={strings.usernameLabel}
+                      textName={strings.usernameLabel + ' / ' + strings.Email}
                       editable={true}
-                      placeholder="Enter username"
+                      placeholder="Enter username / email"
                       keyboardType="default"
                       showLeftImage={true}
                       autoCapitalize="none"
@@ -133,9 +133,9 @@ const SignInView = (props: SignInInterface) => {
                   </>
                 )}
               </Formik>
-              <TouchableOpacity style={{ paddingTop: verticalScale(35), flexDirection: 'row', alignItems: 'center' }} onPress={props.handleSignUp}>
+              <TouchableOpacity style={{ marginTop: '7%', flexDirection: 'row', alignItems: 'center' }} onPress={props.handleSignUp}>
                 <Text style={[styles.alreadySignInText, { paddingVertical: 0 }]}>{strings.DontHaveAccount}</Text>
-                <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline' }]}> {strings.SignUp}</Text>
+                <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline', bottom: Platform.OS == 'ios' ? verticalScale(3) : verticalScale(0) }]}> {strings.SignUp}</Text>
               </TouchableOpacity>
             </View>
           </View>

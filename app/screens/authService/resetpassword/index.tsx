@@ -8,8 +8,14 @@ import { useAuth } from "../../../contexts/Auth";
 import strings from "../../../components/locales";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { colors } from "../../../theme/colors";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { apiCall } from "../../../utils/httpClient";
 
-const ResetPassword = () => {
+interface ResetPasswordInterface {
+  route: any;
+}
+const ResetPassword = (props: ResetPasswordInterface) => {
+  const params = props?.route?.params;
   const auth = useAuth();
   const navigation: any = useNavigation();
   const [loading, setLoading] = useState(false);
@@ -19,45 +25,54 @@ const ResetPassword = () => {
   });
 
   const resetPasswordValidationSchema = Yup.object().shape({
-        newPassword: Yup.string()
-        .required(strings.newPasswordRequired)
-        .min(8, ({ min }) => `New password must be at least ${min} characters`),
-        confirmPassword: Yup.string()
-        .oneOf([Yup.ref('newPassword')], strings.passwordMatch)
-        .required(strings.confirmNewPasswordRequired),
+    newPassword: Yup.string()
+      .required(strings.newPasswordRequired)
+      .min(8, ({ min }) => `New password must be at least ${min} characters`),
+    confirmPassword: Yup.string()
+      .oneOf([Yup.ref('newPassword')], strings.passwordMatch)
+      .required(strings.confirmNewPasswordRequired),
   });
 
   async function handleResetPassword(value: resetPasswordOb) {
-    // try {
-    //   // let params: any = {
-    //   //   newPassword: newPassword,
-    //   // }
-    //   // const header = {
-    //   //   'Content-Type': 'application/json'
-    //   // }
-    //   // const res = await apiCall('POST', apiEndPoints.USER_SIGN_IN, params, header);
-    //   // console.log("🚀 ~ file: index.tsx:49 ~ handleResetPassword ~ res:", res)
-      setLoading(true);
-      setTimeout(async() => {
+    setLoading(true);
+    try {
+      try {
+        let data = {
+          "password": value?.newPassword,
+          "password_confirmation": value?.confirmPassword,
+          "reset_password_token": params?.reset_password_token,
+        }
+        const header = {
+          'Content-Type': 'application/json'
+        }
+        try {
+          const res = await apiCall('PUT', apiEndPoints.FORGOT_PASSWORD, data, header);
+          if (res.status == 200) {
+            setLoading(false);
+            showCustomAlertMessage('Success !!', res.data.message, 'success');
+            navigation.navigate("SignIn");
+          }
+          setLoading(false);
+        } catch (error: any) {
+          console.log("handleResetPassword ~ error:", error)
+          setLoading(false);
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+      } catch (error: any) {
         setLoading(false);
-        navigation.navigate("SignIn")
-        showCustomAlertMessage('Success !!', 'Password successfully changed', 'success');
-      }, 2000);
-    //   // await auth.signIn(res.token);
-    //   // await AsyncStorage.setItem('userData', JSON.stringify(res));
-    //   // await AsyncStorage.setItem('userToken', JSON.stringify(res.token));
-    //   // await setUserData(res);
-    // } catch (error: any) {
-    //   console.log("🚀 ~ file: index.tsx:62 ~ handleResetPassword ~ error:", error)
-    //   showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    // }
+        showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
+    } catch (error: any) {
+      setLoading(false);
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
   };
   function handlebackButton() {
     navigation.goBack(null);
   };
-  
+
   return (
-    <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
+    <View style={{ flex: 1 }}>
       <ResetPasswordView
         handlebackButton={handlebackButton}
         handleResetPassword={handleResetPassword}

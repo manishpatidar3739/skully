@@ -1,12 +1,12 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import {
-  View, TouchableOpacity, Image, Text, Platform, Dimensions,
+  View, TouchableOpacity, Text, Dimensions,
 } from 'react-native';
 import styles from './styles';
 import { colors } from '../theme/colors';
-import { CHAT_ICON_TAB_BAR, HOME_ICON_TAB_BAR, SEARCH_ICON_TAB_BAR, SELL_ICON_TAB_BAR, USER_ICON_TAB_BAR } from '../theme/constantImages';
 import { DimensionsScale } from '../theme/Dimensions';
 import strings from '../components/locales';
+import { fonts } from '../theme/Fonts';
 
 export const windowHeight = Dimensions.get('window').height;
 
@@ -77,67 +77,67 @@ const MyTabBar = ({ state, descriptors, navigation }: any) => {
               }}
             >
               {label === 'Home' ? (
-                <View style={[styles.tabBarContain]}>
-                  {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={HOME_ICON_TAB_BAR} /> */}
+                <View style={[styles.tabBarContain, { borderBottomWidth: isFocused ? 1 : 0, borderBottomColor: colors.commonWhiteColor }]}>
+                  {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient }]} source={HOME_ICON_TAB_BAR} /> */}
                   <Text
                     style={[
                       styles.textName,
-                      { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
+                      { color: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient, fontFamily: isFocused ? fonts.heavy : fonts.light }
                     ]}
                   >
                     {strings.homeLabel}
                   </Text>
                 </View>
               ) : label === 'Search' ? (
-                <View style={[styles.tabBarContain]}>
-                {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={SEARCH_ICON_TAB_BAR} /> */}
-                <Text
-                  style={[
-                    styles.textName,
-                    { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
-                  ]}
-                >
-                  {strings.searchLabel}
-                </Text>
-              </View>
-              ) : label === 'Sell' ? (
-                <View style={[styles.tabBarContain]}>
-                {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={SELL_ICON_TAB_BAR} /> */}
-                <Text
-                  style={[
-                    styles.textName,
-                    { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
-                  ]}
-                >
-                  {strings.sellLabel}
-                </Text>
-              </View>
-              ) :
-                label === 'Chat' ? (
-                  <View style={[styles.tabBarContain]}>
-                  {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={CHAT_ICON_TAB_BAR} /> */}
+                <View style={[styles.tabBarContain, { borderBottomWidth: isFocused ? 1 : 0, borderBottomColor: colors.commonWhiteColor }]}>
+                  {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient }]} source={SEARCH_ICON_TAB_BAR} /> */}
                   <Text
                     style={[
                       styles.textName,
-                      { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
+                     { color: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient, fontFamily: isFocused ? fonts.heavy : fonts.light }
                     ]}
                   >
-                    {strings.chatLabel}
+                    {strings.searchLabel}
                   </Text>
                 </View>
-                ) :
-                  label === 'Profile' ? (
-                    <View style={[styles.tabBarContain]}>
-                    {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }]} source={USER_ICON_TAB_BAR} /> */}
+              ) : label === 'Sell' ? (
+                <View style={[styles.tabBarContain, { borderBottomWidth: isFocused ? 1 : 0, borderBottomColor: colors.commonWhiteColor }]}>
+                  {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient }]} source={SELL_ICON_TAB_BAR} /> */}
+                  <Text
+                    style={[
+                      styles.textName,
+                     { color: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient, fontFamily: isFocused ? fonts.heavy : fonts.light }
+                    ]}
+                  >
+                    {strings.sellLabel}
+                  </Text>
+                </View>
+              ) :
+                label === 'Chat' ? (
+                  <View style={[styles.tabBarContain, { borderBottomWidth: isFocused ? 1 : 0, borderBottomColor: colors.commonWhiteColor }]}>
+                    {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient }]} source={CHAT_ICON_TAB_BAR} /> */}
                     <Text
                       style={[
                         styles.textName,
-                        { color: isFocused ? colors.primaryRedColor : colors.commonWhiteColor }
+                       { color: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient, fontFamily: isFocused ? fonts.heavy : fonts.light }
                       ]}
                     >
-                      {strings.profileLabel}
+                      {strings.chatLabel}
                     </Text>
                   </View>
+                ) :
+                  label === 'Profile' ? (
+                    <View style={[styles.tabBarContain, { borderBottomWidth: isFocused ? 1 : 0, borderBottomColor: colors.commonWhiteColor }]}>
+                      {/* <Image resizeMode='contain' style={[styles.iconStyles, { tintColor: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient }]} source={USER_ICON_TAB_BAR} /> */}
+                      <Text
+                        style={[
+                          styles.textName,
+                         { color: isFocused ? colors.commonWhiteColor : colors.primaryThemeGradient, fontFamily: isFocused ? fonts.heavy : fonts.light }
+                        ]}
+                      >
+                        {strings.profileLabel}
+                      </Text>
+                    </View>
                   )
                     : null}
             </TouchableOpacity>

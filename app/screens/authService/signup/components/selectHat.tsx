@@ -1,16 +1,24 @@
 
 import React from "react";
-import { Keyboard, Platform, Text, Image, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, FlatList, GestureResponderEvent, ListRenderItem } from "react-native";
+import { Keyboard, Platform, Text, Image, TouchableOpacity, View, KeyboardAvoidingView, FlatList, ListRenderItem, GestureResponderEvent } from "react-native";
 import strings from "../../../../components/locales";
 import styles from "./styles";
 import Button from "../../../../components/Button";
 import Header from "../../../../components/Header";
-import { PASSWORD_HIDE, PASSWORD_SHOW, BACK_ICON } from "../../../../theme/constantImages";
+import { BACK_ICON } from "../../../../theme/constantImages";
 import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
 import { fonts } from "../../../../theme/Fonts";
 
-const SelectHatView = (props: any) => {
+interface SelectHatViewInterface {
+  handleSelectHatBack: ((event: GestureResponderEvent) => void) | undefined;
+  interestList: readonly any[] | null | undefined;
+  handleRenderItem: ListRenderItem<any> | null | undefined;
+  handleContinue: ((event: GestureResponderEvent) => void) | undefined;
+  loading: boolean | undefined;
+
+}
+const SelectHatView = (props: SelectHatViewInterface) => {
   return (
     <TouchableOpacity
       activeOpacity={1}

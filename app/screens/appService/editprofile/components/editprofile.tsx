@@ -1,0 +1,262 @@
+import React from "react";
+import { Image, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, Keyboard, Platform, GestureResponderEvent, TextInput } from "react-native";
+import styles from "./styles";
+import strings from "../../../../components/locales";
+import { colors } from "../../../../theme/colors";
+import { BACK_ICON, DOWN_ARROW_ICON, LINE_IMAGE, NO_IMAGE_PROFILE } from "../../../../theme/constantImages";
+import { verticalScale } from "../../../../utils/scale";
+import { fonts } from "../../../../theme/Fonts";
+import Button from "../../../../components/Button";
+import { Formik } from "formik";
+import DateTimePicker from "../../../../components/DateTimePicker";
+import moment from "moment";
+import RNTextInput from "../../../../components/Input/RNTextInput";
+import Header from "../../../../components/Header";
+import FormImagePicker from "../../../../components/ImagePicker/ImagePicker";
+
+interface editProfileInterface {
+  handleDeleteAccount: any;
+  handleCountryCode: ((event: GestureResponderEvent) => void) | undefined;
+  selectedCountryCode: any;
+  setImagePicker(uri: any): unknown;
+  imagePicker: any;
+  setUserData(arg0: any): unknown;
+  handleEditProfile(email: any, username: any, name: any, date: any, mobileNumber: number): unknown;
+  editProfileSchema: any;
+  userData: any;
+  loading: boolean | undefined;
+  handleUpdatePassword: ((event: GestureResponderEvent) => void) | undefined;
+  handleVerifyAccount: ((event: GestureResponderEvent) => void) | undefined;
+}
+
+const EditProfileView = (props: editProfileInterface) => {
+  return (
+    <TouchableOpacity
+      activeOpacity={1}
+      style={styles.mainContainer}
+      onPress={() => Keyboard.dismiss()}
+    >
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? "padding" : undefined}
+        style={[styles.mainContainer]}
+      >
+        <View style={styles.mainContainer}>
+          <View style={styles.headerContainer}>
+            <Header
+              HeaderText={strings.accountLabel}
+              leftImg={BACK_ICON}
+              isRightHeaderText={true}
+              isGoBack={true}
+              onPressRightImage={props.handleDeleteAccount}
+              headerRightText={strings.deleteLabel}
+              headerRightTextStyle={{ color: colors.primaryRedColor, fontSize: verticalScale(15) }}
+            />
+          </View>
+          <View style={styles.secondContainer}>
+            <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+              <View style={[styles.mainContainer, { paddingHorizontal: verticalScale(20) }]} onStartShouldSetResponder={() => true}>
+                <View style={{ alignItems: 'center' }}>
+                  <FormImagePicker
+                    onImageChange={(source: any) => {
+                      props.setImagePicker(source.uri);
+                    }}
+                    showPreview={true}
+                    renderTrigger={(selectImg: any) => (
+                      <>
+                        <View
+                          style={styles.imagePickerContainer}>
+                          {props.imagePicker ?
+                            <Image style={styles.imageSelectedStyle}
+                              source={{ uri: props.imagePicker }}
+                            />
+                            :
+                            <Image style={styles.imageSelectedStyle}
+                              source={NO_IMAGE_PROFILE}
+                            />
+                          }
+                        </View>
+                        <TouchableOpacity
+                          onPress={() => selectImg()} style={{ marginTop: verticalScale(10) }}>
+                          <Text style={styles.changePictureText}>{strings.changePicture}</Text>
+                        </TouchableOpacity>
+                      </>
+                    )}
+                  />
+                </View>
+                <Formik
+                  enableReinitialize
+                  initialValues={{
+                    email: props.userData.email,
+                    username: props.userData.username,
+                    name: props.userData.name,
+                    date: props.userData.date,
+                    mobileNumber: props.userData.mobileNumber,
+                  }}
+                  onSubmit={(values, action) => {
+                    props.setUserData({
+                      ...props.userData,
+                      email: values.email,
+                      username: values.username,
+                      name: values.name,
+                      date: values.date,
+                      mobileNumber: values.mobileNumber,
+                    });
+                    props.handleEditProfile(values.email, values.username, values.name, values.date, values.mobileNumber);
+                  }}
+                  validationSchema={props.editProfileSchema}
+                >
+                  {({
+                    handleChange,
+                    handleBlur,
+                    handleSubmit,
+                    values,
+                    errors,
+                    touched,
+                    isValid,
+                    setFieldValue,
+                    setFieldError,
+                    setFieldTouched,
+                  }) => (
+                    <>
+                      <RNTextInput
+                        textName={strings.nameLabel}
+                        editable={true}
+                        placeholder="Name"
+                        keyboardType="default"
+                        showLeftImage={true}
+                        autoCapitalize="none"
+                        value={values.name}
+                        notValidWithFormik={true}
+                        onChangeText={handleChange('name')}
+                        onBlur={handleBlur('name')}
+                        error={String(errors.name || undefined)}
+                        isError={touched.name && errors.name}
+                        textStylelabel={{ color: colors.commonGreyColor }}
+                        textInputContainer={{ color: colors.blackCommonColor }}
+                      />
+                      <RNTextInput
+                        textName={strings.userNameLabel}
+                        editable={true}
+                        placeholder="User name"
+                        keyboardType="default"
+                        showLeftImage={true}
+                        notValidWithFormik={true}
+                        autoCapitalize="none"
+                        value={values.username}
+                        onChangeText={handleChange('username')}
+                        onBlur={handleBlur('username')}
+                        error={String(errors.username || undefined)}
+                        isError={touched.username && errors.username}
+                        textStylelabel={{ color: colors.commonGreyColor }}
+                        textInputContainer={{ color: colors.blackCommonColor }}
+                      />
+                      <RNTextInput
+                        textName={strings.Email}
+                        editable={true}
+                        textInputContainer={{ color: colors.blackCommonColor }}
+                        placeholder="name@school.edu"
+                        keyboardType="default"
+                        showLeftImage={true}
+                        autoCapitalize="none"
+                        value={values.email}
+                        notValidWithFormik={true}
+                        onChangeText={handleChange('email')}
+                        onBlur={handleBlur('email')}
+                        error={String(errors.email || undefined)}
+                        isError={touched.email && errors.email}
+                        textStylelabel={{ color: colors.commonGreyColor }}
+                      />
+                      <DateTimePicker
+                        error={touched.date ? String(errors.date || '') : ""}
+                        renderDate={(date: any) => {
+                          setFieldValue('date', date);
+                          setFieldTouched('date', false, true);
+                          setFieldError('date', undefined);
+                        }}
+                        handleCancel={() => {
+                          setFieldError('date', '');
+                          setFieldTouched('date', true, true)
+                        }}
+                        textlabelStyle={{ color: colors.commonGreyColor }}
+                        notValidWithFormik={true}
+                        maximumDate={new Date()}
+                        value={props?.userData?.date ? moment(props?.userData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
+                        isDatePicker={true}
+                        renderTime={(time: any) => { }}
+                        textDatePicker={'Date of birth'}
+                        MainCalenderIcon={{ tintColor: colors.darkGreyColor }}
+                        pickerContainer={{
+                          width: '100%',
+                        }}
+                      />
+                      <View style={styles.mobileMainContainer}>
+                        <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
+                        <View style={[styles.mainMobileContain, { borderColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.darkGreyColor }]}>
+                          <TouchableOpacity onPress={props.handleCountryCode} style={styles.mobileCodeView}>
+                            <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+91'}</Text>
+                            <Image style={[styles.countryCodeDownArrow, { tintColor: colors.darkGreyColor }]} source={DOWN_ARROW_ICON} />
+                          </TouchableOpacity>
+                          <View style={[styles.mobileContainLineView, { backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.darkGreyColor }]} />
+                          <View style={styles.textInputMobileView}>
+                            <TextInput
+                              editable={true}
+                              placeholder="Mobile Number"
+                              keyboardType="number-pad"
+                              autoCapitalize="none"
+                              value={values.mobileNumber}
+                              onChangeText={handleChange('mobileNumber')}
+                              onBlur={handleBlur('mobileNumber')}
+                              style={styles.mobileNumberTextInput}
+                              placeholderTextColor={colors.darkGreyColor}
+                              selectionColor={colors.darkGreyColor}
+                            />
+                          </View>
+                        </View>
+                        {errors.mobileNumber &&
+                          <Text style={styles.error}>{String(errors.mobileNumber || undefined)}</Text>
+                        }
+                      </View>
+
+                      <RNTextInput
+                        textName={strings.bioLabel}
+                        editable={true}
+                        textInputContainer={styles.bioMainStyle}
+                        placeholder="Bio..."
+                        keyboardType="default"
+                        showLeftImage={false}
+                        autoCapitalize="none"
+                        notValidWithFormik={true}
+                        multiline={true}
+                        textStylelabel={{ color: colors.commonGreyColor }}
+                      />
+
+                      <Button
+                        buttonText={strings.saveLabel}
+                        onPress={handleSubmit}
+                        loading={props.loading}
+                        style={{ marginTop: verticalScale(10) }}
+                      />
+                    </>
+                  )}
+                </Formik>
+                <Image style={styles.borderStyles} source={LINE_IMAGE} />
+
+                <Button
+                  buttonText={strings.changePasswordLabel}
+                  onPress={props.handleUpdatePassword}
+                  buttonType={'tertiary'}
+                />
+                <Button
+                  buttonText={strings.verifyAccountLabel}
+                  onPress={props.handleVerifyAccount}
+                  buttonType={'tertiary'}
+                />
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+      </KeyboardAvoidingView>
+    </TouchableOpacity>
+  );
+};
+export default EditProfileView;

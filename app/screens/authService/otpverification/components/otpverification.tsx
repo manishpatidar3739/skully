@@ -4,11 +4,9 @@ import { Keyboard, ScrollView, Platform, TouchableOpacity, Text, View, KeyboardA
 import strings from "../../../../components/locales";
 import styles from "./styles";
 import Button from "../../../../components/Button";
-import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
 import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
-import LottieView from 'lottie-react-native';
 import Header from "../../../../components/Header";
 import { BACK_ICON } from "../../../../theme/constantImages";
 import { GestureResponderEvent } from "react-native-modal";
@@ -16,6 +14,10 @@ import OtpComponent from "../../../../components/OtpVerification";
 import { fonts } from "../../../../theme/Fonts";
 
 interface otpverificationInerface {
+  timer: any;
+  startTimer: ((event: GestureResponderEvent) => void) | undefined;
+  isTimerRunning: any;
+  formatTime(timer: any): React.ReactNode;
   handlebackButton: ((event: GestureResponderEvent) => void) | undefined;
   otpverificationData: any;
   setotpverificationData(arg0: any): unknown;
@@ -100,15 +102,21 @@ const OtpverificationView = (props: otpverificationInerface) => {
                 }
                 <Button
                   buttonText={strings.verifyLabel}
-                  style={{ backgroundColor: isValid && values.otp.length === 4 ? colors.primaryButtonColor : colors.secondaryGreyColor }}
+                  style={{ backgroundColor: isValid && values.otp.length === 4 ? colors.primaryButtonColor : colors.secondaryGreyColor, opacity: 0.2 }}
                   onPress={handleSubmit}
                   loading={props.loading}
                   disabled={isValid && values.otp.length === 4 ? false : true}
                 />
-                <TouchableOpacity style={{ paddingTop: verticalScale(35), flexDirection: 'row', alignItems: 'center' }} >
+                <View style={{ height: verticalScale(20), marginTop: verticalScale(10) }}>
+                  {props.isTimerRunning && <Text style={{ textDecorationLine: 'none', color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(16) }}> {props.formatTime(props.timer)}</Text>}
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }} >
                   <Text style={[styles.alreadySignInText, { paddingVertical: 0 }]}>{strings.didntreceiveOtp}</Text>
-                  <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline' }]}> {strings.resendOtpLabel}</Text>
-                </TouchableOpacity>
+                  <TouchableOpacity disabled={props.isTimerRunning ? true : false} onPress={props.startTimer} style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline', opacity: props.isTimerRunning ? 0.4 : 1 }]}> {strings.resendOtpLabel}</Text>
+                  </TouchableOpacity>
+                </View>
+
               </View>
             </>
           )}

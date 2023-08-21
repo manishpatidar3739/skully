@@ -1,11 +1,6 @@
-import React, { useState, useEffect, useContext } from "react";
-import { Image, StatusBar, Text, View } from "react-native";
+import React, { useState } from "react";
+import { Image, Text, View } from "react-native";
 import ProfileView from "./components/Profile";
-import { useAuth } from "../../../contexts/Auth";
-import { showCustomAlertMessage } from "../../../components/showAlertMessage";
-import { UserContext } from "../../../utils/UserContext";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { colors } from "../../../theme/colors";
 import styles from "./components/styles";
 import { HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import StarRating from "../../../components/RatingComponent/Rating";
@@ -13,10 +8,11 @@ import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
 import { useNavigation } from "@react-navigation/native";
 
-const Profile = (props: any) => {
-  const navigation:any = useNavigation();
-  const { userData, setUserData, productData, setProductData }: any = useContext(UserContext);
+const Profile = () => {
+  const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
+  const [isExpanded, setIsExpanded] = useState(false);
+
   const [likesData, setLikesData] = useState([
     {
       id: 0,
@@ -139,15 +135,20 @@ const Profile = (props: any) => {
     },
   ]);
 
-  const auth = useAuth();
+  const longText = "Exploring the realms of 📚knowledge & 🎨creativity, one adventure at a time. From delving into the pages of ancient history to coding the"; // Your long text here
+  const maxLength = 95;
+  const displayedContent = isExpanded ? longText : longText.slice(0, maxLength);
+
+  const toggleExpand = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+
   async function handleLogout(params: any) {
-    // auth.signOut()
-    // await setUserData([]);
-    // await setProductData([]);
-    // await AsyncStorage.removeItem('userData');
-    // await AsyncStorage.removeItem('userToken');
-    // showCustomAlertMessage('Success !!', 'Logout successfully', 'success')
     navigation.navigate("Settings");
+  };
+  async function handleNotification(params: any) {
+    navigation.navigate("NotificationList");
   };
 
   function handleSelectTab(params: number) {
@@ -215,8 +216,11 @@ const Profile = (props: any) => {
       </>
     )
   }
+  function handleFollowFollowing(params: any) {
+    navigation.navigate("FollowFollowing", { data: params })
+  };
   return (
-    <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
+    <View style={{ flex: 1 }}>
       <ProfileView
         handleLogout={handleLogout}
         handleSelectTab={handleSelectTab}
@@ -228,6 +232,13 @@ const Profile = (props: any) => {
         suggestedList={suggestedList}
         handleSuggestedList={handleSuggestedList}
         handleReviewList={handleReviewList}
+        handleNotification={handleNotification}
+        maxLength={maxLength}
+        longText={longText}
+        displayedContent={displayedContent}
+        toggleExpand={toggleExpand}
+        isExpanded={isExpanded}
+        handleFollowFollowing={handleFollowFollowing}
       />
     </View>
   );

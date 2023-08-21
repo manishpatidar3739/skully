@@ -16,5 +16,7 @@ export const colors = {
   secondaryGreyColor:'#9EADBA',
   teritaryCommonGreyColor :'#302B26',
   commonRedColor :"#ff413c",
-  blackCommonColor:'#040503'
+  blackCommonColor:'#040503',
+  inputLabelColor:'#8C8C8C',
+  headerRightTextColor:'#282625',
 };

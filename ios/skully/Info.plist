@@ -83,6 +83,10 @@
 		<string>Roboto-Regular.ttf</string>
 		<string>Roboto-Thin.ttf</string>
 		<string>Roboto-ThinItalic.ttf</string>
+		<string>DIN-Black.ttf</string>
+		<string>DIN-Bold.ttf</string>
+		<string>DIN-Medium.ttf</string>
+		<string>DIN.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

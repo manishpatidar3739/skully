@@ -2,7 +2,8 @@ import React, { ReactNode } from 'react';
 import { Text, TouchableOpacity, StyleSheet, Image, ActivityIndicator, View, Alert, Falsy, GestureResponderEvent, ImageSourcePropType, ImageStyle, RecursiveArray, RegisteredStyle, TextStyle, ViewStyle } from 'react-native';
 import { ButtonStyle } from './styles';
 import { verticalScale } from '../../utils/scale';
-import { colors } from '../../theme/colors';
+import { BUTTON_LOADER } from '../../theme/lottiejson';
+import AnimatedLottieView from 'lottie-react-native';
 
 interface ButtonInterface {
     buttonType?: any;
@@ -41,21 +42,26 @@ const Button = (props: ButtonInterface) => {
         <TouchableOpacity
             {...props}
             onPress={props.onPress}
+            disabled={props.loading ? true : false}
             style={[btnStyle, props.style, { opacity: props.loading ? 0.7 : 1 }]}
         >
-                <View style={{ flex: props.leftBtnImage ? 1.8 : 0, alignItems: 'flex-end' }}>
-                    {props.leftBtnImage &&
-                        <Image resizeMode='contain' style={[styles.leftImageButton, props.leftIconStyle]} source={props.leftIconImage} />
-                    }
-                </View>
-                <View style={{ flex: props.leftBtnImage ? 4.2 : 0 }}>
-                    {props.loading ? <ActivityIndicator size="small" color="white" /> :
-                        <Text
-                            style={[btnLabelStyle, props.buttonLabelStyle]}>
-                            {props.buttonText}
-                        </Text>
-                    }
-                </View>
+            <View style={{ flex: props.leftBtnImage ? 1.8 : 0, alignItems: 'flex-end' }}>
+                {props.leftBtnImage &&
+                    <Image resizeMode='contain' style={[styles.leftImageButton, props.leftIconStyle]} source={props.leftIconImage} />
+                }
+            </View>
+            <View style={{ flex: props.leftBtnImage ? 4.2 : 0 }}>
+                {props.loading ?
+                    <AnimatedLottieView
+                        style={styles.buttonLoaderStyle}
+                        source={BUTTON_LOADER} autoPlay loop />
+                    :
+                    <Text
+                        style={[btnLabelStyle, props.buttonLabelStyle]}>
+                        {props.buttonText}
+                    </Text>
+                }
+            </View>
         </TouchableOpacity>
     );
 }
@@ -80,7 +86,12 @@ const styles = StyleSheet.create({
     leftImageButton: {
         width: verticalScale(25),
         height: verticalScale(25),
-        right: verticalScale(8)
+        right: verticalScale(8),
+        bottom: verticalScale(3),
+    },
+    buttonLoaderStyle: {
+        width: verticalScale(20),
+        height: verticalScale(20),
     }
 })
 export default Button;

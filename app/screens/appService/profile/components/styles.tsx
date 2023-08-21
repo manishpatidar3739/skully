@@ -35,13 +35,17 @@ const styles = StyleSheet.create({
     paddingTop: verticalScale(15),
   },
   profileViewContainer: {
-    borderWidth: 2,
-    borderRadius: 40,
-    borderColor: '#040503',
-    width: verticalScale(65),
-    height: verticalScale(65),
+    borderWidth: 1,
+    borderRadius: verticalScale(50),
+    width: verticalScale(95),
+    height: verticalScale(95),
     justifyContent:'center',
-    alignItems:'center'
+    alignItems:'center',
+  },
+  userProfileStyle: {
+    width: verticalScale(85),
+    height: verticalScale(85),
+    borderRadius: verticalScale(50)
   },
   reviewProfile: {
     width: verticalScale(40),
@@ -81,10 +85,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: verticalScale(10)
   },
-  userProfileStyle: {
-    width: verticalScale(55),
-    height: verticalScale(55)
-  },
   profileStyle: {
     width: verticalScale(37),
     height: verticalScale(37)
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   dateOfBirthText: {
     fontSize: verticalScale(13),
     color: colors.blackCommonColor,
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingVertical: verticalScale(10),
   },
   listContain: {
@@ -120,24 +120,19 @@ const styles = StyleSheet.create({
   contentMainTitle: {
     fontSize: verticalScale(13),
     color: colors.blackCommonColor,
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     lineHeight: 20,
     paddingTop: verticalScale(5)
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
     color: colors.blackCommonColor,
-    fontFamily: fonts.medium
+    fontFamily: fonts.heavy
   },
   likesFlatListContentStyle: {
-    flexDirection: "row",
-    flexWrap: "wrap",
     paddingHorizontal: verticalScale(15),
-    paddingVertical: verticalScale(10),
   },
   flatListContentStyle: {
-    flexDirection: "row",
-    flexWrap: "wrap",
     justifyContent: "center",
     alignItems: "center",
     paddingBottom: verticalScale(10),

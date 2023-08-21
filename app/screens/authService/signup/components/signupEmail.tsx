@@ -1,28 +1,31 @@
 
 import React from "react";
-import { Keyboard, Platform, Text, Image, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, FlatList, GestureResponderEvent, ListRenderItem } from "react-native";
+import { Keyboard, Platform, Text, Image, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, FlatList, GestureResponderEvent, ListRenderItem, TextInput, Touchable } from "react-native";
 import strings from "../../../../components/locales";
 import styles from "./styles";
 import Button from "../../../../components/Button";
 import Header from "../../../../components/Header";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
-import { PASSWORD_HIDE, PASSWORD_SHOW, BACK_ICON } from "../../../../theme/constantImages";
+import { PASSWORD_HIDE, PASSWORD_SHOW, BACK_ICON, DOWN_ARROW_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import DateTimePicker from "../../../../components/DateTimePicker";
 import moment from 'moment';
 import { colors } from "../../../../theme/colors";
+import { fonts } from "../../../../theme/Fonts";
 
 interface signUpInterface {
+  handleCountryCode: ((event: GestureResponderEvent) => void) | undefined;
   loading: boolean | undefined;
   handlebackButton: ((event: GestureResponderEvent) => void) | undefined;
   registrationData: any;
   setRegistrationData(arg0: any): unknown;
-  handleRegistration(email: any, password: any, username: any, name: any, date: any, confirmPassword:any): unknown;
+  handleRegistration(email: any, password: any, username: any, name: any, date: any, confirmPassword: any, mobileNumber: number): unknown;
   registrationValidationSchema: any;
   setShowPassword(arg0: boolean): unknown;
   showPassword: any;
   setShowConfirmPassword(arg0: boolean): unknown;
+  selectedCountryCode: any;
   showConfirmPassword: any;
 }
 const SignUpView = (props: signUpInterface) => {
@@ -64,6 +67,7 @@ const SignUpView = (props: signUpInterface) => {
                     name: props.registrationData.name,
                     date: props.registrationData.date,
                     confirmPassword: props.registrationData.confirmPassword,
+                    mobileNumber: props.registrationData.mobileNumber,
                   }}
                   onSubmit={(values, action) => {
                     props.setRegistrationData({
@@ -74,8 +78,9 @@ const SignUpView = (props: signUpInterface) => {
                       name: values.name,
                       date: values.date,
                       confirmPassword: values.confirmPassword,
+                      mobileNumber: values.mobileNumber,
                     });
-                    props.handleRegistration(values.email, values.password, values.username, values.name, values.date, values.confirmPassword);
+                    props.handleRegistration(values.email, values.password, values.username, values.name, values.date, values.confirmPassword, values.mobileNumber);
                   }}
                   validationSchema={props.registrationValidationSchema}
                 >
@@ -130,7 +135,7 @@ const SignUpView = (props: signUpInterface) => {
                           setFieldTouched('date', true, true)
                         }}
                         maximumDate={new Date()}
-                        value={props?.registrationData?.date ?  moment(props?.registrationData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
+                        value={props?.registrationData?.date ? moment(props?.registrationData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
                         isDatePicker={true}
                         renderTime={(time: any) => { }}
                         textDatePicker={'Date of birth'}
@@ -152,6 +157,34 @@ const SignUpView = (props: signUpInterface) => {
                         error={String(errors.email || undefined)}
                         isError={touched.email && errors.email}
                       />
+                      <View style={styles.mobileMainContainer}>
+                        <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
+                        <View style={[styles.mainMobileContain,{borderColor:touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor}]}>
+                          <TouchableOpacity onPress={props.handleCountryCode} style={styles.mobileCodeView}>
+                            <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+91'}</Text>
+                            <Image style={styles.countryCodeDownArrow} source={DOWN_ARROW_ICON} />
+                          </TouchableOpacity>
+                          <View style={[styles.mobileContainLineView,{ backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor }]} />
+                          <View style={styles.textInputMobileView}>
+                            <TextInput
+                              editable={true}
+                              placeholder="Mobile Number"
+                              keyboardType="number-pad"
+                              autoCapitalize="none"
+                              value={values.mobileNumber}
+                              onChangeText={handleChange('mobileNumber')}
+                              onBlur={handleBlur('mobileNumber')}
+                              style={styles.mobileNumberTextInput}
+                              placeholderTextColor={colors.darkGreyColor}
+                              selectionColor={colors.darkGreyColor}
+                            />
+                          </View>
+                        </View>
+                        {errors.mobileNumber &&
+                        <Text style={styles.error}>{String(errors.mobileNumber || undefined)}</Text>
+                        }
+                      </View>
+
                       <RNTextInput
                         textName={strings.Password}
                         editable={true}

@@ -1,6 +1,6 @@
 
-import React, { useContext, useEffect, useState } from "react";
-import { Alert, Image, Text, View } from 'react-native';
+import React, { useContext, useEffect, useRef, useState } from "react";
+import { Alert, Dimensions, FlatList, Image, KeyboardAvoidingView, Text, View } from 'react-native';
 import SignUpView from "./components/signupEmail";
 import { useNavigation } from "@react-navigation/native";
 import strings from "../../../components/locales";
@@ -8,33 +8,30 @@ import * as yup from 'yup';
 import { useAuth } from "../../../contexts/Auth";
 import { TouchableOpacity } from "react-native";
 import styles from "./components/styles";
-import { CAP_ICON, CROSS_ICON, RIGHT_ICON } from "../../../theme/constantImages";
+import { CROSS_ICON, CROSS_MODAL_ICON, LINE_IMAGE, RIGHT_ICON, SEARCH_ICON } from "../../../theme/constantImages";
 import { colors } from "../../../theme/colors";
 import SelectHatView from "./components/selectHat";
+import CountryCode from "../../../components/CountryCode";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
-
+import { DimensionsScale } from "../../../theme/Dimensions";
+import { Modalize } from 'react-native-modalize';
+import RNTextInput from "../../../components/Input/RNTextInput";
+import { Platform } from "react-native";
 const SignUp = ({ props }: any) => {
     const auth = useAuth();
     const { setUserData, userData }: any = useContext(UserContext);
 
-    // const [interestList, setInterestList] = useState([]);
-    const [interestList, setInterestList] = useState([
-        { id: '1', isSelected: false, image: CAP_ICON, title: "Fitted" },
-        { id: '2', isSelected: false, image: CAP_ICON, title: "Fitted" },
-        { id: '3', isSelected: false, image: CAP_ICON, title: "Fitted" },
-        { id: '3', isSelected: false, image: CAP_ICON, title: "Fitted" },
-        { id: '3', isSelected: false, image: CAP_ICON, title: "Fitted" },
-        { id: '3', isSelected: false, image: CAP_ICON, title: "Fitted" },
-    ]);
+    const [interestList, setInterestList] = useState([]);
 
     const navigation: any = useNavigation();
     const [loading, setLoading] = useState(false);
     const [isHatSelected, setIsHatSelected] = useState(0);
+    const [filterCountryData, setFilterCountryData] = useState<any>(CountryCode);
     const [registrationData, setRegistrationData] = useState({
         email: "",
         password: "",
@@ -42,9 +39,12 @@ const SignUp = ({ props }: any) => {
         username: "",
         name: "",
         date: "",
+        mobileNumber: "",
     });
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [countryCodeSearch, setCountryCodeSearch] = useState('');
+    const [selectedCountryCode, setSelectedCountryCode] = useState('+91');
 
     const registrationValidationSchema = yup.object().shape({
         email: yup
@@ -56,23 +56,26 @@ const SignUp = ({ props }: any) => {
             .min(8, ({ min }) => `Password must be at least ${min} characters`)
             .required(strings.passwordIsRequired),
         confirmPassword: yup.string()
-        .oneOf([yup.ref('password')], strings.passwordMatch)
-        .required(strings.confirmNewPasswordRequired),
+            .oneOf([yup.ref('password')], strings.passwordMatch)
+            .required(strings.confirmNewPasswordRequired),
         username: yup.string()
             .matches(/^\S*$/, strings.noWhiteSpaceAllowed)
             .required(strings.usernameRequired),
         name: yup.string()
             .required(strings.firstNameRequired)
             .min(2, strings.firstNameLimit),
+        mobileNumber: yup.string()
+            .required(strings.mobileNumberRequired)
+            .matches(/^[0-9\b]+$/, strings.mobileNumberInvalid),
         date: yup.string()
             .required(strings.dobError),
     });
 
-    useEffect(() =>{
-    //  handleHatTypes()
-    },[])
+    useEffect(() => {
+        handleHatTypes()
+    }, [])
 
-   async function handleHatTypes() {
+    async function handleHatTypes() {
         try {
             const header = {
                 'Content-Type': 'application/json'
@@ -82,21 +85,25 @@ const SignUp = ({ props }: any) => {
                 if (res.status == 200) {
                     setInterestList(res?.data?.data)
                 }
-            } catch (error:any) {
+            } catch (error: any) {
                 showCustomAlertMessage('Error', error.errors[0], 'danger');
             }
         } catch (error: any) {
-            console.log("🚀 ~ file: index.tsx:84 ~ handleRegistration ~ error:", error)
             showCustomAlertMessage('Error', 'Something went wrong', 'danger');
         }
     }
 
-    async function handleRegistration(email: string, password: string, username: string, name: string, date: any) {
-        setIsHatSelected(1);
+    async function handleRegistration() {
+            setIsHatSelected(1);
     }
 
-   async function handleContinue() {
-         try {
+    async function handleContinue() {
+        let arrayOfObjects: { hat_type_id: any; }[] = [];
+        if (interestList.length) {
+            const hatType = interestList.filter((val: any) => val.isSelected == true).map((filteredObj: any) => filteredObj.id)
+            arrayOfObjects = hatType.map(value => ({ hat_type_id: value }));
+        };
+        try {
             setLoading(true);
             let data = {
                 "email": registrationData.email,
@@ -104,53 +111,51 @@ const SignUp = ({ props }: any) => {
                 "username": registrationData.username,
                 "birthday": registrationData.date,
                 "password": registrationData.password,
-                "confirm_success_url":"/demo-confirm-success-irl"
-            }
+                "phone_number": selectedCountryCode+registrationData.mobileNumber,
+                "user_favorite_hat_types_attributes": arrayOfObjects
+            };
             const header = {
                 'Content-Type': 'application/json'
             }
             try {
                 const res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
-                console.log("🚀 ~ file: index.tsx:87 ~ handleContinue ~ res:", res.headers.confirmation_token)
+                console.log("res:", res.headers.confirmation_token)
                 if (res.status == 200) {
                     setLoading(false);
                     showCustomAlertMessage('Success !!', 'Email successfully send to your email address', 'success');
                     navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
                 }
-            } catch (error:any) {
+                setLoading(false);
+            } catch (error: any) {
                 setLoading(false);
                 showCustomAlertMessage('Error', error.errors[0], 'danger');
             }
         } catch (error: any) {
             setLoading(false);
-            console.log("🚀 ~ file: index.tsx:84 ~ handleRegistration ~ error:", error)
+            console.log("error:", error)
             showCustomAlertMessage('Error', 'Something went wrong', 'danger');
         }
     }
 
-
     function handleInterest(item: any, index: any) {
-        const itemsArray = [...interestList];
-        console.log("old itemsArray:", itemsArray)
+        const itemsArray: any = [...interestList];
         itemsArray[index].isSelected = !itemsArray[index].isSelected;
-        console.log("new itemsArray:", itemsArray)
         setInterestList(itemsArray);
     };
 
     function handleRenderItem({ item, index }: any) {
-        console.log("🚀 ~ file: index.tsx:141 ~ handleRenderItem ~ item:", item)
         return (
             <>
                 <TouchableOpacity onPress={() => handleInterest(item, index)} style={styles.mainContainList}>
                     <View style={[styles.imageViewStyle, { backgroundColor: item.isSelected ? colors.commonWhiteColor : colors.darkGreyColor }]}>
                         <View style={styles.crossIconView}>
-                            <Image resizeMethod={'auto'} resizeMode="contain" style={styles.crossIconStyle} source={ item.isSelected ? CROSS_ICON: RIGHT_ICON} />
+                            <Image resizeMethod={'auto'} resizeMode="contain" style={styles.crossIconStyle} source={item.isSelected ? CROSS_ICON : RIGHT_ICON} />
                         </View>
                         <View style={styles.imageItemContainer}>
-                            <Image resizeMethod={'auto'} resizeMode="contain" style={styles.mainImageStyle} source={item.image} />
+                            {/* <Image resizeMethod={'auto'} resizeMode="contain" style={styles.mainImageStyle} source={item.image} /> */}
                         </View>
                         <View style={{ flex: 1.2 }}>
-                            <Text style={styles.itemTitleStyle}>{item?.title}</Text>
+                            <Text style={styles.itemTitleStyle}>{item?.attributes?.name}</Text>
                         </View>
                     </View>
                 </TouchableOpacity>
@@ -161,15 +166,34 @@ const SignUp = ({ props }: any) => {
         navigation.goBack(null);
     };
     function handleSelectHatBack() {
+        setInterestList([]);
+        handleHatTypes();
         setIsHatSelected(0);
     };
 
+    const modalizeRef = useRef<Modalize>(null);
+
+    const onOpen = () => {
+        modalizeRef.current?.open();
+    };
+
+    function handleCountryCode(item: any) {
+        setSelectedCountryCode(item.dial_code)
+        setFilterCountryData(CountryCode);
+        modalizeRef.current?.close();
+    };
+
+    function handleCountrySearching(params: any) {
+        setCountryCodeSearch(params);
+        const lowerCased = params.toLowerCase();
+        let list = CountryCode.filter(data => data.name.toLowerCase().includes(lowerCased))
+        setFilterCountryData(list.length > 0 ? list : CountryCode);
+    };
+
     return (
-        <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
+        <View style={{ flex: 1 }}>
             {isHatSelected === 1 ?
                 <SelectHatView
-                    isHatSelected={isHatSelected}
-                    setIsHatSelected={setIsHatSelected}
                     handleSelectHatBack={handleSelectHatBack}
                     interestList={interestList}
                     handleRenderItem={handleRenderItem}
@@ -186,9 +210,58 @@ const SignUp = ({ props }: any) => {
                     registrationData={registrationData}
                     setRegistrationData={setRegistrationData}
                     loading={loading}
+                    selectedCountryCode={selectedCountryCode}
                     registrationValidationSchema={registrationValidationSchema}
+                    handleCountryCode={onOpen}
                 />
             }
+            <Modalize
+                childrenStyle={styles.modalizeStyle}
+                handleStyle={styles.modalMainStyle}
+                overlayStyle={{backgroundColor:'rgba(0,0,0,0.9)'}}
+                ref={modalizeRef}
+                modalHeight={80}
+                modalStyle={{ flex: 1 }}
+                onClose={() => {
+                    setFilterCountryData(CountryCode);
+                }}
+            >
+                <View style={styles.modalContainer}>
+                    <View style={styles.searchMainContainer}>
+                        <View style={{ flex: 5.8 }}>
+                            <RNTextInput
+                                mainContainerInput={styles.mainInputContainer}
+                                editable={true}
+                                rightImage={CROSS_MODAL_ICON}
+                                placeholder="Search"
+                                keyboardType="default"
+                                handleRightImage={() => { setCountryCodeSearch(''), setFilterCountryData(CountryCode) }}
+                                showRightImage={countryCodeSearch.length > 0 ? true : false}
+                                onChangeText={(e) => handleCountrySearching(e)}
+                                value={countryCodeSearch}
+                                style={styles.searchInputContainer}
+                                notValidWithFormik={true}
+                                rightIconStyle={styles.rightIconStylesInput}
+                            />
+                        </View>
+                        <View style={styles.searchIconContainer}>
+                            <Image resizeMode="contain" source={SEARCH_ICON} style={styles.searchImageStyle} />
+                        </View>
+                    </View>
+                    <FlatList
+                        data={filterCountryData}
+                        contentContainerStyle={{ marginTop: verticalScale(20) }}
+                        renderItem={({ item }: any) => {
+                            return (
+                                <TouchableOpacity onPress={() => handleCountryCode(item)} style={styles.countryItemContainer}>
+                                    <Text style={styles.countryNameText}>{item?.name}</Text>
+                                    <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                                </TouchableOpacity>
+                            )
+                        }}
+                    />
+                </View>
+            </Modalize>
         </View>
     );
 };

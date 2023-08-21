@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { NavigationContainer, StackActions, useNavigation } from '@react-navigation/native';
+import { NavigationContainer, StackActions } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import MyTabBar from './tabBar';
@@ -25,6 +25,17 @@ import { colors } from '../theme/colors';
 import styles from './styles';
 import Otpverification from '../screens/authService/otpverification';
 import Setting from '../screens/appService/settingscreen';
+import EditProfile from '../screens/appService/editprofile';
+import UpdatePassword from '../screens/appService/updatepassword';
+import VerifyAccount from '../screens/appService/verifyaccount';
+import Notifications from '../screens/appService/notifications';
+import NotificationList from '../screens/appService/notificationlist';
+import InviteFriends from '../screens/appService/invitefriends';
+import HelpScreenView from '../screens/appService/helpscreen';
+import AboutUsScreen from '../screens/appService/aboutusscreen';
+import AppfeedBackScreen from '../screens/appService/appfeedbackscreen';
+import reportproblemScreen from '../screens/appService/reportproblem';
+import Followingfollowlist from '../screens/appService/followingfollowlist';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -68,6 +79,7 @@ const ProfileStack: any = () => {
   return (
     <HomeS.Navigator screenOptions={{ headerShown: false }}>
       <HomeS.Screen component={Profile} name="ProfileView" />
+      <HomeS.Screen component={Followingfollowlist} name="FollowFollowing" />
     </HomeS.Navigator>
   );
 };
@@ -101,6 +113,16 @@ const AppStackScreen = () => {
     <AppStack.Navigator screenOptions={{ headerShown: false }}>
       <AppStack.Screen component={TabStack} name="HomeTab" />
       <AppStack.Screen component={Setting} name="Settings" />
+      <AppStack.Screen component={EditProfile} name="EditProfile" />
+      <AppStack.Screen component={UpdatePassword} name="UpdatePassword" />
+      <AppStack.Screen component={VerifyAccount} name="VerifyAccount" />
+      <AppStack.Screen component={Notifications} name="Notification" />
+      <AppStack.Screen component={NotificationList} name="NotificationList" />
+      <AppStack.Screen component={InviteFriends} name="InviteFriends" />
+      <AppStack.Screen component={HelpScreenView} name="HelpScreen" />
+      <AppStack.Screen component={AboutUsScreen} name="AboutUs" />
+      <AppStack.Screen component={AppfeedBackScreen} name="AppfeedBack" />
+      <AppStack.Screen component={reportproblemScreen} name="ReportProblem" />
     </AppStack.Navigator>
   );
 };
@@ -111,8 +133,8 @@ const AuthStackScreen = () => {
       <AuthStack.Screen component={SignIn} name="SignIn" />
       <AuthStack.Screen component={Signup} name="Signup" />
       <AuthStack.Screen component={ForgotPasswordView} name="ForgotPassword" />
-      <AuthStack.Screen component={ResetPassword} name="ResetPassword" />
       <AuthStack.Screen component={Otpverification} name="OtpVerification" />
+      <AuthStack.Screen component={ResetPassword} name="ResetPassword" />
     </AuthStack.Navigator>
   );
 };
@@ -393,8 +415,3 @@ const Route = () => {
 };
 
 export default Route;
-
-
-
-
-
