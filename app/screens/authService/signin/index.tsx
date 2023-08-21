@@ -82,7 +82,8 @@ const SignInLogin = ({navigation}:any) => {
   };
 
   GoogleSignin.configure({
-    webClientId: '493442743875-terdadphii78q6gia27gmhs4v3pg8qm3.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
+    webClientId: '803368409346-evjl29vmj3c72a4m2lulkopg2eutcvd5.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
+    // webClientId: '493442743875-terdadphii78q6gia27gmhs4v3pg8qm3.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
     offlineAccess: false
   });
 
@@ -132,7 +133,7 @@ const SignInLogin = ({navigation}:any) => {
         link: 'https://skullyproject.page.link/bjYi?id="skullyDemo',
         domainUriPrefix: "https://skullyproject.page.link",
         android:{
-          packageName:'com.skully'
+          packageName:'com.Skully'
         },
         ios:{
           appStoreId:'12345678',

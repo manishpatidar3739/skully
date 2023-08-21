@@ -1,4 +1,4 @@
-package com.skully.newarchitecture.components;
+package com.Skully.newarchitecture.components;
 
 import com.facebook.jni.HybridData;
 import com.facebook.proguard.annotations.DoNotStrip;

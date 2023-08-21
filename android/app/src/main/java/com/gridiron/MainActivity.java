@@ -1,4 +1,4 @@
-package com.skully;
+package com.Skully;
 
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
