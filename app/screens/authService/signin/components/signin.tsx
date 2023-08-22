@@ -117,12 +117,12 @@ const SignInView = (props: SignInInterface) => {
                       <Text style={[styles.alreadySignInText, { fontFamily: fonts.medium }]}>{strings.ForgetPassword}?</Text>
                     </TouchableOpacity>
                     <Text numberOfLines={1} style={styles.orLineStyle}>───────── <Text style={{ color: colors.commonWhiteColor }}>  or  </Text> ─────────</Text>
-                    <Button
+                  {Platform.OS == 'ios' &&  <Button
                       buttonText={strings.continueWithApple}
                       buttonType={'secondary'}
                       leftBtnImage={true}
                       leftIconImage={APPLE_LOGO}
-                    />
+                    />}
                     <Button
                       buttonText={strings.continueWithGoogle}
                       onPress={props.handleGoogleLogin}

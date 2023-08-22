@@ -92,11 +92,11 @@ const SignInLogin = ({navigation}:any) => {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
       console.log("userInfo:", userInfo)
-      if (userInfo) {
-          GoogleSignin.signOut();
-          await auth.signIn('@token');
-          showCustomAlertMessage('Success !!', 'Successfully login', 'success');
-      }
+      // if (userInfo) {
+      //     GoogleSignin.signOut();
+      //     await auth.signIn('@token');
+      //     showCustomAlertMessage('Success !!', 'Successfully login', 'success');
+      // }
     } catch (error: any) {
       console.log("error:", error)
       if (error.code === statusCodes.SIGN_IN_CANCELLED) {

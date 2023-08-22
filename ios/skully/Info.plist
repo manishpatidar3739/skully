@@ -29,7 +29,7 @@
 			<string>Bundle ID</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.803368409346-60p846ps0pcoqro0h5bf1nsa03tfqfo0</string>
+				<string>com.googleusercontent.apps.803368409346-0jb1hi7f2g71qlb82rj5ebjef29e0e95</string>
 			</array>
 		</dict>
 		<dict>
@@ -39,7 +39,7 @@
 			<string>Bundle ID</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>org.reactjs.native.example.skully</string>
+				<string>org.reactjs.native.example.Skully</string>
 			</array>
 		</dict>
 	</array>
@@ -63,7 +63,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>App needs Camera Access Permission for Profile</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>App needs Photo Access Permission for Profile</string>
 	<key>NSPhotoLibraryUsageDescription</key>

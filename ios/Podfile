@@ -4,7 +4,7 @@ require_relative '../node_modules/@react-native-community/cli-platform-ios/nativ
 platform :ios, '12.4'
 install! 'cocoapods', :deterministic_uuids => false
 
-target 'skully' do
+target 'Skully' do
   config = use_native_modules!
   # right after `use_frameworks! :linkage => :static`]
   pod 'GoogleUtilities', :modular_headers => true
@@ -35,7 +35,7 @@ target 'skully' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  target 'skullyTests' do
+  target 'SkullyTests' do
     inherit! :complete
     # Pods for testing
   end
