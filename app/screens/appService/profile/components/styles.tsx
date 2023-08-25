@@ -12,22 +12,22 @@ const styles = StyleSheet.create({
     flex: 1
   },
   firstContainerStyle: {
-    flex: 0.8,
-    justifyContent: 'center',
+    flex: 0.6,
+    justifyContent: 'flex-end',
     backgroundColor: colors.primaryThemeGradient,
     paddingHorizontal: verticalScale(20),
-    paddingTop: verticalScale(15)
   },
   secondContainer: {
-    flex: 5.2,
-    backgroundColor: colors.primaryThemeGradient
+    flex: 5.4,
+    backgroundColor: colors.primaryThemeGradient,
   },
   tabContainerStyle: {
     flexDirection: 'row',
     borderBottomWidth: 1,
     borderBottomColor: colors.darkGreyColor,
     justifyContent: 'space-between',
-    marginHorizontal: verticalScale(25)
+    marginHorizontal: verticalScale(25),
+    paddingTop: verticalScale(10),
   },
   profileDetialView: {
     flexDirection: 'row',
@@ -39,8 +39,8 @@ const styles = StyleSheet.create({
     borderRadius: verticalScale(50),
     width: verticalScale(95),
     height: verticalScale(95),
-    justifyContent:'center',
-    alignItems:'center',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   userProfileStyle: {
     width: verticalScale(85),
@@ -50,12 +50,13 @@ const styles = StyleSheet.create({
   reviewProfile: {
     width: verticalScale(40),
     height: verticalScale(40),
-    justifyContent:'center',
-    alignItems:'center'
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   helloUserTextStyle: {
     fontSize: verticalScale(16),
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    fontFamily: fonts.heavy
   },
   borderStyles: {
     width: '100%',
@@ -66,7 +67,8 @@ const styles = StyleSheet.create({
   },
   userNameTextStyle: {
     fontSize: verticalScale(20),
-    fontFamily: fonts.medium
+    fontFamily: fonts.heavy,
+    textTransform: 'capitalize'
   },
   userNameReviewTextStyle: {
     color: colors.blackCommonColor,
@@ -94,6 +96,7 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor,
     fontFamily: fonts.light,
     paddingVertical: verticalScale(10),
+    paddingTop: verticalScale(5)
   },
   listContain: {
     margin: verticalScale(5),
@@ -122,7 +125,8 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor,
     fontFamily: fonts.light,
     lineHeight: 20,
-    paddingTop: verticalScale(5)
+    paddingTop: verticalScale(5),
+    width: '95%'
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
@@ -146,12 +150,12 @@ const styles = StyleSheet.create({
   seeAllIconStyle: {
     width: verticalScale(16),
     height: verticalScale(16),
-     tintColor: colors.primaryRedColor
+    tintColor: colors.primaryRedColor
   },
   contentTitleStyle: {
-    fontSize: verticalScale(18),
-    color: colors.blackCommonColor,
-    fontFamily: fonts.medium
+    fontSize: verticalScale(16),
+    fontFamily: fonts.heavy,
+    color: colors.blackCommonColor
   },
   seeAllContainer: {
     flexDirection: 'row',
@@ -160,9 +164,8 @@ const styles = StyleSheet.create({
   seeAllTextStyle: {
     fontSize: verticalScale(14),
     color: colors.primaryRedColor,
-    fontFamily: fonts.medium
+    fontFamily: fonts.light
   },
-
   // Reviews
   reviewMainContainer: {
     flex: 1,
@@ -212,9 +215,9 @@ const styles = StyleSheet.create({
     paddingTop: verticalScale(10),
   },
   ratingReviewsContain: {
-    flexDirection:'row',
-    justifyContent:'space-between',
-    width:'100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
   },
   starRatingView: {
     paddingLeft: verticalScale(10),

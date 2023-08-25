@@ -11,7 +11,6 @@ import RNTextInput from "../../../components/Input/RNTextInput";
 import { CLOSE_ICON, CROSS_MODAL_ICON, LINE_IMAGE, SEARCH_ICON } from "../../../theme/constantImages";
 import { verticalScale } from "../../../utils/scale";
 import Modal from "react-native-modal";
-import { DimensionsScale } from "../../../theme/Dimensions";
 import { colors } from "../../../theme/colors";
 import Button from "../../../components/Button";
 import { fonts } from "../../../theme/Fonts";

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Image, Text, View } from "react-native";
 import ProfileView from "./components/Profile";
 import styles from "./components/styles";
@@ -7,11 +7,13 @@ import StarRating from "../../../components/RatingComponent/Rating";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
 import { useNavigation } from "@react-navigation/native";
+import { UserContext } from "../../../utils/UserContext";
 
 const Profile = () => {
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
+  const { userData }: any = useContext(UserContext);
 
   const [likesData, setLikesData] = useState([
     {
@@ -162,7 +164,7 @@ const Profile = () => {
           <Image style={styles.mainHatImageStyle} source={item.image} />
           <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
         </View>
-        <Text style={styles.contentMainTitle}>{item.title}</Text>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
         <Text style={styles.hatPriceStyle} >{item.price}</Text>
       </View>
     )
@@ -175,7 +177,7 @@ const Profile = () => {
           <Image style={styles.mainHatImageStyle} source={item.image} />
           <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
         </View>
-        <Text style={styles.contentMainTitle}>{item.title}</Text>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
         <Text style={styles.hatPriceStyle}>{item.price}</Text>
       </View>
     )
@@ -187,7 +189,7 @@ const Profile = () => {
           <Image style={styles.mainHatImageStyle} source={item.image} />
           <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
         </View>
-        <Text style={styles.contentMainTitle}>{item.title}</Text>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
         <Text style={styles.hatPriceStyle} >{item.price}</Text>
       </View>
     )
@@ -219,6 +221,9 @@ const Profile = () => {
   function handleFollowFollowing(params: any) {
     navigation.navigate("FollowFollowing", { data: params })
   };
+  function handleSeeAll(data:any,title:any) {
+    navigation.navigate("SeeAllScreen",{data: data, title: title })
+   }
   return (
     <View style={{ flex: 1 }}>
       <ProfileView
@@ -238,7 +243,9 @@ const Profile = () => {
         displayedContent={displayedContent}
         toggleExpand={toggleExpand}
         isExpanded={isExpanded}
+        userData={userData}
         handleFollowFollowing={handleFollowFollowing}
+        handleSeeAll={handleSeeAll}
       />
     </View>
   );

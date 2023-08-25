@@ -55,8 +55,26 @@ export const CAP_ICON = require('../assets/SelectHat/cap.png');
 export const RIGHT_ICON = require('../assets/SelectHat/right.png');
 export const CROSS_ICON = require('../assets/SelectHat/cross.png');
 
+// search
+export const SEARCH_BACK_ICON = require('../assets/Search/searchback.png');
+export const FILTER_ICON = require('../assets/Search/filter.png');
+export const FILTER_CROSS_ICON = require('../assets/Search/filtercross.png');
+
 // Chatting
 export const CHAT_EDIT_ICON = require('../assets/Chat/editchat.png');
+export const SEND_ICON = require('../assets/Chat/send.png');
+export const ATTACHMENT_ICON = require('../assets/Chat/attachment.png');
+export const EMOJI_ICON = require('../assets/Chat/emoji.png');
+
+// Other user
+export const MENU_ICON = require('../assets/OtherUser/menuIcon.png');
+export const REPORT_ICON = require('../assets/OtherUser/report.png');
+export const SHARE_ICON_OTHER_USER = require('../assets/OtherUser/share.png');
+export const UN_FOLLOW_ICON = require('../assets/OtherUser/unfollow.png');
+
+// Sell
+export const HEADER_POSTER = require('../assets/Sell/headerposter.png');
+export const NEW_LISTING_ICON = require('../assets/Sell/newlistingicon.png');
 
 // Profile
 export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');
@@ -104,8 +122,3 @@ export const CLOCK_ICON = require('../assets/DateTimePicker/clock.png');
 
 // image picker component
 export const CAMERA_PICKER_ICON = require('../assets/ImagePicker/photo-camera-interface-symbol-for-button.png');
-
-// new game component
-export const SHARE_ICON = require('../assets/NewGame/share.png');
-export const EMAIL_ICON = require('../assets/NewGame/email.png');
-export const CHAT_ICON = require('../assets/NewGame/chat.png');

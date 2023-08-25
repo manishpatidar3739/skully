@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from "react";
-import { Image, StatusBar, Text, View } from "react-native";
+import { Image, Text, TouchableOpacity, View } from "react-native";
 import ChatScreenView from "./components/chatscreen";
 import { colors } from "../../../theme/colors";
 import styles from "./components/styles";
-import Button from "../../../components/Button";
-import strings from "../../../components/locales";
 import { verticalScale } from "../../../utils/scale";
 import { LINE_IMAGE, USER_ICON } from "../../../theme/constantImages";
 import { fonts } from "../../../theme/Fonts";
+import { useNavigation } from "@react-navigation/native";
 
 const ChatScreen = () => {
+  const navigation: any = useNavigation();
+
   const [chattingList, setChattingList] = useState([
     {
       name: 'Mohit Soni'
@@ -43,9 +44,12 @@ const ChatScreen = () => {
     },
   ]);
 
+  function handleUser(){
+    // navigation.navigate("UserChatScreen");
+  }
   function handleChattingList({ item, index }: any) {
     return (
-      <View>
+      <TouchableOpacity onPress={handleUser}>
         <View style={styles.followerItemContainer}>
           <View style={styles.firstContainer}>
             <View style={styles.imageContainer}>
@@ -61,7 +65,7 @@ const ChatScreen = () => {
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
-      </View>
+      </TouchableOpacity>
     )
   };
 

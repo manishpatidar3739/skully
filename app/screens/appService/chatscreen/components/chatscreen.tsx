@@ -1,6 +1,6 @@
 import React from "react";
 import { View, FlatList } from "react-native";
-import { CHAT_EDIT_ICON, SEARCH_ICON } from "../../../../theme/constantImages";
+import { CART_IMAGE, SEARCH_ICON_HEADER } from "../../../../theme/constantImages";
 import styles from "./styles";
 import Header from "../../../../components/Header";
 import RNTextInput from "../../../../components/Input/RNTextInput";
@@ -21,14 +21,14 @@ const ChatScreenView = (props: ChatScreenViewInterface) => {
           isLeftHeaderText={true}
           leftHeaderText={'Chat'}
           noMiddleLabel={true}
-          RightImage={CHAT_EDIT_ICON}
+          RightImage={CART_IMAGE}
         />
       </View>
       <View style={styles.secondContainer}>
         <RNTextInput
           mainContainerInput={styles.mainInputContainer}
           editable={true}
-          rightImage={SEARCH_ICON}
+          rightImage={SEARCH_ICON_HEADER}
           placeholder="Search by name"
           keyboardType="default"
           showRightImage={true}

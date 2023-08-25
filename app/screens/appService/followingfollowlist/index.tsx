@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Image, Text, View } from "react-native";
+import { Image, Text, TouchableOpacity, View } from "react-native";
 import FollowingfollowlistView from "./components/followingfollowlist";
 import styles from "./components/styles";
 import { LINE_IMAGE, USER_ICON } from "../../../theme/constantImages";
@@ -8,8 +8,11 @@ import Button from "../../../components/Button";
 import { verticalScale } from "../../../utils/scale";
 import { colors } from "../../../theme/colors";
 import { fonts } from "../../../theme/Fonts";
+import { useNavigation } from "@react-navigation/native";
 
 const Followingfollowlist = (props:any) => {
+  const navigation: any = useNavigation();
+
   const [selectedTab, setSelectedTab] = useState(props?.route?.params?.data);
   const [followersList, setFollowersList] = useState([
     {
@@ -128,9 +131,12 @@ const Followingfollowlist = (props:any) => {
     setSelectedTab(params);
   };
 
+  function handleUser() {
+    navigation.navigate("OtherUserProfile")
+  }
   function handleFollowersList({ item, index }: any) {
     return (
-      <View>
+      <TouchableOpacity  onPress={() => handleUser()}>
         <View style={styles.followerItemContainer}>
           <View style={styles.firstContainer}>
             <View style={styles.imageContainer}>
@@ -150,12 +156,12 @@ const Followingfollowlist = (props:any) => {
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
-      </View>
+      </TouchableOpacity>
     )
   };
   function handleFollowingList({ item, index }: any) {
     return (
-      <View>
+      <TouchableOpacity onPress={() => handleUser()}>
         <View style={styles.followerItemContainer}>
           <View style={styles.firstContainer}>
             <View style={styles.imageContainer}>
@@ -185,7 +191,7 @@ const Followingfollowlist = (props:any) => {
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
-      </View>
+      </TouchableOpacity>
     )
   };
 

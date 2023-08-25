@@ -11,6 +11,7 @@ import SplashScreen from 'react-native-splash-screen'
 import { UserProvider } from './app/utils/UserContext';
 import FlashMessage from 'react-native-flash-message';
 import { colors } from './app/theme/colors';
+import ChatComponent from './app/components/ChatComponent/ChatComponent';
 
 const App = () => {
   LogBox.ignoreLogs(['Warning: ...']); // Ignore log notification by message

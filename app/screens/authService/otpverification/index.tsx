@@ -12,7 +12,6 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { colors } from "../../../theme/colors";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Keyboard } from "react-native";
 
 interface OtpverificationInterface {
   route: any;
@@ -58,10 +57,10 @@ const Otpverification = (props: OtpverificationInterface) => {
           } else {
             setTimer(0);
             setLoading(false);
-            await auth.signIn(res?.headers?.authorization);
-            await AsyncStorage.setItem('userToken', JSON.stringify(res?.headers?.authorization));
-            await AsyncStorage.setItem('userData', JSON.stringify(res?.data));
-            await setUserData(res?.data);
+            await auth.signIn(res.headers.authorization);
+            await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+            await AsyncStorage.setItem('userData', JSON.stringify(res));
+            await setUserData(res);
           }
         }
         setLoading(false);

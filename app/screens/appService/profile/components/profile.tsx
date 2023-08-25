@@ -11,6 +11,7 @@ import strings from "../../../../components/locales";
 import { fonts } from "../../../../theme/Fonts";
 
 interface ProfileViewInterface {
+  userData: any;
   isExpanded: any;
   maxLength: any;
   longText: any;
@@ -22,6 +23,7 @@ interface ProfileViewInterface {
   handleSelectTab(arg0: number): void;
   selectedTab: number;
   yourPurchase: any;
+  handleSeeAll: any;
   handleYourPurchase: any;
   suggestedList: any;
   handleSuggestedList: any;
@@ -65,10 +67,12 @@ const ProfileView = (props: ProfileViewInterface) => {
             handleSuggestedList={props.handleSuggestedList}
             handleFollowFollowing={(e) => props.handleFollowFollowing(e)}
             longText={props.longText}
+            handleSeeAll={props.handleSeeAll}
             maxLength={props.maxLength}
             displayedContent={props.displayedContent}
             toggleExpand={props.toggleExpand}
             isExpanded={props.isExpanded}
+            userData={props.userData}
           />
         }
         {props.selectedTab == 2 &&

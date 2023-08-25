@@ -7,10 +7,9 @@ import Home from '../screens/appService/home';
 import SignIn from '../screens/authService/signin/index';
 import Signup from '../screens/authService/signup';
 import { useAuth } from '../contexts/Auth';
-import { ActivityIndicator, AppState, Image, Platform, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, AppState, Image, Platform, StatusBar, Text, TouchableOpacity, View } from 'react-native';
 import ChatScreen from '../screens/appService/chatscreen';
 import Profile from '../screens/appService/profile';
-import SellScreen from '../screens/appService/sellscreen';
 import SearchScreen from '../screens/appService/searchscreen';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UserContext } from '../utils/UserContext';
@@ -34,8 +33,12 @@ import InviteFriends from '../screens/appService/invitefriends';
 import HelpScreenView from '../screens/appService/helpscreen';
 import AboutUsScreen from '../screens/appService/aboutusscreen';
 import AppfeedBackScreen from '../screens/appService/appfeedbackscreen';
-import reportproblemScreen from '../screens/appService/reportproblem';
+import ReportproblemScreen from '../screens/appService/reportproblem';
 import Followingfollowlist from '../screens/appService/followingfollowlist';
+import UserChatScreen from '../screens/appService/userchatscreen';
+import SeeAllComponentView from '../components/SeeAllComponent/SeeAllComponent';
+import OtherUserProfile from '../screens/appService/otheruserprofile';
+import SellScreen from '../screens/appService/sellscreen';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -62,7 +65,7 @@ const SearchStack: any = () => {
 const SellStack: any = () => {
   return (
     <HomeS.Navigator screenOptions={{ headerShown: false }}>
-      <HomeS.Screen component={SellScreen} name="SellView" />
+      <HomeS.Screen component={SellScreen} name="SellScreen" />
     </HomeS.Navigator>
   );
 };
@@ -122,7 +125,10 @@ const AppStackScreen = () => {
       <AppStack.Screen component={HelpScreenView} name="HelpScreen" />
       <AppStack.Screen component={AboutUsScreen} name="AboutUs" />
       <AppStack.Screen component={AppfeedBackScreen} name="AppfeedBack" />
-      <AppStack.Screen component={reportproblemScreen} name="ReportProblem" />
+      <AppStack.Screen component={ReportproblemScreen} name="ReportProblem" />
+      <AppStack.Screen component={UserChatScreen} name="UserChatScreen" />
+      <AppStack.Screen component={SeeAllComponentView} name="SeeAllScreen" />
+      <AppStack.Screen component={OtherUserProfile} name="OtherUserProfile" />
     </AppStack.Navigator>
   );
 };
@@ -156,7 +162,7 @@ const Route = () => {
 
   async function handleToken() {
     const result: any = await AsyncStorage.getItem('userData');
-    await setUserData(JSON.stringify(JSON.parse(result)));
+    await setUserData(JSON.parse(result));
   };
 
   // handle internet is on or not
@@ -386,15 +392,22 @@ const Route = () => {
       isConnected && isInternetReachable ?
         <NavigationContainer>
           {isLoading ?
-            <View style={{
-              width: "100%",
-              height: "100%",
-              justifyContent: 'center',
-              alignItems: 'center',
-              backgroundColor: colors.primaryThemeGradient
-            }}>
-                  <Image resizeMode={"contain"} source={SPLASH_LOGO}  style={styles.splashcontainer} />
-            </View>
+            <>
+              <StatusBar
+                translucent={false}
+                barStyle="default"
+                backgroundColor={'black'}
+              />
+              <View style={{
+                width: "100%",
+                height: "100%",
+                justifyContent: 'center',
+                alignItems: 'center',
+                backgroundColor: colors.primaryThemeGradient
+              }}>
+                <Image resizeMode={"contain"} source={SPLASH_LOGO} style={styles.splashcontainer} />
+              </View>
+            </>
             :
             <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false }}>
               {authData ?

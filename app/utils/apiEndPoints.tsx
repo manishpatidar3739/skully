@@ -7,4 +7,6 @@ export default {
     FORGOT_PASSWORD: '/auth/password',
     FORGOT_PASSWORD_OTP_VERIFICATION: '/auth/password/verify_otp',
     RESEND_OTP_REGISTRATION: '/auth/resend_otp',
+    //App
+    HOME_LIST:'/api/v1/hats/homepage_datasource'
 }

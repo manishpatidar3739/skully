@@ -26,6 +26,7 @@ interface RNTextInputProps extends TextInputProps {
     isTextLabel?: boolean,
     textStylelabel?: any,
     mainContainerInput?: any,
+    onSubmitEditing?: any,
     notValidWithFormik?: any,
 }
 const RNTextInput = (Props: RNTextInputProps) => {
@@ -42,6 +43,7 @@ const RNTextInput = (Props: RNTextInputProps) => {
                     editable
                     secureTextEntry={Props.secureTextEntry}
                     selectionColor={colors.darkGreyColor}
+                    onSubmitEditing={Props.onSubmitEditing}
                     {...Props}
                 />
                 {Props.showRightImage ?

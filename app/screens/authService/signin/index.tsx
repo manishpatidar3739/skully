@@ -54,13 +54,14 @@ const SignInLogin = ({navigation}:any) => {
         }
         try {
             const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
+            console.log("🚀 ~ file: index.tsx:57 ~ handleLogin ~ res:", res)
             if (res.status == 200) {
               if (res.data.data.attributes.confirmed) {
                 setLoading(false);
                 await auth.signIn(res.headers.authorization);
                 await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
-                await AsyncStorage.setItem('userData', JSON.stringify(res.data));
-                await setUserData(res.data);
+                await AsyncStorage.setItem('userData', JSON.stringify(res));
+                await setUserData(res);
               } else if(res.data.data.attributes.confirmed == null || res.data.data.attributes.confirmed == undefined || res.data.data.attributes.confirmed == "") {
                 showCustomAlertMessage('Success !!', "Please verify your account", 'success');
                 navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });

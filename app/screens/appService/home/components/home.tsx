@@ -10,15 +10,18 @@ import { fonts } from "../../../../theme/Fonts";
 import { verticalScale } from "../../../../utils/scale";
 
 interface HomeViewInterface {
+  handleSeeAll(mostPopular: readonly any[] | null | undefined, arg1: string): void;
   isSearching: any;
+  hatWeeks: any;
   handleSearch: any;
-  mostPopular: readonly any[] | null | undefined;
+  mostPopular: any;
   handleMostPopularHats: ListRenderItem<any> | null | undefined;
-  yourLikes: readonly any[] | null | undefined;
+  yourLikes: any;
   handleYourLikes: ListRenderItem<any> | null | undefined;
-  lookingForData: readonly any[] | null | undefined;
+  lookingForData: any;
   handleLookingForItem: ListRenderItem<any> | null | undefined;
-  otherOption: readonly any[] | null | undefined;
+  otherOption: any;
+  isLoading: any;
   handleOtherOption: ListRenderItem<any> | null | undefined;
 }
 const HomeView = (props: HomeViewInterface) => {
@@ -51,44 +54,40 @@ const HomeView = (props: HomeViewInterface) => {
               noMiddleLabel={true}
               RightImage={CART_IMAGE}
               handleBackButton={props.handleSearch}
+              mncontainer={{ bottom: verticalScale(2) }}
             />
           }
-          {/* <View style={styles.headerFirstContainer}>
-          
-          </View>
-          <View style={styles.headerSecondContainer}>
-            <Image style={styles.cartStyle} source={CART_IMAGE} />
-          </View> */}
         </View>
         <View style={styles.mainBodyContainer}>
           <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
             <Slider
-              imageArray={[1, 2, 3]}
+              isLoading={props.isLoading}
+              imageArray={props.hatWeeks ? props.hatWeeks : [{}, {}]}
               handleDetails={() => console.log("test")}
             />
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>Most Popular Hats</Text>
-                <View style={styles.seeAllContainer}>
+                {props?.mostPopular?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular, 'Most Popular Hats')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </View>
+                </TouchableOpacity> : null}
               </View>
               <FlatList
-                data={props.mostPopular}
+                data={props?.mostPopular?.length > 0 ? props?.mostPopular : [{},{},{},{},{},{}]}
                 showsHorizontalScrollIndicator={false}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
                 renderItem={props.handleMostPopularHats}
                 numColumns={3}
-                columnWrapperStyle={styles.flatListContentStyle}
-              />
+                columnWrapperStyle={styles.flatListContentStyle} />
+
               <Image style={styles.borderStyles} source={LINE_IMAGE} />
 
               <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>What are you looking for?</Text>
               </View>
               <FlatList
-                data={props.lookingForData}
+                data={props?.lookingForData?.length > 0 ? props?.lookingForData : [{},{},{}, {}]}
                 numColumns={2}
                 showsHorizontalScrollIndicator={false}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
@@ -98,13 +97,13 @@ const HomeView = (props: HomeViewInterface) => {
               <Image style={styles.borderStyles} source={LINE_IMAGE} />
               <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>Your Likes</Text>
-                <View style={styles.seeAllContainer}>
+                {props?.yourLikes?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, 'Your Likes')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </View>
+                </TouchableOpacity> : null}
               </View>
               <FlatList
-                data={props.yourLikes}
+                data={props?.yourLikes.length > 0 ? props.yourLikes : [{},{},{}]}
                 horizontal={true}
                 showsHorizontalScrollIndicator={false}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}

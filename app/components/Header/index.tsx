@@ -67,8 +67,7 @@ const Header = (props: HeaderInterface) => {
                         <Image resizeMode='contain' style={MainHeaderLogo} source={APP_ICON_HEADER} />
                     }
                 </View>
-                <View
-                    style={[HeaderView, props.rightHeaderContainer]}>
+                <View style={[HeaderView, props.rightHeaderContainer]}>
                     <TouchableOpacity onPress={props.onPressRightImage} style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {props.RightImage && <Image
                             resizeMode={"contain"}

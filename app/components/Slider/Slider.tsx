@@ -15,6 +15,8 @@ import { HAT_SLIDER } from '../../theme/constantImages';
 import { DimensionsScale } from '../../theme/Dimensions';
 import { fonts } from '../../theme/Fonts';
 import { colors } from '../../theme/colors';
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import { BASEURL } from '../../services/config';
 
 const styles = StyleSheet.create({
   imageSliderContainer: {
@@ -24,23 +26,23 @@ const styles = StyleSheet.create({
   overlay: {
     position: 'absolute',
     right: 0,
-    bottom: verticalScale(40),
+    bottom: verticalScale(0),
     left: 0,
-    marginHorizontal: verticalScale(20)
   },
   container: {
     height: verticalScale(350),
-    width: DimensionsScale.width
+    width: DimensionsScale.width,
+    backgroundColor:colors.secondaryThemeColor
   },
   contentTxt: {
     fontSize: verticalScale(18),
     color: colors.commonWhiteColor,
-    fontFamily: fonts.heavy, 
+    fontFamily: fonts.heavy,
   },
   contentTxt2: {
     fontSize: verticalScale(15),
     color: colors.commonWhiteColor,
-    fontFamily: fonts.light, 
+    fontFamily: fonts.light,
   },
   indicatorContainer: {
     height: 10,
@@ -59,7 +61,8 @@ const styles = StyleSheet.create({
 
 interface sliderInterface {
   handleDetails(item: any, index: any): void;
-  imageArray: readonly any[] | null | undefined;
+  imageArray: any;
+  isLoading: any;
 }
 const Slider = (props: sliderInterface) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -76,23 +79,41 @@ const Slider = (props: sliderInterface) => {
 
   const renderItem = (item: any, index: any) => {
     return (
+      props.isLoading ? 
+      <SkeletonPlaceholder borderRadius={4}>
+      <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
+        <View key={index} style={styles.imageSliderContainer}>
+          <View style={styles.imageSliderContainer} />
+          <View style={styles.overlay}>
+          </View>
+        </View>
+      </TouchableOpacity>
+      </SkeletonPlaceholder>
+      :
       <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
         <View key={index} style={styles.imageSliderContainer}>
           <Image
-            source={HAT_SLIDER}
-            // source={{ uri: item.assets ? item.assets[1].value : HAT_SLIDER }}
+            source={{ uri: BASEURL + item?.attributes?.picture_url }}
             style={styles.imageSliderContainer}
           />
           <View style={styles.overlay}>
+            <LinearGradient colors={[
+              'rgba(0, 0, 0, 0.01)',
+              'rgba(0, 0, 0, 0.7)',
+              'rgba(0, 0, 0, 0.7)']
+            }>
+              <View style={{ paddingHorizontal: verticalScale(20), paddingVertical: verticalScale(35) }}>
                 <Text numberOfLines={1} style={styles.contentTxt}>
                   {'Hat of the week'}
                 </Text>
                 <Text numberOfLines={1} style={styles.contentTxt2}>
-                  {'when an unknown printer took a galley'}
+                  {item?.attributes?.description}
                 </Text>
+              </View>
+
+            </LinearGradient>
           </View>
         </View>
-
       </TouchableOpacity>
     );
   };
@@ -102,7 +123,7 @@ const Slider = (props: sliderInterface) => {
         ref={flatListRef}
         onViewableItemsChanged={onViewRef.current}
         viewabilityConfig={viewConfigRef.current}
-        data={props.imageArray}
+        data={props.imageArray.length > 0 ? props?.imageArray : [{}]}
         renderItem={({ item, index }) => renderItem(item, index)}
         keyExtractor={(item, index) => index.toString()}
         horizontal

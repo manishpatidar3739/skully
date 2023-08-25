@@ -7,8 +7,11 @@ import StarRating from "../../../../components/RatingComponent/Rating";
 import { fonts } from "../../../../theme/Fonts";
 import styles from "./styles";
 import strings from "../../../../components/locales";
+import moment from "moment";
 
 interface AccountViewInterface {
+  userData: any;
+  handleSeeAll(yourPurchase: readonly any[] | null | undefined, arg1: string): void;
   longText: any;
   maxLength: any;
   toggleExpand: ((event: GestureResponderEvent) => void) | undefined;
@@ -22,6 +25,8 @@ interface AccountViewInterface {
 }
 
 const AccountView = (props: AccountViewInterface) => {
+  console.log("props?.userData?.data?.data:", props?.userData?.data?.data)
+
   return (
     <View style={{ flex: 1, paddingHorizontal: verticalScale(15), paddingTop: verticalScale(10) }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
@@ -33,8 +38,8 @@ const AccountView = (props: AccountViewInterface) => {
             </View>
           </View>
           <View style={{ flex: 4.2 }}>
-            <Text style={styles.helloUserTextStyle}><Text style={styles.userNameTextStyle}>Rahul Rajput</Text></Text>
-            <Text style={styles.dateOfBirthText}>12 May, 2023</Text>
+            <Text style={styles.userNameTextStyle}>{props?.userData?.data?.data?.attributes?.name}</Text>
+            <Text style={styles.dateOfBirthText}>{moment(props?.userData?.data?.data?.attributes?.birthday).format('D MMMM YYYY')}</Text>
             <View>
               <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
               <View style={styles.followingViewContainer}>
@@ -62,10 +67,10 @@ const AccountView = (props: AccountViewInterface) => {
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
         <View style={styles.contentTextContainer}>
           <Text style={styles.contentTitleStyle}>Your Purchase</Text>
-          <View style={styles.seeAllContainer}>
-            <Text style={styles.seeAllTextStyle}>{strings.seeAllText} </Text>
+          <TouchableOpacity onPress={() => props.handleSeeAll(props.yourPurchase, 'Your Purchase')} style={styles.seeAllContainer}>
+            <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
             <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-          </View>
+          </TouchableOpacity>
         </View>
         <FlatList
           data={props.yourPurchase}
@@ -77,17 +82,16 @@ const AccountView = (props: AccountViewInterface) => {
         />
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
         <View style={styles.contentTextContainer}>
-          <Text style={styles.contentTitleStyle}>Most Popular Hats</Text>
-          <View style={styles.seeAllContainer}>
-            <Text style={styles.seeAllTextStyle}>{strings.seeAllText} </Text>
+          <Text style={styles.contentTitleStyle}>Suggested for You</Text>
+          <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedList, 'Most Popular Hats')} style={styles.seeAllContainer}>
+            <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
             <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-          </View>
+          </TouchableOpacity>
         </View>
         <FlatList
           data={props.suggestedList}
           showsHorizontalScrollIndicator={false}
           keyExtractor={(_item, index) => `_key${index.toString()}`}
-          contentContainerStyle={{ paddingTop: verticalScale(15) }}
           numColumns={3}
           renderItem={props.handleSuggestedList}
         />

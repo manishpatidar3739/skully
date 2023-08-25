@@ -1,14 +1,71 @@
 import React from "react";
-import { View } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { Text, TouchableOpacity, View, Image, ImageBackground, ListRenderItem, StatusBar } from "react-native";
+import { HEADER_POSTER } from "../../../../theme/constantImages";
+import { colors } from "../../../../theme/colors";
+import LisitngsView from "./Listings";
+import PaymentView from "./Payment";
+import styles from "./styles";
+import strings from "../../../../components/locales";
+import { fonts } from "../../../../theme/Fonts";
+import { verticalScale } from "../../../../utils/scale";
+import LinearGradient from "react-native-linear-gradient";
 
-const SellView = () => {
-  const navigation: any = useNavigation();
+interface SellScreenViewInterface {
+  draftListing: readonly any[] | null | undefined;
+  handledraftListing: ListRenderItem<any> | null | undefined;
+  userData: any;
+  handleLogout: any;
+  handleSelectTab(arg0: number): void;
+  selectedTab: number;
+  soldItems: any;
+  handleSeeAll: any;
+  handlesoldItems: any;
+  activeListings: any;
+  handleactiveListings: any;
+  likesData: any;
+}
+
+const SellScreenView = (props: SellScreenViewInterface) => {
   return (
-  <View style={{flex:1}}>
+    <View style={styles.mainContainer}>
+      <View style={styles.firstContainerStyle}>
+        <LinearGradient colors={[
+          'rgba(0, 0, 0, 0.7)',
+          'rgba(0, 0, 0, 1)',
+          'rgba(0, 0, 0, 1)']
+        }>
+          <ImageBackground style={{ width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center' }} source={HEADER_POSTER} >
+            <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(20) }}>Your Store</Text>
+          </ImageBackground>
+        </LinearGradient>
 
-  </View>     
+      </View>
+      <View style={styles.secondContainer}>
+        <View style={styles.tabContainerStyle}>
+          <TouchableOpacity onPress={() => props.handleSelectTab(1)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 1 ? 1 : 0, borderBottomColor: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor }]}>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 1 ? fonts.heavy : fonts.light }]}>{strings.listingLabel}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => props.handleSelectTab(2)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 2 ? 1 : 0, borderBottomColor: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor }]}>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 2 ? fonts.heavy : fonts.light }]}>{strings.paymentsLabel}</Text>
+          </TouchableOpacity>
+        </View>
+        {props.selectedTab == 1 &&
+          <LisitngsView
+            soldItems={props.soldItems}
+            handlesoldItems={props.handlesoldItems}
+            activeListings={props.activeListings}
+            handleactiveListings={props.handleactiveListings}
+            handleSeeAll={props.handleSeeAll}
+            userData={props.userData}
+            handledraftListing={props.handledraftListing}
+            draftListing={props.draftListing}
+          />
+        }
+        {props.selectedTab == 2 &&
+          <PaymentView />
+        }
+      </View>
+    </View>
   );
 };
-
-export default SellView;
+export default SellScreenView;

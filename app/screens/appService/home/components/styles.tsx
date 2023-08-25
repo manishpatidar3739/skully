@@ -11,15 +11,16 @@ const styles = StyleSheet.create({
     flex: 1
   },
   mainHeaderContainer: {
-    flex: 0.7,
+    flex: 0.6,
     justifyContent: 'center',
-    paddingHorizontal: verticalScale(15),
+    paddingHorizontal: verticalScale(10),
     flexDirection: 'row',
     backgroundColor: colors.primaryThemeGradient,
     paddingTop: verticalScale(25),
+    bottom: Platform.OS == 'ios' ? 0 : verticalScale(3)
   },
   headerFirstContainer: {
-    flex: 5.2,
+    flex: 5.4,
     justifyContent: 'center'
   },
   headerSecondContainer: {
@@ -36,7 +37,7 @@ const styles = StyleSheet.create({
     borderColor: colors.darkGreyColor,
     width: '100%',
     borderWidth: 1.3,
-    bottom: Platform.OS == 'ios' ? verticalScale(10) : verticalScale(14),
+    bottom: Platform.OS == 'ios' ? verticalScale(10) : verticalScale(25),
     height: verticalScale(42),
     paddingVertical: Platform.OS == 'ios' ? 13 : 0
   },
@@ -102,7 +103,9 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor,
     fontFamily: fonts.light,
     lineHeight: 20,
-    paddingTop: verticalScale(5)
+    paddingTop: verticalScale(5),
+    textTransform:'capitalize',
+    width:'95%'
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
