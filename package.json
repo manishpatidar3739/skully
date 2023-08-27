@@ -13,6 +13,7 @@
   "dependencies": {
     "@bam.tech/react-native-image-resizer": "^3.0.5",
     "@react-native-async-storage/async-storage": "^1.18.1",
+    "@react-native-camera-roll/camera-roll": "^5.7.2",
     "@react-native-community/clipboard": "^1.5.1",
     "@react-native-community/datetimepicker": "^7.0.1",
     "@react-native-community/netinfo": "^9.4.1",
@@ -30,6 +31,7 @@
     "add": "^2.0.6",
     "axios": "^1.4.0",
     "formik": "^2.2.9",
+    "invariant": "^2.2.4",
     "lottie-ios": "3.4.0",
     "lottie-react-native": "5.1.4",
     "moment": "^2.29.4",

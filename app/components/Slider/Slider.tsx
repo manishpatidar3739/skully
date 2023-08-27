@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
   container: {
     height: verticalScale(350),
     width: DimensionsScale.width,
-    backgroundColor:colors.secondaryThemeColor
+    backgroundColor: colors.secondaryThemeColor
   },
   contentTxt: {
     fontSize: verticalScale(18),
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
 interface sliderInterface {
   handleDetails(item: any, index: any): void;
   imageArray: any;
-  isLoading: any;
+  isLoading?: any;
 }
 const Slider = (props: sliderInterface) => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -79,42 +79,42 @@ const Slider = (props: sliderInterface) => {
 
   const renderItem = (item: any, index: any) => {
     return (
-      props.isLoading ? 
-      <SkeletonPlaceholder borderRadius={4}>
-      <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
-        <View key={index} style={styles.imageSliderContainer}>
-          <View style={styles.imageSliderContainer} />
-          <View style={styles.overlay}>
-          </View>
-        </View>
-      </TouchableOpacity>
-      </SkeletonPlaceholder>
-      :
-      <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
-        <View key={index} style={styles.imageSliderContainer}>
-          <Image
-            source={{ uri: BASEURL + item?.attributes?.picture_url }}
-            style={styles.imageSliderContainer}
-          />
-          <View style={styles.overlay}>
-            <LinearGradient colors={[
-              'rgba(0, 0, 0, 0.01)',
-              'rgba(0, 0, 0, 0.7)',
-              'rgba(0, 0, 0, 0.7)']
-            }>
-              <View style={{ paddingHorizontal: verticalScale(20), paddingVertical: verticalScale(35) }}>
-                <Text numberOfLines={1} style={styles.contentTxt}>
-                  {'Hat of the week'}
-                </Text>
-                <Text numberOfLines={1} style={styles.contentTxt2}>
-                  {item?.attributes?.description}
-                </Text>
+      props.isLoading ?
+        <SkeletonPlaceholder borderRadius={0}>
+          <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
+            <View key={index} style={styles.imageSliderContainer}>
+              <View style={styles.imageSliderContainer} />
+              <View style={styles.overlay}>
               </View>
+            </View>
+          </TouchableOpacity>
+        </SkeletonPlaceholder>
+        :
+        <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
+          <View key={index} style={styles.imageSliderContainer}>
+            <Image
+              source={{ uri: BASEURL + item?.attributes?.picture_url }}
+              style={styles.imageSliderContainer}
+            />
+            <View style={styles.overlay}>
+              <LinearGradient colors={[
+                'rgba(0, 0, 0, 0.01)',
+                'rgba(0, 0, 0, 0.7)',
+                'rgba(0, 0, 0, 0.7)']
+              }>
+                <View style={{ paddingHorizontal: verticalScale(20), paddingVertical: verticalScale(35) }}>
+                  <Text numberOfLines={1} style={styles.contentTxt}>
+                    {'Hat of the week'}
+                  </Text>
+                  <Text numberOfLines={1} style={styles.contentTxt2}>
+                    {item?.attributes?.description}
+                  </Text>
+                </View>
 
-            </LinearGradient>
+              </LinearGradient>
+            </View>
           </View>
-        </View>
-      </TouchableOpacity>
+        </TouchableOpacity>
     );
   };
   return (

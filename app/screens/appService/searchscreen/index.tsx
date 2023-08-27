@@ -283,46 +283,6 @@ const SearchScreen = () => {
     setFilterModal(true);
   };
 
-  // const [sections, setSections] = useState<any>([
-  //   {
-  //     id: '0',
-  //     title: 'Colors',
-  //     data: [
-  //       {
-  //         label: 'color',
-  //         isSelected: false
-  //       },
-  //       {
-  //         label: 'color1',
-  //         isSelected: false
-  //       },
-  //       {
-  //         label: 'color2',
-  //         isSelected: false
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     id: '1',
-  //     title: 'Type',
-  //     data: [
-  //       {
-  //         label: 'type',
-  //         isSelected: false
-  //       },
-  //       {
-  //         label: 'type1',
-  //         isSelected: false
-  //       },
-  //       {
-  //         label: 'type2',
-  //         isSelected: false
-  //       },
-  //     ],
-  //   },
-  // ])
-
-
 
   const initialOption = [
     {
@@ -382,10 +342,6 @@ const SearchScreen = () => {
     const updatedOptions: any = [...sections];
     updatedOptions[sectionIndex].optionData[itemIndex].checked = !updatedOptions[sectionIndex].optionData[itemIndex].checked;
     setSections(updatedOptions);
-
-    // const selectedItems = updatedOptions.flatMap((section: any) => section.optionData.filter((item: { checked: any; }) => item.checked == true));
-    // setFilterSelectedItem(selectedItems);
-
   };
 
   const handleRenderItem = (item: any, sectionIndex: any, index: any) => {

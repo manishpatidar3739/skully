@@ -1,81 +1,84 @@
 // @ts-ignore
-import React, { useState } from 'react'
-import { View, Text, StyleSheet, Image } from 'react-native'
+import React, { ReactNode, useState } from 'react'
+import { View, Text, StyleSheet, Image, Falsy, RecursiveArray, RegisteredStyle, TextStyle, ViewStyle } from 'react-native'
 import { Dropdown, MultiSelect } from './components';
 import { verticalScale } from '../../utils/scale';
 import { colors } from '../../theme/colors';
 import { DimensionsScale } from '../../theme/Dimensions';
 import { fonts } from '../../theme/Fonts';
 interface RNDropDownProps {
-  dropDownMainStyle?: any,
-  placeholder?: any,
-  data_list?: any,
-  labelField?: any,
-  valueField?: any,
-  renderSelectedItem?: any,
-  testID?: any,
-  isMultiple?: boolean,
-  placeHolderMainStyle?: any,
-  textLabelStyle?: any,
-  mainContainerStyle?: any,
-  dropDownLabelText?: any,
-  isDropDownText?: any,
+  mainContainerStyle?: ViewStyle | Falsy | RegisteredStyle<ViewStyle> | RecursiveArray<ViewStyle | Falsy | RegisteredStyle<ViewStyle>> | readonly (ViewStyle | Falsy | RegisteredStyle<ViewStyle>)[];
+  textLabelStyle?: TextStyle | Falsy | RegisteredStyle<TextStyle> | RecursiveArray<TextStyle | Falsy | RegisteredStyle<TextStyle>> | readonly (TextStyle | Falsy | RegisteredStyle<TextStyle>)[];
+  dropDownLabelText?: ReactNode;
+  dropDownMainStyle?: ViewStyle | Falsy | RegisteredStyle<ViewStyle> | RecursiveArray<ViewStyle | Falsy | RegisteredStyle<ViewStyle>> | readonly (ViewStyle | Falsy | RegisteredStyle<ViewStyle>)[];
+  placeHolderMainStyle?: TextStyle | Falsy | RegisteredStyle<TextStyle> | RecursiveArray<TextStyle | Falsy | RegisteredStyle<TextStyle>> | readonly (TextStyle | Falsy | RegisteredStyle<TextStyle>)[];
+  data_list?: any;
+  placeholder?: string | undefined;
+  renderSelectedItem(item: any): void | undefined;
+  labelField?: any;
+  valueField?: any;
+  testID?: string | undefined;
+  isMultiple?: any;
+  isDropDownText?: any;
+  notValidWithFormik?: any;
+  isError?: any;
 }
 const DropDownView = (props: RNDropDownProps) => {
   const [selected, setSelected] = useState([]);
-  const { dropDownMainStyle, placeholder, data_list, labelField, valueField, renderSelectedItem, textLabelStyle,  dropDownLabelText, mainContainerStyle, placeHolderMainStyle } = props;
-  
+
   return (
-    <View testID={props.testID} style={[styles.mainView, mainContainerStyle]} >
+    <View testID={props.testID} style={[styles.mainView, props.mainContainerStyle]} >
       {props.isMultiple &&
-      <>
-      {!props.isDropDownText &&
-        <Text style={[styles.text, textLabelStyle]}>{dropDownLabelText}</Text>
-      }
-        <MultiSelect
-          style={[styles.dropdown, dropDownMainStyle]}
-          iconStyle={styles.iconStyle}
-          placeholderStyle={[styles.placeholderStyle,placeHolderMainStyle]}
-          search={true}
-          data={data_list}
-          // @ts-ignore
-          labelField={labelField}
-          // @ts-ignore
-          valueField={valueField}
-          placeholder={placeholder}
-          value={selected}
-          itemTextStyle={{color:colors.blackColorCode}}
-          renderSelectedValues={(item:any) => renderSelectedItem(item)}
-          onChange={(item:any) => {
-            setSelected(item)
-          }}
-        />
-        </>
-         }
-        {!props.isMultiple &&
         <>
-         {!props.isDropDownText &&
-        <Text style={[styles.text, textLabelStyle]}>{dropDownLabelText}</Text>
-      }
-        <Dropdown
-          style={[styles.dropdown, dropDownMainStyle]}
-          selectedTextStyle={styles.selectedTextStyle}
-          iconStyle={styles.iconStyle}
-          placeholderStyle={[styles.placeholderStyle,placeHolderMainStyle]}
-          search={true}
-          data={data_list}
-          labelField={labelField}
-          valueField={valueField}
-          placeholder={placeholder}
-          value={selected}
-          onChange={(item: any) => {
-            console.log("item", item)
-            // setSelected(item)
-            // renderSelectedItem(item)
-          }}
-        />
+          {!props.isDropDownText &&
+            <Text style={[styles.textStyle, props.textLabelStyle]}>{props.dropDownLabelText}</Text>
+          }
+          <MultiSelect
+            style={[styles.dropdown, props.dropDownMainStyle]}
+            iconStyle={styles.iconStyle}
+            placeholderStyle={[styles.placeholderStyle, props.placeHolderMainStyle]}
+            search={true}
+            data={props.data_list}
+            // @ts-ignore
+            labelField={props.labelField}
+            // @ts-ignore
+            valueField={props.valueField}
+            placeholder={props.placeholder}
+            value={selected}
+            itemTextStyle={{ color: colors.blackColorCode }}
+            renderSelectedValues={(item: any) => props.renderSelectedItem(item)}
+            onChange={(item: any) => {
+              setSelected(item)
+            }}
+          />
         </>
-}
+      }
+      {!props.isMultiple &&
+        <>
+          {!props.isDropDownText &&
+            <Text style={[styles.textStyle, props.textLabelStyle]}>{props.dropDownLabelText}</Text>
+          }
+          <Dropdown
+            style={[styles.dropdown, props.dropDownMainStyle]}
+            selectedTextStyle={styles.selectedTextStyle}
+            iconStyle={styles.iconStyle}
+            placeholderStyle={[styles.placeholderStyle, props.placeHolderMainStyle]}
+            search={true}
+            data={props.data_list}
+             // @ts-ignore
+            labelField={props.labelField}
+             // @ts-ignore
+            valueField={props.valueField}
+            placeholder={props.placeholder}
+            value={selected}
+            onChange={(item: any) => {
+              console.log("item", item)
+              // setSelected(item)
+              // renderSelectedItem(item)
+            }}
+          />
+        </>
+      }
     </View>
   )
 }
@@ -93,32 +96,32 @@ DropDownView.defaultProps = {
 };
 const styles = StyleSheet.create({
   mainView: {
+    marginVertical: 4,
   },
   dropdown: {
-    paddingHorizontal: 10,
-    backgroundColor: 'transparent',
-    borderWidth: 2,
-    borderRadius: 7,
-    borderColor: '#c5ced5',
-    width: verticalScale(120)
+    borderWidth: 1.3,
+    borderColor:colors.darkGreyColor,
+    borderRadius: verticalScale(6),
+    paddingLeft: verticalScale(20),
   },
   selectedTextStyle: {
     fontSize: verticalScale(14),
     color: colors.blackColorCode
   },
   iconStyle: {
-    width: 14,
-    height: 14,
+    width: verticalScale(20),
+    height: verticalScale(20),
     tintColor: colors.blackColorCode
   },
   placeholderStyle: {
     color: colors.blackColorCode,
     fontSize: verticalScale(15),
   },
-  text:{
-    fontSize:verticalScale(15),
-    color:"#000",
-    fontFamily: fonts.medium    
-  },
+  textStyle: {
+    color: colors.commonGreyColor,
+    paddingVertical: verticalScale(8),
+    fontFamily: fonts.medium,
+    fontSize: verticalScale(15)
+},
 });
 export default React.memo(DropDownView)

@@ -28,6 +28,10 @@ export const CART_IMAGE = require('../assets/Home/cart.png');
 // dropdown
 export const DROPDOWN_ICON = require('../assets/Dropdown/sort-arrows.png');
 
+// listing preview
+export const LISTING_PREVIEW = require('../assets/ListingPreview/cap.png');
+export const LIKE_IMAGE_ICON = require('../assets/ListingPreview/like.png');
+
 // Header
 export const APP_ICON_HEADER = require('../assets/Header/main.png');
 export const SEARCH_ICON_HEADER = require('../assets/Header/Icon.png');
@@ -122,3 +126,6 @@ export const CLOCK_ICON = require('../assets/DateTimePicker/clock.png');
 
 // image picker component
 export const CAMERA_PICKER_ICON = require('../assets/ImagePicker/photo-camera-interface-symbol-for-button.png');
+
+// create new listing
+export const NO_IMAGE_SELECTED = require('../assets/CreateNewListing/noimage.png');

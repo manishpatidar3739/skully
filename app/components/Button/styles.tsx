@@ -17,7 +17,7 @@ const BaseStyle = StyleSheet.create({
     buttonLabel: {
         fontSize: verticalScale(15),
         color: colors.commonWhiteColor,
-        fontFamily: fonts.medium
+        fontFamily: fonts.heavy
     },
 });
 

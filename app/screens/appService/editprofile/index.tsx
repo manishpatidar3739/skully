@@ -1,5 +1,5 @@
-import React, { useRef, useState } from "react";
-import { Alert, Dimensions, FlatList, Image, TouchableOpacity, Text, View } from 'react-native';
+import React, { useContext, useRef, useState } from "react";
+import { FlatList, Image, TouchableOpacity, Text, View } from 'react-native';
 import EditProfileView from "./components/editprofile";
 import { useNavigation } from "@react-navigation/native";
 import * as yup from 'yup';
@@ -14,35 +14,39 @@ import Modal from "react-native-modal";
 import { colors } from "../../../theme/colors";
 import Button from "../../../components/Button";
 import { fonts } from "../../../theme/Fonts";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { apiCall } from "../../../utils/httpClient";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import { UserContext } from "../../../utils/UserContext";
+import { BASEURL } from "../../../services/config";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const EditProfile = () => {
-  const [imagePicker, setImagePicker] = useState(null);
+  const { userData, setUserData }: any = useContext(UserContext);
   const [loading, setLoading] = useState(false);
   const navigation: any = useNavigation();
   const [filterCountryData, setFilterCountryData] = useState<any>(CountryCode);
   const [countryCodeSearch, setCountryCodeSearch] = useState('');
   const [deleteConfirmationModal, setDeleteConfirmationModal] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState('+91');
-  const [userData, setUserData] = useState({
-    email: "",
-    username: "",
-    name: "",
-    date: "",
-    mobileNumber: "",
+  const [imagePickerData, setImagePickerData] = useState<any>();
+  const [userProfileData, setUserProfileData] = useState({
+    email: userData?.data?.data?.attributes?.email,
+    username: userData?.data?.data?.attributes?.username,
+    name: userData?.data?.data?.attributes?.name,
+    date: userData?.data?.data?.attributes?.birthday,
+    mobileNumber: userData?.data?.data?.attributes?.phone_number,
+    profile_picture: userData?.data?.data?.attributes?.profile_picture,
   });
+  const [imagePicker, setImagePicker] = useState();
+  console.log("🚀 ~ file: index.tsx:40 ~ EditProfile ~ imagePicker:", imagePicker)
+  const [bioData, setBioData] = useState(userData?.data?.data?.attributes?.bio);
 
   const editProfileSchema = yup.object().shape({
     email: yup
       .string()
       .matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please enter valid email')
       .required(strings.emailIsRequired),
-    password: yup
-      .string()
-      .min(8, ({ min }) => `Password must be at least ${min} characters`)
-      .required(strings.passwordIsRequired),
-    confirmPassword: yup.string()
-      .oneOf([yup.ref('password')], strings.passwordMatch)
-      .required(strings.confirmNewPasswordRequired),
     username: yup.string()
       .matches(/^\S*$/, strings.noWhiteSpaceAllowed)
       .required(strings.usernameRequired),
@@ -57,14 +61,65 @@ const EditProfile = () => {
   });
 
   function handleUpdatePassword() {
-    navigation.navigate("UpdatePassword")
+    navigation.navigate("UpdatePassword");
   };
+  
   function handleVerifyAccount() {
-    navigation.navigate("VerifyAccount")
+    navigation.navigate("VerifyAccount");
   };
 
-  function handleEditProfile() {
-
+  async function handleEditProfile(email: any, username: any, name: any, date: any, mobileNumber: any) {
+    try {
+      setLoading(true);
+      // let formdata = {
+      //   "name": name,
+      //   "username": username,
+      //   "email": email,
+      //   "birthday": date,
+      //   "bio": bioData,
+      //   "phone_number": mobileNumber,
+      //   "profile_picture": imagePickerData.uri,
+      //   // "profile_picture": {
+      //   //   name: imagePickerData.fileName,
+      //   //   type: imagePickerData.type,
+      //   //   uri: 
+      //   // },
+      // };
+      console.log("🚀 ~ file: index.tsx:98 ~ handleEditProfile ~ imagePickerData:", imagePickerData)
+      let formdata = new FormData();
+      formdata.append("name", name)
+      formdata.append("email", email)
+      formdata.append("date", date)
+      formdata.append("bio", bioData)
+      formdata.append("phone_number", mobileNumber)
+      formdata.append('profile_picture',{ uri: imagePickerData.uri, name: 'profile_image.jpg', type: 'image/jpeg' } );
+      const header = {
+        // 'Content-Type': 'application/json',
+        "Content-Type": "multipart/form-data",
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      console.log("🚀 ~ file: index.tsx:110 ~ handleEditProfile ~ formdata:", formdata)
+      try {
+        const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
+        if (res.status == 200) {
+          console.log("🚀 ~ file: index.tsx:87 ~ handleEditProfile ~ res:", res.data.data)
+          await AsyncStorage.setItem('userData', JSON.stringify(res));
+          await setUserData(res);
+          showCustomAlertMessage('Success !!', 'Profile update successfully updated', 'success');
+          navigation.navigate("Profile");
+        }
+        setLoading(false);
+      } catch (error: any) {
+        setLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      setLoading(false);
+      console.log("error:", error)
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
   };
 
   const modalizeRef = useRef<Modalize>(null);
@@ -89,12 +144,15 @@ const EditProfile = () => {
   function handleDeleteAccount() {
     setDeleteConfirmationModal(true);
   }
+  function handleBioData(e: string) {
+    setBioData(e);
+  }
 
   return (
     <View style={{ flex: 1 }}>
       <EditProfileView
-        setUserData={setUserData}
-        userData={userData}
+        setUserProfileData={setUserProfileData}
+        userProfileData={userProfileData}
         editProfileSchema={editProfileSchema}
         setImagePicker={setImagePicker}
         imagePicker={imagePicker}
@@ -103,8 +161,11 @@ const EditProfile = () => {
         handleEditProfile={handleEditProfile}
         loading={loading}
         handleCountryCode={onOpen}
+        handleBioData={handleBioData}
         selectedCountryCode={selectedCountryCode}
         handleDeleteAccount={handleDeleteAccount}
+        setImagePickerData={setImagePickerData}
+        bioData={bioData}
       />
 
       <Modal
@@ -124,14 +185,12 @@ const EditProfile = () => {
                 buttonText={strings.yesDeleteAccountLabel}
                 buttonType={'primary'}
                 style={{ width: '70%' }}
-                buttonLabelStyle={{ fontFamily: fonts.heavy }}
               />
               <Button
                 buttonText={strings.cancelLabel}
                 style={{ backgroundColor: colors.commonWhiteColor, width: '70%' }}
                 buttonType={'tertiary'}
                 onPress={() => setDeleteConfirmationModal(false)}
-                buttonLabelStyle={{ fontFamily: fonts.heavy }}
               />
             </View>
 

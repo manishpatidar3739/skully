@@ -9,7 +9,6 @@ import strings from "../../../components/locales";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
-import { colors } from "../../../theme/colors";
 
 const ForgotPassword = () => {
   const auth = useAuth();

@@ -62,13 +62,11 @@ const Home = () => {
           setYourLikes(res?.data?.data?.my_liked_hats);
           setLookingForData(res?.data?.data?.what_are_you_looking_for);
         }
-        setIsLoading(false);
       } catch (error: any) {
-        setIsLoading(false);
+        // setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
-      console.log("🚀 ~ file: index.tsx:162 ~ handleList ~ error:", error)
       // setIsLoading(false);
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }

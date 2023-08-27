@@ -229,6 +229,9 @@ const SellScreen = () => {
   function handleSeeAll(data:any,title:any) {
     navigation.navigate("SeeAllScreen",{data: data, title: title })
    }
+  function handleNewListing() {
+    navigation.navigate("CreateNewListing")
+   }
   return (
     <View style={{ flex: 1 }}>
       <SellScreenView
@@ -244,6 +247,7 @@ const SellScreen = () => {
         handledraftListing={handledraftListing}
         draftListing={draftListing}
         handleSeeAll={handleSeeAll}         
+        handleNewListing={handleNewListing}         
           />
     </View>
   );

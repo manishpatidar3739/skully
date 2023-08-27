@@ -8,6 +8,7 @@ import { fonts } from "../../../../theme/Fonts";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import moment from "moment";
+import { BASEURL } from "../../../../services/config";
 
 interface AccountViewInterface {
   userData: any;
@@ -25,7 +26,7 @@ interface AccountViewInterface {
 }
 
 const AccountView = (props: AccountViewInterface) => {
-  console.log("props?.userData?.data?.data:", props?.userData?.data?.data)
+  console.log("🚀 ~ file: Account.tsx:42 ~ AccountView ~ props?.userData?.data?.data:", props?.userData?.data?.data)
 
   return (
     <View style={{ flex: 1, paddingHorizontal: verticalScale(15), paddingTop: verticalScale(10) }}>
@@ -34,7 +35,7 @@ const AccountView = (props: AccountViewInterface) => {
         <View style={styles.profileDetialView}>
           <View style={{ flex: 1.8, alignItems: 'center' }}>
             <View style={styles.profileViewContainer}>
-              <Image style={styles.userProfileStyle} source={USER_ICON} />
+              <Image style={styles.userProfileStyle} source={{ uri: BASEURL + props?.userData?.data?.data?.attributes?.profile_picture}} />
             </View>
           </View>
           <View style={{ flex: 4.2 }}>
@@ -44,11 +45,11 @@ const AccountView = (props: AccountViewInterface) => {
               <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
               <View style={styles.followingViewContainer}>
                 <TouchableOpacity onPress={() => props.handleFollowFollowing(1)}>
-                  <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }}>14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Followers</Text></Text>
+                  <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }}>{props?.userData?.data?.data?.attributes?.followers_count} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Followers</Text></Text>
                 </TouchableOpacity>
                 <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(18) }}> | </Text>
                 <TouchableOpacity onPress={() => props.handleFollowFollowing(2)}>
-                  <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }} >14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Following</Text></Text>
+                  <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }} >{props?.userData?.data?.data?.attributes?.following_count} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Following</Text></Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -57,7 +58,7 @@ const AccountView = (props: AccountViewInterface) => {
         <View>
           <Text style={{ fontSize: verticalScale(15), fontFamily: fonts.light }}>
             {props.displayedContent}
-            {props.longText.length > props.maxLength && (
+            {props?.longText?.length > props.maxLength && (
               <TouchableOpacity onPress={props.toggleExpand}>
                 <Text style={{ color: colors.primaryRedColor, top: verticalScale(2), textDecorationLine: 'underline', fontFamily: fonts.light, fontSize: verticalScale(15) }}>{props.isExpanded ? ' less' : '...more'}</Text>
               </TouchableOpacity>

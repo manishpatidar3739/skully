@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     },
     MainHeadTxt: {
         fontSize: verticalScale(19),
-        color: 'black',
+        color: colors.blackCommonColor,
         fontFamily: fonts.heavy
     },
     MainHeaderLogo: {

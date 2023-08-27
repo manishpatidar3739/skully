@@ -1,5 +1,7 @@
 import { I18nManager, StyleSheet } from 'react-native';
 import { fonts } from '../../../../../theme/Fonts';
+import { verticalScale } from '../../../../../utils/scale';
+import { colors } from '../../../../../theme/colors';
 
 export const styles = StyleSheet.create({
   mainWrap: {
@@ -32,7 +34,7 @@ export const styles = StyleSheet.create({
     flexDirection: I18nManager.isRTL ? 'row-reverse' : 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    height: 35,
+    height: verticalScale(42),
   },
   dropdownInside: {
     flexDirection: I18nManager.isRTL ? 'row-reverse' : 'row',
@@ -57,7 +59,8 @@ export const styles = StyleSheet.create({
   textItem: {
     flex: 1,
     fontSize: 16,
-    fontFamily: fonts.medium,    
+    fontFamily: fonts.light,    
+    color:colors.darkGreyColor,
     writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
   },
   icon: {

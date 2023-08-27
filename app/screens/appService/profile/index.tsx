@@ -137,9 +137,10 @@ const Profile = () => {
     },
   ]);
 
-  const longText = "Exploring the realms of 📚knowledge & 🎨creativity, one adventure at a time. From delving into the pages of ancient history to coding the"; // Your long text here
+  const longText = userData?.data?.data?.attributes?.bio; 
+  console.log("userData?.data?.data:", userData?.data?.data)
   const maxLength = 95;
-  const displayedContent = isExpanded ? longText : longText.slice(0, maxLength);
+  const displayedContent = isExpanded ? longText : longText ? longText.slice(0, maxLength): null;
 
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);

@@ -1,5 +1,5 @@
 import React, { ReactNode } from "react";
-import { View, Text, Image, ScrollView, ListRenderItem, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, Image, ScrollView, ListRenderItem, FlatList, TouchableOpacity, GestureResponderEvent } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import { LINE_IMAGE, NEW_LISTING_ICON, SEE_ALL_ARROW, } from "../../../../theme/constantImages";
 import styles from "./styles";
@@ -7,6 +7,7 @@ import strings from "../../../../components/locales";
 import Button from "../../../../components/Button";
 
 interface ListingsInterface {
+  handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
   handledraftListing: ListRenderItem<any> | null | undefined;
   draftListing: readonly any[] | null | undefined;
   userData: any;
@@ -76,6 +77,7 @@ const Listings = (props: ListingsInterface) => {
             leftBtnImage={true}
             leftIconStyle={{ top: verticalScale(1) }}
             leftIconImage={NEW_LISTING_ICON}
+            onPress={props.handleNewListing}
             style={{ width: '85%', alignSelf: 'center', paddingVertical:verticalScale(12) }}
           />
         </View>

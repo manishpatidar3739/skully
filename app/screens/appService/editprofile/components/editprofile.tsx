@@ -5,7 +5,6 @@ import strings from "../../../../components/locales";
 import { colors } from "../../../../theme/colors";
 import { BACK_ICON, DOWN_ARROW_ICON, LINE_IMAGE, NO_IMAGE_PROFILE } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
-import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import { Formik } from "formik";
 import DateTimePicker from "../../../../components/DateTimePicker";
@@ -15,15 +14,18 @@ import Header from "../../../../components/Header";
 import FormImagePicker from "../../../../components/ImagePicker/ImagePicker";
 
 interface editProfileInterface {
+  setImagePickerData(source: any): unknown;
+  bioData: string | undefined;
+  handleBioData(e: string): void;
   handleDeleteAccount: any;
   handleCountryCode: ((event: GestureResponderEvent) => void) | undefined;
   selectedCountryCode: any;
   setImagePicker(uri: any): unknown;
   imagePicker: any;
-  setUserData(arg0: any): unknown;
+  setUserProfileData(arg0: any): unknown;
   handleEditProfile(email: any, username: any, name: any, date: any, mobileNumber: number): unknown;
   editProfileSchema: any;
-  userData: any;
+  userProfileData: any;
   loading: boolean | undefined;
   handleUpdatePassword: ((event: GestureResponderEvent) => void) | undefined;
   handleVerifyAccount: ((event: GestureResponderEvent) => void) | undefined;
@@ -59,19 +61,19 @@ const EditProfileView = (props: editProfileInterface) => {
                   <FormImagePicker
                     onImageChange={(source: any) => {
                       props.setImagePicker(source.uri);
+                      props.setImagePickerData(source);
                     }}
                     showPreview={true}
                     renderTrigger={(selectImg: any) => (
                       <>
                         <View
                           style={styles.imagePickerContainer}>
-                          {props.imagePicker ?
+                          {props?.imagePicker ?
+                             <Image style={styles.imageSelectedStyle}
+                             source={{ uri: props?.imagePicker }}
+                             />:
                             <Image style={styles.imageSelectedStyle}
-                              source={{ uri: props.imagePicker }}
-                            />
-                            :
-                            <Image style={styles.imageSelectedStyle}
-                              source={NO_IMAGE_PROFILE}
+                              source={{ uri: props?.userProfileData.profile_picture }}
                             />
                           }
                         </View>
@@ -86,15 +88,15 @@ const EditProfileView = (props: editProfileInterface) => {
                 <Formik
                   enableReinitialize
                   initialValues={{
-                    email: props.userData.email,
-                    username: props.userData.username,
-                    name: props.userData.name,
-                    date: props.userData.date,
-                    mobileNumber: props.userData.mobileNumber,
+                    email: props.userProfileData.email,
+                    username: props.userProfileData.username,
+                    name: props.userProfileData.name,
+                    date: props.userProfileData.date,
+                    mobileNumber: props.userProfileData.mobileNumber,
                   }}
                   onSubmit={(values, action) => {
-                    props.setUserData({
-                      ...props.userData,
+                    props.setUserProfileData({
+                      ...props.userProfileData,
                       email: values.email,
                       username: values.username,
                       name: values.name,
@@ -140,9 +142,9 @@ const EditProfileView = (props: editProfileInterface) => {
                         placeholder="User name"
                         keyboardType="default"
                         showLeftImage={true}
-                        notValidWithFormik={true}
                         autoCapitalize="none"
                         value={values.username}
+                        notValidWithFormik={true}
                         onChangeText={handleChange('username')}
                         onBlur={handleBlur('username')}
                         error={String(errors.username || undefined)}
@@ -180,7 +182,7 @@ const EditProfileView = (props: editProfileInterface) => {
                         textlabelStyle={{ color: colors.commonGreyColor }}
                         notValidWithFormik={true}
                         maximumDate={new Date()}
-                        value={props?.userData?.date ? moment(props?.userData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
+                        value={props?.userProfileData?.date ? moment(props?.userProfileData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
                         isDatePicker={true}
                         renderTime={(time: any) => { }}
                         textDatePicker={'Date of birth'}
@@ -216,7 +218,6 @@ const EditProfileView = (props: editProfileInterface) => {
                           <Text style={styles.error}>{String(errors.mobileNumber || undefined)}</Text>
                         }
                       </View>
-
                       <RNTextInput
                         textName={strings.bioLabel}
                         editable={true}
@@ -225,6 +226,8 @@ const EditProfileView = (props: editProfileInterface) => {
                         keyboardType="default"
                         showLeftImage={false}
                         autoCapitalize="none"
+                        value={props?.bioData}
+                        onChangeText={(e) => props.handleBioData(e)}
                         notValidWithFormik={true}
                         multiline={true}
                         textStylelabel={{ color: colors.commonGreyColor }}

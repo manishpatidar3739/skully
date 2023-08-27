@@ -63,7 +63,7 @@ const HomeView = (props: HomeViewInterface) => {
             <Slider
               isLoading={props.isLoading}
               imageArray={props.hatWeeks ? props.hatWeeks : [{}, {}]}
-              handleDetails={() => console.log("test")}
+              handleDetails={() => console.log("handleDetailss")}
             />
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               <View style={styles.contentTextContainer}>
@@ -74,7 +74,7 @@ const HomeView = (props: HomeViewInterface) => {
                 </TouchableOpacity> : null}
               </View>
               <FlatList
-                data={props?.mostPopular?.length > 0 ? props?.mostPopular : [{},{},{},{},{},{}]}
+                data={props?.mostPopular?.length ? props?.mostPopular : [{},{},{},{},{},{}]}
                 showsHorizontalScrollIndicator={false}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
                 renderItem={props.handleMostPopularHats}

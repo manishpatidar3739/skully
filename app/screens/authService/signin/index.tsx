@@ -54,7 +54,6 @@ const SignInLogin = ({navigation}:any) => {
         }
         try {
             const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
-            console.log("🚀 ~ file: index.tsx:57 ~ handleLogin ~ res:", res)
             if (res.status == 200) {
               if (res.data.data.attributes.confirmed) {
                 setLoading(false);

@@ -12,10 +12,12 @@ const styles = StyleSheet.create({
     flex: 1
   },
   firstContainerStyle: {
-    flex: 0.8,
+    flex: 0.6,
+    paddingTop:verticalScale(40),
+    backgroundColor: colors.primaryThemeGradient,
   },
   secondContainer: {
-    flex: 5.2,
+    flex: 5.4,
     backgroundColor: colors.primaryThemeGradient,
   },
   tabContainerStyle: {
@@ -212,6 +214,17 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(13),
     fontFamily: fonts.normal,
     paddingTop: verticalScale(10)
+  },
+  mainImageHeaderBack: {
+    width: '100%', 
+    height: '100%',
+     justifyContent: 'center',
+      alignItems: 'center'
+  },
+  youtStoreText: {
+    color: colors.commonWhiteColor, 
+    fontFamily: fonts.heavy,
+     fontSize: verticalScale(20)
   }
 });
 

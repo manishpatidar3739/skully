@@ -1,6 +1,6 @@
 
 import React from "react";
-import { Keyboard, TouchableOpacity, Text, View, Image } from "react-native";
+import { Keyboard, TouchableOpacity, Text, View, Image, GestureResponderEvent } from "react-native";
 import strings from "../../../../components/locales";
 import styles from "./styles";
 import Button from "../../../../components/Button";
@@ -17,6 +17,7 @@ export interface updatePasswordOb {
 };
 
 interface UpdatePassword {
+  handleForgotPassword: ((event: GestureResponderEvent) => void) | undefined;
   resetPasswordData: updatePasswordOb,
   setUpdatePasswordData: (value: updatePasswordOb) => void,
   handleUpdatePassword: (value: updatePasswordOb) => void
@@ -117,7 +118,9 @@ const UpdatePasswordView = (props: UpdatePassword) => {
                 loading={props.loading}
                 style={{ marginTop: verticalScale(20) }}
               />
-              <Text style={[styles.forgotPasswordStyle]}>{strings.ForgetPassword} ?</Text>
+              <TouchableOpacity onPress={props.handleForgotPassword}>
+                <Text style={[styles.forgotPasswordStyle]}>{strings.ForgetPassword}?</Text>
+              </TouchableOpacity>
             </>
           )}
         </Formik>

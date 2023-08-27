@@ -19,4 +19,5 @@ export const colors = {
   blackCommonColor:'#040503',
   inputLabelColor:'#8C8C8C',
   headerRightTextColor:'#282625',
+  greenLabelColor:'#1CA610',
 };

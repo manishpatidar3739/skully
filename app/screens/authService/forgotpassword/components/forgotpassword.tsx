@@ -77,8 +77,6 @@ const ForgotPasswordView = (props: ForgotPasswordInerface) => {
                 email: values.email,
               });
               props.handleForgotPassword(values.email);
-
-
             }}
             validationSchema={props.forgotPasswordValidationSchema}
           >

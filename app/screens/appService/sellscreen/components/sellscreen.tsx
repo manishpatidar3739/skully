@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, TouchableOpacity, View, Image, ImageBackground, ListRenderItem, StatusBar } from "react-native";
+import { Text, TouchableOpacity, View, Image, ImageBackground, ListRenderItem, StatusBar, GestureResponderEvent } from "react-native";
 import { HEADER_POSTER } from "../../../../theme/constantImages";
 import { colors } from "../../../../theme/colors";
 import LisitngsView from "./Listings";
@@ -11,6 +11,7 @@ import { verticalScale } from "../../../../utils/scale";
 import LinearGradient from "react-native-linear-gradient";
 
 interface SellScreenViewInterface {
+  handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
   draftListing: readonly any[] | null | undefined;
   handledraftListing: ListRenderItem<any> | null | undefined;
   userData: any;
@@ -34,8 +35,8 @@ const SellScreenView = (props: SellScreenViewInterface) => {
           'rgba(0, 0, 0, 1)',
           'rgba(0, 0, 0, 1)']
         }>
-          <ImageBackground style={{ width: '100%', height: '100%', justifyContent: 'center', alignItems: 'center' }} source={HEADER_POSTER} >
-            <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(20) }}>Your Store</Text>
+          <ImageBackground style={styles.mainImageHeaderBack} source={HEADER_POSTER} >
+            <Text style={styles.youtStoreText}>{strings.yourStoreLabel}</Text>
           </ImageBackground>
         </LinearGradient>
 
@@ -58,6 +59,7 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             handleSeeAll={props.handleSeeAll}
             userData={props.userData}
             handledraftListing={props.handledraftListing}
+            handleNewListing={props.handleNewListing}
             draftListing={props.draftListing}
           />
         }
@@ -65,6 +67,7 @@ const SellScreenView = (props: SellScreenViewInterface) => {
           <PaymentView />
         }
       </View>
+
     </View>
   );
 };

@@ -10,7 +10,7 @@ import { colors } from "../../../theme/colors";
 import { fonts } from "../../../theme/Fonts";
 import { useNavigation } from "@react-navigation/native";
 
-const Followingfollowlist = (props:any) => {
+const Followingfollowlist = (props: any) => {
   const navigation: any = useNavigation();
 
   const [selectedTab, setSelectedTab] = useState(props?.route?.params?.data);
@@ -136,7 +136,7 @@ const Followingfollowlist = (props:any) => {
   }
   function handleFollowersList({ item, index }: any) {
     return (
-      <TouchableOpacity  onPress={() => handleUser()}>
+      <TouchableOpacity onPress={() => handleUser()}>
         <View style={styles.followerItemContainer}>
           <View style={styles.firstContainer}>
             <View style={styles.imageContainer}>
@@ -177,7 +177,7 @@ const Followingfollowlist = (props:any) => {
               <Button
                 buttonText={strings.followingLabel}
                 style={{ paddingVertical: verticalScale(10) }}
-                buttonLabelStyle={{ fontSize:verticalScale(14) }}
+                buttonLabelStyle={{ fontSize: verticalScale(14) }}
                 buttonType={'tertiary'}
               /> :
               <Button

@@ -1,0 +1,137 @@
+import { Dimensions, StyleSheet } from "react-native";
+import { verticalScale } from "../../../../utils/scale";
+import { colors } from "../../../../theme/colors";
+import { fonts } from "../../../../theme/Fonts";
+import { DimensionsScale } from "../../../../theme/Dimensions";
+
+export const windowWidth = Dimensions.get("window").width;
+export const windowHeight = Dimensions.get("window").height;
+const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1
+  },
+  headerContainer: {
+    flex: 0.7,
+    justifyContent: 'flex-end',
+    paddingBottom: verticalScale(15),
+    backgroundColor: colors.primaryThemeGradient
+  },
+  secondContainer: {
+    flex: 5.3,
+    backgroundColor: colors.primaryThemeGradient,
+  },
+  imageSliderContainer: {
+    height: verticalScale(350),
+    width: DimensionsScale.width
+  },
+  overlay: {
+    position: 'absolute',
+    right: 0,
+    bottom: verticalScale(0),
+    left: 0,
+  },
+  container: {
+    height: verticalScale(350),
+    width: DimensionsScale.width,
+    backgroundColor: colors.secondaryThemeColor
+  },
+  contentTxt: {
+    fontSize: verticalScale(18),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.heavy,
+  },
+  contentTxt2: {
+    fontSize: verticalScale(15),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.light,
+  },
+  indicatorContainer: {
+    height: 10,
+    width: '100%',
+    position: 'absolute',
+    flexDirection: 'row',
+    bottom: verticalScale(20),
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+  },
+  heartContainer: {
+    height: 10,
+    width: '100%',
+    position: 'absolute',
+    flexDirection: 'row',
+    top: verticalScale(20),
+    right: verticalScale(10),
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  },
+  gradientContainer: {
+    width: '100%',
+  },
+  borderStyles: {
+    width: '100%',
+    height: 1.5,
+    marginVertical: verticalScale(10)
+  },
+  likeImageStyle: {
+    width: verticalScale(33),
+    height: verticalScale(33)
+  },
+  currentIndexView: {
+    width: '10%',
+    height: verticalScale(30),
+    borderRadius: verticalScale(20),
+    backgroundColor: colors.commonWhiteColor,
+    alignItems: 'center',
+    opacity: 0.7,
+    justifyContent: 'center'
+  },
+  currentIndexLabel: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(14)
+  },
+  mainContentContainer: {
+    paddingHorizontal: verticalScale(20)
+  },
+  priceNameView: {
+    flexDirection: 'row',
+    paddingVertical: verticalScale(15),
+    justifyContent: 'space-between'
+  },
+  capNameText: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(20),
+    color: colors.blackCommonColor
+  },
+  sizeTextStyle: {
+    color: colors.secondaryTabColor,
+    fontFamily: fonts.light,
+    fontSize: verticalScale(13)
+  },
+  largeTextStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(14)
+  },
+  descrptionStyles: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(14),
+    color: colors.blackCommonColor,
+    textAlign: 'center',
+    lineHeight: verticalScale(19)
+  },
+  sizeViewContainer: {
+    flex: 3,
+    paddingVertical: verticalScale(10)
+  },
+  capMainContentContain: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  buttonStyle: {
+    paddingHorizontal: 20,
+    width: '70%',
+    alignSelf: 'center',
+    marginVertical: verticalScale(20)
+  }
+});
+
+export default styles;

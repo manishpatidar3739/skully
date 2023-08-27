@@ -58,7 +58,6 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               <Button
                 buttonText={strings.filterLabel}
                 buttonType={'primary'}
-                buttonLabelStyle={{ fontFamily: fonts.heavy }}
                 leftBtnImage={true}
                 onPress={props.handleFilterModal}
                 leftIconStyle={{ width: verticalScale(20), height: verticalScale(20), top: verticalScale(1) }}
