@@ -417,7 +417,7 @@ const Route = () => {
             </>
             :
             <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false }}>
-              {!authData ?
+              {authData ?
                 <Stack.Screen name="App" component={AppStackScreen} />
                 :
                 <Stack.Screen name="Auth" component={AuthStackScreen} />
