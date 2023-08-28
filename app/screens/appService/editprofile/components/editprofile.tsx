@@ -1,9 +1,9 @@
-import React from "react";
+import React, { Fragment } from "react";
 import { Image, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, Keyboard, Platform, GestureResponderEvent, TextInput } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { colors } from "../../../../theme/colors";
-import { BACK_ICON, DOWN_ARROW_ICON, LINE_IMAGE, NO_IMAGE_PROFILE } from "../../../../theme/constantImages";
+import { BACK_ICON, DOWN_ARROW_ICON, LINE_IMAGE, NO_IMAGE_PROFILE, USER_ICON, USER_ICON_TAB_BAR } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import Button from "../../../../components/Button";
 import { Formik } from "formik";
@@ -12,6 +12,7 @@ import moment from "moment";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import Header from "../../../../components/Header";
 import FormImagePicker from "../../../../components/ImagePicker/ImagePicker";
+import { BASEURL } from "../../../../services/config";
 
 interface editProfileInterface {
   setImagePickerData(source: any): unknown;
@@ -32,6 +33,37 @@ interface editProfileInterface {
 }
 
 const EditProfileView = (props: editProfileInterface) => {
+
+  const renderFileUri = () => {
+    if (props?.imagePicker) {
+      return (
+        <Image
+          source={{ uri: props?.imagePicker }}
+          style={styles.imageSelectedStyle}
+        />
+      )
+    } else {
+      return (
+        props?.userProfileData.profile_picture ?
+          <Fragment>
+            <Image
+              source={{ uri: BASEURL + props?.userProfileData.profile_picture }}
+              style={styles.imageSelectedStyle}
+            />
+          </Fragment>
+          :
+          <Fragment>
+            <Image
+              style={[styles.imageSelectedStyle]}
+              source={NO_IMAGE_PROFILE}
+            />
+          </Fragment>
+      )
+    }
+  };
+
+  // const dateverifed = moment(props?.userProfileData?.date, 'YYYY-MM-DD').format('MM/DD/YYYY')
+
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -49,7 +81,7 @@ const EditProfileView = (props: editProfileInterface) => {
               leftImg={BACK_ICON}
               isRightHeaderText={true}
               isGoBack={true}
-              onPressRightImage={props.handleDeleteAccount}
+              onPressRightImage={props?.handleDeleteAccount}
               headerRightText={strings.deleteLabel}
               headerRightTextStyle={{ color: colors.primaryRedColor, fontSize: verticalScale(15) }}
             />
@@ -60,52 +92,42 @@ const EditProfileView = (props: editProfileInterface) => {
                 <View style={{ alignItems: 'center' }}>
                   <FormImagePicker
                     onImageChange={(source: any) => {
-                      props.setImagePicker(source.uri);
-                      props.setImagePickerData(source);
+                      props?.setImagePicker(source.uri);
+                      props?.setImagePickerData(source);
                     }}
                     showPreview={true}
-                    renderTrigger={(selectImg: any) => (
+                    renderTrigger={(selectImg: any) => 
                       <>
-                        <View
-                          style={styles.imagePickerContainer}>
-                          {props?.imagePicker ?
-                             <Image style={styles.imageSelectedStyle}
-                             source={{ uri: props?.imagePicker }}
-                             />:
-                            <Image style={styles.imageSelectedStyle}
-                              source={{ uri: props?.userProfileData.profile_picture }}
-                            />
-                          }
-                        </View>
-                        <TouchableOpacity
-                          onPress={() => selectImg()} style={{ marginTop: verticalScale(10) }}>
-                          <Text style={styles.changePictureText}>{strings.changePicture}</Text>
-                        </TouchableOpacity>
+                       {renderFileUri() }
+                      <TouchableOpacity
+                      onPress={() => selectImg()} style={{ marginTop: verticalScale(10) }}>
+                      <Text style={styles.changePictureText}>{strings.changePicture}</Text>
+                    </TouchableOpacity>
                       </>
-                    )}
+                    }
                   />
                 </View>
                 <Formik
                   enableReinitialize
                   initialValues={{
-                    email: props.userProfileData.email,
-                    username: props.userProfileData.username,
-                    name: props.userProfileData.name,
-                    date: props.userProfileData.date,
-                    mobileNumber: props.userProfileData.mobileNumber,
+                    email: props?.userProfileData.email,
+                    username: props?.userProfileData.username,
+                    name: props?.userProfileData.name,
+                    date: props?.userProfileData.date,
+                    mobileNumber: props?.userProfileData.mobileNumber,
                   }}
                   onSubmit={(values, action) => {
-                    props.setUserProfileData({
-                      ...props.userProfileData,
+                    props?.setUserProfileData({
+                      ...props?.userProfileData,
                       email: values.email,
                       username: values.username,
                       name: values.name,
                       date: values.date,
                       mobileNumber: values.mobileNumber,
                     });
-                    props.handleEditProfile(values.email, values.username, values.name, values.date, values.mobileNumber);
+                    props?.handleEditProfile(values.email, values.username, values.name, values.date, values.mobileNumber);
                   }}
-                  validationSchema={props.editProfileSchema}
+                  validationSchema={props?.editProfileSchema}
                 >
                   {({
                     handleChange,
@@ -128,6 +150,7 @@ const EditProfileView = (props: editProfileInterface) => {
                         showLeftImage={true}
                         autoCapitalize="none"
                         value={values.name}
+                        maxLength={25}
                         notValidWithFormik={true}
                         onChangeText={handleChange('name')}
                         onBlur={handleBlur('name')}
@@ -143,6 +166,7 @@ const EditProfileView = (props: editProfileInterface) => {
                         keyboardType="default"
                         showLeftImage={true}
                         autoCapitalize="none"
+                        maxLength={15}
                         value={values.username}
                         notValidWithFormik={true}
                         onChangeText={handleChange('username')}
@@ -158,6 +182,7 @@ const EditProfileView = (props: editProfileInterface) => {
                         textInputContainer={{ color: colors.blackCommonColor }}
                         placeholder="name@school.edu"
                         keyboardType="default"
+                        maxLength={100}
                         showLeftImage={true}
                         autoCapitalize="none"
                         value={values.email}
@@ -184,9 +209,11 @@ const EditProfileView = (props: editProfileInterface) => {
                         maximumDate={new Date()}
                         value={props?.userProfileData?.date ? moment(props?.userProfileData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
                         isDatePicker={true}
+                        selecteddate={new Date()}
                         renderTime={(time: any) => { }}
                         textDatePicker={'Date of birth'}
                         MainCalenderIcon={{ tintColor: colors.darkGreyColor }}
+                        selectedDateStyle={{ color:colors.blackCommonColor }}
                         pickerContainer={{
                           width: '100%',
                         }}
@@ -194,9 +221,9 @@ const EditProfileView = (props: editProfileInterface) => {
                       <View style={styles.mobileMainContainer}>
                         <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
                         <View style={[styles.mainMobileContain, { borderColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.darkGreyColor }]}>
-                          <TouchableOpacity onPress={props.handleCountryCode} style={styles.mobileCodeView}>
+                          <TouchableOpacity onPress={props?.handleCountryCode} style={styles.mobileCodeView}>
                             <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+91'}</Text>
-                            <Image style={[styles.countryCodeDownArrow, { tintColor: colors.darkGreyColor }]} source={DOWN_ARROW_ICON} />
+                            <Image style={[styles.countryCodeDownArrow, { tintColor: colors.blackCommonColor }]} source={DOWN_ARROW_ICON} />
                           </TouchableOpacity>
                           <View style={[styles.mobileContainLineView, { backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.darkGreyColor }]} />
                           <View style={styles.textInputMobileView}>
@@ -227,7 +254,7 @@ const EditProfileView = (props: editProfileInterface) => {
                         showLeftImage={false}
                         autoCapitalize="none"
                         value={props?.bioData}
-                        onChangeText={(e) => props.handleBioData(e)}
+                        onChangeText={(e) => props?.handleBioData(e)}
                         notValidWithFormik={true}
                         multiline={true}
                         textStylelabel={{ color: colors.commonGreyColor }}
@@ -236,7 +263,7 @@ const EditProfileView = (props: editProfileInterface) => {
                       <Button
                         buttonText={strings.saveLabel}
                         onPress={handleSubmit}
-                        loading={props.loading}
+                        loading={props?.loading}
                         style={{ marginTop: verticalScale(10) }}
                       />
                     </>
@@ -246,12 +273,12 @@ const EditProfileView = (props: editProfileInterface) => {
 
                 <Button
                   buttonText={strings.changePasswordLabel}
-                  onPress={props.handleUpdatePassword}
+                  onPress={props?.handleUpdatePassword}
                   buttonType={'tertiary'}
                 />
                 <Button
                   buttonText={strings.verifyAccountLabel}
-                  onPress={props.handleVerifyAccount}
+                  onPress={props?.handleVerifyAccount}
                   buttonType={'tertiary'}
                 />
               </View>

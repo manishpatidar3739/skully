@@ -79,6 +79,7 @@ export const UN_FOLLOW_ICON = require('../assets/OtherUser/unfollow.png');
 // Sell
 export const HEADER_POSTER = require('../assets/Sell/headerposter.png');
 export const NEW_LISTING_ICON = require('../assets/Sell/newlistingicon.png');
+export const PAYMENT_BG_IMAGE = require('../assets/Sell/balance-card-bg.png');
 
 // Profile
 export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');

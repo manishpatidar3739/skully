@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     color: colors.darkGreyColor,
     flexDirection: "row",
     alignItems: "center",
-    fontFamily: fonts.medium,
+    fontFamily: fonts.light,
     paddingLeft: verticalScale(10),
     height: verticalScale(42),
     justifyContent: "center",

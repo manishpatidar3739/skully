@@ -6,8 +6,9 @@ export const windowWidth = Dimensions.get('window').width;
 
 const styles = StyleSheet.create({
   textName: {
-    fontSize: verticalScale(15),
+    fontSize: verticalScale(13),
     paddingTop: verticalScale(8),
+    textTransform:'uppercase'
   },
   splashcontainer: {
     width: verticalScale(210),

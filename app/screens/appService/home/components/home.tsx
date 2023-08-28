@@ -8,6 +8,7 @@ import Header from "../../../../components/Header";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { fonts } from "../../../../theme/Fonts";
 import { verticalScale } from "../../../../utils/scale";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface HomeViewInterface {
   handleSeeAll(mostPopular: readonly any[] | null | undefined, arg1: string): void;
@@ -60,56 +61,140 @@ const HomeView = (props: HomeViewInterface) => {
         </View>
         <View style={styles.mainBodyContainer}>
           <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
-            <Slider
-              isLoading={props.isLoading}
-              imageArray={props.hatWeeks ? props.hatWeeks : [{}, {}]}
-              handleDetails={() => console.log("handleDetailss")}
-            />
+            {props?.isLoading ?
+              <FlatList
+                data={[{}, {}]}
+                numColumns={3}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(_item, index) => `_key${index.toString()}`}
+                renderItem={() => {
+                  return (
+                    <SkeletonPlaceholder borderRadius={0}>
+                      <View style={styles.imageSliderContainer}>
+                        <View style={styles.imageSliderContainer} />
+                        <View style={styles.overlay}>
+                        </View>
+                      </View>
+                    </SkeletonPlaceholder>
+                  )
+                }}
+              />
+              :
+              <Slider
+                isLoading={props.isLoading}
+                imageArray={props.hatWeeks}
+                handleDetails={() => console.log("handleDetailss")}
+              />}
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
-              <View style={styles.contentTextContainer}>
+              {props?.mostPopular?.length > 0 && <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>Most Popular Hats</Text>
                 {props?.mostPopular?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular, 'Most Popular Hats')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                 </TouchableOpacity> : null}
-              </View>
-              <FlatList
-                data={props?.mostPopular?.length ? props?.mostPopular : [{},{},{},{},{},{}]}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(_item, index) => `_key${index.toString()}`}
-                renderItem={props.handleMostPopularHats}
-                numColumns={3}
-                columnWrapperStyle={styles.flatListContentStyle} />
+              </View>}
+              {props?.isLoading ?
+                <FlatList
+                  data={[{}, {}]}
+                  numColumns={3}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  contentContainerStyle={styles.flatListContentStyle}
+                  renderItem={() => {
+                    return (
+                      <SkeletonPlaceholder borderRadius={4}>
+                        <TouchableOpacity style={styles.listContain}>
+                          <View style={styles.imageMainContain}>
+                            <View style={styles.mainHatImageStyle} />
+                          </View>
+                        </TouchableOpacity>
+                      </SkeletonPlaceholder>
+                    )
+                  }}
+                />
+                :
+                <FlatList
+                  data={props?.mostPopular}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  renderItem={props.handleMostPopularHats}
+                  numColumns={3}
+                  columnWrapperStyle={styles.flatListContentStyle} />}
 
-              <Image style={styles.borderStyles} source={LINE_IMAGE} />
+              {props?.lookingForData.length > 0 &&
+                <>
+                  <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                  <View style={styles.contentTextContainer}>
+                    <Text style={styles.contentTitleStyle}>What are you looking for?</Text>
+                  </View>
+                </>
+              }
+              {props?.isLoading ?
+                <FlatList
+                  data={[{}, {}, {}, {}]}
+                  numColumns={2}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  columnWrapperStyle={styles.flatListContentStyle}
+                  renderItem={() => {
+                    return (
+                      <SkeletonPlaceholder borderRadius={4}>
+                        <TouchableOpacity style={styles.lookinForNewMainContain}>
+                          <View style={styles.hatImageLookingFor} />
+                          <View style={styles.mainContainerLookingOffer} />
+                        </TouchableOpacity>
+                      </SkeletonPlaceholder>
+                    )
+                  }}
+                />
+                : <FlatList
+                  data={props?.lookingForData}
+                  numColumns={2}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  columnWrapperStyle={styles.flatListContentStyle}
+                  renderItem={props.handleLookingForItem}
+                />}
+              {props?.yourLikes?.length > 0 &&
+                <>
+                  <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                  <View style={styles.contentTextContainer}>
+                    <Text style={styles.contentTitleStyle}>Your Likes</Text>
+                    {props?.yourLikes?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, 'Your Likes')} style={styles.seeAllContainer}>
+                      <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                      <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+                    </TouchableOpacity> : null}
+                  </View>
+                </>
+              }
+              {props?.isLoading ?
+                <FlatList
+                  data={[{}, {}]}
+                  horizontal={true}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  contentContainerStyle={styles.flatListContentStyle}
+                  renderItem={() => {
+                    return (
+                      <SkeletonPlaceholder borderRadius={4}>
+                        <TouchableOpacity style={styles.listContain}>
+                          <View style={styles.imageMainContain}>
+                            <View style={styles.mainHatImageStyle} />
+                          </View>
+                        </TouchableOpacity>
+                      </SkeletonPlaceholder>
+                    )
+                  }}
+                />
+                : <FlatList
+                  data={props?.yourLikes}
+                  horizontal={true}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  contentContainerStyle={styles.flatListContentStyle}
+                  renderItem={props.handleYourLikes}
+                />}
 
-              <View style={styles.contentTextContainer}>
-                <Text style={styles.contentTitleStyle}>What are you looking for?</Text>
-              </View>
-              <FlatList
-                data={props?.lookingForData?.length > 0 ? props?.lookingForData : [{},{},{}, {}]}
-                numColumns={2}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(_item, index) => `_key${index.toString()}`}
-                columnWrapperStyle={styles.flatListContentStyle}
-                renderItem={props.handleLookingForItem}
-              />
-              <Image style={styles.borderStyles} source={LINE_IMAGE} />
-              <View style={styles.contentTextContainer}>
-                <Text style={styles.contentTitleStyle}>Your Likes</Text>
-                {props?.yourLikes?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, 'Your Likes')} style={styles.seeAllContainer}>
-                  <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-                  <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </TouchableOpacity> : null}
-              </View>
-              <FlatList
-                data={props?.yourLikes.length > 0 ? props.yourLikes : [{},{},{}]}
-                horizontal={true}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(_item, index) => `_key${index.toString()}`}
-                contentContainerStyle={styles.flatListContentStyle}
-                renderItem={props.handleYourLikes}
-              />
               <Image style={styles.borderStyles} source={LINE_IMAGE} />
               <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>Other Option</Text>

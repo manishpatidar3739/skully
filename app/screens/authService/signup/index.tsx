@@ -114,8 +114,9 @@ const SignUp = ({ props }: any) => {
                 "username": registrationData.username,
                 "birthday": registrationData.date,
                 "password": registrationData.password,
-                "phone_number": selectedCountryCode+registrationData.mobileNumber,
-                "user_favorite_hat_types_attributes": arrayOfObjects
+                "phone_number": registrationData.mobileNumber,
+                "user_favorite_hat_types_attributes": arrayOfObjects,
+                "isd": selectedCountryCode
             };
             const header = {
                 'Content-Type': 'application/json'

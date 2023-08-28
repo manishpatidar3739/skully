@@ -2,7 +2,7 @@ import React, { ReactNode } from "react";
 import { View, Text, Image, ScrollView, ListRenderItem, FlatList, TouchableOpacity, GestureResponderEvent } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
-import { LINE_IMAGE, SEE_ALL_ARROW, USER_ICON } from "../../../../theme/constantImages";
+import { LINE_IMAGE, NO_IMAGE_PROFILE, SEE_ALL_ARROW, USER_ICON } from "../../../../theme/constantImages";
 import StarRating from "../../../../components/RatingComponent/Rating";
 import { fonts } from "../../../../theme/Fonts";
 import styles from "./styles";
@@ -26,8 +26,6 @@ interface AccountViewInterface {
 }
 
 const AccountView = (props: AccountViewInterface) => {
-  console.log("🚀 ~ file: Account.tsx:42 ~ AccountView ~ props?.userData?.data?.data:", props?.userData?.data?.data)
-
   return (
     <View style={{ flex: 1, paddingHorizontal: verticalScale(15), paddingTop: verticalScale(10) }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
@@ -35,12 +33,12 @@ const AccountView = (props: AccountViewInterface) => {
         <View style={styles.profileDetialView}>
           <View style={{ flex: 1.8, alignItems: 'center' }}>
             <View style={styles.profileViewContainer}>
-              <Image style={styles.userProfileStyle} source={{ uri: BASEURL + props?.userData?.data?.data?.attributes?.profile_picture}} />
+              <Image style={styles.userProfileStyle} source={props?.userData?.data?.data?.attributes?.profile_picture ? { uri: BASEURL + props?.userData?.data?.data?.attributes?.profile_picture}: NO_IMAGE_PROFILE} />
             </View>
           </View>
           <View style={{ flex: 4.2 }}>
             <Text style={styles.userNameTextStyle}>{props?.userData?.data?.data?.attributes?.name}</Text>
-            <Text style={styles.dateOfBirthText}>{moment(props?.userData?.data?.data?.attributes?.birthday).format('D MMMM YYYY')}</Text>
+            <Text style={styles.dateOfBirthText}>{ props?.userData?.data?.data?.attributes?.birthday ? moment(props?.userData?.data?.data?.attributes?.birthday).format('D MMMM YYYY'): ''}</Text>
             <View>
               <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
               <View style={styles.followingViewContainer}>

@@ -3,6 +3,7 @@ import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
 import { fonts } from "../../../../theme/Fonts";
 import { Platform } from "react-native";
+import { DimensionsScale } from "../../../../theme/Dimensions";
 export const windowWidth = Dimensions.get("window").width;
 export const windowHeight = Dimensions.get("window").height;
 
@@ -162,7 +163,17 @@ const styles = StyleSheet.create({
   otherOptionText: {
     fontSize: verticalScale(15),
     fontFamily: fonts.heavy
-  }
+  },
+  imageSliderContainer: {
+    height: verticalScale(350),
+    width: DimensionsScale.width
+  },
+  overlay: {
+    position: 'absolute',
+    right: 0,
+    bottom: verticalScale(0),
+    left: 0,
+  },
 });
 
 export default styles;

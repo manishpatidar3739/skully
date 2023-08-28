@@ -20,7 +20,7 @@ export async function apiCall(method: string, url: string, data: any = null, hea
             data: data,
             headers: {
                 ...header,
-                'Content-Type': 'application/json', // Set the content type as per your API requirements
+                // 'Content-Type': 'application/json', // Set the content type as per your API requirements
             },
         };
         const result = removeNullUndefinedKeys(config);

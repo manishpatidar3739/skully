@@ -8,7 +8,7 @@ import CountryCode from "../../../components/CountryCode";
 import { Modalize } from "react-native-modalize";
 import styles from "./components/styles";
 import RNTextInput from "../../../components/Input/RNTextInput";
-import { CLOSE_ICON, CROSS_MODAL_ICON, LINE_IMAGE, SEARCH_ICON } from "../../../theme/constantImages";
+import { CLOSE_ICON, CROSS_MODAL_ICON, LINE_IMAGE, SEARCH_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import { verticalScale } from "../../../utils/scale";
 import Modal from "react-native-modal";
 import { colors } from "../../../theme/colors";
@@ -20,6 +20,7 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import moment from "moment";
 
 const EditProfile = () => {
   const { userData, setUserData }: any = useContext(UserContext);
@@ -36,10 +37,9 @@ const EditProfile = () => {
     name: userData?.data?.data?.attributes?.name,
     date: userData?.data?.data?.attributes?.birthday,
     mobileNumber: userData?.data?.data?.attributes?.phone_number,
-    profile_picture: userData?.data?.data?.attributes?.profile_picture,
+    profile_picture: userData?.data?.data?.attributes?.profile_picture
   });
-  const [imagePicker, setImagePicker] = useState();
-  console.log("🚀 ~ file: index.tsx:40 ~ EditProfile ~ imagePicker:", imagePicker)
+  const [imagePicker, setImagePicker] = useState('');
   const [bioData, setBioData] = useState(userData?.data?.data?.attributes?.bio);
 
   const editProfileSchema = yup.object().shape({
@@ -70,8 +70,18 @@ const EditProfile = () => {
 
   async function handleEditProfile(email: any, username: any, name: any, date: any, mobileNumber: any) {
     try {
-      setLoading(true);
-      // let formdata = {
+      setLoading(true); 
+      
+      let formdata = new FormData();
+      formdata.append("name", name)
+      formdata.append("email", email)
+      formdata.append("birthday", date)
+      formdata.append("username", username)
+      formdata.append("isd", selectedCountryCode)
+      formdata.append("bio", bioData ? bioData :'' )
+      formdata.append("phone_number", mobileNumber)
+      imagePickerData?.uri ? formdata.append('profile_picture',{ uri: imagePickerData?.uri, name: 'profile_image.jpg', type: imagePickerData?.type } ): null
+      //  let formdata = {
       //   "name": name,
       //   "username": username,
       //   "email": email,
@@ -79,32 +89,18 @@ const EditProfile = () => {
       //   "bio": bioData,
       //   "phone_number": mobileNumber,
       //   "profile_picture": imagePickerData.uri,
-      //   // "profile_picture": {
-      //   //   name: imagePickerData.fileName,
-      //   //   type: imagePickerData.type,
-      //   //   uri: 
-      //   // },
-      // };
-      console.log("🚀 ~ file: index.tsx:98 ~ handleEditProfile ~ imagePickerData:", imagePickerData)
-      let formdata = new FormData();
-      formdata.append("name", name)
-      formdata.append("email", email)
-      formdata.append("date", date)
-      formdata.append("bio", bioData)
-      formdata.append("phone_number", mobileNumber)
-      formdata.append('profile_picture',{ uri: imagePickerData.uri, name: 'profile_image.jpg', type: imagePickerData.type} );
+      //  }
       const header = {
-        // 'Content-Type': 'application/json',
         "Content-Type": "multipart/form-data",
         'access-token': userData.headers['access-token'],
         'client': userData.headers.client,
         'uid': userData.headers.uid
       }
-      console.log("🚀 ~ file: index.tsx:110 ~ handleEditProfile ~ formdata:", formdata)
       try {
         const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
         if (res.status == 200) {
-          console.log("🚀 ~ file: index.tsx:87 ~ handleEditProfile ~ res:", res.data.data)
+          console.log("🚀 ~ file: index.tsx:106 ~ handleEditProfile ~ res:", res.data.data.attributes)
+
           await AsyncStorage.setItem('userData', JSON.stringify(res));
           await setUserData(res);
           showCustomAlertMessage('Success !!', 'Profile update successfully updated', 'success');

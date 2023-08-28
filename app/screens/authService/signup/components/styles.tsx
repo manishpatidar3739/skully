@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
   countryCodeText: {
     fontSize: verticalScale(15),
     color: colors.darkGreyColor,
-    fontFamily: fonts.heavy
+    fontFamily: fonts.light
   },
   countryCodeDownArrow: {
     width: verticalScale(20),
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(15),
     color: colors.darkGreyColor,
     flexDirection: "row",
-    fontFamily: fonts.medium,
+    fontFamily: fonts.light,
     paddingLeft: verticalScale(10),
     height: verticalScale(42),
     justifyContent: "center",

@@ -53,7 +53,6 @@ const ForgotPassword = () => {
           }
           try {
             const res = await apiCall('POST', apiEndPoints.FORGOT_PASSWORD, data, header);
-            console.log("🚀 ~ file: index.tsx:41 ~ handleForgotPassword ~ res:", res.data.data.attributes)
             if (res.status == 200) {
               setLoading(false);
               navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token, otpNavigationType: 'forgot-password', data: res?.data?.data?.attributes });

@@ -165,7 +165,6 @@ const CreateNewListingScreen = () => {
       } else if (Platform.OS === 'ios') {
         check(PERMISSIONS.IOS.PHOTO_LIBRARY)
           .then((result) => {
-            console.log("🚀 ~ file: index.tsx:159 ~ .then ~ result:", result)
             switch (result) {
               case RESULTS.UNAVAILABLE:
                 if (result == 'unavailable') {
@@ -240,6 +239,7 @@ const CreateNewListingScreen = () => {
       first: 20, // Change this to the number of photos you want to fetch
       assetType: 'Photos',
     });
+
     setPhotosList(response.edges);
   };
 

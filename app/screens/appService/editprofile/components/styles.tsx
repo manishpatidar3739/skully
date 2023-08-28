@@ -85,11 +85,11 @@ const styles = StyleSheet.create({
     height: verticalScale(42),
     alignItems: 'center',
     justifyContent: 'center',
-  },
+},
   countryCodeText: {
     fontSize: verticalScale(14),
-    color: colors.darkGreyColor,
-    fontFamily: fonts.heavy
+    color: colors.blackCommonColor,
+    fontFamily: fonts.light
   },
   countryCodeDownArrow: {
     width: verticalScale(20),
@@ -128,10 +128,10 @@ const styles = StyleSheet.create({
   },
   mobileNumberTextInput: {
     fontSize: verticalScale(15),
-    color: colors.darkGreyColor,
+    color: colors.blackCommonColor,
     flexDirection: "row",
     alignItems: "center",
-    fontFamily: fonts.medium,
+    fontFamily: fonts.light,
     paddingLeft: verticalScale(10),
     height: verticalScale(42),
     justifyContent: "center",
@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   },
   countryNameText: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.light,
     fontSize: verticalScale(15)
   },
   searchInputContainer: {
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     color: colors.darkGreyColor,
     flexDirection: "row",
     alignItems: "center",
-    fontFamily: fonts.medium,
+    fontFamily: fonts.light,
     height: verticalScale(42)
   },
   searchImageStyle: {

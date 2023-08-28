@@ -138,9 +138,8 @@ const Profile = () => {
   ]);
 
   const longText = userData?.data?.data?.attributes?.bio; 
-  console.log("userData?.data?.data:", userData?.data?.data)
   const maxLength = 95;
-  const displayedContent = isExpanded ? longText : longText ? longText.slice(0, maxLength): null;
+  const displayedContent = isExpanded ? longText : longText ? longText.slice(0, maxLength): '';
 
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);

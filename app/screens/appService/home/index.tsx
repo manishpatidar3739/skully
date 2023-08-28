@@ -36,7 +36,7 @@ const Home = () => {
       title: 'Sport',
     }
   ]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isSearching, setIsSearching] = useState(false);
   const [hatWeeks, setHatWeeks] = useState([]);
 
@@ -45,7 +45,6 @@ const Home = () => {
   }, [userData]);
 
   async function handleList() {
-    setIsLoading(true);
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -63,11 +62,9 @@ const Home = () => {
           setLookingForData(res?.data?.data?.what_are_you_looking_for);
         }
       } catch (error: any) {
-        // setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
-      // setIsLoading(false);
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
@@ -75,16 +72,6 @@ const Home = () => {
 
   function handleMostPopularHats({ item, index }: any) {
     return (
-      isLoading ?
-        <SkeletonPlaceholder borderRadius={4}>
-          <TouchableOpacity style={styles.listContain}>
-            <View style={styles.imageMainContain}>
-              <Image style={styles.mainHatImageStyle} source={item.image} />
-              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </View>
-          </TouchableOpacity>
-        </SkeletonPlaceholder>
-        :
         <TouchableOpacity style={styles.listContain}>
           <View style={styles.imageMainContain}>
             <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
@@ -98,16 +85,6 @@ const Home = () => {
 
   function handleYourLikes({ item, index }: any) {
     return (
-      isLoading ?
-        <SkeletonPlaceholder borderRadius={4}>
-          <TouchableOpacity style={styles.listContain}>
-            <View style={styles.imageMainContain}>
-              <Image style={styles.mainHatImageStyle} source={item.image} />
-              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </View>
-          </TouchableOpacity>
-        </SkeletonPlaceholder>
-        :
         <TouchableOpacity style={styles.listContain}>
           <View style={styles.imageMainContain}>
             <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
@@ -120,18 +97,6 @@ const Home = () => {
   };
   function handleLookingForItem({ item, index }: any) {
     return (
-      isLoading ?
-        <SkeletonPlaceholder borderRadius={4}>
-          <TouchableOpacity style={styles.lookinForNewMainContain}>
-            <Image style={styles.hatImageLookingFor} source={item.image} />
-            <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
-            <View style={styles.mainContainerLookingOffer}>
-              <Text style={styles.offerMainBoldHeading}>{item.title}</Text>
-            </View>
-          </TouchableOpacity>
-        </SkeletonPlaceholder>
-        :
-       
         <TouchableOpacity style={styles.lookinForNewMainContain}>
         <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
@@ -144,18 +109,6 @@ const Home = () => {
   };
   function handleOtherOption({ item, index }: any) {
     return (
-      isLoading ?
-        <SkeletonPlaceholder borderRadius={4}>
-          <TouchableOpacity style={styles.brandItemView}>
-            <View style={styles.imageMainContain}>
-              <Image style={styles.otherOptionImage} source={item.image} />
-            </View>
-            <View style={{ top: verticalScale(10) }}>
-              <Text style={styles.otherOptionText} >{item.title}</Text>
-            </View>
-          </TouchableOpacity>
-        </SkeletonPlaceholder>
-        :
         <TouchableOpacity style={styles.brandItemView}>
           <View style={styles.imageMainContain}>
             <Image style={styles.otherOptionImage} source={item.image} />

@@ -1,11 +1,10 @@
 import React from "react";
-import { Image, ListRenderItem, Text, View } from "react-native";
+import { Image, Text, View } from "react-native";
 import { FlatList } from "react-native";
 import styles from "./styles";
 import { verticalScale } from "../../utils/scale";
 import Header from "../Header";
 import { BACK_ICON, UN_LIKE_IMAGE } from "../../theme/constantImages";
-
 
 const SeeAllComponentView = (props:any) => {
   const data = props?.route?.params;

@@ -31,7 +31,6 @@ const ListingPreview = () => {
   const scrollX = new Animated.Value(0);
   const flatListRef: any = useRef();
   const onViewRef = React.useRef((viewableItems: any,changed:any) => {
-    console.log("🚀 ~ file: index.tsx:34 ~ onViewRef ~ changed:", changed)
     const currentIndex: any = viewableItems.changed.length > 0 && viewableItems.changed[0].index;
     if (currentIndex >= 0) {
       setCurrentIndex(currentIndex);

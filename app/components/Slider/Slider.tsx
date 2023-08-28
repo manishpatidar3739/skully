@@ -79,17 +79,6 @@ const Slider = (props: sliderInterface) => {
 
   const renderItem = (item: any, index: any) => {
     return (
-      props.isLoading ?
-        <SkeletonPlaceholder borderRadius={0}>
-          <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
-            <View key={index} style={styles.imageSliderContainer}>
-              <View style={styles.imageSliderContainer} />
-              <View style={styles.overlay}>
-              </View>
-            </View>
-          </TouchableOpacity>
-        </SkeletonPlaceholder>
-        :
         <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
           <View key={index} style={styles.imageSliderContainer}>
             <Image

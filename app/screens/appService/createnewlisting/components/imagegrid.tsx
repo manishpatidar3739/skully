@@ -42,6 +42,13 @@ const ImageGridView = (props: ImageGridInterface) => {
           style={styles.containerImageGrid}
           renderItem={props.renderImageGridItem}
           numColumns={3}
+          ListEmptyComponent={() => {
+            return(
+              <View>
+              <Text style={{fontFamily:fonts.light,textAlign:'center',paddingTop:verticalScale(30)}}>There is no image in gallery</Text>
+              </View>
+            )
+          }}
         />
       </View>
       <View style={styles.footerContainer}>
