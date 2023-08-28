@@ -130,3 +130,8 @@ export const CAMERA_PICKER_ICON = require('../assets/ImagePicker/photo-camera-in
 
 // create new listing
 export const NO_IMAGE_SELECTED = require('../assets/CreateNewListing/noimage.png');
+
+// see all 
+export const ICON_GRID_ICON = require('../assets/SeeAll/Icon-grid.png');
+export const ICON_FILTER_ICON = require('../assets/SeeAll/Icon-filter.png');
+export const ICON_LIST_ICON = require('../assets/SeeAll/Icon-list.png');

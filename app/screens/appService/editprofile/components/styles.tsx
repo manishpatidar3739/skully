@@ -12,14 +12,15 @@ const styles = StyleSheet.create({
     flex: 1
   },
   secondContainer: {
-    flex: 5.4,
-    backgroundColor: colors.primaryThemeGradient
+    flex: 5.3,
+    backgroundColor: colors.primaryThemeGradient,
+
   },
   headerContainer: {
-    flex: 0.6,
+    flex: 0.7,
     justifyContent: 'flex-end',
     paddingBottom: verticalScale(15),
-    backgroundColor: colors.primaryThemeGradient
+    backgroundColor: colors.primaryThemeGradient,
   },
   bioMainStyle: {
     color: colors.blackCommonColor,

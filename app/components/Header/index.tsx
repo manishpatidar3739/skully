@@ -29,6 +29,8 @@ interface HeaderInterface {
     onPressRightImage2?: any;
     isHeaderWithBackBtn?: any;
     RightImage2?: any;
+    RightImage3?: any;
+    onPressRightImage3?: any;
 
 }
 const Header = (props: HeaderInterface) => {
@@ -88,6 +90,14 @@ const Header = (props: HeaderInterface) => {
                         />
                         }
                     </TouchableOpacity>
+                    <TouchableOpacity onPress={props.onPressRightImage3} style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        {props.RightImage3 && <Image
+                            resizeMode={"contain"}
+                            style={[leftRightImage, props.rightImageStyle]}
+                            source={props.RightImage3}
+                        />
+                        }
+                    </TouchableOpacity>
                 </View>
             </View>
 
@@ -128,7 +138,7 @@ const styles = StyleSheet.create({
     leftRightImage: {
         height: verticalScale(28),
         width: verticalScale(28),
-        paddingHorizontal: 20
+        paddingHorizontal: verticalScale(20),
     },
     leftHeaderLabelText: {
         color: colors.headerRightTextColor,

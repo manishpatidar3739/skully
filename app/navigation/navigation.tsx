@@ -36,11 +36,13 @@ import AppfeedBackScreen from '../screens/appService/appfeedbackscreen';
 import ReportproblemScreen from '../screens/appService/reportproblem';
 import Followingfollowlist from '../screens/appService/followingfollowlist';
 import UserChatScreen from '../screens/appService/userchatscreen';
-import SeeAllComponentView from '../components/SeeAllComponent/SeeAllComponent';
 import OtherUserProfile from '../screens/appService/otheruserprofile';
 import SellScreen from '../screens/appService/sellscreen';
 import CreateNewListingScreen from '../screens/appService/createnewlisting';
 import ListingPreview from '../screens/appService/listingpreview';
+import SeeAllComponentView from '../screens/appService/SeeAllComponent/component/seeallcomponent';
+import SeeAllView from '../screens/appService/SeeAllComponent';
+
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -129,7 +131,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={AppfeedBackScreen} name="AppfeedBack" />
       <AppStack.Screen component={ReportproblemScreen} name="ReportProblem" />
       <AppStack.Screen component={UserChatScreen} name="UserChatScreen" />
-      <AppStack.Screen component={SeeAllComponentView} name="SeeAllScreen" />
+      <AppStack.Screen component={SeeAllView} name="SeeAllScreen" />
       <AppStack.Screen component={OtherUserProfile} name="OtherUserProfile" />
       <AppStack.Screen component={CreateNewListingScreen} name="CreateNewListing" />
       <AppStack.Screen component={ForgotPasswordView} name="ForgotPassword" />

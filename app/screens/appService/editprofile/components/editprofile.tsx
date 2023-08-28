@@ -62,8 +62,6 @@ const EditProfileView = (props: editProfileInterface) => {
     }
   };
 
-  // const dateverifed = moment(props?.userProfileData?.date, 'YYYY-MM-DD').format('MM/DD/YYYY')
-
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -73,6 +71,7 @@ const EditProfileView = (props: editProfileInterface) => {
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? "padding" : undefined}
         style={[styles.mainContainer]}
+
       >
         <View style={styles.mainContainer}>
           <View style={styles.headerContainer}>

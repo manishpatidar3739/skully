@@ -1,8 +1,8 @@
 import { Dimensions, StyleSheet } from "react-native";
 import { Platform } from "react-native";
-import { colors } from "../../theme/colors";
-import { verticalScale } from "../../utils/scale";
-import { fonts } from "../../theme/Fonts";
+import { colors } from "../../../../theme/colors";
+import { verticalScale } from "../../../../utils/scale";
+import { fonts } from "../../../../theme/Fonts";
 
 export const windowWidth = Dimensions.get("window").width;
 export const windowHeight = Dimensions.get("window").height;

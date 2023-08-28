@@ -75,7 +75,7 @@ const EditProfile = () => {
       let formdata = new FormData();
       formdata.append("name", name)
       formdata.append("email", email)
-      formdata.append("birthday", date)
+      formdata.append("birthday", moment(date).format('MM/DD/YYYY'))
       formdata.append("username", username)
       formdata.append("isd", selectedCountryCode)
       formdata.append("bio", bioData ? bioData :'' )

@@ -195,29 +195,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center'
   },
-
-
-  // container: {
-  //   flex: 1
-  // },
-  // scrollView: {
-  //   flexDirection: 'row',
-  //   flexWrap: 'wrap',
-  // },
-  // item: {
-  //   borderWidth: 1,
-  //   borderColor: '#fff'
-  // },
-
-  // txt: {
-  //   textAlign: 'center',
-  //   padding: 10
-  // },
-
-  // tick: {
-  //   fontSize: 30,
-  //   color: '#fff'
-  // }
 });
 
 export default styles;
