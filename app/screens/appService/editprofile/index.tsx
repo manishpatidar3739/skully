@@ -92,7 +92,7 @@ const EditProfile = () => {
       formdata.append("date", date)
       formdata.append("bio", bioData)
       formdata.append("phone_number", mobileNumber)
-      formdata.append('profile_picture',{ uri: imagePickerData.uri, name: 'profile_image.jpg', type: 'image/jpeg' } );
+      formdata.append('profile_picture',{ uri: imagePickerData.uri, name: 'profile_image.jpg', type: imagePickerData.type} );
       const header = {
         // 'Content-Type': 'application/json',
         "Content-Type": "multipart/form-data",

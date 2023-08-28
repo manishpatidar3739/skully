@@ -1,7 +1,7 @@
 import React, { ReactNode, useState } from "react";
 import { Image, Text, TouchableOpacity, View, FlatList, ListRenderItem } from "react-native";
 import styles from "./styles";
-import { CLOSE_ICON } from "../../../../theme/constantImages";
+import { CLOSE_ICON, HAT3_IMAGE } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
 import { fonts } from "../../../../theme/Fonts";

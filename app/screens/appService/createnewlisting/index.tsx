@@ -17,6 +17,8 @@ const CreateNewListingScreen = () => {
   const navigation: any = useNavigation();
   const [photosList, setPhotosList] = useState<any>([]);
   const [isImageGrid, setIsImageGrid] = useState(false);
+  const [selectedImages, setSelectedImages] = useState<any>([]);
+
   const [colorsData, setColorsData] = useState([
     { value: 1, name: 'Red' },
     { value: 2, name: 'Yellow' },
@@ -82,11 +84,21 @@ const CreateNewListingScreen = () => {
 
   const selectedCount = photosList?.filter((item: any) => item.isSelected).length;
 
-  function handleImageSelector(item: any, index: any) {
+  function handleImageSelector(item: any, index: number) {
     const itemsArray: any = [...photosList];
     itemsArray[index].isSelected = !itemsArray[index].isSelected;
     setPhotosList(itemsArray);
+
+
+    if (selectedImages.includes(index)) {
+      setSelectedImages(selectedImages.filter((item:any) => item !== index));
+    } else {
+      setSelectedImages([...selectedImages, index]);
+    }
+
   };
+
+  const selectedImageCount = selectedImages.length;
 
   const renderImageGridItem = ({ item, index }: any) => {
     return (
@@ -96,7 +108,7 @@ const CreateNewListingScreen = () => {
           <View style={[styles.innerItem, { height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9, left: verticalScale(2) }]} />
         )}
         {item.isSelected && <View style={{ position: 'absolute', zIndex: 9999999, backgroundColor: colors.commonWhiteColor, alignItems: 'center', justifyContent: 'center', height: verticalScale(22), width: verticalScale(22), borderRadius: verticalScale(19) }}>
-          <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor }}>{selectedCount}</Text>
+          <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor }}>{selectedImages.includes(index) ? selectedImages.indexOf(index) + 1 : 0}</Text>
         </View>}
       </TouchableOpacity>
     );
