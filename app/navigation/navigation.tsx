@@ -40,9 +40,8 @@ import OtherUserProfile from '../screens/appService/otheruserprofile';
 import SellScreen from '../screens/appService/sellscreen';
 import CreateNewListingScreen from '../screens/appService/createnewlisting';
 import ListingPreview from '../screens/appService/listingpreview';
-import SeeAllComponentView from '../screens/appService/SeeAllComponent/component/seeallcomponent';
-import SeeAllView from '../screens/appService/SeeAllComponent';
-
+import SeeAllView from '../screens/appService/seeallcomponent';
+import MyAddressScreen from '../screens/appService/myaddressscreen';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -138,6 +137,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={Otpverification} name="OtpVerification" />
       <AppStack.Screen component={ResetPassword} name="ResetPassword" />
       <AppStack.Screen component={ListingPreview} name="ListingPreview" />
+      <AppStack.Screen component={MyAddressScreen} name="MyAddressScreen" />
     </AppStack.Navigator>
   );
 };
@@ -419,7 +419,7 @@ const Route = () => {
             </>
             :
             <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false }}>
-              {authData ?
+              {!authData ?
                 <Stack.Screen name="App" component={AppStackScreen} />
                 :
                 <Stack.Screen name="Auth" component={AuthStackScreen} />

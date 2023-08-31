@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { Text, TouchableOpacity, StyleSheet, Image, ActivityIndicator, View, Alert, Falsy, GestureResponderEvent, ImageSourcePropType, ImageStyle, RecursiveArray, RegisteredStyle, TextStyle, ViewStyle } from 'react-native';
+import { Text, TouchableOpacity, StyleSheet, Image, ActivityIndicator, View, Alert, Falsy, GestureResponderEvent, ImageSourcePropType, ImageStyle, RecursiveArray, RegisteredStyle, TextStyle, ViewStyle, Platform } from 'react-native';
 import { ButtonStyle } from './styles';
 import { verticalScale } from '../../utils/scale';
 import { BUTTON_LOADER } from '../../theme/lottiejson';
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
         width: verticalScale(25),
         height: verticalScale(25),
         right: verticalScale(8),
-        bottom: verticalScale(3),
+        bottom: Platform.OS == 'android' ? verticalScale(3): 0,
     },
     buttonLoaderStyle: {
         width: verticalScale(20),

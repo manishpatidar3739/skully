@@ -31,6 +31,12 @@ export const DROPDOWN_ICON = require('../assets/Dropdown/sort-arrows.png');
 // listing preview
 export const LISTING_PREVIEW = require('../assets/ListingPreview/cap.png');
 export const LIKE_IMAGE_ICON = require('../assets/ListingPreview/like.png');
+export const BANK_ICON = require('../assets/ListingPreview/bank-icon.png');
+export const IDENTIFY_ICON = require('../assets/ListingPreview/identify.png');
+export const PAYMENT_SUCCESS = require('../assets/ListingPreview/payment-success.png');
+export const RIGHT_ARROW_PAYMENTS = require('../assets/ListingPreview/right-arrow.png');
+export const DEFAULT_CARD_ICON = require('../assets/ListingPreview/default-card.png');
+export const BILLING_ADDRESS_ICON = require('../assets/ListingPreview/billingaddress.png');
 
 // Header
 export const APP_ICON_HEADER = require('../assets/Header/main.png');
@@ -80,6 +86,7 @@ export const UN_FOLLOW_ICON = require('../assets/OtherUser/unfollow.png');
 export const HEADER_POSTER = require('../assets/Sell/headerposter.png');
 export const NEW_LISTING_ICON = require('../assets/Sell/newlistingicon.png');
 export const PAYMENT_BG_IMAGE = require('../assets/Sell/balance-card-bg.png');
+export const CHECKED_TERMS_ICON = require('../assets/Sell/checkedterms.png');
 
 // Profile
 export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');
@@ -130,8 +137,13 @@ export const CAMERA_PICKER_ICON = require('../assets/ImagePicker/photo-camera-in
 
 // create new listing
 export const NO_IMAGE_SELECTED = require('../assets/CreateNewListing/noimage.png');
+export const IMAGE_BG_BLACK = require('../assets/CreateNewListing/imagelistfooter.png');
 
 // see all 
 export const ICON_GRID_ICON = require('../assets/SeeAll/Icon-grid.png');
 export const ICON_FILTER_ICON = require('../assets/SeeAll/Icon-filter.png');
 export const ICON_LIST_ICON = require('../assets/SeeAll/Icon-list.png');
+
+// add address
+export const ADD_ADDRESS_ICON = require('../assets/MyAddress/addAddress.png');
+export const ADD_ADDRESS_ICON_PLUS = require('../assets/MyAddress/addplusIcon.png');

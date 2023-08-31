@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
   },
   firstContainerStyle: {
     flex: 0.6,
-    paddingTop:verticalScale(40),
+    paddingTop: verticalScale(40),
     backgroundColor: colors.primaryThemeGradient,
   },
   secondContainer: {
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   borderStyles: {
     width: '100%',
     height: 1,
-    marginVertical:verticalScale(10)
+    marginTop: verticalScale(20)
   },
   userNameTextStyle: {
     fontSize: verticalScale(20),
@@ -216,16 +216,245 @@ const styles = StyleSheet.create({
     paddingTop: verticalScale(10)
   },
   mainImageHeaderBack: {
-    width: '100%', 
+    width: '100%',
     height: '100%',
-     justifyContent: 'center',
-      alignItems: 'center'
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   youtStoreText: {
-    color: colors.commonWhiteColor, 
+    color: colors.commonWhiteColor,
     fontFamily: fonts.heavy,
-     fontSize: verticalScale(20)
-  }
+    fontSize: verticalScale(20)
+  },
+  buttonContainer: {
+    flex: 1,
+    paddingHorizontal: verticalScale(20)
+  },
+  deletModalMainContainer: {
+    height: Platform.OS == 'ios' ? '48%' : '98%',
+    backgroundColor: colors.commonWhiteColor,
+  },
+  firstContainPayment: {
+    flex: 2,
+    width: '100%',
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  secondContainPayment: {
+    flex: 4,
+    paddingHorizontal: verticalScale(20)
+  },
+  skullyBlanceCard: {
+    height: verticalScale(210),
+    width: verticalScale(400)
+  },
+  cardBalanceView: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    top: 0,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  skullyBalanceText: {
+    fontFamily: fonts.light,
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(18)
+  },
+  skullyTextMainStyle: {
+    fontFamily: fonts.heavy,
+    color: colors.commonWhiteColor
+  },
+  balanceMainText: {
+    fontFamily: fonts.light,
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(17)
+  },
+  toDoStyleText: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(16),
+    paddingBottom: verticalScale(10)
+  },
+  createNewButtonStyle: {
+    alignSelf: 'center',
+    paddingVertical: verticalScale(11),
+    width: '85%'
+  },
+  verifyButtonStyle: {
+    alignSelf: 'center',
+    paddingVertical: verticalScale(11),
+    borderColor: colors.primaryRedColor,
+    width: '85%'
+  },
+  payoutesContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: verticalScale(10),
+    paddingBottom: 0
+  },
+  payoutsTextStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(16)
+  },
+  seeAllTextView: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  seeAllMainTextStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(12),
+    color: colors.primaryRedColor
+  },
+  mainSeeAllImage: {
+    width: verticalScale(14),
+    height: verticalScale(14),
+    tintColor: colors.primaryRedColor
+  },
+  payoutsItemStyle: {
+    backgroundColor: colors.commonWhiteColor,
+    height: verticalScale(95),
+    padding: verticalScale(10),
+    borderRadius: verticalScale(6),
+    paddingHorizontal: verticalScale(10),
+    marginVertical: verticalScale(5)
+  },
+  mainPayoutsCardStyle: {
+    flexDirection: 'row'
+  },
+  paymentSuccessStyle: {
+    width: verticalScale(20),
+    height: verticalScale(20),
+    top: verticalScale(10)
+  },
+  payoutsMainView: {
+    paddingLeft: verticalScale(10)
+  },
+  payoutsViewSuccessContain: {
+    flexDirection: 'row',
+    width: '68%',
+    justifyContent: 'space-between',
+    paddingVertical: verticalScale(10)
+  },
+  paymentSuccessText: {
+    fontFamily: fonts.heavy
+  },
+  mainSeeAllPayoutsView: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 2,
+    justifyContent: 'flex-end'
+  },
+  dateGreyTextStyle: {
+    fontFamily: fonts.light,
+    color: colors.inputLabelColor,
+    fontSize: verticalScale(12)
+  },
+  cardLastDigitNumberStyle: {
+    fontFamily: fonts.light,
+    color: colors.inputLabelColor,
+    fontSize: verticalScale(12),
+    paddingVertical: verticalScale(5)
+  },
+  recentItemView: {
+    backgroundColor: colors.commonWhiteColor,
+    height: verticalScale(95),
+    borderRadius: verticalScale(6),
+    marginVertical: verticalScale(5),
+    flexDirection: 'row'
+  },
+  hatRecentSaleView: {
+    flex: 1.2
+  },
+  hatImageStyles: {
+    width: verticalScale(60),
+    height: verticalScale(95),
+    borderTopLeftRadius: verticalScale(6),
+    borderBottomLeftRadius: verticalScale(6)
+  },
+  recentSaleTextContainer: {
+    paddingLeft: verticalScale(10),
+    flex: 4.8
+  },
+  recentSalesUserView: {
+    flexDirection: 'row',
+    width: '95%',
+    justifyContent: 'space-between',
+    paddingVertical: verticalScale(10)
+  },
+  mainPaymentSettingContainer: {
+    backgroundColor: colors.commonWhiteColor,
+    padding: 10,
+    borderRadius: verticalScale(6),
+    marginVertical: verticalScale(10),
+  },
+  bankAccountContainer: {
+    flexDirection: 'row',
+    paddingVertical: verticalScale(5)
+  },
+  bankAccountImageContain: {
+    flex: 5,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  bankAccountTextStyle: {
+    paddingLeft: verticalScale(10),
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(14)
+  },
+  bankAccountimageStyle: {
+    width: verticalScale(25),
+    height: verticalScale(25)
+  },
+  rightArrowContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  rightIconStyle: {
+    width: verticalScale(18),
+    height: verticalScale(18)
+  },
+  crossImageStyle: {
+    width: verticalScale(18),
+    height: verticalScale(18)
+  },
+  modalSecondContainer: {
+    flex: 5.5,
+    alignItems: 'center',
+    paddingBottom: verticalScale(30)
+  },
+  welcomeTextStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(17),
+  },
+  termsandconditiontext: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(15),
+    textAlign: 'center',
+    paddingHorizontal: verticalScale(30),
+    paddingVertical: verticalScale(15)
+  },
+  readTermsOfServicesStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(15),
+    left: verticalScale(10)
+  },
+  termsOfServiceStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(15),
+    color: colors.primaryRedColor,
+    textAlign: 'center',
+    paddingHorizontal: verticalScale(30),
+    paddingVertical: verticalScale(5),
+    textDecorationLine: 'underline'
+  },
+  firstModalContainer: {
+    flex: 0.5,
+    padding: 20,
+    alignItems: 'flex-end'
+  },
 });
 
 export default styles;

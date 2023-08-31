@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   },
   boxContainer: {
     flexDirection: 'row',
-    width: '100%'
+    width: '100%',
   },
   buttonContainer: {
     flex: 3,
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   },
   buttonStyle: {
     paddingHorizontal: 20,
-    width: '85%'
+    width: '95%'
   },
   imageUploadView: {
     flex: 1.5,
@@ -121,8 +121,9 @@ const styles = StyleSheet.create({
   },
   uploadSquareContainer: {
     paddingLeft: 10,
-    height: '90%',
+    height: '100%',
     width: '100%',
+    paddingVertical:verticalScale(15),
     marginBottom: 10,
     borderWidth: 1,
     borderStyle: 'dashed',
@@ -179,7 +180,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
 
-    innerItem: {
+  innerItem: {
     flex: 1,
     position: 'absolute',
     zIndex: 999,
@@ -194,6 +195,21 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center'
+  },
+
+  flatListContentStyle: {
+    justifyContent: "space-between",
+  },
+  listContain: {
+    margin: verticalScale(5)
+  },
+  imageMainContain: {
+    height: verticalScale(95)
+  },
+  mainHatImageStyle: {
+    width: verticalScale(120),
+    height: verticalScale(117),
+    borderRadius: verticalScale(6)
   },
 });
 

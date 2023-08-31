@@ -20,4 +20,5 @@ export const colors = {
   inputLabelColor:'#8C8C8C',
   headerRightTextColor:'#282625',
   greenLabelColor:'#1CA610',
+  bankIconColor:'#348ABA',
 };

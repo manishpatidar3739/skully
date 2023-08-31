@@ -1,5 +1,5 @@
 import React from "react";
-import { Image, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, Keyboard, Platform, TextInput, GestureResponderEvent } from "react-native";
+import { Image, ListRenderItem, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, Keyboard, Platform, TextInput, GestureResponderEvent, FlatList } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { BACK_ICON, NO_IMAGE_SELECTED } from "../../../../theme/constantImages";
@@ -10,10 +10,11 @@ import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
-import { DimensionsScale } from "../../../../theme/Dimensions";
 import Dropdown from "../../../../components/dropdown";
 
 interface CreateNewListingInterface {
+  isSelectedImages: any;
+  handleSelectedImages: ListRenderItem<any> | null | undefined;
   handlePublish: ((event: GestureResponderEvent) => void) | undefined;
   colorsData: any;
   conditionData: any;
@@ -49,18 +50,36 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
           <View style={styles.secondContainer}>
             <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
               <View style={styles.secondContainer} onStartShouldSetResponder={() => true}>
-                <View style={styles.imageUploadView}>
-                  <View style={styles.uploadSquareContainer}>
-                    <Image resizeMode="contain" style={styles.imageUploadStyle} source={NO_IMAGE_SELECTED} />
-                    <Text style={styles.imageUploadDescripton}>Hint: Please upload your Image in size 360x240</Text>
-                  </View>
-                  <Button
-                    buttonType={'secondary'}
-                    buttonText={strings.uploadLabel}
-                    onPress={props.handleUpload}
-                    style={styles.uploadStyle}
-                  />
-                </View>
+
+                {props.isSelectedImages.length > 0 ?
+                  (
+                    <View style={[styles.imageUploadView, { paddingHorizontal: verticalScale(20),paddingRight:0 }]}>
+                      <FlatList
+                        data={props.isSelectedImages}
+                        horizontal={true}
+                        showsHorizontalScrollIndicator={false}
+                        keyExtractor={(_item, index) => `_key${index.toString()}`}
+                        contentContainerStyle={styles.flatListContentStyle}
+                        renderItem={props.handleSelectedImages}
+                      />
+                    </View>
+                  )
+                  :
+                  (
+                    <View style={styles.imageUploadView}>
+                      <View style={styles.uploadSquareContainer}>
+                        <Image resizeMode="contain" style={styles.imageUploadStyle} source={NO_IMAGE_SELECTED} />
+                        <Text style={styles.imageUploadDescripton}>Hint: Please upload your Image in size 360x240</Text>
+                      </View>
+                    </View>
+                  )
+                }
+                <Button
+                  buttonType={'secondary'}
+                  buttonText={strings.uploadLabel}
+                  onPress={props.handleUpload}
+                  style={styles.uploadStyle}
+                />
                 <View style={styles.mainFormikContainer}>
                   <Formik
                     enableReinitialize
@@ -189,7 +208,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                           <View style={{ flex: 3 }}>
                             <Dropdown
                               dropDownMainStyle={styles.dropdownContainer}
-                              dropDownLabelText={'Size'}
+                              dropDownLabelText={'Name'}
                               placeholder={'Size'}
                               renderSelectedItem={(value: any) => console.log("value", value)}
                               labelField={"name"}

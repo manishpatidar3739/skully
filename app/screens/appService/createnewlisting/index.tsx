@@ -5,19 +5,23 @@ import * as yup from 'yup';
 import strings from "../../../components/locales";
 import { useNavigation } from "@react-navigation/native";
 import ImageGridView from "./components/imagegrid";
-import { HAT2_IMAGE, HAT6_IMAGE } from "../../../theme/constantImages";
+import { HAT2_IMAGE, HAT6_IMAGE, IMAGE_BG_BLACK } from "../../../theme/constantImages";
 import styles from "./components/styles";
 import { CameraRoll } from "@react-native-camera-roll/camera-roll";
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { colors } from "../../../theme/colors";
 import { fonts } from "../../../theme/Fonts";
 import { verticalScale } from "../../../utils/scale";
+import { ImageSourcePropType } from "react-native";
+import LinearGradient from "react-native-linear-gradient";
+import { ImageBackground } from "react-native";
 
 const CreateNewListingScreen = () => {
   const navigation: any = useNavigation();
   const [photosList, setPhotosList] = useState<any>([]);
   const [isImageGrid, setIsImageGrid] = useState(false);
   const [selectedImages, setSelectedImages] = useState<any>([]);
+  const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
 
   const [colorsData, setColorsData] = useState([
     { value: 1, name: 'Red' },
@@ -88,17 +92,16 @@ const CreateNewListingScreen = () => {
     const itemsArray: any = [...photosList];
     itemsArray[index].isSelected = !itemsArray[index].isSelected;
     setPhotosList(itemsArray);
-
+    const data = itemsArray?.filter((val: any) => val.isSelected == true)
+    setIsSelectedImages(data);
 
     if (selectedImages.includes(index)) {
-      setSelectedImages(selectedImages.filter((item:any) => item !== index));
+      setSelectedImages(selectedImages.filter((item: any) => item !== index));
     } else {
       setSelectedImages([...selectedImages, index]);
     }
 
   };
-
-  const selectedImageCount = selectedImages.length;
 
   const renderImageGridItem = ({ item, index }: any) => {
     return (
@@ -252,10 +255,28 @@ const CreateNewListingScreen = () => {
     }
   };
 
+  function handleImageData() {
+    setIsImageGrid(false);
+  }
+
+  function handleSelectedImages({ item, index }: any) {
+    return (
+      <TouchableOpacity style={styles.listContain}>
+      
+          <Image style={styles.mainHatImageStyle} source={{ uri: item?.node?.image?.uri }} />
+        <ImageBackground imageStyle={{borderRadius: verticalScale(6),borderTopLeftRadius:0,borderTopRightRadius:0}} style={[styles.mainHatImageStyle,{position:'absolute',height:verticalScale(30),justifyContent:'center',alignItems:'center',bottom:0,borderRadius:0}]}  source={IMAGE_BG_BLACK} >
+          <Text style={{fontFamily:fonts.light,fontSize:verticalScale(13),color:colors.commonWhiteColor}}>Change image</Text>
+          </ImageBackground> 
+      </TouchableOpacity>
+    )
+
+  }
+
   return (
     <View style={{ flex: 1 }}>
       {isImageGrid ?
         <ImageGridView
+          handleImageData={handleImageData}
           handleBack={handleBack}
           photosList={photosList}
           selectedCount={selectedCount}
@@ -264,6 +285,8 @@ const CreateNewListingScreen = () => {
         <CreateNewListingScreenView
           newListingSchema={newListingSchema}
           listingData={listingData}
+          isSelectedImages={isSelectedImages}
+          handleSelectedImages={handleSelectedImages}
           setListingData={setListingData}
           colorsData={colorsData}
           conditionData={conditionData}

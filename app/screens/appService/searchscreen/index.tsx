@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FlatList, Image, Text, TouchableOpacity, View, SectionList, Pressable, TouchableWithoutFeedback } from "react-native";
+import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
 import { HAT4_IMAGE, HAT_IMAGE, HAT6_IMAGE, RIGHT_ARROW, HAT1_IMAGE, HAT3_IMAGE, HAT2_IMAGE, HAT5_IMAGE, UN_LIKE_IMAGE, LINE_IMAGE, CROSS_ICON, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX } from "../../../theme/constantImages";
@@ -420,10 +420,10 @@ const SearchScreen = () => {
       setFilteredData(false);
     }
   };
-
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
-  }
+  };
+  
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       {showSearch === 1 &&

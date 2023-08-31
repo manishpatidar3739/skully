@@ -9,8 +9,13 @@ import strings from "../../../../components/locales";
 import { fonts } from "../../../../theme/Fonts";
 import { verticalScale } from "../../../../utils/scale";
 import LinearGradient from "react-native-linear-gradient";
+import { Alert } from "react-native";
+import { FlatList } from "react-native";
 
 interface SellScreenViewInterface {
+  handleBankAddress: ((event: GestureResponderEvent) => void) | undefined;
+  handleRecentSales: any;
+  handlePayouts: ListRenderItem<number> | null | undefined;
   handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
   draftListing: readonly any[] | null | undefined;
   handledraftListing: ListRenderItem<any> | null | undefined;
@@ -27,6 +32,8 @@ interface SellScreenViewInterface {
 }
 
 const SellScreenView = (props: SellScreenViewInterface) => {
+  console.log("🚀 ~ file: sellscreen.tsx:48 ~ SellScreenView ~ props.selectedTab:", props.selectedTab)
+
   return (
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
@@ -64,7 +71,12 @@ const SellScreenView = (props: SellScreenViewInterface) => {
           />
         }
         {props.selectedTab == 2 &&
-          <PaymentView />
+          <PaymentView
+            handleNewListing={props.handleNewListing}
+            handlePayouts={props.handlePayouts}
+            handleRecentSales={props.handleRecentSales}
+            handleBankAddress={props.handleBankAddress}
+          />
         }
       </View>
 

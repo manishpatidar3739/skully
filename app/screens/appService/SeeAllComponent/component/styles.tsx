@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
   secondContainer: {
     flex: 5.4,
     backgroundColor: colors.primaryThemeGradient,
+    paddingTop:verticalScale(20)
   },
   listContain: {
     margin: verticalScale(5),
@@ -57,6 +58,26 @@ const styles = StyleSheet.create({
   likesFlatListContentStyle: {
     paddingHorizontal: verticalScale(15),
   },
+  deletModalMainContainer: {
+    height: Platform.OS == 'ios' ? '95%' : '98%',
+    backgroundColor: colors.secondaryThemeColor,
+    borderTopLeftRadius: verticalScale(10),
+    borderTopRightRadius: verticalScale(10),
+    justifyContent: 'flex-end'
+},
+firstModalContainer: {
+    flex: 0.2,
+    padding: verticalScale(20),
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+},
+modalSecondContainer: {
+    flex: 4.8,
+},
+buttonContainer: {
+    flex: 1,
+    paddingHorizontal: verticalScale(20)
+},
 });
 
 export default styles;

@@ -22,7 +22,9 @@ interface HeaderInterface {
     rightHeaderContainer?: ViewStyle | Falsy | RegisteredStyle<ViewStyle> | RecursiveArray<ViewStyle | Falsy | RegisteredStyle<ViewStyle>> | readonly (ViewStyle | Falsy | RegisteredStyle<ViewStyle>)[];
     onPressRightImage?: any;
     RightImage?: any;
-    rightImageStyle?: ImageStyle | Falsy | RegisteredStyle<ImageStyle> | RecursiveArray<ImageStyle | Falsy | RegisteredStyle<ImageStyle>> | readonly (ImageStyle | Falsy | RegisteredStyle<ImageStyle>)[];
+    rightImageStyle1?: ImageStyle | Falsy | RegisteredStyle<ImageStyle> | RecursiveArray<ImageStyle | Falsy | RegisteredStyle<ImageStyle>> | readonly (ImageStyle | Falsy | RegisteredStyle<ImageStyle>)[];
+    rightImageStyle2?: ImageStyle | Falsy | RegisteredStyle<ImageStyle> | RecursiveArray<ImageStyle | Falsy | RegisteredStyle<ImageStyle>> | readonly (ImageStyle | Falsy | RegisteredStyle<ImageStyle>)[];
+    rightImageStyle3?: ImageStyle | Falsy | RegisteredStyle<ImageStyle> | RecursiveArray<ImageStyle | Falsy | RegisteredStyle<ImageStyle>> | readonly (ImageStyle | Falsy | RegisteredStyle<ImageStyle>)[];
     isRightHeaderText?: any;
     headerRightTextStyle?: TextStyle | Falsy | RegisteredStyle<TextStyle> | RecursiveArray<TextStyle | Falsy | RegisteredStyle<TextStyle>> | readonly (TextStyle | Falsy | RegisteredStyle<TextStyle>)[];
     headerRightText?: ReactNode;
@@ -73,7 +75,7 @@ const Header = (props: HeaderInterface) => {
                     <TouchableOpacity onPress={props.onPressRightImage} style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {props.RightImage && <Image
                             resizeMode={"contain"}
-                            style={[leftRightImage, props.rightImageStyle]}
+                            style={[leftRightImage, props.rightImageStyle1]}
                             source={props.RightImage}
                         />
                         }
@@ -85,7 +87,7 @@ const Header = (props: HeaderInterface) => {
                     <TouchableOpacity onPress={props.onPressRightImage2} style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {props.RightImage2 && <Image
                             resizeMode={"contain"}
-                            style={[leftRightImage, props.rightImageStyle]}
+                            style={[leftRightImage, props.rightImageStyle2]}
                             source={props.RightImage2}
                         />
                         }
@@ -93,7 +95,7 @@ const Header = (props: HeaderInterface) => {
                     <TouchableOpacity onPress={props.onPressRightImage3} style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {props.RightImage3 && <Image
                             resizeMode={"contain"}
-                            style={[leftRightImage, props.rightImageStyle]}
+                            style={[leftRightImage, props.rightImageStyle3]}
                             source={props.RightImage3}
                         />
                         }

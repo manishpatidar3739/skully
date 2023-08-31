@@ -29,6 +29,9 @@ interface signUpInterface {
   showConfirmPassword: any;
 }
 const SignUpView = (props: signUpInterface) => {
+  const formatted_date = moment(props?.registrationData?.date).format('MM/DD/YYYY');
+  console.log("🚀 ~ file: signupEmail.tsx:33 ~ SignUpView ~ formatted_date:", formatted_date)
+
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -134,6 +137,7 @@ const SignUpView = (props: signUpInterface) => {
                           setFieldError('date', '');
                           setFieldTouched('date', true, true)
                         }}
+                        selecteddate={formatted_date? new Date(formatted_date) : new Date()}
                         maximumDate={new Date()}
                         value={props?.registrationData?.date ? moment(props?.registrationData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
                         isDatePicker={true}

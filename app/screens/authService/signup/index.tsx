@@ -22,6 +22,7 @@ import { DimensionsScale } from "../../../theme/Dimensions";
 import { Modalize } from 'react-native-modalize';
 import RNTextInput from "../../../components/Input/RNTextInput";
 import { Platform } from "react-native";
+import moment from "moment";
 const SignUp = ({ props }: any) => {
     const auth = useAuth();
     const { setUserData, userData }: any = useContext(UserContext);
@@ -112,7 +113,7 @@ const SignUp = ({ props }: any) => {
                 "email": registrationData.email,
                 "name": registrationData.name,
                 "username": registrationData.username,
-                "birthday": registrationData.date,
+                "birthday": moment(registrationData.date).format('DD/MM/YYYY'),
                 "password": registrationData.password,
                 "phone_number": registrationData.mobileNumber,
                 "user_favorite_hat_types_attributes": arrayOfObjects,

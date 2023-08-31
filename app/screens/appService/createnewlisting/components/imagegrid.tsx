@@ -9,6 +9,7 @@ import Button from "../../../../components/Button";
 import strings from "../../../../components/locales";
 
 interface ImageGridInterface {
+  handleImageData(): void;
   selectedCount: ReactNode;
   photosList: any;
   renderImageGridItem: ListRenderItem<any> | null | undefined;
@@ -61,6 +62,7 @@ const ImageGridView = (props: ImageGridInterface) => {
           <Button
             buttonText={strings.selectLabel}
             style={styles.buttonStyle}
+            onPress={() => props.handleImageData()}
           />
         </View>
       </View>
