@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
@@ -13,8 +13,13 @@ import Checkbox from "../../../components/Checkbox";
 import strings from "../../../components/locales";
 import Button from "../../../components/Button";
 import { useNavigation } from "@react-navigation/native";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { apiCall } from "../../../utils/httpClient";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import { UserContext } from "../../../utils/UserContext";
 
 const SearchScreen = () => {
+  const { userData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const [isLoading, setIsLoading] = useState(false);
   const [searchInput, setSearchInput] = useState('');
@@ -187,6 +192,33 @@ const SearchScreen = () => {
       price: '$ 260',
     },
   ]);
+
+  useEffect(() => {
+    handleList()
+  }, [userData]);
+
+  async function handleList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.SEARCH_LIST, null, header);
+        console.log("res:", res.data.data)
+        if (res.status == 200) {
+          setIsLoading(false);
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+
 
   useEffect(() => {
     setIsLoading(true);

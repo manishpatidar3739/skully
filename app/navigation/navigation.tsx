@@ -21,7 +21,6 @@ import PushNotification, { Importance } from 'react-native-push-notification';
 import { fonts } from '../theme/Fonts';
 import { SPLASH_LOGO } from '../theme/lottiejson';
 import { colors } from '../theme/colors';
-import styles from './styles';
 import Otpverification from '../screens/authService/otpverification';
 import Setting from '../screens/appService/settingscreen';
 import EditProfile from '../screens/appService/editprofile';
@@ -42,6 +41,7 @@ import CreateNewListingScreen from '../screens/appService/createnewlisting';
 import ListingPreview from '../screens/appService/listingpreview';
 import SeeAllView from '../screens/appService/seeallcomponent';
 import MyAddressScreen from '../screens/appService/myaddressscreen';
+import AnimatedLottieView from 'lottie-react-native';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -388,6 +388,7 @@ const Route = () => {
     }, 7000);
   }, [])
 
+
   return (
     loading ?
       <View
@@ -405,7 +406,7 @@ const Route = () => {
               <StatusBar
                 translucent={false}
                 barStyle="default"
-                backgroundColor={'black'}
+                backgroundColor={colors.primaryThemeGradient}
               />
               <View style={{
                 width: "100%",
@@ -414,12 +415,16 @@ const Route = () => {
                 alignItems: 'center',
                 backgroundColor: colors.primaryThemeGradient
               }}>
-                <Image resizeMode={"contain"} source={SPLASH_LOGO} style={styles.splashcontainer} />
+                <AnimatedLottieView
+                  source={SPLASH_LOGO}
+                  autoPlay 
+                  loop
+                  />
               </View>
             </>
             :
             <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false }}>
-              {!authData ?
+              {authData ?
                 <Stack.Screen name="App" component={AppStackScreen} />
                 :
                 <Stack.Screen name="Auth" component={AuthStackScreen} />

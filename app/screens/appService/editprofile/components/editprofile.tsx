@@ -61,8 +61,8 @@ const EditProfileView = (props: editProfileInterface) => {
       )
     }
   };
+  const formatted_date = moment(props?.userProfileData?.date ? props?.userProfileData?.date : new Date()).format('MM/DD/YYYY');
 
-  const formatted_date = moment(props?.userProfileData?.date).format('MM/DD/YYYY');
   return (
     <TouchableOpacity
       activeOpacity={1}

@@ -29,8 +29,7 @@ interface signUpInterface {
   showConfirmPassword: any;
 }
 const SignUpView = (props: signUpInterface) => {
-  const formatted_date = moment(props?.registrationData?.date).format('MM/DD/YYYY');
-  console.log("🚀 ~ file: signupEmail.tsx:33 ~ SignUpView ~ formatted_date:", formatted_date)
+  const formatted_date = moment(props?.registrationData?.date ? props?.registrationData?.date : new Date()).format('MM/DD/YYYY');
 
   return (
     <TouchableOpacity
@@ -131,7 +130,7 @@ const SignUpView = (props: signUpInterface) => {
                         renderDate={(date: any) => {
                           setFieldValue('date', date);
                           setFieldTouched('date', false, true);
-                          setFieldError('date', undefined);
+                          setFieldError('date', '');
                         }}
                         handleCancel={() => {
                           setFieldError('date', '');
@@ -184,11 +183,14 @@ const SignUpView = (props: signUpInterface) => {
                             />
                           </View>
                         </View>
-                        {errors.mobileNumber &&
+                        {touched.mobileNumber  && errors.mobileNumber &&
                         <Text style={styles.error}>{String(errors.mobileNumber || undefined)}</Text>
                         }
                       </View>
 
+{
+                        console.log("touched.mobileNumber :", touched.mobileNumber,errors.mobileNumber )
+}
                       <RNTextInput
                         textName={strings.Password}
                         editable={true}

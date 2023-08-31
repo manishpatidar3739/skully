@@ -14,6 +14,7 @@ const Profile = () => {
   const [selectedTab, setSelectedTab] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
   const { userData }: any = useContext(UserContext);
+  console.log("🚀 ~ file: index.tsx:17 ~ Profile ~ userData:", userData)
 
   const [likesData, setLikesData] = useState([
     {

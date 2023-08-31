@@ -66,9 +66,9 @@ const SignUp = ({ props }: any) => {
             .required(strings.firstNameRequired)
             .min(2, strings.firstNameLimit),
         mobileNumber: yup.string()
-            .required(strings.mobileNumberRequired),
+            .required(strings.mobileNumberRequired)
             // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
-            // .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
+            .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
         date: yup.string()
             .required(strings.dobError),
     });
