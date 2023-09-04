@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     width: DimensionsScale.width * 0.8,
     height: DimensionsScale.height * 0.3,
   },
-  mainContainer: {
+  signUpContain: {
     flex: 1,
   },
   headerContainer: {
@@ -52,62 +52,26 @@ const styles = StyleSheet.create({
   headerMainText: {
     fontSize: verticalScale(20),
     color: colors.commonWhiteColor,
-    fontFamily: fonts.heavy
+    fontFamily: fonts.medium
   },
   headerImageView: {
     flex: 2,
   },
-  seeAllTextView: {
-    flexDirection: 'row',
-    alignItems: 'center'
+  forgotPasswordStyle: {
+    color: colors.commonWhiteColor,
+    paddingVertical: 10,
+    fontSize: verticalScale(17),
+    fontFamily: fonts.heavy, 
+    textDecorationLine: 'underline'
   },
-  dateGreyTextStyle: {
-    fontFamily: fonts.light,
-    color: colors.inputLabelColor,
-    fontSize: verticalScale(14),
-    paddingVertical: 2
-  },
-  listMainContainer: {
+  mainInputContainer: {
+    borderColor: colors.darkGreyColor,
+    borderWidth: 1.3,
+    bottom: verticalScale(10),
+    height: verticalScale(213),
     backgroundColor: colors.commonWhiteColor,
-    paddingHorizontal: verticalScale(15),
-    paddingVertical: verticalScale(10),
-    borderRadius: verticalScale(6),
-    marginTop: verticalScale(10)
+    paddingTop: verticalScale(15)
   },
-  nameContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between'
-  },
-  nameTextStyle: {
-    fontFamily: fonts.heavy,
-    fontSize: verticalScale(17)
-  },
-  menuIconStyle: {
-    width: verticalScale(20),
-    height: verticalScale(20)
-  },
-  addNewAddressView: {
-    flexDirection: 'row',
-     alignItems: 'center'
-  },
-  imageBackGroundStyle: {
-    width: verticalScale(65),
-     height: verticalScale(50),
-      justifyContent: 'center', 
-      alignItems: 'center' 
-  },
-  addAddressImageStyle: {
-    justifyContent: 'center', 
-    alignItems: 'center', 
-    width: verticalScale(20), 
-    height: verticalScale(20)
-  },
-  addNewAddressText: {
-    color: colors.primaryRedColor, 
-    fontFamily: fonts.light, 
-    fontSize: verticalScale(15), 
-    paddingLeft: verticalScale(10) 
-  }
 });
 
 export default styles;

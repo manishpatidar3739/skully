@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     height: verticalScale(42),
     alignItems: 'center',
     justifyContent: 'center',
-},
+  },
   countryCodeText: {
     fontSize: verticalScale(14),
     color: colors.blackCommonColor,
@@ -167,7 +167,8 @@ const styles = StyleSheet.create({
   },
   countryNameText: {
     fontFamily: fonts.light,
-    fontSize: verticalScale(15)
+    fontSize: verticalScale(15),
+    color:colors.blackCommonColor
   },
   searchInputContainer: {
     fontSize: verticalScale(15),
@@ -199,8 +200,8 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   imageSelectedStyle: {
-    height: verticalScale(120),
-    width: verticalScale(120),
+    height: verticalScale(110),
+    width: verticalScale(110),
     borderRadius: 60
   },
   changePictureText: {
@@ -209,29 +210,41 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(14)
   },
   deletModalMainContainer: {
-    height: '35%', 
-    backgroundColor: colors.commonWhiteColor, 
+    height: '35%',
+    backgroundColor: colors.commonWhiteColor,
     borderRadius: verticalScale(10)
   },
   firstModalContainer: {
-    flex: 0.5, 
-    padding: 20, 
+    flex: 0.5,
+    padding: 20,
     alignItems: 'flex-end'
+  },
+  imageBackGroundStyle: {
+    width: '100%',
+    height: verticalScale(200),
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   crossImageStyle: {
     width: verticalScale(18),
-     height: verticalScale(18) 
+    height: verticalScale(18)
   },
   modalSecondContainer: {
-    flex: 5.5, 
+    flex: 5.5,
     alignItems: 'center',
-     paddingBottom: verticalScale(30)
+    paddingBottom: verticalScale(30)
   },
   deleteConfirmationText: {
-    fontFamily: fonts.heavy, 
-    fontSize: verticalScale(16), 
-    width: '60%', 
-    textAlign: 'center' 
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(16),
+    width: '60%',
+    textAlign: 'center',
+    color:colors.blackCommonColor
+  },
+  mainImageView: {
+    borderWidth: verticalScale(8),
+    borderColor: colors.primaryThemeGradient,
+    borderRadius: verticalScale(80)
   }
 });
 

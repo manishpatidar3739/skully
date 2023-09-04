@@ -1,0 +1,159 @@
+import { Dimensions, StyleSheet } from "react-native";
+import { Platform } from "react-native";
+import { colors } from "../../../../theme/colors";
+import { verticalScale } from "../../../../utils/scale";
+import { fonts } from "../../../../theme/Fonts";
+
+export const windowWidth = Dimensions.get("window").width;
+export const windowHeight = Dimensions.get("window").height;
+const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+  },
+  firstContainerStyle: {
+    flex: 0.6,
+    justifyContent: 'flex-end',
+    backgroundColor: colors.primaryThemeGradient
+  },
+  secondContainer: {
+    flex: 5.4,
+    paddingTop: verticalScale(20),
+    alignItems: 'center',
+    paddingHorizontal: verticalScale(20),
+    backgroundColor: colors.primaryThemeGradient
+  },
+  listContain: {
+    margin: verticalScale(5),
+    marginBottom: 0,
+  },
+  imageMainContain: {
+    height: verticalScale(95)
+  },
+  mainHatImageStyle: {
+    width: verticalScale(100),
+    height: verticalScale(90),
+    borderRadius: verticalScale(8)
+  },
+  likeIconStyle: {
+    width: verticalScale(22),
+    height: verticalScale(22),
+  },
+  contentMainTitle: {
+    fontSize: verticalScale(13),
+    color: colors.blackCommonColor,
+    fontFamily: fonts.light,
+    lineHeight: 20,
+    paddingTop: verticalScale(5),
+    textTransform: 'capitalize',
+    width: '95%'
+  },
+  hatPriceStyle: {
+    fontSize: verticalScale(15),
+    color: colors.blackCommonColor,
+    fontFamily: fonts.heavy
+  },
+  touchlikeIconStyle: {
+    width: verticalScale(30),
+    height: verticalScale(30),
+    position: 'absolute',
+    right: 0,
+    top: 10
+  },
+  borderStyles: {
+    width: '95%',
+    height: 1.5,
+    alignSelf: 'center',
+    marginVertical:verticalScale(10)
+  },
+  mainCartItemContainer: {
+    marginVertical: verticalScale(5),
+    backgroundColor: colors.commonWhiteColor,
+    borderRadius: verticalScale(6)
+  },
+  userProfileContainer: {
+    flexDirection: 'row',
+    padding: verticalScale(10)
+  },
+  userProfileStyle: {
+    width: verticalScale(45),
+    height: verticalScale(45),
+    borderRadius: verticalScale(80)
+  },
+  mainProfileFirstContain: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    width: '85%'
+  },
+  userNameContainer: {
+    paddingLeft: verticalScale(10)
+  },
+  userNameTextStyle: {
+    fontFamily: fonts.heavy,
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(15)
+  },
+  starRatingStyle: {
+    width: verticalScale(18),
+    height: verticalScale(18),
+    marginVertical: verticalScale(3),
+  },
+  itemTextStyle: {
+    fontFamily: fonts.light,
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(12)
+  },
+  priceMainContainer: {
+    alignItems: 'flex-end'
+  },
+  mainHatTextStyle: {
+    fontFamily: fonts.heavy,
+    color: colors.greenLabelColor,
+    fontSize: verticalScale(16)
+  },
+  shippingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: verticalScale(5)
+  },
+  shippingTextStyle: {
+    fontFamily: fonts.light,
+    color: colors.inputLabelColor,
+    fontSize: verticalScale(13)
+  },
+  editRemoveMainContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: verticalScale(10),
+    paddingVertical: verticalScale(10)
+  },
+  editRemoveView: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  editTextStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(13),
+    textDecorationLine: 'underline',
+    color: colors.blackCommonColor
+  },
+  lineStyle: {
+    color: colors.darkGreyColor,
+    fontSize: verticalScale(18),
+    opacity: 0.4
+  },
+  checkoutView: {
+    backgroundColor: colors.primaryButtonColor,
+    width: '35%',
+    height: verticalScale(35),
+    borderRadius: verticalScale(6),
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  checkoutTextStyle: {
+    fontSize: verticalScale(12),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.heavy
+  }
+});
+
+export default styles;

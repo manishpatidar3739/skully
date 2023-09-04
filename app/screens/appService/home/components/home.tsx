@@ -23,6 +23,7 @@ interface HomeViewInterface {
   handleLookingForItem: ListRenderItem<any> | null | undefined;
   otherOption: any;
   isLoading: any;
+  handleCart: any;
   handleOtherOption: ListRenderItem<any> | null | undefined;
 }
 const HomeView = (props: HomeViewInterface) => {
@@ -54,6 +55,7 @@ const HomeView = (props: HomeViewInterface) => {
               isLeftHeaderText={false}
               noMiddleLabel={true}
               RightImage={CART_IMAGE}
+              onPressRightImage={props.handleCart}
               handleBackButton={props.handleSearch}
               mncontainer={{ bottom: verticalScale(2) }}
             />
@@ -115,6 +117,7 @@ const HomeView = (props: HomeViewInterface) => {
                 :
                 <FlatList
                   data={props?.mostPopular}
+                  extraData={props?.mostPopular}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
                   renderItem={props.handleMostPopularHats}
@@ -193,6 +196,7 @@ const HomeView = (props: HomeViewInterface) => {
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
                   contentContainerStyle={styles.flatListContentStyle}
                   renderItem={props.handleYourLikes}
+                  extraData={props?.yourLikes}
                 />}
 
               <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -218,4 +222,5 @@ const HomeView = (props: HomeViewInterface) => {
   );
 };
 
-export default HomeView;
+export default React.memo(HomeView);
+

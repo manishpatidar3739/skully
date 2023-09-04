@@ -10,17 +10,18 @@ import strings from "../../../../components/locales";
 import { Image } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface SearchViewInterface {
   handleSeeAll(suggestedForYou: readonly any[] | null | undefined, arg1: string): void;
   handleSearchBar: ((event: GestureResponderEvent) => void) | undefined;
-  recentViewed: readonly any[] | null | undefined;
+  recentViewed: any;
   handleRecentViewed: ListRenderItem<any> | null | undefined;
-  hatTypes: readonly any[] | null | undefined;
+  hatTypes: any;
   handleHatTypes: ListRenderItem<any> | null | undefined;
-  suggestedForYou: readonly any[] | null | undefined;
+  suggestedForYou: any;
   handleSuggestedForYou: ListRenderItem<any> | null | undefined;
-
+  isLoading: any;
 }
 const SearchView = (props: SearchViewInterface) => {
   const navigation: any = useNavigation();
@@ -59,50 +60,120 @@ const SearchView = (props: SearchViewInterface) => {
 
         </View>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
-          <View style={styles.contentTextContainer}>
-            <Text style={styles.contentTitleStyle}>Suggested for You</Text>
-            <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, 'Suggested for You')} style={styles.seeAllContainer}>
-              <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-              <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-            </TouchableOpacity>
-          </View>
-          <FlatList
-            data={props.suggestedForYou}
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={(_item, index) => `_key${index.toString()}`}
-            renderItem={props.handleSuggestedForYou}
-            numColumns={3}
-            columnWrapperStyle={styles.flatListContentStyle}
-          />
-          <Image style={styles.borderStyles} source={LINE_IMAGE} />
+        <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(15) }]}>
 
-          <View style={styles.contentTextContainer}>
-            <Text style={styles.contentTitleStyle}>Hat Types</Text>
-          </View>
-          <FlatList
-            data={props.hatTypes}
-            numColumns={2}
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={(_item, index) => `_key${index.toString()}`}
-            columnWrapperStyle={styles.flatListContentStyle}
-            renderItem={props.handleHatTypes}
-          />
-          <Image style={styles.borderStyles} source={LINE_IMAGE} />
-          <View style={styles.contentTextContainer}>
-            <Text style={styles.contentTitleStyle}>Recent Viewed</Text>
-            <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, 'Recent Viewed')} style={styles.seeAllContainer}>
+          {props.suggestedForYou.length > 0 && <View style={styles.contentTextContainer}>
+            <Text style={styles.contentTitleStyle}>Suggested for You</Text>
+            {props?.suggestedForYou?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, 'Suggested for You')} style={styles.seeAllContainer}>
               <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
               <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-            </TouchableOpacity>
+            </TouchableOpacity> : null}
+          </View>}
+          {props?.isLoading ?
+            <FlatList
+              data={[{}, {}]}
+              numColumns={3}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              contentContainerStyle={styles.flatListContentStyle}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+            :
+            <FlatList
+              data={props.suggestedForYou}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={props.handleSuggestedForYou}
+              numColumns={3}
+              columnWrapperStyle={styles.flatListContentStyle}
+            />
+          }
+          {props.hatTypes?.length > 0 &&
+            <>
+              <Image style={styles.borderStyles} source={LINE_IMAGE} />
+              <View style={styles.contentTextContainer}>
+                <Text style={styles.contentTitleStyle}>Hat Types</Text>
+              </View>
+            </>
+          }
+          {props?.isLoading ?
+            <FlatList
+              data={[{}, {}, {}, {}]}
+              numColumns={2}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              columnWrapperStyle={styles.flatListContentStyle}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.lookinForNewMainContain}>
+                      <View style={styles.hatImageLookingFor} />
+                      <View style={styles.mainContainerLookingOffer} />
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+            :
+            <FlatList
+              data={props.hatTypes}
+              numColumns={2}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              columnWrapperStyle={styles.flatListContentStyle}
+              renderItem={props.handleHatTypes}
+            />}
+          {props.recentViewed.length > 0 &&
+            <>
+              <Image style={styles.borderStyles} source={LINE_IMAGE} />
+              <View style={styles.contentTextContainer}>
+                <Text style={styles.contentTitleStyle}>Recent Viewed</Text>
+                {props.recentViewed.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, 'Recent Viewed')} style={styles.seeAllContainer}>
+                  <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                  <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+                </TouchableOpacity> : null}
+              </View>
+            </>
+          }
+          {props?.isLoading ?
+            <FlatList
+              data={[{}, {}]}
+              horizontal={true}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              contentContainerStyle={styles.flatListContentStyle}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+            :
+            <FlatList
+              data={props.recentViewed}
+              horizontal={true}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              contentContainerStyle={styles.flatListContentStyle}
+              renderItem={props.handleRecentViewed}
+            />}
           </View>
-          <FlatList
-            data={props.recentViewed}
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={(_item, index) => `_key${index.toString()}`}
-            contentContainerStyle={styles.flatListContentStyle}
-            renderItem={props.handleRecentViewed}
-          />
         </ScrollView>
       </View>
     </View>

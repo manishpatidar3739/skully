@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, TouchableOpacity, View, Image, ImageBackground, ListRenderItem, StatusBar, GestureResponderEvent } from "react-native";
+import { Text, TouchableOpacity, View, ImageBackground, ListRenderItem, GestureResponderEvent } from "react-native";
 import { HEADER_POSTER } from "../../../../theme/constantImages";
 import { colors } from "../../../../theme/colors";
 import LisitngsView from "./Listings";
@@ -7,12 +7,11 @@ import PaymentView from "./Payment";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { fonts } from "../../../../theme/Fonts";
-import { verticalScale } from "../../../../utils/scale";
 import LinearGradient from "react-native-linear-gradient";
-import { Alert } from "react-native";
-import { FlatList } from "react-native";
 
 interface SellScreenViewInterface {
+  handleBankDetails: any;
+  handleDefaultCard: any;
   handleBankAddress: ((event: GestureResponderEvent) => void) | undefined;
   handleRecentSales: any;
   handlePayouts: ListRenderItem<number> | null | undefined;
@@ -32,8 +31,6 @@ interface SellScreenViewInterface {
 }
 
 const SellScreenView = (props: SellScreenViewInterface) => {
-  console.log("🚀 ~ file: sellscreen.tsx:48 ~ SellScreenView ~ props.selectedTab:", props.selectedTab)
-
   return (
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
@@ -73,8 +70,10 @@ const SellScreenView = (props: SellScreenViewInterface) => {
         {props.selectedTab == 2 &&
           <PaymentView
             handleNewListing={props.handleNewListing}
+            handleDefaultCard={props.handleDefaultCard}
             handlePayouts={props.handlePayouts}
             handleRecentSales={props.handleRecentSales}
+            handleBankDetails={props.handleBankDetails}
             handleBankAddress={props.handleBankAddress}
           />
         }

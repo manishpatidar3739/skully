@@ -61,7 +61,7 @@ const ChatScreen = () => {
             </View>
           </View>
           <View style={{ flex: 1, alignItems: 'flex-end' }}>
-            <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12) }}>12:00</Text>
+            <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12),color:colors.blackCommonColor }}>12:00</Text>
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />

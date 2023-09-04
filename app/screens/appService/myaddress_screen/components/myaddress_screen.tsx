@@ -32,19 +32,20 @@ const MyAddressScreen = (props: any) => {
         <View style={{ flex: 1, width: '100%' }}>
           <View style={{ flex: 3.8 }}>
             <FlatList
-              data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 9, 9, 2]}
+              data={[1, 2, 3]}
               renderItem={props.handleAddressItem}
               contentContainerStyle={{ marginTop: verticalScale(10) }}
             />
           </View>
           <View style={{ flex: 2.2, paddingTop: verticalScale(20) }}>
-            <View style={styles.addNewAddressView}>
+            <TouchableOpacity onPress={props.handleAddAddress} style={styles.addNewAddressView}>
               <ImageBackground resizeMode="contain" style={styles.imageBackGroundStyle} source={ADD_ADDRESS_ICON} >
                 <Image resizeMode="contain" style={styles.addAddressImageStyle} source={ADD_ADDRESS_ICON_PLUS} />
               </ImageBackground>
+              <View>
               <Text style={styles.addNewAddressText}>Add New Address</Text>
-            </View>
-
+              </View>
+            </TouchableOpacity>
           </View>
         </View>
       </View>

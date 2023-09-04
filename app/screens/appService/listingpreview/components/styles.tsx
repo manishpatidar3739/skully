@@ -87,7 +87,8 @@ const styles = StyleSheet.create({
   },
   currentIndexLabel: {
     fontFamily: fonts.light,
-    fontSize: verticalScale(14)
+    fontSize: verticalScale(14),
+    color:colors.blackCommonColor
   },
   mainContentContainer: {
     paddingHorizontal: verticalScale(20)
@@ -105,11 +106,13 @@ const styles = StyleSheet.create({
   sizeTextStyle: {
     color: colors.secondaryTabColor,
     fontFamily: fonts.light,
-    fontSize: verticalScale(13)
+    fontSize: verticalScale(13),
+    color: colors.blackCommonColor
   },
   largeTextStyle: {
     fontFamily: fonts.heavy,
-    fontSize: verticalScale(14)
+    fontSize: verticalScale(14),
+    color: colors.blackCommonColor
   },
   descrptionStyles: {
     fontFamily: fonts.light,

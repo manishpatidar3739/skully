@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
-import { HAT4_IMAGE, HAT_IMAGE, HAT6_IMAGE, RIGHT_ARROW, HAT1_IMAGE, HAT3_IMAGE, HAT2_IMAGE, HAT5_IMAGE, UN_LIKE_IMAGE, LINE_IMAGE, CROSS_ICON, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX } from "../../../theme/constantImages";
+import { HAT4_IMAGE, HAT_IMAGE, HAT6_IMAGE, RIGHT_ARROW, HAT1_IMAGE, HAT3_IMAGE, HAT2_IMAGE, HAT5_IMAGE, UN_LIKE_IMAGE, LINE_IMAGE, CROSS_ICON, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE } from "../../../theme/constantImages";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import styles from "./components/styles";
 import SearchingHats from "./components/searchinghats";
@@ -12,11 +12,12 @@ import Modal from "react-native-modal";
 import Checkbox from "../../../components/Checkbox";
 import strings from "../../../components/locales";
 import Button from "../../../components/Button";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
+import { BASEURL } from "../../../services/config";
 
 const SearchScreen = () => {
   const { userData }: any = useContext(UserContext);
@@ -26,178 +27,23 @@ const SearchScreen = () => {
   const [showSearch, setShowSearch] = useState(0);
   const [filteredData, setFilteredData] = useState(false);
   const [filterModal, setFilterModal] = useState(false);
-  const [suggestedForYou, setSuggestedForYou] = useState([
-    {
-      id: 0,
-      image: HAT_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-  const [hatTypes, setHatTypes] = useState([
-    {
-      id: 0,
-      image: HAT6_IMAGE,
-      title: 'New',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Used',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Vintage',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Dead Stock',
-    },
-    {
-      id: 0,
-      image: HAT6_IMAGE,
-      title: 'New',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Used',
-    },
-  ]);
-  const [recentViewed, setRecentViewed] = useState([
-    {
-      id: 0,
-      image: HAT6_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-  const [recentData, setRecentData] = useState([
-    {
-      title: 'Vintage',
-    },
-    {
-      title: 'Snapback',
-    },
-    {
-      title: 'Vintage baseball',
-    },
-    {
-      title: '80’s Football',
-    },
-  ]);
-  const [filterData, setfilterData] = useState([
-    {
-      id: 0,
-      image: HAT_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
+  const [suggestedForYou, setSuggestedForYou] = useState([]);
+  const [hatTypes, setHatTypes] = useState([]);
+  const [recentViewed, setRecentViewed] = useState([]);
+  const [popularList, setPopularList] = useState([]);
+  const [recentData, setRecentData] = useState();
+  const [isLiked, setIsLiked] = useState(false);
+  const [filterData, setfilterData] = useState([]);
+  const isFocused = useIsFocused();
+  const [sections, setSections] = useState<any>([]);
 
   useEffect(() => {
-    handleList()
-  }, [userData]);
+    handleList();
+    handleFilterList();
+  }, [userData, searchInput, isFocused]);
 
   async function handleList() {
+    setIsLoading(true);
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -207,9 +53,34 @@ const SearchScreen = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEARCH_LIST, null, header);
-        console.log("res:", res.data.data)
         if (res.status == 200) {
           setIsLoading(false);
+          setHatTypes(res?.data?.data?.hat_types);
+          setRecentViewed(res?.data?.data?.recently_viewed);
+          setSuggestedForYou(res?.data?.data?.suggested_for_you);
+          setPopularList(res?.data?.data?.popular_queries);
+          setRecentData(res?.data?.data?.recent_queries);
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+  async function handleFilterList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.FILTER_LIST, null, header);
+        if (res.status == 200) {
+          setSections(res.data);
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -218,89 +89,168 @@ const SearchScreen = () => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
+  async function handleLikeDislike(id: any, isLiked: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        if (isLiked) {
+          await apiCall('POST', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/like", null, header);
+        } else {
+          await apiCall('PUT', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/dislike", null, header);
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
+  const handleRecentFvrt = (index: any, id: any, isLiked: any) => {
+    let data: any = [...recentViewed];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    if (isLiked) {
+      let suggest: any = [...suggestedForYou];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setSuggestedForYou(arr);
+
+    } else {
+      let suggest: any = [...suggestedForYou];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setSuggestedForYou(arr);
+    }
+    setRecentViewed(data);
+    handleLikeDislike(id, isLiked)
+  };
 
 
-  useEffect(() => {
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 3000);
-  }, [searchInput])
+  function handleSuggestedFvrt(index: any, id: any, isLiked: any) {
+    let data: any = [...suggestedForYou];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    if (isLiked) {
+      let suggest: any = [...suggestedForYou];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setRecentViewed(arr);
+    } else {
+      let recent: any = [...recentViewed];
+      let arr = recent.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setRecentViewed(arr);
+    }
+    setSuggestedForYou(data);
+    handleLikeDislike(id, isLiked)
+  };
+
+  function handleFilterFvrt(index: any, id: any, isLiked: any) {
+    let data: any = [...filterData];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    setFilteredData(data);
+    handleLikeDislike(id, isLiked)
+  }
+
+
+  function handleRecentViewed({ item, index }: any) {
+    return (
+      <TouchableOpacity style={styles.listContain}>
+        <View style={styles.imageMainContain}>
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
+            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, true)}>
+              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
+        </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
+        <Text style={styles.hatPriceStyle}>{item.attributes.price}</Text>
+      </TouchableOpacity>
+    )
+  };
+
+
 
   function handleSuggestedForYou({ item, index }: any) {
     return (
-      isLoading ?
-        <SkeletonPlaceholder borderRadius={4}>
-          <TouchableOpacity style={styles.listContain}>
-            <View style={styles.imageMainContain}>
-              <Image style={styles.mainHatImageStyle} source={item.image} />
+      <TouchableOpacity style={styles.listContain}>
+        <View style={styles.imageMainContain}>
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
+            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, true)}>
               <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </View>
-          </TouchableOpacity>
-        </SkeletonPlaceholder>
-        :
-        <TouchableOpacity style={styles.listContain}>
-          <View style={styles.imageMainContain}>
-            <Image style={styles.mainHatImageStyle} source={item.image} />
-            <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-          </View>
-          <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-          <Text style={styles.hatPriceStyle} >{item.price}</Text>
-        </TouchableOpacity>
+            </TouchableOpacity>}
+        </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item.attributes.price}</Text>
+      </TouchableOpacity>
     )
   };
 
   function handleHatTypes({ item, index }: any) {
     return (
-      isLoading ?
-        <SkeletonPlaceholder borderRadius={4}>
-          <TouchableOpacity style={styles.lookinForNewMainContain}>
-            <Image style={styles.hatImageLookingFor} source={item.image} />
-            <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
-            <View style={styles.mainContainerLookingOffer}>
-              <Text style={styles.offerMainBoldHeading}>{item.title}</Text>
-            </View>
-          </TouchableOpacity>
-        </SkeletonPlaceholder>
-        :
-        <TouchableOpacity style={styles.lookinForNewMainContain}>
-          <Image style={styles.hatImageLookingFor} source={item.image} />
-          <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
-          <View style={styles.mainContainerLookingOffer}>
-            <Text style={styles.offerMainBoldHeading}>{item.title}</Text>
-            <Text style={styles.offerUpToText}>sheets containing Lorem Ipsum passages, and more recently</Text>
-          </View>
-        </TouchableOpacity>
+      <TouchableOpacity style={styles.lookinForNewMainContain}>
+        <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+        <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
+        <View style={styles.mainContainerLookingOffer}>
+          <Text style={styles.offerMainBoldHeading}>{item.attributes.name}</Text>
+          <Text style={styles.offerUpToText}>{item.attributes.description}</Text>
+        </View>
+      </TouchableOpacity>
     )
   };
-  function handleRecentViewed({ item, index }: any) {
-    return (
-      isLoading ?
-        <SkeletonPlaceholder borderRadius={4}>
-          <TouchableOpacity style={styles.listContain}>
-            <View style={styles.imageMainContain}>
-              <Image style={styles.mainHatImageStyle} source={item.image} />
-              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </View>
-          </TouchableOpacity>
-        </SkeletonPlaceholder>
-        :
-        <TouchableOpacity style={styles.listContain}>
-          <View style={styles.imageMainContain}>
-            <Image style={styles.mainHatImageStyle} source={item.image} />
-            <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-          </View>
-          <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-          <Text style={styles.hatPriceStyle}>{item.price}</Text>
-        </TouchableOpacity>
-    )
-  }
+
   function handleRecentData({ item, index }: any) {
     return (
-      <View style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14) }}>{item.title}</Text>
+      <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14) }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
-      </View>
+      </TouchableOpacity>
+    )
+  }
+  function handlePopularList({ item, index }: any) {
+    return (
+      <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14) }}>{item}</Text>
+        <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
+      </TouchableOpacity>
     )
   }
 
@@ -309,70 +259,16 @@ const SearchScreen = () => {
     setShowSearch(1);
   };
   function handleBack() {
+    setSearchInput('');
     setShowSearch(0);
   };
   function handleFilterModal() {
     setFilterModal(true);
   };
 
-
-  const initialOption = [
-    {
-      title: "Colors",
-      optionData: [
-        { name: 'Red', checked: false },
-        { name: 'Yellow', checked: false },
-        { name: 'Green', checked: false },
-        { name: 'Blue', checked: false },
-        { name: 'Black', checked: false },
-        { name: 'White', checked: false },
-      ]
-    },
-    {
-      title: "Size",
-      optionData: [
-        { name: 'Small', checked: false },
-        { name: 'Medium', checked: false },
-        { name: 'Large', checked: false },
-        { name: 'X-Large', checked: false },
-        { name: 'XX-Large', checked: false },
-        { name: 'XXX-Large', checked: false },
-      ]
-    },
-    {
-      title: "Style/Type",
-      optionData: [
-        { name: 'Option 1', checked: false },
-        { name: 'Option 2', checked: false },
-        { name: 'Option 3', checked: false },
-        { name: 'Option 4', checked: false },
-        { name: 'Option 5', checked: false },
-      ]
-    },
-    {
-      title: "Condition",
-      optionData: [
-        { name: 'Option 1', checked: false },
-        { name: 'Option 2', checked: false },
-      ]
-    },
-    {
-      title: "Brand",
-      optionData: [
-        { name: 'Option 1', checked: false },
-        { name: 'Option 2', checked: false },
-        { name: 'Option 3', checked: false },
-        { name: 'Option 4', checked: false },
-        { name: 'Option 5', checked: false },
-        { name: 'Option 6', checked: false },
-      ]
-    },
-  ];
-  const [sections, setSections] = useState<any>(initialOption);
-
   const handleCheckboxToggle = (sectionIndex: string | number, itemIndex: string | number) => {
     const updatedOptions: any = [...sections];
-    updatedOptions[sectionIndex].optionData[itemIndex].checked = !updatedOptions[sectionIndex].optionData[itemIndex].checked;
+    updatedOptions[sectionIndex].data[itemIndex].checked = !updatedOptions[sectionIndex].data[itemIndex].checked;
     setSections(updatedOptions);
   };
 
@@ -394,13 +290,14 @@ const SearchScreen = () => {
   };
 
   function handleFilter() {
+    handleSearchKey();
     setFilteredData(true);
     setFilterModal(false);
   };
 
-  function handleRemoveFilterItem(item: any, index: number, val: any) {
+  async function handleRemoveFilterItem(item: any, index: number, val: any) {
     let updatedOptionsArray = sections.map((value: any, i: any) => {
-      let res = value.optionData;
+      let res = value.data;
       const updatedOptionData = res.map((el: any) => {
         if (el.name == item.name && value.title === val) {
           el.checked = false;
@@ -408,11 +305,11 @@ const SearchScreen = () => {
         return el;
       }
       )
-      return { ...value, optionData: updatedOptionData };
+      return { ...value, data: updatedOptionData };
     })
     let checkedCount = 0;
-    updatedOptionsArray.forEach((optionGroup: { optionData: any[]; }) => {
-      optionGroup.optionData.forEach((option: { checked: any; }) => {
+    updatedOptionsArray.forEach((optionGroup: { data: any[]; }) => {
+      optionGroup.data.forEach((option: { checked: any; }) => {
         if (option.checked) {
           checkedCount++;
         }
@@ -424,30 +321,142 @@ const SearchScreen = () => {
       setFilteredData(false);
     }
     setSections(updatedOptionsArray);
+
+    const formattedData:any = {
+      filters: {}
+  };
+  updatedOptionsArray.forEach((option: { data: any[]; title: string; }) => {
+      const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+      formattedData.filters[option.title.toLowerCase()] = checkedItems;
+  });
+  const filtersValue = formattedData.filters;
+    setFilteredData(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const params = {
+          "q": searchInput ? searchInput : '',
+          "filters": filtersValue
+        };
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        if (res.status == 200) {
+          // setSearchInput('')
+          if(res.data.data.length > 0) {
+            setfilterData(res.data.data)
+          } else {
+            if(searchInput.length > 0){
+              setFilteredData(true)
+            } else{
+            setFilteredData(false)
+            }
+            setfilterData(res.data.data)
+          }
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
   };
 
   function handlefilterData({ item, index }: any) {
     return (
       <View style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
+            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
+              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.price}</Text>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item.attributes.price}</Text>
       </View>
     )
   };
 
-  function handleSearchKey() {
-    if (searchInput.length > 0) {
+  async function handleRecentPopularSearch(query:any) {
+    setSearchInput(query)
+    const formattedData:any = {
+        filters: {}
+    };
+    sections.forEach((option: { data: any[]; title: string; }) => {
+        const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+        formattedData.filters[option.title.toLowerCase()] = checkedItems;
+    });
+    const filtersValue = formattedData.filters;
       setFilteredData(true);
-    }
+      try {
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData.headers['access-token'],
+          'client': userData.headers.client,
+          'uid': userData.headers.uid
+        }
+        try {
+          const params = {
+            "q": query,
+            "filters": filtersValue
+          };
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+          console.log("res----->>>>:", res.data)
+          if (res.status == 200) {
+            // setSearchInput('')
+            setfilterData(res.data.data)
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+      } catch (error: any) {
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
   };
-  
+  async function handleSearchKey() {
+    const formattedData:any = {
+        filters: {}
+    };
+    sections.forEach((option: { data: any[]; title: string; }) => {
+        const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+        formattedData.filters[option.title.toLowerCase()] = checkedItems;
+    });
+    const filtersValue = formattedData.filters;
+      setFilteredData(true);
+      try {
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData.headers['access-token'],
+          'client': userData.headers.client,
+          'uid': userData.headers.uid
+        }
+        try {
+          const params = {
+            "q": searchInput ? searchInput : '',
+            "filters": filtersValue
+          };
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+          console.log("res----->>>>:", res.data)
+          if (res.status == 200) {
+            // setSearchInput('')
+            setfilterData(res.data.data)
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+      } catch (error: any) {
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
+  };
+
   function handleInputSearchKey(e: any) {
     setSearchInput(e);
-
     if (!e.length) {
       setFilteredData(false);
     }
@@ -455,7 +464,7 @@ const SearchScreen = () => {
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
   };
-  
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       {showSearch === 1 &&
@@ -473,6 +482,8 @@ const SearchScreen = () => {
           filteredData={filteredData}
           handleSearchKey={handleSearchKey}
           handleSeeAll={handleSeeAll}
+          popularList={popularList}
+          handlePopularList={handlePopularList}
         />
       }
       {showSearch === 0 &&
@@ -485,6 +496,7 @@ const SearchScreen = () => {
           handleRecentViewed={handleRecentViewed}
           handleSearchBar={handleSearchBar}
           handleSeeAll={handleSeeAll}
+          isLoading={isLoading}
         />
       }
       <Modal
@@ -518,7 +530,7 @@ const SearchScreen = () => {
                       <View style={{ paddingTop: 15 }}>
                         {renderSectionHeader(item?.item?.title)}
                       </View>
-                      {item?.item?.optionData.map((val: any, index: any) => handleRenderItem(val, item.index, index))}
+                      {item?.item?.data.map((val: any, index: any) => handleRenderItem(val, item.index, index))}
                     </View>
                   )
                 }}

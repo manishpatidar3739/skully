@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import { Image, Text, View } from 'react-native';
-import MyAddressScreenView from "./components/myaddressscreen";
+import MyAddressScreenView from "./components/myaddress_screen";
 import { useNavigation } from "@react-navigation/native";
 import styles from "./components/styles";
 import { verticalScale } from "../../../utils/scale";
@@ -30,11 +30,15 @@ const MyAddressScreen = () => {
       </View>
     )
   }
+  function handleAddAddress() {
+    navigation.navigate("AddNewAddress")
+  }
   return (
     <View style={{ flex: 1 }}>
       <MyAddressScreenView
         handlebackButton={handlebackButton}
         handleAddressItem={handleAddressItem}
+        handleAddAddress={handleAddAddress}
       />
     </View>
   );

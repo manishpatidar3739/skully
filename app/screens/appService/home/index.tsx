@@ -2,20 +2,20 @@ import React, { useContext, useEffect, useState } from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import HomeView from "./components/home";
 import styles from "./components/styles";
-import { HAT_IMAGE, HAT2_IMAGE, UN_LIKE_IMAGE, HAT5_IMAGE, HAT1_IMAGE, RIGHT_ARROW, HAT3_IMAGE, HAT4_IMAGE, HAT6_IMAGE, OTHER_HATS1, OTHER_HATS3, OTHER_HATS2 } from "../../../theme/constantImages";
+import { UN_LIKE_IMAGE, RIGHT_ARROW, OTHER_HATS1, OTHER_HATS3, OTHER_HATS2, LIKE_IMAGE } from "../../../theme/constantImages";
 import { verticalScale } from "../../../utils/scale";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useIsFocused, useNavigation } from "@react-navigation/native";
 import { BASEURL } from "../../../services/config";
-import LinearGradient from "react-native-linear-gradient";
 
 const Home = () => {
   const { userData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
+  const isFocused = useIsFocused();
   const [mostPopular, setMostPopular] = useState([]);
   const [yourLikes, setYourLikes] = useState([]);
   const [lookingForData, setLookingForData] = useState([]);
@@ -42,7 +42,7 @@ const Home = () => {
 
   useEffect(() => {
     handleList()
-  }, [userData]);
+  }, [userData, isFocused]);
 
   async function handleList() {
     try {
@@ -69,58 +69,130 @@ const Home = () => {
     }
   }
 
+  async function handleLikeDislike(id: any, isLiked: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        if (isLiked) {
+          await apiCall('POST', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/like", null, header);
+        } else {
+          await apiCall('PUT', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/dislike", null, header);
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
+  const handlePopularFvrt = (index: any, id: any, isLiked: any) => {
+    let data: any = [...mostPopular];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    let arr = data.filter((item: any) => item.attributes.is_liked == true);
+    setYourLikes(arr);
+    setMostPopular(data);
+    handleLikeDislike(id, isLiked)
+  };
+
+  const handleLikedFvrt = (index: any, id: any, isLiked: any) => {
+    let data: any = [...yourLikes];
+    let mostpopulardata: any = [...mostPopular];
+    if (isLiked) {
+      data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+      mostpopulardata[index]["attributes"]['is_liked'] = !mostpopulardata[index]["attributes"]['is_liked']
+    } else {
+      const filterArr = mostpopulardata.filter((item: any) => {
+        if (item.attributes.likes_count == 1) {
+          return item.id !== id
+        } else if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      })
+      setMostPopular(filterArr);
+      !isLiked && data.splice(index, 1)
+    }
+    setYourLikes(data);
+    setMostPopular(mostpopulardata);
+    handleLikeDislike(id, isLiked)
+  };
+
 
   function handleMostPopularHats({ item, index }: any) {
     return (
-        <TouchableOpacity style={styles.listContain}>
-          <View style={styles.imageMainContain}>
-            <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-            <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-          </View>
-          <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
-          <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
-        </TouchableOpacity>
+      <TouchableOpacity style={styles.listContain}>
+        <View style={styles.imageMainContain}>
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ?
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
+              <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+            </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, true)}>
+              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
+        </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   };
 
   function handleYourLikes({ item, index }: any) {
     return (
-        <TouchableOpacity style={styles.listContain}>
-          <View style={styles.imageMainContain}>
-            <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-            <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-          </View>
-          <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
-          <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
-        </TouchableOpacity>
+      <TouchableOpacity style={styles.listContain}>
+        <View style={styles.imageMainContain}>
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>
+            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, true)}>
+              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
+        </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   };
   function handleLookingForItem({ item, index }: any) {
     return (
-        <TouchableOpacity style={styles.lookinForNewMainContain}>
+      <TouchableOpacity style={styles.lookinForNewMainContain}>
         <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
-          <View style={styles.mainContainerLookingOffer}>
-            <Text style={styles.offerMainBoldHeading}>{item?.attributes?.title}</Text>
-            <Text style={styles.offerUpToText}>{item?.attributes?.description}</Text>
-          </View>
-        </TouchableOpacity>
-  )
+        <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
+        <View style={styles.mainContainerLookingOffer}>
+          <Text style={styles.offerMainBoldHeading}>{item?.attributes?.title}</Text>
+          <Text style={styles.offerUpToText}>{item?.attributes?.description}</Text>
+        </View>
+      </TouchableOpacity>
+    )
   };
   function handleOtherOption({ item, index }: any) {
     return (
-        <TouchableOpacity style={styles.brandItemView}>
-          <View style={styles.imageMainContain}>
-            <Image style={styles.otherOptionImage} source={item.image} />
-          </View>
-          <View style={{ top: verticalScale(10) }}>
-            <Text style={styles.otherOptionText} >{item.title}</Text>
-          </View>
-        </TouchableOpacity>
+      <TouchableOpacity style={styles.brandItemView}>
+        <View style={styles.imageMainContain}>
+          <Image style={styles.otherOptionImage} source={item.image} />
+        </View>
+        <View style={{ top: verticalScale(10) }}>
+          <Text style={styles.otherOptionText} >{item.title}</Text>
+        </View>
+      </TouchableOpacity>
     )
   }
   function handleSearch() {
     setIsSearching(!isSearching)
+  }
+  function handleCart() {
+    navigation.navigate("CartScreen")
   }
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
@@ -141,8 +213,10 @@ const Home = () => {
         isSearching={isSearching}
         handleSeeAll={handleSeeAll}
         isLoading={isLoading}
+        handleCart={handleCart}
       />
     </View>
   );
 };
-export default Home;
+export default React.memo(Home);
+

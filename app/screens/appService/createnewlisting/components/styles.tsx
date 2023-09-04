@@ -163,7 +163,8 @@ const styles = StyleSheet.create({
   },
   currentIndexLabel: {
     fontFamily: fonts.light,
-    fontSize: verticalScale(14)
+    fontSize: verticalScale(14),
+    color:colors.blackCommonColor
   },
   containerImageGrid: {
     flex: 1,

@@ -31,15 +31,20 @@ const EditProfile = () => {
   const [deleteConfirmationModal, setDeleteConfirmationModal] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState('+91');
   const [imagePickerData, setImagePickerData] = useState<any>();
+  const [bannerPickerData, setBannerPickerData] = useState<any>();
+  console.log("🚀 ~ file: index.tsx:37 ~ EditProfile ~ userData?.data?.data:", userData?.data?.data)
+
   const [userProfileData, setUserProfileData] = useState({
     email: userData?.data?.data?.attributes?.email,
     username: userData?.data?.data?.attributes?.username,
     name: userData?.data?.data?.attributes?.name,
     date: userData?.data?.data?.attributes?.birthday,
     mobileNumber: userData?.data?.data?.attributes?.phone_number,
-    profile_picture: userData?.data?.data?.attributes?.profile_picture
+    profile_picture: userData?.data?.data?.attributes?.profile_picture,
+    banner_picture: userData?.data?.data?.attributes?.banner_picture,
   });
   const [imagePicker, setImagePicker] = useState('');
+  const [bannerPicker, setBannerPicker] = useState('');
   const [bioData, setBioData] = useState(userData?.data?.data?.attributes?.bio);
 
   const editProfileSchema = yup.object().shape({
@@ -81,15 +86,7 @@ const EditProfile = () => {
       formdata.append("bio", bioData ? bioData :'' )
       formdata.append("phone_number", mobileNumber)
       imagePickerData?.uri ? formdata.append('profile_picture',{ uri: imagePickerData?.uri, name: 'profile_image.jpg', type: imagePickerData?.type } ): null
-      //  let formdata = {
-      //   "name": name,
-      //   "username": username,
-      //   "email": email,
-      //   "birthday": date,
-      //   "bio": bioData,
-      //   "phone_number": mobileNumber,
-      //   "profile_picture": imagePickerData.uri,
-      //  }
+      bannerPickerData?.uri ? formdata.append('banner_picture',{ uri: bannerPickerData?.uri, name: 'profile_image.jpg', type: bannerPickerData?.type } ): null
       const header = {
         "Content-Type": "multipart/form-data",
         'access-token': userData.headers['access-token'],
@@ -98,6 +95,7 @@ const EditProfile = () => {
       }
       try {
         const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
+        console.log("USER_SIGNUP~ handleEditProfile ~ res:", res.data.data)
         if (res.status == 200) {
           console.log("🚀 ~ file: index.tsx:106 ~ handleEditProfile ~ res:", res.data.data.attributes)
 
@@ -162,6 +160,9 @@ const EditProfile = () => {
         handleDeleteAccount={handleDeleteAccount}
         setImagePickerData={setImagePickerData}
         bioData={bioData}
+        bannerPicker={bannerPicker}
+        setBannerPickerData={setBannerPickerData}
+        setBannerPicker={setBannerPicker}
       />
 
       <Modal

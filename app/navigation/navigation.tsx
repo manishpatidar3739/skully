@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { NavigationContainer, StackActions } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
+import { TransitionPresets, createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import MyTabBar from './tabBar';
 import Home from '../screens/appService/home';
@@ -40,8 +40,14 @@ import SellScreen from '../screens/appService/sellscreen';
 import CreateNewListingScreen from '../screens/appService/createnewlisting';
 import ListingPreview from '../screens/appService/listingpreview';
 import SeeAllView from '../screens/appService/seeallcomponent';
-import MyAddressScreen from '../screens/appService/myaddressscreen';
+import MyAddressScreen from '../screens/appService/myaddress_screen';
 import AnimatedLottieView from 'lottie-react-native';
+import AddNewAddress from '../screens/appService/addnewaddress';
+import CardDetailsScreen from '../screens/appService/carddetails';
+import AddCardScreen from '../screens/appService/addcardscreen';
+import BankAccountList from '../screens/appService/bankaccountlist';
+import CartScreenView from '../screens/appService/cartscreen';
+import SellerPolicyScreen from '../screens/appService/sellerpolicy';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -115,8 +121,32 @@ const TabStack = () => {
 };
 
 const AppStackScreen = () => {
+  const customTransition = {
+    ...TransitionPresets.ModalPresentationIOS,
+    cardStyleInterpolator: ({ current, layouts }:any) => {
+      return {
+        cardStyle: {
+          transform: [
+            {
+              translateY: current.progress.interpolate({
+                inputRange: [0, 1],
+                outputRange: [layouts.screen.height, 0],
+              }),
+            },
+          ],
+        },
+      };
+    },
+  };
   return (
-    <AppStack.Navigator screenOptions={{ headerShown: false }}>
+    <AppStack.Navigator 
+    screenOptions={{
+      // cardStyle: { backgroundColor: 'transparent' },
+      // cardOverlayEnabled: true,
+      headerShown: false,
+      // ...customTransition,
+    }}
+    >
       <AppStack.Screen component={TabStack} name="HomeTab" />
       <AppStack.Screen component={Setting} name="Settings" />
       <AppStack.Screen component={EditProfile} name="EditProfile" />
@@ -138,6 +168,12 @@ const AppStackScreen = () => {
       <AppStack.Screen component={ResetPassword} name="ResetPassword" />
       <AppStack.Screen component={ListingPreview} name="ListingPreview" />
       <AppStack.Screen component={MyAddressScreen} name="MyAddressScreen" />
+      <AppStack.Screen component={AddNewAddress} name="AddNewAddress" />
+      <AppStack.Screen component={AddCardScreen} name="AddCardScreen" />
+      <AppStack.Screen component={CardDetailsScreen} name="CardDetails" />
+      <AppStack.Screen component={BankAccountList} name="BankAccountList" />
+      <AppStack.Screen component={CartScreenView} name="CartScreen" />
+      <AppStack.Screen component={SellerPolicyScreen} name="SellerPolicy" />
     </AppStack.Navigator>
   );
 };
@@ -262,9 +298,6 @@ const Route = () => {
             'Notification caused app to open from quit state:',
             remoteMessage.notification,
           );
-
-
-
         }
       });
   }, []);
@@ -385,20 +418,11 @@ const Route = () => {
   useEffect(() => {
     setTimeout(() => {
       setIsLoading(false);
-    }, 7000);
+    }, 3500);
   }, [])
 
 
   return (
-    loading ?
-      <View
-        style={{
-          flex: 1,
-          justifyContent: 'center',
-        }}>
-        <ActivityIndicator color={colors.blackCommonColor} animating={true} size="small" />
-      </View>
-      :
       isConnected && isInternetReachable ?
         <NavigationContainer>
           {isLoading ?
@@ -418,7 +442,8 @@ const Route = () => {
                 <AnimatedLottieView
                   source={SPLASH_LOGO}
                   autoPlay 
-                  loop
+                  duration={4000}
+                  loop={false}
                   />
               </View>
             </>

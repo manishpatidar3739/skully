@@ -14,17 +14,19 @@ import Button from "../../../../components/Button";
 import { DimensionsScale } from "../../../../theme/Dimensions";
 
 interface SearchingHatsInterface {
-  handleSeeAll(recentData: readonly any[] | null | undefined, arg1: string): void;
+  handleSeeAll(recentData: any, arg1: string): void;
   handleSearchKey(e: string): void;
   handleRemoveFilterItem(item: any, index: number,val:any): void;
+  handlePopularList(item: any, index: number,val:any): void;
   sections: any;
   handleFilterModal: ((event: GestureResponderEvent) => void) | undefined;
-  recentData: readonly any[] | null | undefined;
+  recentData: any;
   handleRecentData: ListRenderItem<any> | null | undefined;
   handleBack: ((event: GestureResponderEvent) => void) | undefined;
   filterData: any;
   searchInput: any;
   handlefilterData: any;
+  popularList: any;
   handleInputSearchKey: any;
   filteredData: boolean;
 }
@@ -65,10 +67,10 @@ const SearchingHats = (props: SearchingHatsInterface) => {
                 style={styles.filterButtonMain}
               />
               <ScrollView horizontal={true} style={{ width: '100%' }} contentContainerStyle={{ flexDirection: 'row' }}>
-                {props?.sections.map((val: any, index: number) => {
+                {props?.sections.length > 0 && props?.sections?.map((val: any, index: number) => {
                   return (
                     <View style={{ flexDirection: 'row' }}>
-                      {val.optionData.map((item: any) => {
+                      {val.data.map((item: any) => {
                         if (item.checked) {
                           return (
                             <TouchableOpacity onPress={() => props.handleRemoveFilterItem(item, index,val?.title)} style={styles.filterSelectedItemContainer}>
@@ -108,10 +110,19 @@ const SearchingHats = (props: SearchingHatsInterface) => {
             columnWrapperStyle={styles.filterFlatListContentStyle}
             contentContainerStyle={{ paddingTop: verticalScale(15) }}
             numColumns={3}
+            ListEmptyComponent={()=>{
+              return(
+                <View>
+                  <Text style={styles.nofilterData}>No data found !!</Text>
+                  </View>
+              )
+            }}
             renderItem={props.handlefilterData}
           /> :
           <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
-            <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
+           {props.recentData.length > 0 &&
+           <>
+           <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
               <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14) }}>Recent</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.recentData,'Recent')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
@@ -121,10 +132,19 @@ const SearchingHats = (props: SearchingHatsInterface) => {
 
             <FlatList
               data={props.recentData}
+              ListEmptyComponent={() =>{
+                return(
+                  <View>
+                    <Text style={{fontFamily:fonts.light,fontSize:verticalScale(15),textAlign:'center'}}>No Recent data</Text>
+                  </View>
+                )
+              }}
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               renderItem={props.handleRecentData}
             />
+           </>
+            }
             <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
               <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14) }}>Popular</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.recentData,'Popular')} style={styles.seeAllContainer}>
@@ -134,25 +154,15 @@ const SearchingHats = (props: SearchingHatsInterface) => {
             </View>
 
             <FlatList
-              data={props.recentData}
+              data={props.popularList}
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
-              renderItem={props.handleRecentData}
+              renderItem={props.handlePopularList}
             />
 
           </ScrollView>
-
         }
-
-
-
-
-
-
-
       </View>
-
-
     </View>
   );
 };

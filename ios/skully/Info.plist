@@ -63,7 +63,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>App needs Camera Access Permission for Profile</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string/>
+	<string>We need your location permission</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>We need your location permission even when the app is in the background</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>App needs Photo Access Permission for Profile</string>
 	<key>NSPhotoLibraryUsageDescription</key>

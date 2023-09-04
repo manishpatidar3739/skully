@@ -183,7 +183,7 @@ const SellScreen = () => {
 
   useEffect(() => {
     setTimeout(() => {
-      setTermsAndConfitionModal(true);
+      setTermsAndConfitionModal(false);
     }, 2000);
   }, [])
 
@@ -290,6 +290,12 @@ const SellScreen = () => {
   function handleBankAddress() {
     navigation.navigate("MyAddressScreen")
   };
+  function handleDefaultCard() {
+    navigation.navigate("CardDetails")
+  };
+  function handleBankDetails() {
+    navigation.navigate("BankAccountList")
+  };
   return (
     <View style={{ flex: 1 }}>
       <SellScreenView
@@ -309,10 +315,9 @@ const SellScreen = () => {
         handleRecentSales={handleRecentSales}
         handleNewListing={handleNewListing}
         handleBankAddress={handleBankAddress}
+        handleDefaultCard={handleDefaultCard}
+        handleBankDetails={handleBankDetails}
       />
-
-
-
       <Modal
         isVisible={termsAndConfitionModal}
         onBackdropPress={() => setTermsAndConfitionModal(false)}

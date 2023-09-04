@@ -20,6 +20,7 @@ const styles = StyleSheet.create({
   },
   tabTextStyle: {
     fontSize: verticalScale(17),
+    color:colors.blackCommonColor
   },
   tabContainerStyle: {
     flexDirection: 'row',
@@ -80,11 +81,13 @@ const styles = StyleSheet.create({
   },
   userNameText: {
     fontFamily: fonts.heavy, 
-    fontSize: verticalScale(14)
+    fontSize: verticalScale(14),
+    color:colors.blackCommonColor
   },
   nameTextStyle: {
     fontFamily: fonts.light, 
-    fontSize: verticalScale(14)
+    fontSize: verticalScale(14),
+    color:colors.blackCommonColor
   },
   followTextStyle: {
     fontFamily: fonts.heavy, 

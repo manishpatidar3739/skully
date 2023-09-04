@@ -104,6 +104,7 @@ const FormImagePicker = ({
           if (selectedItem === 'Take a photo') {
             check(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA)
               .then((result) => {
+                console.log("🚀 ~ file: ImagePicker.tsx:107 ~ .then ~ result:", result)
                 switch (result) {
                   case RESULTS.UNAVAILABLE:
                     console.log('This feature is not available (on this device / in this context)');

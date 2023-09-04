@@ -8,7 +8,7 @@
 #import <React/RCTRootView.h>
 #import <RNFBDynamicLinksAppDelegateInterceptor.h>
 #import <React/RCTAppSetupUtils.h>
-#import "RNSplashScreen.h"
+// #import "RNSplashScreen.h"
 #if RCT_NEW_ARCH_ENABLED
 #import <React/CoreModulesPlugins.h>
 #import <React/RCTCxxBridgeDelegate.h>
@@ -62,7 +62,7 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
   rootViewController.view = rootView;
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
-  [RNSplashScreen show];  // here
+  // [RNSplashScreen show];  // here
  // Define UNUserNotificationCenter
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
   center.delegate = self;

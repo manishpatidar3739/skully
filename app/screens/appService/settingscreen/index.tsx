@@ -54,6 +54,9 @@ const Setting = () => {
   function handleAppFeedback() {
     navigation.navigate("AppfeedBack")
   }
+  function handleSellerPolicy() {
+    navigation.navigate("SellerPolicy")
+  }
   return (
     <View style={{ flex: 1 }}>
       <SettingView
@@ -65,6 +68,7 @@ const Setting = () => {
         handleInviteFrnds={handleInviteFrnds}
         handleAboutUs={handleAboutUs}
         handleHelpScreen={handleHelpScreen}
+        handleSellerPolicy={handleSellerPolicy}
         handleAppFeedback={handleAppFeedback}
       />
       <PickerModal

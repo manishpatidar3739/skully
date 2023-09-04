@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     flex: 0.6,
     justifyContent: 'flex-end',
     backgroundColor: colors.primaryThemeGradient,
-    paddingHorizontal: verticalScale(20),
+    paddingHorizontal: verticalScale(0),
   },
   secondContainer: {
     flex: 5.4,
@@ -30,22 +30,23 @@ const styles = StyleSheet.create({
     marginHorizontal: verticalScale(25),
   },
   profileDetialView: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingTop: verticalScale(15),
-    paddingHorizontal: verticalScale(20),
+    width: '100%',
+    height: verticalScale(200),
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   profileViewContainer: {
-    borderWidth: 1,
+    borderWidth: 8,
     borderRadius: verticalScale(50),
     width: verticalScale(95),
     height: verticalScale(95),
     justifyContent: 'center',
     alignItems: 'center',
+    borderColor: colors.commonWhiteColor
   },
   userProfileStyle: {
-    width: verticalScale(85),
-    height: verticalScale(85),
+    width: verticalScale(90),
+    height: verticalScale(90),
     borderRadius: verticalScale(50)
   },
   reviewProfile: {
@@ -69,7 +70,8 @@ const styles = StyleSheet.create({
   userNameTextStyle: {
     fontSize: verticalScale(20),
     fontFamily: fonts.heavy,
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
+    color:colors.commonWhiteColor
   },
   userNameReviewTextStyle: {
     color: colors.blackCommonColor,
@@ -86,6 +88,7 @@ const styles = StyleSheet.create({
   followingViewContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: verticalScale(10),
   },
   profileStyle: {
@@ -94,7 +97,7 @@ const styles = StyleSheet.create({
   },
   dateOfBirthText: {
     fontSize: verticalScale(13),
-    color: colors.blackCommonColor,
+    color: colors.commonWhiteColor,
     fontFamily: fonts.light,
     paddingVertical: verticalScale(10),
     paddingTop: verticalScale(5)
@@ -104,7 +107,8 @@ const styles = StyleSheet.create({
   },
   tabTextStyle: {
     fontSize: verticalScale(17),
-    fontFamily: fonts.normal
+    fontFamily: fonts.normal,
+    color: colors.blackCommonColor
   },
   imageMainContain: {
     height: verticalScale(95)
@@ -244,9 +248,9 @@ const styles = StyleSheet.create({
   },
   firstModalContainer: {
     flex: 0.5,
-    flexDirection:'row',
-    alignItems:'center',
-    paddingHorizontal:verticalScale(20),
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: verticalScale(20),
   },
   crossImageStyle: {
     width: verticalScale(18),
@@ -256,7 +260,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingBottom: verticalScale(30),
     paddingHorizontal: verticalScale(20),
-    paddingTop:verticalScale(30)
+    paddingTop: verticalScale(30)
   },
   menuoptionIcon: {
     width: verticalScale(25),

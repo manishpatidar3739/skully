@@ -31,7 +31,7 @@ export async function apiCall(method: string, url: string, data: any = null, hea
                     resolve(response);
                 })
                 .catch(async (error) => {
-                    console.log("🚀 ~ file: httpClient.tsx:34 ~ returnnewPromise ~ error:", error.response)
+                    console.log("🚀 ~ file: httpClient.tsx:34 ~ returnnewPromise ~ error:", error)
                     if (error.response) {
                     reject(error.response.data);
                         // // Handle errors based on status codes here

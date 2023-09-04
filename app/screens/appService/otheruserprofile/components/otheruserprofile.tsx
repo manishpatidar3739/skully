@@ -1,8 +1,8 @@
 import React from "react";
 import Header from "../../../../components/Header";
-import { BACK_ICON, MENU_ICON } from "../../../../theme/constantImages";
+import { BACKGROUND_PROFILE_IMAGE, BACK_ICON, MENU_ICON } from "../../../../theme/constantImages";
 import { colors } from "../../../../theme/colors";
-import { View, Text, Image, TouchableOpacity } from "react-native";
+import { View, Text, Image, TouchableOpacity, ImageBackground } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import { USER_ICON } from "../../../../theme/constantImages";
 import StarRating from "../../../../components/RatingComponent/Rating";
@@ -43,63 +43,61 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
           leftImg={BACK_ICON}
           noMiddleLabel={false}
           isLeftHeaderText={true}
-          HeaderText={''}
+          HeaderText={'Profile'}
           isGoBack={true}
           isHeaderWithBackBtn={true}
-          leftHeaderText={'Mohit12'}
+          // leftHeaderText={'Mohit12'}
           RightImage={MENU_ICON}
-          leftHeaderContainer={{ flex: 2 }}
+          leftHeaderContainer={{ flex: 1 }}
           HeaderMiddleTxt={{ flex: 4 }}
-          rightHeaderContainer={{ flex: 1 }}  
-           onPressRightImage={props.handleMenuIcon}
+          rightHeaderContainer={{ flex: 1 }}
+          onPressRightImage={props.handleMenuIcon}
         />
       </View>
       <View style={styles.secondContainer}>
-        <View style={styles.profileDetialView}>
-          <View style={{ flex: 1.8, alignItems: 'center' }}>
-            <View style={styles.profileViewContainer}>
-              <Image style={styles.userProfileStyle} source={USER_ICON} />
-            </View>
+        <ImageBackground source={BACKGROUND_PROFILE_IMAGE} style={styles.profileDetialView}>
+          <View style={styles.profileViewContainer}>
+            <Image style={styles.userProfileStyle} source={USER_ICON} />
           </View>
-          <View style={{ flex: 4.2, paddingLeft: verticalScale(10) }}>
-            <Text style={styles.userNameTextStyle}>{'Mohit Soni'}</Text>
-            <Text style={styles.dateOfBirthText}>{'12 May 2023'}</Text>
-            <View>
-              <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
-              <View style={styles.followingViewContainer}>
-                <TouchableOpacity>
-                  <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }}>14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Followers</Text></Text>
-                </TouchableOpacity>
-                <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(16) }}>    |    </Text>
-                <TouchableOpacity>
-                  <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(15), fontFamily: fonts.heavy }} >14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Following</Text></Text>
-                </TouchableOpacity>
-              </View>
-            </View>
+          <Text style={styles.userNameTextStyle}>{'Mohit Soni'}</Text>
+          <Text style={styles.dateOfBirthText}>{'12 May 2023'}</Text>
+          <View>
+            <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
           </View>
-        </View>
-        <View style={{ flexDirection: 'row', paddingHorizontal: verticalScale(20), justifyContent: 'space-between' }}>
-          <Button
-            buttonText={strings.unfollowText}
-            buttonType={'primary'}
-            style={{ paddingVertical: verticalScale(11), width: '48%', backgroundColor: colors.secondaryThemeColor }}
-          />
-          <Button
-            buttonText={strings.messageText}
-            buttonType={'tertiary'}
-            style={{ paddingVertical: verticalScale(11), width: '48%' }}
-          />
-        </View>
-
+        </ImageBackground>
         <View style={{ paddingHorizontal: verticalScale(20) }}>
-          <Text style={{ fontSize: verticalScale(15), fontFamily: fonts.light }}>
-            {props.displayedContent}
-            {props.longText.length > props.maxLength && (
-              <TouchableOpacity onPress={props.toggleExpand}>
-                <Text style={{ color: colors.primaryRedColor, top: verticalScale(2), textDecorationLine: 'underline', fontFamily: fonts.light, fontSize: verticalScale(15) }}>{props.isExpanded ? ' less' : '...more'}</Text>
-              </TouchableOpacity>
-            )}
-          </Text>
+          <View style={{ paddingTop: verticalScale(10) }}>
+            <Text style={{ fontSize: verticalScale(15), fontFamily: fonts.light, color:colors.blackCommonColor }}>
+              {props.displayedContent}
+              {props.longText.length > props.maxLength && (
+                <TouchableOpacity onPress={props.toggleExpand}>
+                  <Text style={{ color: colors.primaryRedColor, top: verticalScale(2), textDecorationLine: 'underline', fontFamily: fonts.light, fontSize: verticalScale(15) }}>{props.isExpanded ? ' less' : '...more'}</Text>
+                </TouchableOpacity>
+              )}
+            </Text>
+          </View>
+
+          <View style={{ flexDirection: 'row', paddingTop: verticalScale(10), width: '100%', justifyContent: 'space-between' }}>
+            <Button
+              buttonText={strings.unfollowText}
+              buttonType={'primary'}
+              style={{ paddingVertical: verticalScale(11), width: '48%', backgroundColor: colors.secondaryThemeColor }}
+            />
+            <Button
+              buttonText={strings.messageText}
+              buttonType={'tertiary'}
+              style={{ paddingVertical: verticalScale(11), width: '48%' }}
+            />
+          </View>
+          <View style={styles.followingViewContainer}>
+            <TouchableOpacity>
+              <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(18), fontFamily: fonts.heavy }}>14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Followers</Text></Text>
+            </TouchableOpacity>
+            <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(16) }}>    |    </Text>
+            <TouchableOpacity>
+              <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(18), fontFamily: fonts.heavy }} >14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Following</Text></Text>
+            </TouchableOpacity>
+          </View>
         </View>
         <View style={styles.tabContainerStyle}>
           <TouchableOpacity onPress={() => props.handleSelectTab(1)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 1 ? 1 : 0, borderBottomColor: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor }]}>

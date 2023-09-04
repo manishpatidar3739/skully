@@ -29,22 +29,16 @@ const styles = StyleSheet.create({
     marginHorizontal: verticalScale(25),
     paddingTop: verticalScale(10),
   },
-  profileDetialView: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingTop: verticalScale(15),
-  },
   profileViewContainer: {
-    borderWidth: 1,
+    borderWidth: 3,
+    borderColor: colors.commonWhiteColor,
     borderRadius: verticalScale(50),
-    width: verticalScale(95),
-    height: verticalScale(95),
     justifyContent: 'center',
     alignItems: 'center',
   },
   userProfileStyle: {
-    width: verticalScale(85),
-    height: verticalScale(85),
+    width: verticalScale(90),
+    height: verticalScale(90),
     borderRadius: verticalScale(50)
   },
   reviewProfile: {
@@ -68,7 +62,8 @@ const styles = StyleSheet.create({
   userNameTextStyle: {
     fontSize: verticalScale(20),
     fontFamily: fonts.heavy,
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
+    color: colors.commonWhiteColor
   },
   userNameReviewTextStyle: {
     color: colors.blackCommonColor,
@@ -85,15 +80,22 @@ const styles = StyleSheet.create({
   followingViewContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: verticalScale(10)
+    paddingVertical: verticalScale(10),
+    justifyContent: 'center'
   },
   profileStyle: {
     width: verticalScale(37),
     height: verticalScale(37)
   },
+  imageBackGroundStyle: {
+    width: '100%',
+    height: verticalScale(200),
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
   dateOfBirthText: {
     fontSize: verticalScale(13),
-    color: colors.blackCommonColor,
+    color: colors.commonWhiteColor,
     fontFamily: fonts.light,
     paddingVertical: verticalScale(10),
     paddingTop: verticalScale(5)
@@ -103,7 +105,8 @@ const styles = StyleSheet.create({
   },
   tabTextStyle: {
     fontSize: verticalScale(17),
-    fontFamily: fonts.normal
+    fontFamily: fonts.normal,
+    color: colors.blackCommonColor
   },
   imageMainContain: {
     height: verticalScale(95)

@@ -9,6 +9,8 @@ import Button from "../../../../components/Button";
 import strings from "../../../../components/locales";
 
 interface PaymentInterface {
+  handleBankDetails: ((event: GestureResponderEvent) => void) | undefined;
+  handleDefaultCard: ((event: GestureResponderEvent) => void) | undefined;
   handleBankAddress: ((event: GestureResponderEvent) => void) | undefined;
   handleRecentSales: ListRenderItem<number> | null | undefined;
   handlePayouts: ListRenderItem<number> | null | undefined;
@@ -74,7 +76,7 @@ const PaymentView = (props: PaymentInterface) => {
             <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
             <Text style={styles.payoutsTextStyle}>Payment Setting</Text>
             <View style={styles.mainPaymentSettingContainer}>
-              <View style={styles.bankAccountContainer}>
+              <TouchableOpacity onPress={props.handleBankDetails} style={styles.bankAccountContainer}>
                 <View style={styles.bankAccountImageContain}>
                   <Image style={[styles.bankAccountimageStyle, { tintColor: colors.bankIconColor }]} source={BANK_ICON} />
                   <Text style={styles.bankAccountTextStyle}>{strings.bankAccountLabel}</Text>
@@ -82,9 +84,9 @@ const PaymentView = (props: PaymentInterface) => {
                 <View style={styles.rightArrowContainer}>
                   <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
                 </View>
-              </View>
+              </TouchableOpacity>
               <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
-              <View style={styles.bankAccountContainer}>
+              <TouchableOpacity onPress={props.handleDefaultCard} style={styles.bankAccountContainer}>
                 <View style={styles.bankAccountImageContain}>
                   <Image style={styles.bankAccountimageStyle} source={DEFAULT_CARD_ICON} />
                   <Text style={styles.bankAccountTextStyle}>{strings.defaultCardLabel}</Text>
@@ -92,7 +94,7 @@ const PaymentView = (props: PaymentInterface) => {
                 <View style={styles.rightArrowContainer}>
                   <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
                 </View>
-              </View>
+              </TouchableOpacity>
               <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
               <TouchableOpacity onPress={props.handleBankAddress} style={styles.bankAccountContainer}>
                 <View style={styles.bankAccountImageContain}>

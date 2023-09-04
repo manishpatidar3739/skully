@@ -1,2 +1,6 @@
 //BASE_URL
-export const BASEURL = 'https://7474-2401-4900-1b2e-f386-701d-64b3-26ad-15dd.ngrok-free.app';
+export const BASEURL = 'https://fdb7-103-9-12-74.ngrok-free.app';
+
+// Google API kEY
+export const GOOGLE_API_KEY = '';
+

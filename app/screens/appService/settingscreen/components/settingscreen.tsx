@@ -4,13 +4,14 @@ import { useNavigation } from "@react-navigation/native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { colors } from "../../../../theme/colors";
-import { ABOUT_ICON, ACCOUNT_SETTING_ICON, LOGOUT_SETTING_ICON, FEEDBACK_SETTING_ICON, HELP_SETTING_ICON, INVITE_FRIENDS_ICON, NOTIFICATION_SETTING_ICON, PAYMENTS_SETTING_ICON, RIGHT_ARROW_SETTING_ICON, SETTING_BACK_ICON, BACK_ICON } from "../../../../theme/constantImages";
+import { ABOUT_ICON, ACCOUNT_SETTING_ICON, LOGOUT_SETTING_ICON, FEEDBACK_SETTING_ICON, HELP_SETTING_ICON, INVITE_FRIENDS_ICON, NOTIFICATION_SETTING_ICON, PAYMENTS_SETTING_ICON, RIGHT_ARROW_SETTING_ICON, SETTING_BACK_ICON, BACK_ICON, SELLER_POLCIY_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import { DimensionsScale } from "../../../../theme/Dimensions";
 
 interface settingScreenInterface {
+  handleSellerPolicy: ((event: GestureResponderEvent) => void) | undefined;
   handleAppFeedback: ((event: GestureResponderEvent) => void) | undefined;
   handleAboutUs: ((event: GestureResponderEvent) => void) | undefined;
   handleHelpScreen: ((event: GestureResponderEvent) => void) | undefined;
@@ -59,6 +60,15 @@ const SettingScreenView = (props: settingScreenInterface) => {
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={INVITE_FRIENDS_ICON} />
               <Text style={styles.optionTextStyle}>{strings.inviteFriendsLabel}</Text>
+            </View>
+            <View style={styles.optionSecondContain}>
+              <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={props.handleSellerPolicy} style={styles.optionContainer}>
+            <View style={styles.optionFirstContainer}>
+              <Image style={styles.optionImage} source={SELLER_POLCIY_ICON} />
+              <Text style={styles.optionTextStyle}>{strings.sellerPolicyLabel}</Text>
             </View>
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />

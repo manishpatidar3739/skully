@@ -95,6 +95,9 @@ export const RATING_STAR = require('../assets/Profile/rating.png');
 export const RATING_STAR_2 = require('../assets/Profile/ratingstar.png');
 export const RIGHT_IMAGE_ARROW = require('../assets/Profile/backicon.png');
 export const USER_ICON = require('../assets/Profile/userprofile.png');
+export const BACKGROUND_PROFILE_IMAGE = require('../assets/Profile/bgimage.png');
+export const EDIT_ICON = require('../assets/Profile/edit.png');
+export const BANNER_EDIT = require('../assets/Profile/banneredit.png');
 
 // Notifications
 export const NOTIFICATION_TOGGLE_DISABLE = require('../assets/Notifications/radio-btn.png');
@@ -112,6 +115,7 @@ export const PAYMENTS_SETTING_ICON = require('../assets/Settings/Payments.png');
 export const FEEDBACK_SETTING_ICON = require('../assets/Settings/feedback.png');
 export const RIGHT_ARROW_SETTING_ICON = require('../assets/Settings/rightArrow.png');
 export const LOGOUT_SETTING_ICON = require('../assets/Settings/logout.png');
+export const SELLER_POLCIY_ICON = require('../assets/Settings/sellerpolicy.png');
 
 
 // tabbar 
@@ -147,3 +151,9 @@ export const ICON_LIST_ICON = require('../assets/SeeAll/Icon-list.png');
 // add address
 export const ADD_ADDRESS_ICON = require('../assets/MyAddress/addAddress.png');
 export const ADD_ADDRESS_ICON_PLUS = require('../assets/MyAddress/addplusIcon.png');
+export const LOCATION_POINT = require('../assets/MyAddress/MdMyLocation.png');
+
+// card details
+export const BANK_CARD_ICON = require('../assets/CardDetails/bank.png');
+export const BANL_CARD_IMAGE = require('../assets/CardDetails/citibank.png');
+export const MENU_DOT_CARD = require('../assets/CardDetails/cardmenu.png');

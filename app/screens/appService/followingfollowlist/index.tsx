@@ -150,8 +150,9 @@ const Followingfollowlist = (props: any) => {
           <View style={{ flex: 1.8 }}>
             <Button
               buttonText={strings.removeLabel}
-              style={{ paddingVertical: verticalScale(10) }}
+              style={{ paddingVertical: verticalScale(10),height:verticalScale(38)  }}
               buttonType={'tertiary'}
+              buttonLabelStyle={{ fontSize: verticalScale(13) }}
             />
           </View>
         </View>
@@ -176,14 +177,14 @@ const Followingfollowlist = (props: any) => {
             {item.isFollowing ?
               <Button
                 buttonText={strings.followingLabel}
-                style={{ paddingVertical: verticalScale(10) }}
-                buttonLabelStyle={{ fontSize: verticalScale(14) }}
+                style={{ paddingVertical: verticalScale(10),height:verticalScale(38) }}
+                buttonLabelStyle={{ fontSize: verticalScale(13) }}
                 buttonType={'tertiary'}
               /> :
               <Button
                 buttonText={strings.followLabel}
-                buttonLabelStyle={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy }}
-                style={{ paddingVertical: verticalScale(10), backgroundColor: colors.blackCommonColor }}
+                buttonLabelStyle={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy,fontSize: verticalScale(13)  }}
+                style={{ paddingVertical: verticalScale(10), backgroundColor: colors.blackCommonColor,height:verticalScale(38) }}
                 buttonType={'tertiary'}
               />
             }

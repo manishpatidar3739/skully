@@ -42,13 +42,19 @@ const styles = StyleSheet.create({
     },
     flatListContentStyle: {
         justifyContent: "space-between",
-        paddingHorizontal: verticalScale(10),
+        paddingHorizontal: verticalScale(20),
     },
     listContain: {
         margin: verticalScale(5)
     },
     imageMainContain: {
         height: verticalScale(95)
+    },
+    nofilterData: {
+        fontFamily:fonts.heavy,
+        fontSize:verticalScale(16),
+        textAlign:'center',
+        color:colors.blackCommonColor
     },
     mainHatImageStyle: {
         width: verticalScale(110),
@@ -58,8 +64,12 @@ const styles = StyleSheet.create({
     likeIconStyle: {
         width: verticalScale(22),
         height: verticalScale(22),
+    },
+    touchlikeIconStyle: {
+        width: verticalScale(30),
+        height: verticalScale(30),
         position: 'absolute',
-        right: 10,
+        right: 0,
         top: 10
     },
     contentMainTitle: {
@@ -80,7 +90,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         paddingHorizontal: verticalScale(20),
-        paddingVertical: verticalScale(15)
+        paddingVertical: verticalScale(15),
     },
     contentTitleStyle: {
         fontSize: verticalScale(16),
@@ -102,7 +112,8 @@ const styles = StyleSheet.create({
         tintColor: colors.primaryRedColor
     },
     lookinForNewMainContain: {
-        margin: verticalScale(10),
+        // margin: verticalScale(10),
+        marginBottom:verticalScale(10),
         marginTop: 0
     },
     rightArrowStyle: {
@@ -118,7 +129,7 @@ const styles = StyleSheet.create({
         top: 5
     },
     offerMainBoldHeading: {
-        fontSize: verticalScale(25),
+        fontSize: verticalScale(20),
         fontFamily: fonts.heavy,
         color: colors.commonWhiteColor
     },

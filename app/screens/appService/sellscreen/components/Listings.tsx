@@ -37,6 +37,7 @@ const Listings = (props: ListingsInterface) => {
             keyExtractor={(_item, index) => `_key${index.toString()}`}
             renderItem={props.handlesoldItems}
             horizontal={true}
+            contentContainerStyle={{paddingBottom:verticalScale(10)}}
           />
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -53,6 +54,7 @@ const Listings = (props: ListingsInterface) => {
           showsHorizontalScrollIndicator={false}
           keyExtractor={(_item, index) => `_key${index.toString()}`}
           numColumns={3}
+          contentContainerStyle={{paddingBottom:verticalScale(10)}}
           renderItem={props.handleactiveListings}
         />
         <Image style={styles.borderStyles} source={LINE_IMAGE} />

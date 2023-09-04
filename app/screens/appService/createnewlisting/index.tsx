@@ -5,7 +5,7 @@ import * as yup from 'yup';
 import strings from "../../../components/locales";
 import { useNavigation } from "@react-navigation/native";
 import ImageGridView from "./components/imagegrid";
-import { HAT2_IMAGE, HAT6_IMAGE, IMAGE_BG_BLACK } from "../../../theme/constantImages";
+import { HAT2_IMAGE, HAT3_IMAGE, HAT6_IMAGE, IMAGE_BG_BLACK, HAT1_IMAGE, HAT5_IMAGE, HAT4_IMAGE } from "../../../theme/constantImages";
 import styles from "./components/styles";
 import { CameraRoll } from "@react-native-camera-roll/camera-roll";
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
@@ -18,7 +18,44 @@ import { ImageBackground } from "react-native";
 
 const CreateNewListingScreen = () => {
   const navigation: any = useNavigation();
-  const [photosList, setPhotosList] = useState<any>([]);
+  const [photosList, setPhotosList] = useState<any>([
+    {
+      id: 0,
+      image: HAT6_IMAGE,
+      title: 'Orange Trilby Hat',
+      price: '$ 240',
+    },
+    {
+      id: 1,
+      image: HAT3_IMAGE,
+      title: 'Orange Trilby Hat',
+      price: '$ 260',
+    },
+    {
+      id: 2,
+      image: HAT2_IMAGE,
+      title: 'Orange Trilby Hat',
+      price: '$ 260',
+    },
+    {
+      id: 3,
+      image: HAT1_IMAGE,
+      title: 'Orange Trilby Hat',
+      price: '$ 260',
+    },
+    {
+      id: 4,
+      image: HAT5_IMAGE,
+      title: 'Orange Trilby Hat',
+      price: '$ 260',
+    },
+    {
+      id: 5,
+      image: HAT4_IMAGE,
+      title: 'Orange Trilby Hat',
+      price: '$ 260',
+    },
+  ]);
   const [isImageGrid, setIsImageGrid] = useState(false);
   const [selectedImages, setSelectedImages] = useState<any>([]);
   const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
@@ -106,7 +143,8 @@ const CreateNewListingScreen = () => {
   const renderImageGridItem = ({ item, index }: any) => {
     return (
       <TouchableOpacity onPress={() => handleImageSelector(item, index)} style={[styles.itemGrid]} >
-        <Image source={{ uri: item?.node?.image?.uri }} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} />
+        <Image source={item.image} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} />
+        {/* <Image source={{ uri: item?.node?.image?.uri }} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} /> */}
         {item.isSelected && (
           <View style={[styles.innerItem, { height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9, left: verticalScale(2) }]} />
         )}
@@ -243,7 +281,7 @@ const CreateNewListingScreen = () => {
       assetType: 'Photos',
     });
 
-    setPhotosList(response.edges);
+    // setPhotosList(response.edges);
   };
 
 
@@ -263,7 +301,8 @@ const CreateNewListingScreen = () => {
     return (
       <TouchableOpacity style={styles.listContain}>
       
-          <Image style={styles.mainHatImageStyle} source={{ uri: item?.node?.image?.uri }} />
+          <Image style={styles.mainHatImageStyle} source={item.image} />
+          {/* <Image style={styles.mainHatImageStyle} source={{ uri: item?.node?.image?.uri }} /> */}
         <ImageBackground imageStyle={{borderRadius: verticalScale(6),borderTopLeftRadius:0,borderTopRightRadius:0}} style={[styles.mainHatImageStyle,{position:'absolute',height:verticalScale(30),justifyContent:'center',alignItems:'center',bottom:0,borderRadius:0}]}  source={IMAGE_BG_BLACK} >
           <Text style={{fontFamily:fonts.light,fontSize:verticalScale(13),color:colors.commonWhiteColor}}>Change image</Text>
           </ImageBackground> 

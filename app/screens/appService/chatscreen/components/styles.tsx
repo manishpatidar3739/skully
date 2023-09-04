@@ -56,7 +56,8 @@ const styles = StyleSheet.create({
   },
   userNameText: {
     fontFamily: fonts.heavy,
-    fontSize: verticalScale(14)
+    fontSize: verticalScale(14),
+    color:colors.blackCommonColor
   },
   nameTextStyle: {
     fontFamily: fonts.light,
@@ -65,6 +66,7 @@ const styles = StyleSheet.create({
   followTextStyle: {
     fontFamily: fonts.light,
     fontSize: verticalScale(14),
+    color:colors.darkGreyColor
   },
   borderStyles: {
     height: 1,

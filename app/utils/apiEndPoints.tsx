@@ -9,5 +9,8 @@ export default {
     RESEND_OTP_REGISTRATION: '/auth/resend_otp',
     //App
     HOME_LIST:'/api/v1/hats/homepage_datasource',
-    SEARCH_LIST:'/api/v1/hats/search_datasource'
+    SEARCH_LIST:'/api/v1/hats/search_datasource',
+    LIKE_DISLIKE_HAT:'/api/v1/product/',
+    SEARCH_QUERY:'/api/v1/hats',
+    FILTER_LIST:'/api/v1/hats/filter_datasource',
 }

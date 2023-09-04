@@ -23,6 +23,7 @@ import { Modalize } from 'react-native-modalize';
 import RNTextInput from "../../../components/Input/RNTextInput";
 import { Platform } from "react-native";
 import moment from "moment";
+import { BASEURL } from "../../../services/config";
 const SignUp = ({ props }: any) => {
     const auth = useAuth();
     const { setUserData, userData }: any = useContext(UserContext);
@@ -149,6 +150,7 @@ const SignUp = ({ props }: any) => {
     };
 
     function handleRenderItem({ item, index }: any) {
+        console.log("🚀 ~ file: index.tsx:152 ~ handleRenderItem ~ item:", item)
         return (
             <>
                 <TouchableOpacity onPress={() => handleInterest(item, index)} style={styles.mainContainList}>
@@ -157,7 +159,7 @@ const SignUp = ({ props }: any) => {
                             <Image resizeMethod={'auto'} resizeMode="contain" style={styles.crossIconStyle} source={item.isSelected ? CROSS_ICON : RIGHT_ICON} />
                         </View>
                         <View style={styles.imageItemContainer}>
-                            {/* <Image resizeMethod={'auto'} resizeMode="contain" style={styles.mainImageStyle} source={item.image} /> */}
+                            <Image resizeMethod={'auto'} resizeMode="contain" style={styles.mainImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
                         </View>
                         <View style={{ flex: 1.2 }}>
                             <Text style={styles.itemTitleStyle}>{item?.attributes?.name}</Text>

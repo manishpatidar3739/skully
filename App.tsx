@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import Navigation from './app/navigation/navigation';
 import { AuthProvider } from './app/contexts/Auth';
-import SplashScreen from 'react-native-splash-screen'
+// import SplashScreen from 'react-native-splash-screen'
 import { UserProvider } from './app/utils/UserContext';
 import FlashMessage from 'react-native-flash-message';
 import { colors } from './app/theme/colors';
@@ -17,14 +17,14 @@ const App = () => {
   LogBox.ignoreLogs(['Warning: ...']); // Ignore log notification by message
   LogBox.ignoreAllLogs();//Ignore all log notifications
  
-  useEffect(() => {
-    if (Platform.OS === 'android') {
-      SplashScreen.show();
-    }
-    setTimeout(() => {
-      SplashScreen.hide();
-    }, 4000)
-  }, [])
+  // useEffect(() => {
+  //   if (Platform.OS === 'android') {
+  //     SplashScreen.show();
+  //   }
+  //   setTimeout(() => {
+  //     SplashScreen.hide();
+  //   }, 4000)
+  // }, [])
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>

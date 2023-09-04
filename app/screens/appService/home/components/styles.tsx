@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     tintColor: colors.primaryRedColor
   },
   flatListContentStyle: {
-    justifyContent: "space-between",
+    // justifyContent: "space-between",
     paddingHorizontal: verticalScale(10),
   },
   listContain: {
@@ -95,8 +95,12 @@ const styles = StyleSheet.create({
   likeIconStyle: {
     width: verticalScale(22),
     height: verticalScale(22),
+  },
+  touchlikeIconStyle: {
+    width: verticalScale(30),
+    height: verticalScale(30),
     position: 'absolute',
-    right: 10,
+    right: 0,
     top: 10
   },
   contentMainTitle: {
@@ -105,8 +109,8 @@ const styles = StyleSheet.create({
     fontFamily: fonts.light,
     lineHeight: 20,
     paddingTop: verticalScale(5),
-    textTransform:'capitalize',
-    width:'95%'
+    textTransform: 'capitalize',
+    width: '95%'
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
@@ -140,9 +144,10 @@ const styles = StyleSheet.create({
     top: 5
   },
   offerMainBoldHeading: {
-    fontSize: verticalScale(25),
+    fontSize: verticalScale(20),
     fontFamily: fonts.heavy,
-    color: colors.commonWhiteColor
+    color: colors.commonWhiteColor,
+    width: '100%'
   },
   offerUpToText: {
     fontSize: verticalScale(11),
@@ -162,7 +167,8 @@ const styles = StyleSheet.create({
   },
   otherOptionText: {
     fontSize: verticalScale(15),
-    fontFamily: fonts.heavy
+    fontFamily: fonts.heavy,
+    color:colors.blackCommonColor
   },
   imageSliderContainer: {
     height: verticalScale(350),

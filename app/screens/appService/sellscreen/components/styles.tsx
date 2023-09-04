@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   borderStyles: {
     width: '100%',
     height: 1,
-    marginTop: verticalScale(20)
+    marginVertical:verticalScale(10)
   },
   userNameTextStyle: {
     fontSize: verticalScale(20),
@@ -84,7 +84,8 @@ const styles = StyleSheet.create({
   },
   tabTextStyle: {
     fontSize: verticalScale(17),
-    fontFamily: fonts.normal
+    fontFamily: fonts.normal,
+    color: colors.blackCommonColor
   },
   imageMainContain: {
     height: verticalScale(95)
@@ -231,7 +232,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(20)
   },
   deletModalMainContainer: {
-    height: Platform.OS == 'ios' ? '48%' : '98%',
+    height: Platform.OS == 'ios' ? '48%' : '55%',
     backgroundColor: colors.commonWhiteColor,
   },
   firstContainPayment: {
@@ -275,7 +276,8 @@ const styles = StyleSheet.create({
   toDoStyleText: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(16),
-    paddingBottom: verticalScale(10)
+    paddingBottom: verticalScale(10),
+    color: colors.blackCommonColor
   },
   createNewButtonStyle: {
     alignSelf: 'center',
@@ -296,7 +298,9 @@ const styles = StyleSheet.create({
   },
   payoutsTextStyle: {
     fontFamily: fonts.heavy,
-    fontSize: verticalScale(16)
+    fontSize: verticalScale(16),
+    color: colors.blackCommonColor,
+    paddingTop: verticalScale(10)
   },
   seeAllTextView: {
     flexDirection: 'row',
@@ -338,7 +342,8 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(10)
   },
   paymentSuccessText: {
-    fontFamily: fonts.heavy
+    fontFamily: fonts.heavy,
+    color: colors.blackCommonColor
   },
   mainSeeAllPayoutsView: {
     flexDirection: 'row',
@@ -391,17 +396,19 @@ const styles = StyleSheet.create({
   },
   bankAccountContainer: {
     flexDirection: 'row',
+    alignItems: 'center',
     paddingVertical: verticalScale(5)
   },
   bankAccountImageContain: {
     flex: 5,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   bankAccountTextStyle: {
     paddingLeft: verticalScale(10),
     fontFamily: fonts.heavy,
-    fontSize: verticalScale(14)
+    fontSize: verticalScale(14),
+    color: colors.blackCommonColor
   },
   bankAccountimageStyle: {
     width: verticalScale(25),
@@ -428,18 +435,23 @@ const styles = StyleSheet.create({
   welcomeTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(17),
+    color: colors.blackCommonColor
   },
   termsandconditiontext: {
     fontFamily: fonts.light,
     fontSize: verticalScale(15),
     textAlign: 'center',
     paddingHorizontal: verticalScale(30),
-    paddingVertical: verticalScale(15)
+    paddingVertical: verticalScale(15),
+    color: colors.blackCommonColor
+
   },
   readTermsOfServicesStyle: {
     fontFamily: fonts.light,
     fontSize: verticalScale(15),
-    left: verticalScale(10)
+    left: verticalScale(10),
+    color: colors.blackCommonColor
+
   },
   termsOfServiceStyle: {
     fontFamily: fonts.heavy,

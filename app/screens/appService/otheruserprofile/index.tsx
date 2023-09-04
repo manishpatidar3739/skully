@@ -293,7 +293,7 @@ const OtherUserProfile = () => {
                 <Image resizeMode="contain" style={{ width: verticalScale(24), height: verticalScale(24) }} source={BACK_ICON} />
               </View>
               <View style={{ flex: 3.8,alignItems:'flex-start' }}>
-                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16) }}>{strings.shareUserLabel}</Text>
+                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16),color:colors.blackCommonColor }}>{strings.shareUserLabel}</Text>
               </View>
             </View>
             <View style={styles.modalSecondContainer}>
