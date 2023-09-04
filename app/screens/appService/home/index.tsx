@@ -127,10 +127,13 @@ const Home = () => {
     handleLikeDislike(id, isLiked)
   };
 
+  function handleDetail(item:any){
+    navigation.navigate("ContentDetail",{ data: item })
+  }
 
   function handleMostPopularHats({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ?
@@ -149,7 +152,7 @@ const Home = () => {
 
   function handleYourLikes({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>

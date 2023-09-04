@@ -49,7 +49,8 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               showRightImage={true}
               style={{
                 width: '50%',
-                fontFamily: fonts.light
+                fontFamily: fonts.light,
+                color: colors.blackCommonColor
               }}
               value={props.searchInput}
               onSubmitEditing={props.handleSearchKey}
@@ -123,7 +124,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
            {props.recentData.length > 0 &&
            <>
            <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
-              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14) }}>Recent</Text>
+              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Recent</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.recentData,'Recent')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
@@ -135,7 +136,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               ListEmptyComponent={() =>{
                 return(
                   <View>
-                    <Text style={{fontFamily:fonts.light,fontSize:verticalScale(15),textAlign:'center'}}>No Recent data</Text>
+                    <Text style={{fontFamily:fonts.light,fontSize:verticalScale(15),textAlign:'center',color: colors.blackCommonColor}}>No Recent data</Text>
                   </View>
                 )
               }}
@@ -146,7 +147,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
            </>
             }
             <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
-              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14) }}>Popular</Text>
+              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14),color: colors.blackCommonColor }}>Popular</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.recentData,'Popular')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />

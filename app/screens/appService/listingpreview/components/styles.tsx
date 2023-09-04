@@ -104,7 +104,6 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor
   },
   sizeTextStyle: {
-    color: colors.secondaryTabColor,
     fontFamily: fonts.light,
     fontSize: verticalScale(13),
     color: colors.blackCommonColor

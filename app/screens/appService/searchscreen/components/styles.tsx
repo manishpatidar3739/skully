@@ -51,10 +51,10 @@ const styles = StyleSheet.create({
         height: verticalScale(95)
     },
     nofilterData: {
-        fontFamily:fonts.heavy,
-        fontSize:verticalScale(16),
-        textAlign:'center',
-        color:colors.blackCommonColor
+        fontFamily: fonts.heavy,
+        fontSize: verticalScale(16),
+        textAlign: 'center',
+        color: colors.blackCommonColor
     },
     mainHatImageStyle: {
         width: verticalScale(110),
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
         fontFamily: fonts.light,
         lineHeight: 20,
         paddingTop: verticalScale(5),
-        width:'95%'
+        width: '95%'
     },
     hatPriceStyle: {
         fontSize: verticalScale(15),
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     },
     lookinForNewMainContain: {
         // margin: verticalScale(10),
-        marginBottom:verticalScale(10),
+        marginBottom: verticalScale(10),
         marginTop: 0
     },
     rightArrowStyle: {
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         marginLeft: 5,
         borderWidth: 1,
-        alignItems:'center',
+        alignItems: 'center',
         borderColor: colors.inputLabelColor,
         height: verticalScale(24),
         paddingHorizontal: verticalScale(5),
@@ -188,13 +188,14 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     filterSelectedText: {
-        fontFamily: fonts.light, 
-        paddingLeft: 4, 
-        fontSize: verticalScale(12)
+        fontFamily: fonts.light,
+        paddingLeft: 4,
+        fontSize: verticalScale(12),
+        color: colors.blackCommonColor
     },
     filterFlatListContentStyle: {
         paddingHorizontal: verticalScale(15),
-      },
+    },
 });
 
 export default styles;

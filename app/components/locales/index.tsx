@@ -174,6 +174,9 @@ const strings = new LocalizedStrings({
         cartLabel: "Cart",
         checkoutLabel: "Checkout",
         sellerPolicyLabel: "Seller Policy",
+        sellerProfile: "Seller Profile",
+        sellerInfoLabel: "Seller Info",
+        contactSellerLabel: "Contact Seller",
     },
     fr: {
         continue: "test"

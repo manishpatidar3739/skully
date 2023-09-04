@@ -48,6 +48,7 @@ import AddCardScreen from '../screens/appService/addcardscreen';
 import BankAccountList from '../screens/appService/bankaccountlist';
 import CartScreenView from '../screens/appService/cartscreen';
 import SellerPolicyScreen from '../screens/appService/sellerpolicy';
+import ContentDetail from '../screens/appService/contentdetail';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -174,6 +175,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={BankAccountList} name="BankAccountList" />
       <AppStack.Screen component={CartScreenView} name="CartScreen" />
       <AppStack.Screen component={SellerPolicyScreen} name="SellerPolicy" />
+      <AppStack.Screen component={ContentDetail} name="ContentDetail" />
     </AppStack.Navigator>
   );
 };

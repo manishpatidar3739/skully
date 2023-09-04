@@ -1,0 +1,224 @@
+import { Dimensions, Platform, StyleSheet } from "react-native";
+import { verticalScale } from "../../../../utils/scale";
+import { colors } from "../../../../theme/colors";
+import { fonts } from "../../../../theme/Fonts";
+import { DimensionsScale } from "../../../../theme/Dimensions";
+
+export const windowWidth = Dimensions.get("window").width;
+export const windowHeight = Dimensions.get("window").height;
+const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1
+  },
+  headerContainer: {
+    flex: 0.8,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    paddingBottom: verticalScale(15),
+    paddingHorizontal: verticalScale(20),
+    flexDirection: 'row',
+    backgroundColor: colors.primaryThemeGradient
+  },
+  secondContainer: {
+    flex: 5.2,
+    backgroundColor: colors.primaryThemeGradient,
+    paddingHorizontal: verticalScale(20)
+  },
+  imageSliderContainer: {
+    height: verticalScale(350),
+    width: DimensionsScale.width
+  },
+  overlay: {
+    position: 'absolute',
+    right: 0,
+    bottom: verticalScale(0),
+    left: 0,
+  },
+  container: {
+    height: verticalScale(350),
+    width: DimensionsScale.width,
+    backgroundColor: colors.secondaryThemeColor,
+  },
+  contentTxt: {
+    fontSize: verticalScale(18),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.heavy,
+  },
+  contentTxt2: {
+    fontSize: verticalScale(15),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.light,
+  },
+  indicatorContainer: {
+    height: 30,
+    width: '100%',
+    position: 'absolute',
+    flexDirection: 'row',
+    bottom: verticalScale(10),
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    right: verticalScale(20)
+  },
+  heartContainer: {
+    height: 10,
+    width: '100%',
+    position: 'absolute',
+    flexDirection: 'row',
+    top: verticalScale(20),
+    right: verticalScale(50),
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  },
+  gradientContainer: {
+    width: '100%',
+  },
+  borderStyles: {
+    width: '100%',
+    height: 1.5,
+    marginVertical: verticalScale(10)
+  },
+  likeImageStyle: {
+    width: verticalScale(33),
+    height: verticalScale(33)
+  },
+  currentIndexView: {
+    width: '10%',
+    height: verticalScale(30),
+    borderRadius: verticalScale(20),
+    backgroundColor: colors.commonWhiteColor,
+    alignItems: 'center',
+    opacity: 0.7,
+    justifyContent: 'center'
+  },
+  currentIndexLabel: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(14),
+    color: colors.blackCommonColor
+  },
+  mainContentContainer: {
+    paddingHorizontal: verticalScale(0)
+  },
+  priceNameView: {
+    flexDirection: 'row',
+    paddingVertical: verticalScale(15),
+    justifyContent: 'space-between'
+  },
+  capNameText: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(20),
+    color: colors.blackCommonColor
+  },
+  sizeTextStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(13),
+    color: colors.blackCommonColor
+  },
+  largeTextStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(14),
+    color: colors.blackCommonColor
+  },
+  descrptionStyles: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(14),
+    color: colors.blackCommonColor,
+    textAlign: 'center',
+    lineHeight: verticalScale(19)
+  },
+  sizeViewContainer: {
+    flex: 3,
+    paddingVertical: verticalScale(10)
+  },
+  capMainContentContain: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  buttonStyle: {
+    paddingHorizontal: 20,
+    width: '48%',
+    alignSelf: 'center',
+  },
+  mainBackIconView: {
+    flex: 0.5,
+    height: '50%',
+    justifyContent: 'center'
+  },
+  backIconStyle: {
+    width: verticalScale(25),
+    height: verticalScale(25)
+  },
+  middleContainer: {
+    flexDirection: 'row',
+    flex: 4.5,
+    alignItems: 'center',
+    paddingLeft: verticalScale(10)
+  },
+  userImageStyle: {
+    width: verticalScale(50),
+    height: verticalScale(50),
+    borderRadius: verticalScale(80)
+  },
+  userViewStyle: {
+    paddingLeft: verticalScale(10)
+  },
+  userNameStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(15),
+    color:colors.blackCommonColor
+  },
+  starRatingStyle: {
+    width: verticalScale(16),
+    height: verticalScale(16)
+  },
+  sellerInfoView: {
+    flex: 1,
+    alignItems: 'flex-end',
+    height: '50%',
+    justifyContent: 'center'
+  },
+  addToCartContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  sellerProfileButton: {
+    width: verticalScale(120),
+    height: verticalScale(45),
+    marginLeft: verticalScale(10)
+  },
+  contactSellerButton: {
+    width: verticalScale(120),
+    height: verticalScale(45)
+  },
+  contactSellerButtonText: {
+    fontSize: verticalScale(12)
+  },
+  sellerModalMainContainer: {
+    height: Platform.OS == 'ios' ? '95%' : '98%',
+    backgroundColor: colors.secondaryThemeColor,
+    borderTopLeftRadius: verticalScale(10),
+    borderTopRightRadius: verticalScale(10),
+    justifyContent: 'flex-end'
+  },
+  firstModalContainer: {
+    flex: 0.2,
+    padding: verticalScale(20),
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+  },
+  sellerInfoDescription: {
+    fontFamily: fonts.light,
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(15)
+  },
+  infoImageStyle: {
+    width: verticalScale(25),
+    height: verticalScale(25)
+  },
+  modalContain: {
+    justifyContent: 'flex-end', 
+    height: '100%',
+     backgroundColor: colors.primaryThemeGradient
+  }
+});
+
+export default styles;

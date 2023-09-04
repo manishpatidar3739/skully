@@ -240,7 +240,7 @@ const SearchScreen = () => {
   function handleRecentData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14) }}>{item}</Text>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color:colors.blackCommonColor }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
     )
@@ -248,7 +248,7 @@ const SearchScreen = () => {
   function handlePopularList({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14) }}>{item}</Text>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color:colors.blackCommonColor }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
     )

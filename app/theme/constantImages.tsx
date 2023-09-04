@@ -157,3 +157,7 @@ export const LOCATION_POINT = require('../assets/MyAddress/MdMyLocation.png');
 export const BANK_CARD_ICON = require('../assets/CardDetails/bank.png');
 export const BANL_CARD_IMAGE = require('../assets/CardDetails/citibank.png');
 export const MENU_DOT_CARD = require('../assets/CardDetails/cardmenu.png');
+
+// content detail
+export const SELLER_INFO = require('../assets/ContentDetail/sellerinfo.png');
+export const CONTENT_LIKE = require('../assets/ContentDetail/like.png');

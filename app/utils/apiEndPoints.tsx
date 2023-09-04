@@ -13,4 +13,5 @@ export default {
     LIKE_DISLIKE_HAT:'/api/v1/product/',
     SEARCH_QUERY:'/api/v1/hats',
     FILTER_LIST:'/api/v1/hats/filter_datasource',
+    CONTENT_DETAIL:'/api/v1/hats/',
 }
