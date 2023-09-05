@@ -20,6 +20,7 @@ import { UserContext } from "../../../utils/UserContext";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
+import { BASEURL } from "../../../services/config";
 
 const ContentDetail = (props: any) => {
   const params = props?.route?.params?.data
@@ -28,6 +29,8 @@ const ContentDetail = (props: any) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sellerInfoModal, setSellerInfoModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [contentData, setContentData] = useState<any>({});
+  const [favourite, setFavourite] = useState(false);
   const [imageArray, setImageArray] = useState([
     {
       id: 0,
@@ -68,7 +71,8 @@ const ContentDetail = (props: any) => {
         <TouchableOpacity>
           <View key={index} style={styles.imageSliderContainer}>
             <Image
-              source={item.image}
+              source={{ uri: BASEURL + contentData?.attributes?.picture_url }}
+              // source={item.image}
               style={styles.imageSliderContainer}
             />
           </View>
@@ -101,8 +105,9 @@ const ContentDetail = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
-        console.log("CONTENT_DETAIL res:", res.data.data)
         if (res.status == 200) {
+          setContentData(res?.data?.data)
+          setFavourite(res?.data?.data?.attributes?.is_liked)
           setIsLoading(false);
         }
       } catch (error: any) {
@@ -112,6 +117,35 @@ const ContentDetail = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
+
+
+  function handleFvrtContent(id: any, isLiked: any) {
+    setFavourite(!favourite);
+    handleLikeDislike(id,isLiked);
+  }
+  async function handleLikeDislike(id: any, isLiked: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        if (isLiked) {
+          await apiCall('POST', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/like", null, header);
+        } else {
+          await apiCall('PUT', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/dislike", null, header);
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+  
   return (
     <View style={{ flex: 1 }}>
       <ContentDetailView
@@ -122,9 +156,13 @@ const ContentDetail = (props: any) => {
         onViewRef={onViewRef}
         imageArray={imageArray}
         scrollX={scrollX}
+        params={params}
+        contentData={contentData}
         flatListRef={flatListRef}
         currentIndex={currentIndex}
+        favourite={favourite}
         handleSellerProfile={handleSellerProfile}
+        handleFvrtContent={handleFvrtContent}
       />
 
       <Modal
@@ -146,9 +184,8 @@ const ContentDetail = (props: any) => {
               </View>
             </View>
             <View style={{ flex: 5.8, paddingHorizontal: verticalScale(20) }}>
-              <Text style={styles.sellerInfoDescription}>
-                simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing.
-                Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in
+              <Text style={[styles.sellerInfoDescription,{ textAlign: contentData?.attributes?.published_by?.attributes?.bio ?  'left' : 'center' }]}>
+                {contentData?.attributes?.published_by?.attributes?.bio ? contentData?.attributes?.published_by?.attributes?.bio: "There is no seller info"}
               </Text>
             </View>
           </View>

@@ -244,7 +244,7 @@ const EditProfileView = (props: editProfileInterface) => {
                           renderTime={(time: any) => { }}
                           textDatePicker={'Date of birth'}
                           MainCalenderIcon={{ tintColor: colors.darkGreyColor }}
-                          selectedDateStyle={{ color: colors.darkGreyColor }}
+                          selectedDateStyle={{ color: colors.blackCommonColor }}
                           pickerContainer={{
                             width: '100%',
                           }}

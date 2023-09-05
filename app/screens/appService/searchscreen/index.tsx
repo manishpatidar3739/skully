@@ -184,11 +184,14 @@ const SearchScreen = () => {
     setFilteredData(data);
     handleLikeDislike(id, isLiked)
   }
-
+ 
+  function handleDetail(item: any) {
+    navigation.navigate("ContentDetail", { data: item })
+  }
 
   function handleRecentViewed({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
@@ -204,11 +207,9 @@ const SearchScreen = () => {
     )
   };
 
-
-
   function handleSuggestedForYou({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
@@ -240,7 +241,7 @@ const SearchScreen = () => {
   function handleRecentData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color:colors.blackCommonColor }}>{item}</Text>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
     )
@@ -248,7 +249,7 @@ const SearchScreen = () => {
   function handlePopularList({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color:colors.blackCommonColor }}>{item}</Text>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
     )
@@ -322,14 +323,14 @@ const SearchScreen = () => {
     }
     setSections(updatedOptionsArray);
 
-    const formattedData:any = {
+    const formattedData: any = {
       filters: {}
-  };
-  updatedOptionsArray.forEach((option: { data: any[]; title: string; }) => {
+    };
+    updatedOptionsArray.forEach((option: { data: any[]; title: string; }) => {
       const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
       formattedData.filters[option.title.toLowerCase()] = checkedItems;
-  });
-  const filtersValue = formattedData.filters;
+    });
+    const filtersValue = formattedData.filters;
     setFilteredData(true);
     try {
       const header = {
@@ -346,13 +347,13 @@ const SearchScreen = () => {
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
         if (res.status == 200) {
           // setSearchInput('')
-          if(res.data.data.length > 0) {
+          if (res.data.data.length > 0) {
             setfilterData(res.data.data)
           } else {
-            if(searchInput.length > 0){
+            if (searchInput.length > 0) {
               setFilteredData(true)
-            } else{
-            setFilteredData(false)
+            } else {
+              setFilteredData(false)
             }
             setfilterData(res.data.data)
           }
@@ -383,76 +384,76 @@ const SearchScreen = () => {
     )
   };
 
-  async function handleRecentPopularSearch(query:any) {
+  async function handleRecentPopularSearch(query: any) {
     setSearchInput(query)
-    const formattedData:any = {
-        filters: {}
+    const formattedData: any = {
+      filters: {}
     };
     sections.forEach((option: { data: any[]; title: string; }) => {
-        const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
-        formattedData.filters[option.title.toLowerCase()] = checkedItems;
+      const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+      formattedData.filters[option.title.toLowerCase()] = checkedItems;
     });
     const filtersValue = formattedData.filters;
-      setFilteredData(true);
+    setFilteredData(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
       try {
-        const header = {
-          'Content-Type': 'application/json',
-          'access-token': userData.headers['access-token'],
-          'client': userData.headers.client,
-          'uid': userData.headers.uid
-        }
-        try {
-          const params = {
-            "q": query,
-            "filters": filtersValue
-          };
-          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-          console.log("res----->>>>:", res.data)
-          if (res.status == 200) {
-            // setSearchInput('')
-            setfilterData(res.data.data)
-          }
-        } catch (error: any) {
-          showCustomAlertMessage('Error', error.errors[0], 'danger');
+        const params = {
+          "q": query,
+          "filters": filtersValue
+        };
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        console.log("res----->>>>:", res.data)
+        if (res.status == 200) {
+          // setSearchInput('')
+          setfilterData(res.data.data)
         }
       } catch (error: any) {
-        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
   };
   async function handleSearchKey() {
-    const formattedData:any = {
-        filters: {}
+    const formattedData: any = {
+      filters: {}
     };
     sections.forEach((option: { data: any[]; title: string; }) => {
-        const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
-        formattedData.filters[option.title.toLowerCase()] = checkedItems;
+      const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+      formattedData.filters[option.title.toLowerCase()] = checkedItems;
     });
     const filtersValue = formattedData.filters;
-      setFilteredData(true);
+    setFilteredData(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
       try {
-        const header = {
-          'Content-Type': 'application/json',
-          'access-token': userData.headers['access-token'],
-          'client': userData.headers.client,
-          'uid': userData.headers.uid
-        }
-        try {
-          const params = {
-            "q": searchInput ? searchInput : '',
-            "filters": filtersValue
-          };
-          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-          console.log("res----->>>>:", res.data)
-          if (res.status == 200) {
-            // setSearchInput('')
-            setfilterData(res.data.data)
-          }
-        } catch (error: any) {
-          showCustomAlertMessage('Error', error.errors[0], 'danger');
+        const params = {
+          "q": searchInput ? searchInput : '',
+          "filters": filtersValue
+        };
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        console.log("res----->>>>:", res.data)
+        if (res.status == 200) {
+          // setSearchInput('')
+          setfilterData(res.data.data)
         }
       } catch (error: any) {
-        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
   };
 
   function handleInputSearchKey(e: any) {

@@ -106,7 +106,8 @@ const styles = StyleSheet.create({
   capNameText: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(20),
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform: 'capitalize'
   },
   sizeTextStyle: {
     fontFamily: fonts.light,
@@ -116,7 +117,7 @@ const styles = StyleSheet.create({
   largeTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
   },
   descrptionStyles: {
     fontFamily: fonts.light,
@@ -164,7 +165,8 @@ const styles = StyleSheet.create({
   userNameStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(15),
-    color:colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform: 'capitalize'
   },
   starRatingStyle: {
     width: verticalScale(16),
@@ -215,9 +217,9 @@ const styles = StyleSheet.create({
     height: verticalScale(25)
   },
   modalContain: {
-    justifyContent: 'flex-end', 
+    justifyContent: 'flex-end',
     height: '100%',
-     backgroundColor: colors.primaryThemeGradient
+    backgroundColor: colors.primaryThemeGradient
   }
 });
 

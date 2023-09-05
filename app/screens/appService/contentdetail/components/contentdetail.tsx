@@ -2,16 +2,21 @@ import React, { LegacyRef } from "react";
 import { Image, Text, View, ScrollView, FlatList, Animated, TouchableOpacity, GestureResponderEvent } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
-import { BACK_ICON, CONTENT_LIKE, LIKE_IMAGE_ICON, LINE_IMAGE, SELLER_INFO, USER_ICON } from "../../../../theme/constantImages";
+import { BACK_ICON, CONTENT_LIKE, LIKE_IMAGE, LIKE_IMAGE_ICON, LINE_IMAGE, NO_IMAGE_PROFILE, SELLER_INFO, UN_LIKE_IMAGE, USER_ICON } from "../../../../theme/constantImages";
 import Header from "../../../../components/Header";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
 import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import StarRating from "../../../../components/RatingComponent/Rating";
+import { BASEURL } from "../../../../services/config";
 
 
 interface ContentDetailInterface {
+  contentData: any;
+  favourite: any;
+  handleFvrtContent(id: any, arg1: boolean): void;
+  params: any;
   handleSellerProfile: ((event: GestureResponderEvent) => void) | undefined;
   handleSellerInfo: ((event: GestureResponderEvent) => void) | undefined;
   handleBack: ((event: GestureResponderEvent) => void) | undefined;
@@ -33,10 +38,10 @@ const ContentDetailView = (props: ContentDetailInterface) => {
           </TouchableOpacity>
         </View>
         <View style={styles.middleContainer}>
-          <Image style={styles.userImageStyle} source={USER_ICON} />
+          <Image style={styles.userImageStyle} source={props?.contentData?.attributes?.published_by?.attributes?.profile_picture_url ? { uri: BASEURL + props?.contentData?.attributes?.published_by?.attributes?.profile_picture_url } : NO_IMAGE_PROFILE} />
           <View style={styles.userViewStyle}>
-            <Text style={styles.userNameStyle}>Mohit Soni</Text>
-            <StarRating starStyle={styles.starRatingStyle} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
+            <Text style={styles.userNameStyle}>{props?.contentData?.attributes?.published_by?.attributes?.name}</Text>
+            <StarRating starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.published_by?.attributes?.rating} onRate={(e: any) => { }} />
           </View>
         </View>
         <TouchableOpacity onPress={props.handleSellerInfo} style={styles.sellerInfoView}>
@@ -69,24 +74,27 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                 { useNativeDriver: false },
               )}
             />
-            <View style={styles.heartContainer}>
-              <Image resizeMode="contain" style={styles.likeImageStyle} source={CONTENT_LIKE} />
-            </View>
+        {props?.favourite ?
+              <TouchableOpacity style={styles.heartContainer} onPress={() => props.handleFvrtContent(props.params.id, false)}>
+                <Image resizeMode="contain" style={styles.likeImageStyle} source={LIKE_IMAGE} />
+              </TouchableOpacity> :
+              <TouchableOpacity style={styles.heartContainer} onPress={() => props.handleFvrtContent(props.params.id, true)}>
+                <Image resizeMode="contain" style={styles.likeImageStyle} source={UN_LIKE_IMAGE} />
+              </TouchableOpacity>}
             <View style={styles.indicatorContainer}>
               <View style={styles.currentIndexView} >
                 <Text style={styles.currentIndexLabel}>{props?.currentIndex + 1}/{props?.imageArray?.length}</Text>
               </View>
             </View>
           </View>
-
           <View style={styles.mainContentContainer}>
             <View style={styles.priceNameView}>
-              <Text style={styles.capNameText}>Orange Trilby Hat</Text>
-              <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>$ 240.00</Text>
+              <Text style={styles.capNameText}>{props?.contentData?.attributes?.title}</Text>
+              <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.contentData?.attributes?.price}</Text>
             </View>
-            <View style={{ paddingVertical: verticalScale(10) }}>
+            <View style={{ paddingVertical: verticalScale(5) }}>
               <Text style={[styles.currentIndexLabel, { color: colors.secondaryTabColor }]} >
-                Realtor Embroidered Adjustable Dad Hat, Real Estate Agent Hat, Unstructured Six Panel Baseball Cap, Multiple Colors
+                {props?.contentData?.attributes?.description}
               </Text>
             </View>
             <View style={styles.capMainContentContain}>
@@ -95,7 +103,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                   {strings.sizeLabel}
                 </Text>
                 <Text style={styles.largeTextStyle}>
-                  Large
+                {props?.contentData?.attributes?.hat_size_name}
                 </Text>
               </View>
               <View style={styles.sizeViewContainer}>
@@ -103,7 +111,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                   {strings.colorLabel}
                 </Text>
                 <Text style={styles.largeTextStyle}>
-                  Pink
+                {props?.contentData?.attributes?.hat_color_name}
                 </Text>
               </View>
             </View>
@@ -113,7 +121,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                   {strings.styleLabel}
                 </Text>
                 <Text style={styles.largeTextStyle}>
-                  Vintage
+                {props?.contentData?.attributes?.hat_type_name}
                 </Text>
               </View>
               <View style={styles.sizeViewContainer}>
@@ -121,7 +129,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                   {strings.conditionLabel}
                 </Text>
                 <Text style={styles.largeTextStyle}>
-                  God
+                  {props?.contentData?.attributes?.hat_condition_name}
                 </Text>
               </View>
             </View>
