@@ -102,13 +102,15 @@ const AccountView = (props: AccountViewInterface) => {
               contentContainerStyle={styles.flatListContentStyle}
               renderItem={props.handleYourPurchase}
             />}
-          {props.suggestedList.length > 0 && <View style={styles.contentTextContainer}>
-            <Text style={styles.contentTitleStyle}>Suggested for You</Text>
-            {props?.suggestedList?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedList, 'Suggested for You')} style={styles.seeAllContainer}>
-              <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-              <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-            </TouchableOpacity> : null}
-          </View>}
+
+          {props.suggestedList.length > 0 && 
+           <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
+              <Text style={styles.contentTitleStyle}>Suggested for You</Text>
+              {props?.suggestedList?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedList, 'Suggested for You')} style={styles.seeAllContainer}>
+                <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+              </TouchableOpacity> : null}
+            </View></>}
 
           {props?.isLoading ?
                 <FlatList
