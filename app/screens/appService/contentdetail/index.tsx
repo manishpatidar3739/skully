@@ -184,8 +184,8 @@ const ContentDetail = (props: any) => {
               </View>
             </View>
             <View style={{ flex: 5.8, paddingHorizontal: verticalScale(20) }}>
-              <Text style={[styles.sellerInfoDescription,{ textAlign: contentData?.attributes?.published_by?.attributes?.bio ?  'left' : 'center' }]}>
-                {contentData?.attributes?.published_by?.attributes?.bio ? contentData?.attributes?.published_by?.attributes?.bio: "There is no seller info"}
+              <Text style={[styles.sellerInfoDescription,{ textAlign: contentData?.attributes?.published_by?.bio ?  'left' : 'center' }]}>
+                {contentData?.attributes?.published_by?.bio ? contentData?.attributes?.published_by?.bio: "There is no seller info"}
               </Text>
             </View>
           </View>
