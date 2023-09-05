@@ -1,16 +1,40 @@
 import React from "react";
-import { View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { FlatList } from "react-native";
 import styles from "./styles";
 import { verticalScale } from "../../../../utils/scale";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import { fonts } from "../../../../theme/Fonts";
+import { colors } from "../../../../theme/colors";
 
 interface likesInterface{
+  isLoading: any;
   likesData: any,
   handleLikesData: any,
 }
 const LikesView = (props: likesInterface) => {
   return (
     <View style={{ flex: 1 }}>
+       {props?.isLoading ?
+                <FlatList
+                  data={[{}, {}, {}]}
+                  numColumns={3}
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ paddingTop: verticalScale(15), paddingHorizontal:verticalScale(20) }}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  renderItem={() => {
+                    return (
+                      <SkeletonPlaceholder borderRadius={4}>
+                        <TouchableOpacity style={styles.listContain}>
+                          <View style={styles.imageMainContain}>
+                            <View style={styles.mainHatImageStyle} />
+                          </View>
+                        </TouchableOpacity>
+                      </SkeletonPlaceholder>
+                    )
+                  }}
+                />
+                :
             <FlatList
               data={props.likesData}
               showsHorizontalScrollIndicator={false}
@@ -18,8 +42,15 @@ const LikesView = (props: likesInterface) => {
               columnWrapperStyle={styles.likesFlatListContentStyle}
               contentContainerStyle={{ paddingTop: verticalScale(15) }}
               numColumns={3}
+              ListEmptyComponent={() => {
+                return(
+                  <View>
+                  <Text style={{fontFamily:fonts.heavy,color:colors.blackCommonColor,fontSize:verticalScale(16),textAlign:'center'}}>Your wishlist is empty</Text>
+                  </View>
+                )
+              }}
               renderItem={props.handleLikesData}
-            />
+            />}
     </View>
   );
 };

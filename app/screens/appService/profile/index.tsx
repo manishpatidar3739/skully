@@ -1,146 +1,33 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Image, Text, View } from "react-native";
 import ProfileView from "./components/Profile";
 import styles from "./components/styles";
-import { HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import StarRating from "../../../components/RatingComponent/Rating";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { UserContext } from "../../../utils/UserContext";
+import { TouchableOpacity } from "react-native";
+import { BASEURL } from "../../../services/config";
+import { apiCall } from "../../../utils/httpClient";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 
 const Profile = () => {
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
   const { userData }: any = useContext(UserContext);
-  console.log("🚀 ~ file: index.tsx:17 ~ Profile ~ userData:", userData)
+  const isFocused = useIsFocused();
+  const [isLoading, setIsLoading] = useState(true);
+  const [likesData, setLikesData] = useState([]);
+  const [yourPurchase, setYourPurchase] = useState([]);
+  const [suggestedList, setSuggestedList] = useState([]);
 
-  const [likesData, setLikesData] = useState([
-    {
-      id: 0,
-      image: HAT_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-  const [yourPurchase, setYourPurchase] = useState([
-    {
-      id: 0,
-      image: HAT6_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-
-  const [suggestedList, setSuggestedList] = useState([
-    {
-      id: 0,
-      image: HAT_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-
-  const longText = userData?.data?.data?.attributes?.bio; 
+  const longText = userData?.data?.data?.attributes?.bio;
   const maxLength = 95;
-  const displayedContent = isExpanded ? longText : longText ? longText.slice(0, maxLength): '';
+  const displayedContent = isExpanded ? longText : longText ? longText.slice(0, maxLength) : '';
 
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);
@@ -155,44 +42,110 @@ const Profile = () => {
   };
 
   function handleSelectTab(params: number) {
+    handleList();
     setSelectedTab(params);
+  };
+
+  const handleLikedFvrt = (index: any, id: any, isLiked: any) => {
+    let data: any = [...likesData];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    !isLiked && data.splice(index, 1)
+    setLikesData(data);
+    handleLikeDislike(id, isLiked)
+  };
+
+  async function handleLikeDislike(id: any, isLiked: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        if (isLiked) {
+          await apiCall('POST', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/like", null, header);
+        } else {
+          await apiCall('PUT', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/dislike", null, header);
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
   };
 
   function handleLikesData({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity onPress={() => handleLikedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity onPress={() => handleLikedFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.price}</Text>
-      </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   };
 
   function handleYourPurchase({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity onPress={() => handleYourPurchaseFvrt(index, item.id, false)}  style={styles.touchlikeIconStyle} >
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity onPress={() => handleYourPurchaseFvrt(index, item.id, true)}  style={styles.touchlikeIconStyle}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle}>{item.price}</Text>
-      </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   };
+
+  function handleSuggestedFvrt(index: any, id: any, isLiked: any) {
+    let data: any = [...suggestedList];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    setSuggestedList(data);
+    handleLikeDislike(id, isLiked)
+  };
+
+  function handleYourPurchaseFvrt(index: any, id: any, isLiked: any) {
+    let purchasedata: any = [...yourPurchase];
+    purchasedata[index]["attributes"]['is_liked'] = !purchasedata[index]["attributes"]['is_liked']
+    setYourPurchase(purchasedata);
+    handleLikeDislike(id, isLiked)
+  };
+
+  function handleDetail(item: any) {
+    navigation.navigate("ContentDetail", { data: item })
+  };
+
   function handleSuggestedList({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)}  style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity onPress={() => handleSuggestedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity onPress={() => handleSuggestedFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.price}</Text>
-      </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   }
   function handleReviewList({ item, index }: any) {
@@ -205,7 +158,7 @@ const Profile = () => {
           <View style={styles.ratingReviewsContain}>
             <View style={styles.starRatingView}>
               <StarRating starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <View style={styles.mainreviewItem}>
                 <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>Rahul Rajput</Text></Text>
                 <Text style={styles.dateTextStyle}>12 May 2023</Text>
               </View>
@@ -222,9 +175,40 @@ const Profile = () => {
   function handleFollowFollowing(params: any) {
     navigation.navigate("FollowFollowing", { data: params })
   };
-  function handleSeeAll(data:any,title:any) {
-    navigation.navigate("SeeAllScreen",{data: data, title: title })
-   }
+  function handleSeeAll(data: any, title: any) {
+    navigation.navigate("SeeAllScreen", { data: data, title: title })
+  };
+
+  useEffect(() => {
+    handleList()
+  }, [userData, isFocused]);
+
+  async function handleList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.PROFILE_LIST, null, header);
+        console.log("PROFILE_LISTres:", res.data.data)
+        if (res.status == 200) {
+          setYourPurchase(res?.data?.data?.attributes?.purchased_hats)
+          setSuggestedList(res?.data?.data?.attributes?.suggested_for_you)
+          setLikesData(res?.data?.data?.attributes?.liked_hats)
+          setIsLoading(false);
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+
   return (
     <View style={{ flex: 1 }}>
       <ProfileView
@@ -245,6 +229,7 @@ const Profile = () => {
         toggleExpand={toggleExpand}
         isExpanded={isExpanded}
         userData={userData}
+        isLoading={isLoading}
         handleFollowFollowing={handleFollowFollowing}
         handleSeeAll={handleSeeAll}
       />

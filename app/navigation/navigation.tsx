@@ -460,9 +460,9 @@ const Route = () => {
           }
         </NavigationContainer> :
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={{ paddingVertical: 20, fontFamily: fonts.medium }}>No Internet</Text>
+          <Text style={{ paddingVertical: 20, fontFamily: fonts.heavy, color:colors.blackCommonColor }}>No Internet</Text>
           <TouchableOpacity onPress={() => isNetworkAvailable()}>
-            <Text>Retry</Text>
+            <Text style={{ fontFamily: fonts.light, color:colors.blackCommonColor }}>Retry</Text>
           </TouchableOpacity>
         </View>
   );

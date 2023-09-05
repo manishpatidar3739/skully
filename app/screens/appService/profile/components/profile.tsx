@@ -28,6 +28,7 @@ interface ProfileViewInterface {
   suggestedList: any;
   handleSuggestedList: any;
   likesData: any;
+  isLoading: any;
   handleLikesData: any;
   handleReviewList: any;
 }
@@ -73,11 +74,13 @@ const ProfileView = (props: ProfileViewInterface) => {
             toggleExpand={props.toggleExpand}
             isExpanded={props.isExpanded}
             userData={props.userData}
+            isLoading={props.isLoading}
           />
         }
         {props.selectedTab == 2 &&
           <LikesView
             likesData={props.likesData}
+            isLoading={props.isLoading}
             handleLikesData={props.handleLikesData}
           />
         }

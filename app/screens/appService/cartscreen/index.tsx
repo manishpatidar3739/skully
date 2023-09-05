@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Image, Text, View } from "react-native";
 import CartScreen from "./component/cartscreen";
 import { HAT2_IMAGE, HAT3_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, USER_ICON } from "../../../theme/constantImages";
@@ -9,8 +9,12 @@ import { verticalScale } from "../../../utils/scale";
 import { FlatList } from "react-native";
 import strings from "../../../components/locales";
 import { colors } from "../../../theme/colors";
+import { UserContext } from "../../../utils/UserContext";
 
 const CartScreenView = (props: any) => {
+  const { productData, setProductData }: any = useContext(UserContext);
+  console.log("productData:", productData)
+
   const [cartData, setCartData] = useState([1, 2, 3])
   const [cartItems, setCartItems] = useState([
     {
@@ -39,7 +43,7 @@ const CartScreenView = (props: any) => {
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={item.image} />
           <TouchableOpacity style={styles.touchlikeIconStyle}>
-            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+            <Image resizeMode="contain"  style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity>
         </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.title}</Text>
@@ -90,6 +94,11 @@ const CartScreenView = (props: any) => {
       </View><Image style={[styles.borderStyles]} source={LINE_IMAGE} /></>
     )
   };
+  
+
+  // const removeFromCart = () => {
+  //   setProductData(productData.filter((item:any) => item.id !== contentData.id));
+  // };
 
   return (
     <View style={{ flex: 1 }}>

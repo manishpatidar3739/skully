@@ -22,7 +22,7 @@ import { BASEURL } from "../../../services/config";
 const SearchScreen = () => {
   const { userData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchInput, setSearchInput] = useState('');
   const [showSearch, setShowSearch] = useState(0);
   const [filteredData, setFilteredData] = useState(false);
@@ -43,7 +43,7 @@ const SearchScreen = () => {
   }, [userData, searchInput, isFocused]);
 
   async function handleList() {
-    setIsLoading(true);
+    // setIsLoading(true);
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -184,7 +184,7 @@ const SearchScreen = () => {
     setFilteredData(data);
     handleLikeDislike(id, isLiked)
   }
- 
+
   function handleDetail(item: any) {
     navigation.navigate("ContentDetail", { data: item })
   }
@@ -195,10 +195,10 @@ const SearchScreen = () => {
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
-            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, true)}>
-              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
@@ -213,10 +213,10 @@ const SearchScreen = () => {
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
-            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, true)}>
-              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
@@ -372,10 +372,10 @@ const SearchScreen = () => {
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
-            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
-              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>

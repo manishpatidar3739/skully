@@ -95,7 +95,8 @@ const SearchView = (props: SearchViewInterface) => {
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               renderItem={props.handleSuggestedForYou}
               numColumns={3}
-              columnWrapperStyle={styles.flatListContentStyle}
+              contentContainerStyle={styles.flatListContentStyle}
+              // columnWrapperStyle={styles.flatListContentStyle}
             />
           }
           {props.hatTypes?.length > 0 &&

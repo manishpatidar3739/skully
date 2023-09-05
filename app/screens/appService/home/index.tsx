@@ -127,8 +127,8 @@ const Home = () => {
     handleLikeDislike(id, isLiked)
   };
 
-  function handleDetail(item:any){
-    navigation.navigate("ContentDetail",{ data: item })
+  function handleDetail(item: any) {
+    navigation.navigate("ContentDetail", { data: item })
   }
 
   function handleMostPopularHats({ item, index }: any) {
@@ -138,10 +138,10 @@ const Home = () => {
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
-              <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
             </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, true)}>
-              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
@@ -156,10 +156,10 @@ const Home = () => {
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>
-            <Image style={styles.likeIconStyle} source={LIKE_IMAGE} />
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, true)}>
-              <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
@@ -192,7 +192,8 @@ const Home = () => {
     )
   }
   function handleSearch() {
-    setIsSearching(!isSearching)
+    // setIsSearching(!isSearching)
+    navigation.navigate("Search")
   }
   function handleCart() {
     navigation.navigate("CartScreen")

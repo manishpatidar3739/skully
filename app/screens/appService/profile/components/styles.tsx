@@ -237,7 +237,18 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(13),
     fontFamily: fonts.normal,
     paddingTop: verticalScale(10)
-  }
+  },
+  mainreviewItem: {
+    flexDirection: 'row', 
+    justifyContent: 'space-between' 
+  },
+  touchlikeIconStyle: {
+    width: verticalScale(30),
+    height: verticalScale(30),
+    position: 'absolute',
+    right: 0,
+    top: 0
+  },
 });
 
 export default styles;
