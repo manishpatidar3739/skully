@@ -8,6 +8,7 @@ interface StarRatingInterface {
   onRate(newRating: number): unknown;
   totalStars?:any;
   starStyle?:any;
+  disable?:any;
 }
 const StarRating = (props:StarRatingInterface) => {
   const [rating, setRating] = useState(props.selectedStars);
@@ -22,6 +23,7 @@ const StarRating = (props:StarRatingInterface) => {
       {[...Array(props.totalStars)].map((_, index) => (
         <TouchableOpacity
           key={index}
+          disabled={props.disable}
           onPress={() => handleStarPress(index + 1)}
         >
           <Image 

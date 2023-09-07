@@ -18,6 +18,7 @@ interface FollowingfollowlistInterface {
   followingList: any;
   handleFollowersList: any;
   handleFollowingList: any;
+  selectedUserData: any;
   handleSelectTab(arg0: number): void;
 }
 const Followingfollowlist = (props: FollowingfollowlistInterface) => {
@@ -47,25 +48,24 @@ const Followingfollowlist = (props: FollowingfollowlistInterface) => {
             HeaderText={''}
             isGoBack={true}
             isHeaderWithBackBtn={true}
-            leftHeaderText={'user'}
+            leftHeaderText={props?.selectedUserData?.username ? props?.selectedUserData?.username : ''}
             RightImage={SEARCH_ICON_HEADER}
             handleBackButton={props.handleSearch}
             onPressRightImage={props.handleSearch}
+            rightHeaderContainer={{ flex: 1 }}
+            HeaderMiddleTxt={{ flex: props?.selectedUserData?.username ? 3.5 : 4.2 }}
+            leftHeaderContainer={{ flex: props?.selectedUserData?.username ? 1.5 : 0.8 }}
           />
         }
       </View>
       <View style={styles.mainBodyContainer}>
         <View style={styles.tabContainerStyle}>
           <TouchableOpacity onPress={() => props.handleSelectTab(1)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 1 ? 1 : 0, borderBottomColor: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 1 ? fonts.heavy : fonts.light }]}>14k Followers</Text>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 1 ? fonts.heavy : fonts.light }]}>{props.followersList.length} Followers</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => props.handleSelectTab(2)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 2 ? 1 : 0, borderBottomColor: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 2 ? fonts.heavy : fonts.light }]}>14k Following</Text>
+            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 2 ? fonts.heavy : fonts.light }]}>{props.followingList.length} Following</Text>
           </TouchableOpacity>
-        </View>
-
-        <View style={{ paddingLeft: verticalScale(20), paddingVertical: verticalScale(20) }}>
-          <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14) }}>Most Recent Views</Text>
         </View>
 
         {props.selectedTab == 1 &&

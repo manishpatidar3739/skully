@@ -64,7 +64,7 @@ const SignUp = ({ props }: any) => {
             .matches(/^\S*$/, strings.noWhiteSpaceAllowed)
             .required(strings.usernameRequired),
         name: yup.string()
-            .required(strings.firstNameRequired)
+            .required(strings.nameRequired)
             .min(2, strings.firstNameLimit),
         mobileNumber: yup.string()
             .required(strings.mobileNumberRequired)
@@ -150,7 +150,6 @@ const SignUp = ({ props }: any) => {
     };
 
     function handleRenderItem({ item, index }: any) {
-        console.log("🚀 ~ file: index.tsx:152 ~ handleRenderItem ~ item:", item)
         return (
             <>
                 <TouchableOpacity onPress={() => handleInterest(item, index)} style={styles.mainContainList}>

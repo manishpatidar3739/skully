@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(20),
     fontFamily: fonts.heavy,
     textTransform: 'capitalize',
-    color:colors.commonWhiteColor
+    color: colors.commonWhiteColor
   },
   userNameReviewTextStyle: {
     color: colors.blackCommonColor,
@@ -143,7 +143,6 @@ const styles = StyleSheet.create({
   },
   flatListContentStyle: {
     justifyContent: "center",
-    alignItems: "center",
     paddingBottom: verticalScale(10),
   },
   contentTextContainer: {
@@ -242,15 +241,26 @@ const styles = StyleSheet.create({
   },
 
   userOptionModalContainer: {
-    height: '25%',
+    height: '26%',
     backgroundColor: colors.commonWhiteColor,
     borderRadius: verticalScale(10)
   },
   firstModalContainer: {
-    flex: 0.5,
+    flex: 0.2,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: verticalScale(20),
+  },
+  firstReportModalContainer: {
+    flex: 0.7,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'flex-end',
+    paddingHorizontal: verticalScale(20),
+  },
+  modalReportSecondContainer: {
+    flex: 5.3,
+    marginHorizontal: verticalScale(20)
   },
   crossImageStyle: {
     width: verticalScale(18),
@@ -258,9 +268,8 @@ const styles = StyleSheet.create({
   },
   modalSecondContainer: {
     flex: 1,
-    paddingBottom: verticalScale(30),
-    paddingHorizontal: verticalScale(20),
-    paddingTop: verticalScale(30)
+    paddingBottom: verticalScale(20),
+    paddingTop: verticalScale(20)
   },
   menuoptionIcon: {
     width: verticalScale(25),
@@ -268,11 +277,62 @@ const styles = StyleSheet.create({
   },
   optionContainer: {
     flexDirection: 'row',
+    alignItems: 'center',
     paddingVertical: verticalScale(8)
   },
   menuItemText: {
     fontFamily: fonts.heavy,
     paddingLeft: verticalScale(10),
+    color: colors.blackCommonColor
+  },
+  followersText: {
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(18),
+    fontFamily: fonts.heavy
+  },
+  unfollowMessageContainer: {
+    flexDirection: 'row',
+    paddingTop: verticalScale(10),
+    width: '100%',
+    justifyContent: 'space-between'
+  },
+  bioDataText: {
+    color: colors.primaryRedColor,
+    top: verticalScale(2),
+    textDecorationLine: 'underline',
+    fontFamily: fonts.light, fontSize: verticalScale(15)
+  },
+  displyaedText: {
+    fontSize: verticalScale(15),
+    fontFamily: fonts.light,
+    color: colors.blackCommonColor
+  },
+  followButtonView: {
+    paddingVertical: verticalScale(11),
+    width: '48%',
+  },
+  touchlikeIconStyle: {
+    width: verticalScale(30),
+    height: verticalScale(30),
+    position: 'absolute',
+    right: 0,
+    top: 0
+  },
+  mainInputContainer: {
+    borderColor: colors.darkGreyColor,
+    borderWidth: 1.3,
+    height: verticalScale(213),
+    backgroundColor: colors.commonWhiteColor,
+    paddingTop: verticalScale(15)
+  },
+  mainShareView: {
+    flex: 2.2,
+    justifyContent: 'center',
+    alignItems: 'flex-start'
+  },
+  backIconStyle: {
+    width: verticalScale(24),
+    height: verticalScale(24)
   }
 });
 

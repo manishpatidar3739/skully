@@ -81,6 +81,9 @@ export const MENU_ICON = require('../assets/OtherUser/menuIcon.png');
 export const REPORT_ICON = require('../assets/OtherUser/report.png');
 export const SHARE_ICON_OTHER_USER = require('../assets/OtherUser/share.png');
 export const UN_FOLLOW_ICON = require('../assets/OtherUser/unfollow.png');
+export const MESSAGE_ICON_OTHER_USER = require('../assets/OtherUser/message.png');
+export const EMAIL_ICON_OTHER_USER = require('../assets/OtherUser/email.png');
+export const SHARE_SELECT_ICON = require('../assets/OtherUser/checkbox.png');
 
 // Sell
 export const HEADER_POSTER = require('../assets/Sell/headerposter.png');
@@ -161,3 +164,8 @@ export const MENU_DOT_CARD = require('../assets/CardDetails/cardmenu.png');
 // content detail
 export const SELLER_INFO = require('../assets/ContentDetail/sellerinfo.png');
 export const CONTENT_LIKE = require('../assets/ContentDetail/like.png');
+
+// cart
+export const REMOVE_CART_ICON = require('../assets/Cart/Remove-Icon.png');
+export const RECTANGLE_IMAGE = require('../assets/Cart/Rectangle.png');
+export const ADD_ICON = require('../assets/Cart/Icon.png');

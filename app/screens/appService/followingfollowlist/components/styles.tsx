@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
   },
   tabTextStyle: {
     fontSize: verticalScale(17),
-    color:colors.blackCommonColor
+    color: colors.blackCommonColor
   },
   tabContainerStyle: {
     flexDirection: 'row',
@@ -60,39 +60,55 @@ const styles = StyleSheet.create({
     marginVertical: verticalScale(10)
   },
   followerItemContainer: {
-    flexDirection: 'row', 
-    paddingHorizontal: verticalScale(20), 
+    flexDirection: 'row',
+    paddingHorizontal: verticalScale(20),
     alignItems: 'center'
   },
   firstContainer: {
-    flex: 4.2 
+    flex: 4.2
   },
   imageContainer: {
-    flexDirection: 'row', 
-    alignItems: 'center' 
+    flexDirection: 'row',
+    alignItems: 'center'
   },
   userImageStyle: {
-    width: verticalScale(45), 
+    width: verticalScale(45),
     height: verticalScale(45),
     borderRadius: verticalScale(40)
   },
   userDetailContain: {
-    paddingLeft: verticalScale(10) 
+    paddingLeft: verticalScale(10)
   },
   userNameText: {
-    fontFamily: fonts.heavy, 
+    fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
-    color:colors.blackCommonColor
+    color: colors.blackCommonColor
   },
   nameTextStyle: {
-    fontFamily: fonts.light, 
+    fontFamily: fonts.light,
     fontSize: verticalScale(14),
-    color:colors.blackCommonColor
+    color: colors.blackCommonColor
   },
   followTextStyle: {
-    fontFamily: fonts.heavy, 
-    fontSize: verticalScale(14), 
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(14),
     color: colors.primaryRedColor
+  },
+  mainMenuModalView: {
+    width: verticalScale(150),
+    right: verticalScale(0),
+    position: 'absolute',
+    zIndex: 99999,
+    backgroundColor: colors.secondaryThemeColor,
+  },
+  menuOptionItem: {
+    paddingVertical: verticalScale(20),
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  menuOptionText: {
+    fontFamily: fonts.light,
+    color: colors.commonWhiteColor
   }
 });
 

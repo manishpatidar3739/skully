@@ -1,8 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Image, Text, View } from "react-native";
-import ProfileView from "./components/Profile";
+import ProfileView from "./components/profile";
 import styles from "./components/styles";
-import { HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import {  LIKE_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON } from "../../../theme/constantImages";
 import StarRating from "../../../components/RatingComponent/Rating";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
@@ -13,6 +13,7 @@ import { BASEURL } from "../../../services/config";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Profile = () => {
   const navigation: any = useNavigation();
@@ -24,15 +25,14 @@ const Profile = () => {
   const [likesData, setLikesData] = useState([]);
   const [yourPurchase, setYourPurchase] = useState([]);
   const [suggestedList, setSuggestedList] = useState([]);
-
+  const [followerCount, setUserFollowerCount] = useState(0);
+  const [followingCount, setUserFollowingCount] = useState(0);
   const longText = userData?.data?.data?.attributes?.bio;
   const maxLength = 95;
   const displayedContent = isExpanded ? longText : longText ? longText.slice(0, maxLength) : '';
-
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);
   };
-
 
   async function handleLogout(params: any) {
     navigation.navigate("Settings");
@@ -116,15 +116,66 @@ const Profile = () => {
   function handleSuggestedFvrt(index: any, id: any, isLiked: any) {
     let data: any = [...suggestedList];
     data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    if (isLiked) {
+      let suggest: any = [...yourPurchase];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setYourPurchase(arr);
+    } else {
+      let suggest: any = [...yourPurchase];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setYourPurchase(arr);
+    }
     setSuggestedList(data);
     handleLikeDislike(id, isLiked)
   };
 
   function handleYourPurchaseFvrt(index: any, id: any, isLiked: any) {
-    let purchasedata: any = [...yourPurchase];
-    purchasedata[index]["attributes"]['is_liked'] = !purchasedata[index]["attributes"]['is_liked']
-    setYourPurchase(purchasedata);
+    let data: any = [...yourPurchase];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    if (isLiked) {
+      let suggest: any = [...suggestedList];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setSuggestedList(arr);
+    } else {
+      let suggest: any = [...suggestedList];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setSuggestedList(arr);
+    }
+    setYourPurchase(data);
     handleLikeDislike(id, isLiked)
+
   };
 
   function handleDetail(item: any) {
@@ -157,7 +208,7 @@ const Profile = () => {
           </View>
           <View style={styles.ratingReviewsContain}>
             <View style={styles.starRatingView}>
-              <StarRating starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
+              <StarRating  disable={true}  starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
               <View style={styles.mainreviewItem}>
                 <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>Rahul Rajput</Text></Text>
                 <Text style={styles.dateTextStyle}>12 May 2023</Text>
@@ -173,7 +224,7 @@ const Profile = () => {
     )
   }
   function handleFollowFollowing(params: any) {
-    navigation.navigate("FollowFollowing", { data: params })
+    navigation.navigate("FollowFollowing", { data: userData?.data?.data, navType: params  })
   };
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
@@ -193,11 +244,14 @@ const Profile = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.PROFILE_LIST, null, header);
-        console.log("PROFILE_LISTres:", res.data.data)
+        console.log("PROFILE_LISTres?.data?.data?.attributes:", res?.data?.data?.attributes)
+
         if (res.status == 200) {
           setYourPurchase(res?.data?.data?.attributes?.purchased_hats)
           setSuggestedList(res?.data?.data?.attributes?.suggested_for_you)
           setLikesData(res?.data?.data?.attributes?.liked_hats)
+          setUserFollowerCount(res?.data?.data?.attributes?.followers_count);
+          setUserFollowingCount(res?.data?.data?.attributes?.following_count);
           setIsLoading(false);
         }
       } catch (error: any) {
@@ -232,6 +286,8 @@ const Profile = () => {
         isLoading={isLoading}
         handleFollowFollowing={handleFollowFollowing}
         handleSeeAll={handleSeeAll}
+        followingCount={followingCount}
+        followerCount={followerCount}
       />
     </View>
   );

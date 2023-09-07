@@ -92,7 +92,6 @@ const ProfileStack: any = () => {
   return (
     <HomeS.Navigator screenOptions={{ headerShown: false }}>
       <HomeS.Screen component={Profile} name="ProfileView" />
-      <HomeS.Screen component={Followingfollowlist} name="FollowFollowing" />
     </HomeS.Navigator>
   );
 };
@@ -176,6 +175,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={CartScreenView} name="CartScreen" />
       <AppStack.Screen component={SellerPolicyScreen} name="SellerPolicy" />
       <AppStack.Screen component={ContentDetail} name="ContentDetail" />
+      <AppStack.Screen component={Followingfollowlist} name="FollowFollowing" />
     </AppStack.Navigator>
   );
 };

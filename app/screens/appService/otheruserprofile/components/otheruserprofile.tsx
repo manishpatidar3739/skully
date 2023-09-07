@@ -2,7 +2,7 @@ import React from "react";
 import Header from "../../../../components/Header";
 import { BACKGROUND_PROFILE_IMAGE, BACK_ICON, MENU_ICON } from "../../../../theme/constantImages";
 import { colors } from "../../../../theme/colors";
-import { View, Text, Image, TouchableOpacity, ImageBackground } from "react-native";
+import { View, Text, Image, TouchableOpacity, ImageBackground, ScrollView } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import { USER_ICON } from "../../../../theme/constantImages";
 import StarRating from "../../../../components/RatingComponent/Rating";
@@ -12,8 +12,13 @@ import strings from "../../../../components/locales";
 import AccountView from "./Account";
 import ReviewView from "./Review";
 import Button from "../../../../components/Button";
+import { BASEURL } from "../../../../services/config";
+import moment from "moment";
 
 interface OtherUserProfileInterface {
+  isFollowing: any;
+  handleFollowUnfollow: any;
+  otherUserProfile: any;
   userData: any;
   isExpanded: any;
   maxLength: any;
@@ -30,8 +35,6 @@ interface OtherUserProfileInterface {
   handleactiveListing: any;
   soldHat: any;
   handlesoldHat: any;
-  likesData: any;
-  handleLikesData: any;
   handleReviewList: any;
 }
 
@@ -46,7 +49,6 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
           HeaderText={'Profile'}
           isGoBack={true}
           isHeaderWithBackBtn={true}
-          // leftHeaderText={'Mohit12'}
           RightImage={MENU_ICON}
           leftHeaderContainer={{ flex: 1 }}
           HeaderMiddleTxt={{ flex: 4 }}
@@ -55,79 +57,81 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
         />
       </View>
       <View style={styles.secondContainer}>
-        <ImageBackground source={BACKGROUND_PROFILE_IMAGE} style={styles.profileDetialView}>
-          <View style={styles.profileViewContainer}>
-            <Image style={styles.userProfileStyle} source={USER_ICON} />
-          </View>
-          <Text style={styles.userNameTextStyle}>{'Mohit Soni'}</Text>
-          <Text style={styles.dateOfBirthText}>{'12 May 2023'}</Text>
-          <View>
-            <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
-          </View>
-        </ImageBackground>
-        <View style={{ paddingHorizontal: verticalScale(20) }}>
-          <View style={{ paddingTop: verticalScale(10) }}>
-            <Text style={{ fontSize: verticalScale(15), fontFamily: fonts.light, color:colors.blackCommonColor }}>
-              {props.displayedContent}
-              {props.longText.length > props.maxLength && (
-                <TouchableOpacity onPress={props.toggleExpand}>
-                  <Text style={{ color: colors.primaryRedColor, top: verticalScale(2), textDecorationLine: 'underline', fontFamily: fonts.light, fontSize: verticalScale(15) }}>{props.isExpanded ? ' less' : '...more'}</Text>
-                </TouchableOpacity>
-              )}
-            </Text>
-          </View>
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
 
-          <View style={{ flexDirection: 'row', paddingTop: verticalScale(10), width: '100%', justifyContent: 'space-between' }}>
-            <Button
-              buttonText={strings.unfollowText}
-              buttonType={'primary'}
-              style={{ paddingVertical: verticalScale(11), width: '48%', backgroundColor: colors.secondaryThemeColor }}
-            />
-            <Button
-              buttonText={strings.messageText}
-              buttonType={'tertiary'}
-              style={{ paddingVertical: verticalScale(11), width: '48%' }}
-            />
+          <ImageBackground source={BACKGROUND_PROFILE_IMAGE} style={styles.profileDetialView}>
+            <View style={styles.profileViewContainer}>
+              <Image style={styles.userProfileStyle} source={{ uri: BASEURL + props?.otherUserProfile?.attributes?.profile_picture_url }} />
+            </View>
+            <Text style={styles.userNameTextStyle}>{props?.otherUserProfile?.attributes?.name}</Text>
+            <Text style={styles.dateOfBirthText}>{props?.otherUserProfile?.attributes?.birthday ? moment(props?.otherUserProfile?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>
+            <View>
+              <StarRating disable={true} totalStars={5} selectedStars={props?.otherUserProfile?.attributes?.rating} onRate={(e: any) => { }} />
+            </View>
+          </ImageBackground>
+          <View style={{ paddingHorizontal: verticalScale(20) }}>
+            <View style={{ paddingTop: verticalScale(10) }}>
+              <Text style={styles.displyaedText}>
+                {props.displayedContent}
+                {props.longText.length > props.maxLength && (
+                  <TouchableOpacity onPress={props.toggleExpand}>
+                    <Text style={styles.bioDataText}>{props.isExpanded ? ' less' : '...more'}</Text>
+                  </TouchableOpacity>
+                )}
+              </Text>
+            </View>
+            <View style={styles.unfollowMessageContainer}>
+              <Button
+                buttonText={props.isFollowing ? strings.unfollowText : strings.followLabel}
+                buttonType={'primary'}
+                onPress={() => props.handleFollowUnfollow()}
+                style={[styles.followButtonView, { backgroundColor: colors.secondaryThemeColor }]}
+              />
+              <Button
+                buttonText={strings.messageText}
+                buttonType={'tertiary'}
+                style={styles.followButtonView}
+              />
+            </View>
+            <View style={styles.followingViewContainer}>
+            <TouchableOpacity onPress={() => props.handleFollowFollowing(1)}>
+                <Text style={styles.followersText}>{props?.otherUserProfile?.attributes?.followers_count} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>{strings.followersText}</Text></Text>
+              </TouchableOpacity>
+              <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(16) }}>    |    </Text>
+              <TouchableOpacity onPress={() => props.handleFollowFollowing(2)}>
+                <Text style={styles.followersText} >{props?.otherUserProfile?.attributes?.following_count} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>{strings.followingLabel}</Text></Text>
+              </TouchableOpacity>
+            </View>
           </View>
-          <View style={styles.followingViewContainer}>
-            <TouchableOpacity>
-              <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(18), fontFamily: fonts.heavy }}>14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Followers</Text></Text>
+          <View style={styles.tabContainerStyle}>
+            <TouchableOpacity onPress={() => props.handleSelectTab(1)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 1 ? 1 : 0, borderBottomColor: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor }]}>
+              <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 1 ? fonts.heavy : fonts.light }]}>{strings.accountLabel}</Text>
             </TouchableOpacity>
-            <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(16) }}>    |    </Text>
-            <TouchableOpacity>
-              <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(18), fontFamily: fonts.heavy }} >14k <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Following</Text></Text>
+            <TouchableOpacity onPress={() => props.handleSelectTab(2)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 2 ? 1 : 0, borderBottomColor: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor }]}>
+              <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 2 ? fonts.heavy : fonts.light }]}>{strings.reviewLabel}</Text>
             </TouchableOpacity>
           </View>
-        </View>
-        <View style={styles.tabContainerStyle}>
-          <TouchableOpacity onPress={() => props.handleSelectTab(1)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 1 ? 1 : 0, borderBottomColor: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 1 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 1 ? fonts.heavy : fonts.light }]}>{strings.accountLabel}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => props.handleSelectTab(2)} style={[styles.tabContain, { borderBottomWidth: props.selectedTab == 2 ? 1 : 0, borderBottomColor: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor }]}>
-            <Text style={[styles.tabTextStyle, { color: props.selectedTab == 2 ? colors.primaryRedColor : colors.blackCommonColor, fontFamily: props.selectedTab == 2 ? fonts.heavy : fonts.light }]}>{strings.reviewLabel}</Text>
-          </TouchableOpacity>
-        </View>
-        {props.selectedTab == 1 &&
-          <AccountView
-            activeListing={props.activeListing}
-            handleactiveListing={props.handleactiveListing}
-            soldHat={props.soldHat}
-            handlesoldHat={props.handlesoldHat}
-            handleFollowFollowing={(e) => props.handleFollowFollowing(e)}
-            longText={props.longText}
-            handleSeeAll={props.handleSeeAll}
-            maxLength={props.maxLength}
-            displayedContent={props.displayedContent}
-            toggleExpand={props.toggleExpand}
-            isExpanded={props.isExpanded}
-            userData={props.userData}
-          />
-        }
-        {props.selectedTab == 2 &&
-          <ReviewView
-            handleReviewList={props.handleReviewList}
-          />
-        }
+          {props.selectedTab == 1 &&
+            <AccountView
+              activeListing={props.activeListing}
+              handleactiveListing={props.handleactiveListing}
+              soldHat={props.soldHat}
+              handlesoldHat={props.handlesoldHat}
+              longText={props.longText}
+              handleSeeAll={props.handleSeeAll}
+              maxLength={props.maxLength}
+              displayedContent={props.displayedContent}
+              toggleExpand={props.toggleExpand}
+              isExpanded={props.isExpanded}
+              userData={props.userData}
+            />
+          }
+          {props.selectedTab == 2 &&
+            <ReviewView
+              handleReviewList={props.handleReviewList}
+            />
+          }
+        </ScrollView>
       </View>
     </View>
   );

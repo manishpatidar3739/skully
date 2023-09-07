@@ -24,6 +24,8 @@ interface AccountViewInterface {
   yourPurchase: any;
   handleYourPurchase: ListRenderItem<any> | null | undefined;
   suggestedList: any;
+  followerCount: any;
+  followingCount: any;
   handleSuggestedList: ListRenderItem<any> | null | undefined;
 }
 
@@ -38,12 +40,12 @@ const AccountView = (props: AccountViewInterface) => {
           <Text style={styles.userNameTextStyle}>{props?.userData?.data?.data?.attributes?.name}</Text>
           <Text style={styles.dateOfBirthText}>{props?.userData?.data?.data?.attributes?.birthday ? moment(props?.userData?.data?.data?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>
           <View>
-            <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
+            <StarRating disable={true} totalStars={5} selectedStars={props?.userData?.data?.data?.attributes?.rating} onRate={(e: any) => { }} />
           </View>
         </ImageBackground>
         <View style={{ flex: 1, paddingHorizontal: verticalScale(15) }}>
           <View style={{ paddingTop: verticalScale(15) }}>
-            <Text style={{ fontSize: verticalScale(14), fontFamily: fonts.light, color: colors.blackCommonColor, textAlign: 'center' }}>
+            <Text style={styles.bioDataText}>
               {props.displayedContent}
               {props?.longText?.length > props.maxLength && (
                 <TouchableOpacity onPress={props.toggleExpand}>
@@ -53,11 +55,11 @@ const AccountView = (props: AccountViewInterface) => {
             </Text>
             <View style={styles.followingViewContainer}>
               <TouchableOpacity onPress={() => props.handleFollowFollowing(1)}>
-                <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(18), fontFamily: fonts.heavy }}>{props?.userData?.data?.data?.attributes?.followers_count} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Followers</Text></Text>
+                <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(18), fontFamily: fonts.heavy }}>{props?.followerCount} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Followers</Text></Text>
               </TouchableOpacity>
               <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(18) }}> | </Text>
               <TouchableOpacity onPress={() => props.handleFollowFollowing(2)}>
-                <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(18), fontFamily: fonts.heavy }} >{props?.userData?.data?.data?.attributes?.following_count} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Following</Text></Text>
+                <Text style={{ color: colors.blackCommonColor, fontSize: verticalScale(18), fontFamily: fonts.heavy }} >{props?.followingCount} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>Following</Text></Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -67,10 +69,10 @@ const AccountView = (props: AccountViewInterface) => {
               <Image style={styles.borderStyles} source={LINE_IMAGE} />
               <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>Your Purchase</Text>
-                {props?.yourPurchase?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.yourPurchase, 'Your Purchase')} style={styles.seeAllContainer}>
+                <TouchableOpacity onPress={() => props.handleSeeAll(props.yourPurchase, 'Your Purchase')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </TouchableOpacity> : null}
+                </TouchableOpacity>
               </View>
             </>
           }
@@ -103,42 +105,42 @@ const AccountView = (props: AccountViewInterface) => {
               renderItem={props.handleYourPurchase}
             />}
 
-          {props.suggestedList.length > 0 && 
-           <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
+          {props.suggestedList.length > 0 &&
+            <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>Suggested for You</Text>
-              {props?.suggestedList?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedList, 'Suggested for You')} style={styles.seeAllContainer}>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedList, 'Suggested for You')} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-              </TouchableOpacity> : null}
+              </TouchableOpacity>
             </View></>}
 
           {props?.isLoading ?
-                <FlatList
-                  data={[{}, {}]}
-                  numColumns={3}
-                  showsHorizontalScrollIndicator={false}
-                  keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  renderItem={() => {
-                    return (
-                      <SkeletonPlaceholder borderRadius={4}>
-                        <TouchableOpacity style={styles.listContain}>
-                          <View style={styles.imageMainContain}>
-                            <View style={styles.mainHatImageStyle} />
-                          </View>
-                        </TouchableOpacity>
-                      </SkeletonPlaceholder>
-                    )
-                  }}
-                />
-                :
-          <FlatList
-            data={props.suggestedList}
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={(_item, index) => `_key${index.toString()}`}
-            numColumns={3}
-            renderItem={props.handleSuggestedList}
+            <FlatList
+              data={[{}, {}]}
+              numColumns={3}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+            :
+            <FlatList
+              data={props.suggestedList}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              numColumns={3}
+              renderItem={props.handleSuggestedList}
             // columnWrapperStyle={styles.flatListContentStyle}
-          />}
+            />}
         </View>
 
       </ScrollView>

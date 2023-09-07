@@ -60,6 +60,7 @@ const strings = new LocalizedStrings({
         usernameRequired: "Enter a user name",
         nameLabel: "Name",
         firstNameRequired: "Enter your user name or email",
+        nameRequired: "Enter your name",
         fullNameRequired: "Full name is required",
         firstNameLimit: "The name must have at least 2 letters",
         dobError: "Date of birth is required",
@@ -100,6 +101,7 @@ const strings = new LocalizedStrings({
         termsOfService: "Terms of service",
         inviteFriendsLabel: "Invite Friends",
         inviteFriendsBySMS: "Invite friends by SMS",
+        SMSLabel: "SMS",
         inviteFriendsByWhatsapp: "Invite friends by WhatsApp",
         inviteFriendsByEmail: "Invite friends by Email",
         bioLabel: "Bio",
@@ -177,6 +179,8 @@ const strings = new LocalizedStrings({
         sellerProfile: "Seller Profile",
         sellerInfoLabel: "Seller Info",
         contactSellerLabel: "Contact Seller",
+        followersText: "Followers",
+        reportUser: "Report User",
     },
     fr: {
         continue: "test"

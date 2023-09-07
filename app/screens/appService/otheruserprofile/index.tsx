@@ -1,156 +1,75 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Image, Text, View } from "react-native";
 import OtherUserProfileView from "./components/otheruserprofile";
 import styles from "./components/styles";
-import { BACK_ICON, CLOSE_ICON, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, REPORT_ICON, SHARE_ICON_OTHER_USER, UN_FOLLOW_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { BACK_ICON, CLOSE_ICON, EMAIL_ICON_OTHER_USER, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, MESSAGE_ICON_OTHER_USER, REPORT_ICON, SELLER_INFO, SELLER_POLCIY_ICON, SHARE_ICON_OTHER_USER, SHARE_SELECT_ICON, UN_FOLLOW_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import StarRating from "../../../components/RatingComponent/Rating";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { UserContext } from "../../../utils/UserContext";
 import { TouchableOpacity } from "react-native";
 import strings from "../../../components/locales";
 import Button from "../../../components/Button";
 import { colors } from "../../../theme/colors";
 import Modal from "react-native-modal";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import { apiCall } from "../../../utils/httpClient";
+import { BASEURL } from "../../../services/config";
+import RNTextInput from "../../../components/Input/RNTextInput";
 
-const OtherUserProfile = () => {
+const OtherUserProfile = (props: any) => {
+  const params = props?.route?.params;
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
+  const [otherUserProfile, setOtherUserProfile] = useState<any>('');
   const [isExpanded, setIsExpanded] = useState(false);
   const [userOptionModal, setUserOptionModal] = useState(false);
+  const [isFollowing, setIsFollowing] = useState<any>();
   const [showShareModal, setShowShareModal] = useState(false);
+  const [showReportModal, setShowReportModal] = useState(false);
   const { userData }: any = useContext(UserContext);
+  const [activeListing, setActiveListing] = useState([]);
+  const [soldHat, setSoldHat] = useState([]);
 
-  const [likesData, setLikesData] = useState([
-    {
-      id: 0,
-      image: HAT_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-  const [activeListing, setactiveListing] = useState([
-    {
-      id: 0,
-      image: HAT6_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-
-  const [soldHat, setsoldHat] = useState([
-    {
-      id: 0,
-      image: HAT_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-
-  const longText = "Exploring the realms of 📚knowledge & 🎨creativity, one adventure at a time. From delving into the pages of ancient history to coding the"; // Your long text here
+  const longText = otherUserProfile?.attributes?.bio ? otherUserProfile?.attributes?.bio : '';
   const maxLength = 95;
   const displayedContent = isExpanded ? longText : longText.slice(0, maxLength);
 
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);
   };
+  const isFocused = useIsFocused();
+  const ID = params?.navigation_type == 'fromContentDetail' ? params?.data?.attributes?.published_by?.id : params?.data?.id;
+
+  useEffect(() => {
+    handleOtherUserData()
+  }, [userData, isFocused]);
+
+  async function handleOtherUserData() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.OTHER_USER_PROFILE + ID, null, header);
+        if (res.status == 200) {
+          setIsFollowing(res?.data?.data?.attributes.is_followed_by_me)
+          setOtherUserProfile(res?.data?.data)
+          setActiveListing(res?.data?.data?.attributes?.active_listing)
+          setSoldHat(res?.data?.data?.attributes?.sold_hats)
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
 
   async function handleLogout(params: any) {
@@ -164,41 +83,133 @@ const OtherUserProfile = () => {
     setSelectedTab(params);
   };
 
-  function handleLikesData({ item, index }: any) {
-    return (
-      <View style={styles.listContain}>
-        <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-        </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.price}</Text>
-      </View>
-    )
+
+  function handleSoldFvrt(index: any, id: any, isLiked: any) {
+    let data: any = [...soldHat];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    if (isLiked) {
+      let suggest: any = [...activeListing];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(arr);
+    } else {
+      let suggest: any = [...activeListing];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(arr);
+    }
+    setSoldHat(data);
+    handleLikeDislike(id, isLiked)
+
   };
+
+
+  function handleActiveFvrt(index: any, id: any, isLiked: any) {
+    let data: any = [...activeListing];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    if (isLiked) {
+      let suggest: any = [...soldHat];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setSoldHat(arr);
+    } else {
+      let suggest: any = [...soldHat];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setSoldHat(arr);
+    }
+    setActiveListing(data);
+    handleLikeDislike(id, isLiked)
+
+  };
+
+  async function handleLikeDislike(id: any, isLiked: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        if (isLiked) {
+          await apiCall('POST', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/like", null, header);
+        } else {
+          await apiCall('PUT', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/dislike", null, header);
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
+  function handleDetail(item: any) {
+    navigation.navigate("ContentDetail", { data: item })
+  }
 
   function handleactiveListing({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle}>{item.price}</Text>
-      </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   };
+
   function handlesoldHat({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item.attributes.is_liked ? <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.price}</Text>
-      </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   }
   function handleReviewList({ item, index }: any) {
@@ -210,7 +221,7 @@ const OtherUserProfile = () => {
           </View>
           <View style={styles.ratingReviewsContain}>
             <View style={styles.starRatingView}>
-              <StarRating starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
+              <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>Rahul Rajput</Text></Text>
                 <Text style={styles.dateTextStyle}>12 May 2023</Text>
@@ -226,7 +237,7 @@ const OtherUserProfile = () => {
     )
   }
   function handleFollowFollowing(params: any) {
-    navigation.navigate("FollowFollowing", { data: params })
+    navigation.navigate("FollowFollowing", { data: otherUserProfile, navType: params })
   };
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
@@ -235,14 +246,50 @@ const OtherUserProfile = () => {
   function handleShareUser() {
     setShowShareModal(true)
   }
+  function handleReport() {
+    setShowReportModal(true)
+  }
+
+  function handleFollowUnfollow() {
+    setIsFollowing(!isFollowing)
+    handleFollowingFollowApi(isFollowing);
+  };
+
+
+  async function handleFollowingFollowApi(isFollowing: boolean) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        if (isFollowing) {
+          await apiCall('PUT', apiEndPoints.UN_FOLLOW + `${ID}`, null, header);
+          handleOtherUserData()
+        } else {
+          await apiCall('POST', apiEndPoints.FOLLOW_API + `${ID}`, null, header);
+          handleOtherUserData()
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+  function handleSellerPolicy() {
+    setUserOptionModal(false);
+    navigation.navigate("SellerPolicy")
+  }
+
   return (
     <View style={{ flex: 1 }}>
       <OtherUserProfileView
         handleLogout={handleLogout}
         handleSelectTab={handleSelectTab}
         selectedTab={selectedTab}
-        likesData={likesData}
-        handleLikesData={handleLikesData}
         activeListing={activeListing}
         handleactiveListing={handleactiveListing}
         soldHat={soldHat}
@@ -256,7 +303,10 @@ const OtherUserProfile = () => {
         isExpanded={isExpanded}
         userData={userData}
         handleFollowFollowing={handleFollowFollowing}
+        isFollowing={isFollowing}
+        handleFollowUnfollow={handleFollowUnfollow}
         handleSeeAll={handleSeeAll}
+        otherUserProfile={otherUserProfile}
       />
 
       <Modal
@@ -264,23 +314,26 @@ const OtherUserProfile = () => {
         onBackdropPress={() => setUserOptionModal(false)}
         style={{ margin: 0, justifyContent: 'flex-end' }}
       >
-        <View style={styles.userOptionModalContainer}>
+        <View style={[styles.userOptionModalContainer, { paddingHorizontal: verticalScale(20) }]}>
           <View style={styles.modalSecondContainer}>
+            <TouchableOpacity onPress={() => handleSellerPolicy()} style={styles.optionContainer}>
+              <Image resizeMode="contain" style={[styles.menuoptionIcon, { tintColor: colors.blackCommonColor }]} source={SELLER_POLCIY_ICON} />
+              <Text style={styles.menuItemText}>{strings.sellerInfoLabel}</Text>
+            </TouchableOpacity>
             <TouchableOpacity onPress={() => handleShareUser()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={SHARE_ICON_OTHER_USER} />
               <Text style={styles.menuItemText}>{strings.shareUserLabel}</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.optionContainer}>
+            <TouchableOpacity onPress={() => handleReport()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={REPORT_ICON} />
               <Text style={styles.menuItemText}>{strings.reportUserLabel}</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.optionContainer}>
+            <TouchableOpacity onPress={() => handleFollowUnfollow()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={UN_FOLLOW_ICON} />
-              <Text style={styles.menuItemText}>{strings.unfollowText}</Text>
+              <Text style={styles.menuItemText}>{isFollowing ? strings.unfollowText : strings.followLabel}</Text>
             </TouchableOpacity>
           </View>
         </View>
-
 
         <Modal
           isVisible={showShareModal}
@@ -289,19 +342,76 @@ const OtherUserProfile = () => {
         >
           <View style={[styles.userOptionModalContainer, { height: '45%', backgroundColor: colors.commonWhiteColor }]}>
             <View style={styles.firstModalContainer}>
-              <View style={{ flex: 2.2,justifyContent:'center',alignItems:'flex-start'}}>
-                <Image resizeMode="contain" style={{ width: verticalScale(24), height: verticalScale(24) }} source={BACK_ICON} />
-              </View>
-              <View style={{ flex: 3.8,alignItems:'flex-start' }}>
-                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16),color:colors.blackCommonColor }}>{strings.shareUserLabel}</Text>
+              <TouchableOpacity onPress={() => setShowShareModal(false)} style={styles.mainShareView}>
+                <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
+              </TouchableOpacity>
+              <View style={{ flex: 3.8, alignItems: 'flex-start' }}>
+                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor }}>{strings.shareUserLabel}</Text>
               </View>
             </View>
             <View style={styles.modalSecondContainer}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingHorizontal: '32%' }}>
+                <View style={{ alignItems: 'center' }}>
+                  <Image resizeMode="contain" style={{ width: verticalScale(45), height: verticalScale(45) }} source={MESSAGE_ICON_OTHER_USER} />
+                  <Text style={{ fontFamily: fonts.light, color: colors.blackCommonColor, fontSize: verticalScale(12), paddingTop: verticalScale(5) }}>{strings.SMSLabel}</Text>
+                </View>
+                <View style={{ alignItems: 'center' }}>
+                  <Image resizeMode="contain" style={{ width: verticalScale(45), height: verticalScale(45) }} source={EMAIL_ICON_OTHER_USER} />
+                  <Text style={{ fontFamily: fonts.light, color: colors.blackCommonColor, fontSize: verticalScale(12), paddingTop: verticalScale(5) }}>{strings.Email}</Text>
+                </View>
+              </View>
+              <Image style={styles.borderStyles} source={LINE_IMAGE} />
+              <View style={{ paddingHorizontal: verticalScale(20) }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Image style={{ width: verticalScale(45), height: verticalScale(45), borderRadius: verticalScale(30) }} source={USER_ICON} />
+                    <View style={{ paddingLeft: verticalScale(5) }}>
+                      <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Mohit2355</Text>
+                      <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.inputLabelColor }}>Mohit Soni</Text>
+                    </View>
+                  </View>
 
+                  <Image style={{ width: verticalScale(25), height: verticalScale(25) }} source={SHARE_SELECT_ICON} />
+                </View>
+                <Image style={styles.borderStyles} source={LINE_IMAGE} />
+              </View>
             </View>
           </View>
         </Modal>
-
+        <Modal
+          isVisible={showReportModal}
+          onBackdropPress={() => setShowReportModal(false)}
+          style={{ margin: 0, justifyContent: 'flex-end' }}
+        >
+          <View style={[styles.userOptionModalContainer, { height: '45%', backgroundColor: colors.commonWhiteColor }]}>
+            <View style={styles.firstReportModalContainer}>
+              <TouchableOpacity onPress={() => setShowReportModal(false)} style={{ flex: 2, justifyContent: 'center', alignItems: 'flex-start' }}>
+                <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
+              </TouchableOpacity>
+              <View style={{ flex: 4, alignItems: 'flex-start' }}>
+                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor }}>{strings.reportProblemLabel}</Text>
+              </View>
+            </View>
+            <View style={styles.modalReportSecondContainer}>
+              <RNTextInput
+                mainContainerInput={styles.mainInputContainer}
+                editable={true}
+                style={{
+                  fontFamily: fonts.light,
+                  paddingRight: verticalScale(10),
+                }}
+                multiline={true}
+                placeholder="What is your reason for report?"
+                keyboardType="default"
+                notValidWithFormik={true}
+              />
+              <Button
+                buttonText={strings.reportUser}
+                style={{ marginTop: verticalScale(20) }}
+              />
+            </View>
+          </View>
+        </Modal>
 
       </Modal>
 

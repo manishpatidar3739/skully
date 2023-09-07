@@ -54,6 +54,9 @@ const SignInLogin = ({navigation}:any) => {
         }
         try {
             const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
+            console.log("USER_SIGNINhandleLogin ~ res:", res)
+            console.log("typee USER_SIGNINhandleLogin ~ res:",typeof res)
+
             if (res.status == 200) {
               if (res.data.data.attributes.confirmed) {
                 setLoading(false);
@@ -81,9 +84,51 @@ const SignInLogin = ({navigation}:any) => {
     }
   };
 
+  async function handleGoogleLoginApi(userInfo:any) {
+    setLoading(true);
+    try {
+      try {
+        let data = {
+           "provider": "google_oauth2",
+           "uid": userInfo.user.email,
+           "user_info": {
+            "email": userInfo.user.email,
+            "profile_picture": userInfo.user.photo,
+            "name": userInfo.user.name,
+           },
+        }
+        const header = {
+            'Content-Type': 'application/json'
+        }
+        try {
+            const res = await apiCall('POST', apiEndPoints.GOOGLE_SIGNIN, data, header);
+            console.log("GOOGLE_SIGNINogleLoginApi ~ res:", res)
+            console.log("typee GOOGLE_SIGNIN ~ res:",typeof res)
+
+            if (res.status == 200) {
+                setLoading(false);
+                await auth.signIn(res.headers.authorization);
+                await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+                await AsyncStorage.setItem('userData', JSON.stringify(res));
+                await setUserData(res);
+            };
+            setLoading(false);
+        } catch (error:any) {
+            setLoading(false);
+            showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+    } catch (error: any) {
+        setLoading(false);
+        showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+    } catch (error: any) {
+      setLoading(false);
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
   GoogleSignin.configure({
     webClientId: '803368409346-evjl29vmj3c72a4m2lulkopg2eutcvd5.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
-    // webClientId: '493442743875-terdadphii78q6gia27gmhs4v3pg8qm3.apps.googleusercontent.com', // client ID of type WEB for your server (needed to verify user ID and offline access)
     offlineAccess: false
   });
 
@@ -91,12 +136,10 @@ const SignInLogin = ({navigation}:any) => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
-      console.log("userInfo:", userInfo)
-      // if (userInfo) {
-      //     GoogleSignin.signOut();
-      //     await auth.signIn('@token');
-      //     showCustomAlertMessage('Success !!', 'Successfully login', 'success');
-      // }
+      if (userInfo) {
+          GoogleSignin.signOut();
+          handleGoogleLoginApi(userInfo);
+      }
     } catch (error: any) {
       console.log("error:", error)
       if (error.code === statusCodes.SIGN_IN_CANCELLED) {

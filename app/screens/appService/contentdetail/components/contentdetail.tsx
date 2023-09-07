@@ -41,7 +41,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
           <Image style={styles.userImageStyle} source={props?.contentData?.attributes?.published_by?.profile_picture_url ? { uri: BASEURL + props?.contentData?.attributes?.published_by?.profile_picture_url } : NO_IMAGE_PROFILE} />
           <View style={styles.userViewStyle}>
             <Text style={styles.userNameStyle}>{props?.contentData?.attributes?.published_by?.name}</Text>
-            <StarRating starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.published_by?.rating} onRate={(e: any) => { }} />
+            <StarRating disable={true}  starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.published_by?.rating} onRate={(e: any) => { }} />
           </View>
         </View>
         <TouchableOpacity onPress={props.handleSellerInfo} style={styles.sellerInfoView}>

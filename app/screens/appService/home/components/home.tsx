@@ -90,10 +90,10 @@ const HomeView = (props: HomeViewInterface) => {
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               {props?.mostPopular?.length > 0 && <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>Most Popular Hats</Text>
-                {props?.mostPopular?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular, 'Most Popular Hats')} style={styles.seeAllContainer}>
+                <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular, 'Most Popular Hats')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </TouchableOpacity> : null}
+                </TouchableOpacity>
               </View>}
               {props?.isLoading ?
                 <FlatList
@@ -163,10 +163,10 @@ const HomeView = (props: HomeViewInterface) => {
                   <Image style={styles.borderStyles} source={LINE_IMAGE} />
                   <View style={styles.contentTextContainer}>
                     <Text style={styles.contentTitleStyle}>Your Likes</Text>
-                    {props?.yourLikes?.length > 6 ? <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, 'Your Likes')} style={styles.seeAllContainer}>
+                    <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, 'Your Likes')} style={styles.seeAllContainer}>
                       <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                       <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                    </TouchableOpacity> : null}
+                    </TouchableOpacity>
                   </View>
                 </>
               }

@@ -103,7 +103,6 @@ const AddNewAddress = ({ props }: any) => {
         } else {
             check(PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION)
                 .then((result: any) => {
-                    console.log("🚀 ~ file: index.tsx:62 ~ .then ~ result:", result)
                     switch (result) {
                         case RESULTS.UNAVAILABLE:
                             console.log('This feature is not available (on this device / in this context)');

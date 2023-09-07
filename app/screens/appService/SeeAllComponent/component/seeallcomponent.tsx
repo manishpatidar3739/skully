@@ -8,6 +8,7 @@ import styles from "./styles";
 import { colors } from "../../../../theme/colors";
 
 interface SeeAllComponentInterface {
+  renderdata: readonly any[] | null | undefined;
   handleFilterModal: any;
   handleListData: ListRenderItem<any> | null | undefined;
   handleListGridView: any;
@@ -52,21 +53,19 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
       </View>
       <View style={styles.secondContainer}>
      {props?.isGridView ?    <FlatList
-          data={props.data?.data}
+          data={props.renderdata}
           showsHorizontalScrollIndicator={false}
           keyExtractor={(_item, index) => `_key${index.toString()}`}
           renderItem={props.handleRenderData}
-          // columnWrapperStyle={styles.likesFlatListContentStyle}
-          // contentContainerStyle={{ paddingTop: verticalScale(15) }}
           contentContainerStyle={{
             flexDirection: 'row',
             flexWrap: 'wrap',
-            justifyContent: 'space-between',
+            // justifyContent: 'space-between',
             paddingHorizontal:verticalScale(15)
           }}
         />:
         <FlatList
-          data={props.data?.data}
+          data={props.renderdata}
           showsVerticalScrollIndicator={false}
           keyExtractor={(_item, index) => `_key${index.toString()}`}
           renderItem={props.handleListData}

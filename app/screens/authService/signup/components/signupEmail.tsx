@@ -30,8 +30,6 @@ interface signUpInterface {
 }
 const SignUpView = (props: signUpInterface) => {
   const formatted_date = moment(props?.registrationData?.date ? props?.registrationData?.date : new Date()).format('MM/DD/YYYY');
-  console.log("🚀 ~ file: signupEmail.tsx:33 ~ SignUpView ~ formatted_date:",new Date(formatted_date) )
-
   return (
     <TouchableOpacity
       activeOpacity={1}

@@ -6,7 +6,7 @@ import styles from "./styles";
 
 interface reviewInterface {
   handleReviewList: ListRenderItem<number> | null | undefined;
-  
+
 }
 const ReviewView = (props: reviewInterface) => {
   return (
@@ -14,7 +14,7 @@ const ReviewView = (props: reviewInterface) => {
       <View style={styles.reviewContain}>
         <View>
           <Text style={styles.ratingTextStyle}>4.0</Text>
-          <StarRating totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
+          <StarRating disable={true} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
         </View>
         <View style={styles.rateProfileView}>
           <View style={styles.reviewCountContainer}>

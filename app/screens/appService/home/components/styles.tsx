@@ -16,9 +16,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: verticalScale(10),
     flexDirection: 'row',
-    backgroundColor: colors.primaryThemeGradient,
-    paddingTop: verticalScale(25),
-    bottom: Platform.OS == 'ios' ? 0 : verticalScale(3)
+    backgroundColor:  colors.primaryThemeGradient,
+    paddingTop: verticalScale(28),
+    bottom: Platform.OS == 'ios' ?  verticalScale(0) : verticalScale(2)
   },
   headerFirstContainer: {
     flex: 5.4,

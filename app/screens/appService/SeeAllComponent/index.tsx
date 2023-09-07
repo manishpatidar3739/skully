@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
-import { BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, UN_LIKE_IMAGE } from "../../../theme/constantImages";
+import { BACK_ICON, CHECKED_BOX, LIKE_IMAGE, UN_CHECKED_BOX, UN_LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import SeeAllComponent from "./component/seeallcomponent";
 import { colors } from "../../../theme/colors";
@@ -9,53 +9,128 @@ import Button from "../../../components/Button";
 import strings from "../../../components/locales";
 import { fonts } from "../../../theme/Fonts";
 import Modal from "react-native-modal";
+import { BASEURL } from "../../../services/config";
+import { UserContext } from "../../../utils/UserContext";
+import { apiCall } from "../../../utils/httpClient";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import { useNavigation } from "@react-navigation/native";
 
 const SeeAllView = (props: any) => {
   const data = props?.route?.params;
+  const navigation: any = useNavigation();
   const [isGridView, setIsGridView] = useState(false);
   const [filterModal, setFilterModal] = useState(false);
+  const [renderdata, setRenderdata] = useState(data?.data);
+  const { userData }: any = useContext(UserContext);
+  const [sections, setSections] = useState<any>([]);
+
+  useEffect(() => {
+    handleFilterList()
+  }, [userData])
+
+  async function handleFilterList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.FILTER_LIST, null, header);
+        if (res.status == 200) {
+          setSections(res.data);
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+
+  const handleRenderFvrt = (index: any, id: any, isLiked: any) => {
+    const renderData = renderdata;
+    let data: any = [...renderData];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    setRenderdata(data);
+    handleLikeDislike(id, isLiked)
+  };
+
+  async function handleLikeDislike(id: any, isLiked: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        if (isLiked) {
+          await apiCall('POST', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/like", null, header);
+        } else {
+          await apiCall('PUT', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/dislike", null, header);
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
 
-  function handleRenderData({ item }: any) {
+  function handleRenderData({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item?.attributes?.is_liked ?
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+            </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, true)}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.price}</Text>
-      </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   };
 
-  function handleListData({ item }: any) {
+  function handleDetail(item: any) {
+    navigation.navigate("ContentDetail", { data: item })
+  };
+
+  function handleListData({ item, index }: any) {
     return (
-      <View style={{ flex: 1, flexDirection: 'row', marginBottom: verticalScale(10), backgroundColor: colors.commonWhiteColor, borderRadius: verticalScale(6), paddingHorizontal: verticalScale(10), paddingVertical: verticalScale(10) }}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listDataView}>
         <View style={{ flex: 2 }}>
-          <Image style={[styles.mainHatImageStyle, { height: verticalScale(115) }]} source={item.image} />
-          <Image style={{
-            width: verticalScale(22),
-            height: verticalScale(22),
-            position: 'absolute',
-            right: 0,
-            top: 10
-          }} source={UN_LIKE_IMAGE} />
+          <Image style={[styles.mainHatImageStyle, { height: verticalScale(115) }]} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item?.attributes?.is_liked ?
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
+              <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
+            </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, true)}>
+              <Image resizeMode="contain" style={styles.likeUnLikeImage} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
         </View>
-        <View style={{ flex: 4, paddingHorizontal: verticalScale(20) }}>
-          <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(15) }}>Orange Trilby Hat</Text>
-          <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(10), paddingTop: 3 }}>Go full throttle with this modern five-panel baseball cap...</Text>
-          <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), paddingVertical: verticalScale(9) }}>$ 45</Text>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <View style={{ justifyContent: 'center', alignItems: 'center', width: verticalScale(90), height: verticalScale(35), borderRadius: 6, backgroundColor: colors.primaryRedColor }}>
-              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(10), color: colors.commonWhiteColor }}>{strings.buyNowLabel}</Text>
+        <View style={styles.contentSecondData}>
+          <Text style={styles.contentTitle}>{item?.attributes?.title}</Text>
+          <Text numberOfLines={2} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+          <Text style={styles.priceTextStyle}>{item?.attributes?.prices}</Text>
+          <View style={styles.addToCarytMainView}>
+            <View style={styles.buyNowView}>
+              <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
             </View>
-            <View style={{ justifyContent: 'center', alignItems: 'center', width: verticalScale(90), height: verticalScale(35), borderRadius: 6, borderWidth: 1 }}>
-              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(10) }}>{strings.addToCartLabel}</Text>
+            <View style={styles.addToCartView}>
+              <Text style={styles.addToCartText}>{strings.addToCartLabel}</Text>
             </View>
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
     )
   };
 
@@ -69,63 +144,9 @@ const SeeAllView = (props: any) => {
   };
 
 
-  const initialOption = [
-    {
-      title: "Colors",
-      optionData: [
-        { name: 'Red', checked: false },
-        { name: 'Yellow', checked: false },
-        { name: 'Green', checked: false },
-        { name: 'Blue', checked: false },
-        { name: 'Black', checked: false },
-        { name: 'White', checked: false },
-      ]
-    },
-    {
-      title: "Size",
-      optionData: [
-        { name: 'Small', checked: false },
-        { name: 'Medium', checked: false },
-        { name: 'Large', checked: false },
-        { name: 'X-Large', checked: false },
-        { name: 'XX-Large', checked: false },
-        { name: 'XXX-Large', checked: false },
-      ]
-    },
-    {
-      title: "Style/Type",
-      optionData: [
-        { name: 'Option 1', checked: false },
-        { name: 'Option 2', checked: false },
-        { name: 'Option 3', checked: false },
-        { name: 'Option 4', checked: false },
-        { name: 'Option 5', checked: false },
-      ]
-    },
-    {
-      title: "Condition",
-      optionData: [
-        { name: 'Option 1', checked: false },
-        { name: 'Option 2', checked: false },
-      ]
-    },
-    {
-      title: "Brand",
-      optionData: [
-        { name: 'Option 1', checked: false },
-        { name: 'Option 2', checked: false },
-        { name: 'Option 3', checked: false },
-        { name: 'Option 4', checked: false },
-        { name: 'Option 5', checked: false },
-        { name: 'Option 6', checked: false },
-      ]
-    },
-  ];
-  const [sections, setSections] = useState<any>(initialOption);
-
   const handleCheckboxToggle = (sectionIndex: string | number, itemIndex: string | number) => {
     const updatedOptions: any = [...sections];
-    updatedOptions[sectionIndex].optionData[itemIndex].checked = !updatedOptions[sectionIndex].optionData[itemIndex].checked;
+    updatedOptions[sectionIndex].data[itemIndex].checked = !updatedOptions[sectionIndex].data[itemIndex].checked;
     setSections(updatedOptions);
   };
 
@@ -140,7 +161,45 @@ const SeeAllView = (props: any) => {
     )
   };
 
+  async function handleSearchKey() {
+    const formattedData: any = {
+      filters: {}
+    };
+    sections.forEach((option: { data: any[]; title: string; }) => {
+      const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+      formattedData.filters[option.title.toLowerCase()] = checkedItems;
+    });
+    const filtersValue = formattedData.filters;
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const params = {
+          "q": '',
+          "filters": filtersValue
+        };
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        if (res?.status == 200) {
+          if (res?.data?.data?.length > 0) {
+            setRenderdata(res?.data?.data)
+          } else {
+            setRenderdata(data?.data)
+          }
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
   function handleFilter() {
+    handleSearchKey();
     setFilterModal(false);
   };
   function handleFilterModal() {
@@ -156,8 +215,8 @@ const SeeAllView = (props: any) => {
         handleRenderData={handleRenderData}
         handleListData={handleListData}
         handleFilterModal={handleFilterModal}
+        renderdata={renderdata}
       />
-
 
       <Modal
         isVisible={filterModal}
@@ -190,7 +249,7 @@ const SeeAllView = (props: any) => {
                       <View style={{ paddingTop: 15 }}>
                         {renderSectionHeader(item?.item?.title)}
                       </View>
-                      {item?.item?.optionData.map((val: any, index: any) => handleRenderItem(val, item.index, index))}
+                      {item?.item?.data.map((val: any, index: any) => handleRenderItem(val, item.index, index))}
                     </View>
                   )
                 }}

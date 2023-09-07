@@ -249,6 +249,12 @@ const styles = StyleSheet.create({
     right: 0,
     top: 0
   },
+  bioDataText: {
+    fontSize: verticalScale(14), 
+    fontFamily: fonts.light, 
+    color: colors.blackCommonColor,
+     textAlign: 'center'
+  }
 });
 
 export default styles;

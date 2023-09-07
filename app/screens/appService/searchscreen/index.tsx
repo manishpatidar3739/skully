@@ -443,7 +443,6 @@ const SearchScreen = () => {
           "filters": filtersValue
         };
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-        console.log("res----->>>>:", res.data)
         if (res.status == 200) {
           // setSearchInput('')
           setfilterData(res.data.data)

@@ -87,7 +87,7 @@ const ContentDetail = (props: any) => {
     setSellerInfoModal(true);
   }
   function handleSellerProfile() {
-    navigation.navigate("OtherUserProfile")
+    navigation.navigate("OtherUserProfile", { data: contentData, navigation_type: 'fromContentDetail' })
   }
 
 

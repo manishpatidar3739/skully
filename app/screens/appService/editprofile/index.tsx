@@ -32,7 +32,6 @@ const EditProfile = () => {
   const [selectedCountryCode, setSelectedCountryCode] = useState('+91');
   const [imagePickerData, setImagePickerData] = useState<any>();
   const [bannerPickerData, setBannerPickerData] = useState<any>();
-  console.log("🚀 ~ file: index.tsx:37 ~ EditProfile ~ userData?.data?.data:", userData?.data?.data)
 
   const [userProfileData, setUserProfileData] = useState({
     email: userData?.data?.data?.attributes?.email,
@@ -56,7 +55,7 @@ const EditProfile = () => {
       .matches(/^\S*$/, strings.noWhiteSpaceAllowed)
       .required(strings.usernameRequired),
     name: yup.string()
-      .required(strings.firstNameRequired)
+      .required(strings.nameRequired)
       .min(2, strings.firstNameLimit),
     date: yup.string()
       .required(strings.dobError),
@@ -95,10 +94,7 @@ const EditProfile = () => {
       }
       try {
         const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
-        console.log("USER_SIGNUP~ handleEditProfile ~ res:", res.data.data)
         if (res.status == 200) {
-          console.log("🚀 ~ file: index.tsx:106 ~ handleEditProfile ~ res:", res.data.data.attributes)
-
           await AsyncStorage.setItem('userData', JSON.stringify(res));
           await setUserData(res);
           showCustomAlertMessage('Success !!', 'Profile update successfully updated', 'success');

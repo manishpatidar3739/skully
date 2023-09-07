@@ -1,12 +1,9 @@
 import React from "react";
 import { FlatList, Image, ListRenderItem, ScrollView, Text, View } from "react-native";
 import Header from "../../../../components/Header";
-import { BACK_ICON, LINE_IMAGE, USER_ICON } from "../../../../theme/constantImages";
+import { BACK_ICON } from "../../../../theme/constantImages";
 import styles from "./styles";
 import strings from "../../../../components/locales";
-import { colors } from "../../../../theme/colors";
-import { verticalScale } from "../../../../utils/scale";
-import StarRating from "../../../../components/RatingComponent/Rating";
 
 interface CartScreenInterface {
   cartData: readonly any[] | null | undefined;

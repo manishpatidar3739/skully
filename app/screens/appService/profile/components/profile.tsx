@@ -31,6 +31,8 @@ interface ProfileViewInterface {
   isLoading: any;
   handleLikesData: any;
   handleReviewList: any;
+  followingCount: any;
+  followerCount: any;
 }
 
 const ProfileView = (props: ProfileViewInterface) => {
@@ -75,6 +77,8 @@ const ProfileView = (props: ProfileViewInterface) => {
             isExpanded={props.isExpanded}
             userData={props.userData}
             isLoading={props.isLoading}
+            followingCount={props.followingCount}
+            followerCount={props.followerCount}
           />
         }
         {props.selectedTab == 2 &&

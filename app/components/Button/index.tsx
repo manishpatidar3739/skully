@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
         width: verticalScale(25),
         height: verticalScale(25),
         right: verticalScale(8),
-        bottom: Platform.OS == 'android' ? verticalScale(3): 0,
+        bottom: 0,
     },
     buttonLoaderStyle: {
         width: verticalScale(20),

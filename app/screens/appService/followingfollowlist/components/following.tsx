@@ -1,6 +1,9 @@
 import React from "react";
-import { View, Keyboard, TouchableOpacity, FlatList } from "react-native";
+import { View, FlatList, Text } from "react-native";
 import styles from "./styles";
+import { fonts } from "../../../../theme/Fonts";
+import { verticalScale } from "../../../../utils/scale";
+import { colors } from "../../../../theme/colors";
 
 interface FollowingInterface {
   followingList: any;
@@ -9,10 +12,20 @@ interface FollowingInterface {
 const Following = (props: FollowingInterface) => {
   return (
     <View style={styles.mainContainer}>
+      {props.followingList.length > 0 ? <View style={{ paddingLeft: verticalScale(20), paddingVertical: verticalScale(20) }}>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Most Recent Views</Text>
+      </View> : null}
       <FlatList
         data={props.followingList}
         showsVerticalScrollIndicator={false}
         renderItem={props.handleFollowingList}
+        ListEmptyComponent={() => {
+          return (
+            <View style={{ paddingTop: verticalScale(20) }}>
+              <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor, fontSize: verticalScale(16), textAlign: 'center' }}>No Following</Text>
+            </View>
+          )
+        }}
       />
     </View>
   );
