@@ -142,8 +142,8 @@ const styles = StyleSheet.create({
         width: '50%'
     },
     hatImageLookingFor: {
-        width: verticalScale(155),
-        height: verticalScale(155),
+        width: verticalScale(165),
+        height: verticalScale(165),
         borderRadius: verticalScale(8),
     },
     deletModalMainContainer: {
