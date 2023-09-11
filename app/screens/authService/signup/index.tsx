@@ -125,7 +125,6 @@ const SignUp = ({ props }: any) => {
             }
             try {
                 const res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
-                console.log("res:", res.headers.confirmation_token)
                 if (res.status == 200) {
                     setLoading(false);
                     showCustomAlertMessage('Success !!', 'Email successfully send to your email address', 'success');

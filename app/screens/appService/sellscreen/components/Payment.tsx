@@ -21,7 +21,7 @@ const PaymentView = (props: PaymentInterface) => {
     <View style={styles.mainContainer}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }} >
         <View style={styles.firstContainPayment}>
-          <Image style={styles.skullyBlanceCard} source={PAYMENT_BG_IMAGE} />
+          <Image resizeMode="contain" style={styles.skullyBlanceCard} source={PAYMENT_BG_IMAGE} />
           <View style={styles.cardBalanceView}>
             <Text style={styles.skullyBalanceText}>Your <Text style={styles.skullyTextMainStyle}>Skully</Text> Balance</Text>
             <Text style={{ marginVertical: verticalScale(8), fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(25) }}>$400.00</Text>

@@ -11,18 +11,21 @@ const styles = StyleSheet.create({
   homeContain: {
     flex: 1
   },
-  mainHeaderContainer: {
-    flex: 0.6,
-    justifyContent: 'center',
-    paddingHorizontal: verticalScale(10),
-    flexDirection: 'row',
-    backgroundColor:  colors.primaryThemeGradient,
-    paddingTop: verticalScale(28),
-    bottom: Platform.OS == 'ios' ?  verticalScale(0) : verticalScale(2)
-  },
   headerFirstContainer: {
     flex: 5.4,
     justifyContent: 'center'
+  },
+  mainHeaderContainer: {
+    flex: 0.6,
+    justifyContent: 'flex-end',
+    backgroundColor: colors.primaryThemeGradient,
+    paddingHorizontal: verticalScale(10),
+    paddingBottom:verticalScale(10),
+  },
+  secondContainer: {
+    flex: 5.4,
+    paddingHorizontal: verticalScale(20),
+    backgroundColor: colors.primaryThemeGradient,
   },
   headerSecondContainer: {
     flex: 0.8,
@@ -127,8 +130,8 @@ const styles = StyleSheet.create({
     margin: verticalScale(10)
   },
   hatImageLookingFor: {
-    width: verticalScale(162),
-    height: verticalScale(162),
+    width: verticalScale(155),
+    height: verticalScale(155),
     borderRadius: verticalScale(8)
   },
   rightArrowStyle: {
@@ -153,7 +156,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(11),
     fontFamily: fonts.light,
     color: colors.commonWhiteColor,
-    width: '50%'
+    width: '20%',
   },
   brandItemView: {
     margin: verticalScale(5),

@@ -244,8 +244,6 @@ const Profile = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.PROFILE_LIST, null, header);
-        console.log("PROFILE_LISTres?.data?.data?.attributes:", res?.data?.data?.attributes)
-
         if (res.status == 200) {
           setYourPurchase(res?.data?.data?.attributes?.purchased_hats)
           setSuggestedList(res?.data?.data?.attributes?.suggested_for_you)

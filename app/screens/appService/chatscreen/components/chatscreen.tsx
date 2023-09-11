@@ -22,6 +22,9 @@ const ChatScreenView = (props: ChatScreenViewInterface) => {
           leftHeaderText={'Chat'}
           noMiddleLabel={true}
           RightImage={CART_IMAGE}
+          leftHeaderContainer={{flex:1.5}}
+          rightHeaderContainer={{flex:1.5}}
+          MainHeadStyle={{flex:3}}
         />
       </View>
       <View style={styles.secondContainer}>

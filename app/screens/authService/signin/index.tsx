@@ -54,9 +54,6 @@ const SignInLogin = ({navigation}:any) => {
         }
         try {
             const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
-            console.log("USER_SIGNINhandleLogin ~ res:", res)
-            console.log("typee USER_SIGNINhandleLogin ~ res:",typeof res)
-
             if (res.status == 200) {
               if (res.data.data.attributes.confirmed) {
                 setLoading(false);
@@ -102,9 +99,6 @@ const SignInLogin = ({navigation}:any) => {
         }
         try {
             const res = await apiCall('POST', apiEndPoints.GOOGLE_SIGNIN, data, header);
-            console.log("GOOGLE_SIGNINogleLoginApi ~ res:", res)
-            console.log("typee GOOGLE_SIGNIN ~ res:",typeof res)
-
             if (res.status == 200) {
                 setLoading(false);
                 await auth.signIn(res.headers.authorization);

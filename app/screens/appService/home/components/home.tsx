@@ -11,6 +11,7 @@ import { verticalScale } from "../../../../utils/scale";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface HomeViewInterface {
+  handleDetail: any;
   handleSeeAll(mostPopular: readonly any[] | null | undefined, arg1: string): void;
   isSearching: any;
   hatWeeks: any;
@@ -34,7 +35,7 @@ const HomeView = (props: HomeViewInterface) => {
       style={styles.homeContain}>
       <View style={styles.homeContain}>
         <View style={styles.mainHeaderContainer}>
-          {props.isSearching ?
+          {/* {props.isSearching ?
             <RNTextInput
               mainContainerInput={styles.mainInputContainer}
               editable={true}
@@ -49,7 +50,7 @@ const HomeView = (props: HomeViewInterface) => {
               handleRightImage={props.handleSearch}
               notValidWithFormik={true}
               rightIconStyle={styles.rightIconStylesInput}
-            /> :
+            /> : */}
             <Header
               leftImg={SEARCH_ICON_HEADER}
               isLeftHeaderText={false}
@@ -57,9 +58,11 @@ const HomeView = (props: HomeViewInterface) => {
               RightImage={CART_IMAGE}
               onPressRightImage={props.handleCart}
               handleBackButton={props.handleSearch}
-              mncontainer={{ bottom: verticalScale(2) }}
+              leftHeaderContainer={{flex:1.5}}
+              rightHeaderContainer={{flex:1.5}}
+              MainHeadStyle={{flex:3}}
             />
-          }
+          {/* } */}
         </View>
         <View style={styles.mainBodyContainer}>
           <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
@@ -85,7 +88,7 @@ const HomeView = (props: HomeViewInterface) => {
               <Slider
                 isLoading={props.isLoading}
                 imageArray={props.hatWeeks}
-                handleDetails={() => console.log("handleDetailss")}
+                handleDetails={(item,index) =>  props?.handleDetail(item,index)}
               />}
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               {props?.mostPopular?.length > 0 && <View style={styles.contentTextContainer}>
@@ -155,7 +158,7 @@ const HomeView = (props: HomeViewInterface) => {
                   numColumns={2}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  columnWrapperStyle={styles.flatListContentStyle}
+                  columnWrapperStyle={[styles.flatListContentStyle,{justifyContent:'space-between'}]}
                   renderItem={props.handleLookingForItem}
                 />}
               {props?.yourLikes?.length > 0 &&

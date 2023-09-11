@@ -131,7 +131,8 @@ const styles = StyleSheet.create({
   itemTitleStyle: {
     fontSize: verticalScale(15),
     color: colors.secondaryThemeColor,
-    fontFamily: fonts.medium
+    fontFamily: fonts.light,
+    textTransform:'capitalize'
   },
   imageItemContainer: {
     flex: 4.8,

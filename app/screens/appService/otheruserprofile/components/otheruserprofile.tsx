@@ -59,7 +59,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
       <View style={styles.secondContainer}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
 
-          <ImageBackground source={BACKGROUND_PROFILE_IMAGE} style={styles.profileDetialView}>
+          <ImageBackground source={{ uri: BASEURL + props?.otherUserProfile?.attributes?.banner_picture_url }} style={styles.profileDetialView}>
             <View style={styles.profileViewContainer}>
               <Image style={styles.userProfileStyle} source={{ uri: BASEURL + props?.otherUserProfile?.attributes?.profile_picture_url }} />
             </View>

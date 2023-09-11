@@ -333,6 +333,70 @@ const styles = StyleSheet.create({
   backIconStyle: {
     width: verticalScale(24),
     height: verticalScale(24)
+  },
+  shareUserViewStyle: {
+    flex: 3.8, 
+    alignItems: 'flex-start' 
+  },
+  shareUserModalText: {
+    fontFamily: fonts.heavy,
+     fontSize: verticalScale(16), 
+     color: colors.blackCommonColor
+  },
+  emailSmsMainContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around', 
+    paddingHorizontal: '32%'
+  },
+  smsContainer: {
+    alignItems: 'center' 
+  },
+  messageIconStyle: {
+    width: verticalScale(45), 
+    height: verticalScale(45)
+  },
+  smsTextStyle: {
+    fontFamily: fonts.light, 
+    color: colors.blackCommonColor,
+     fontSize: verticalScale(12), 
+     paddingTop: verticalScale(5) 
+  },
+  userContentDetailView: {
+    flexDirection: 'row', 
+    alignItems: 'center',
+     justifyContent: 'space-between'
+  },
+  userNameStyle: {
+    fontFamily: fonts.heavy, 
+    fontSize: verticalScale(14), 
+    color: colors.blackCommonColor 
+  },
+  nameTextStyle: {
+    fontFamily: fonts.light, 
+    fontSize: verticalScale(14), 
+    color: colors.inputLabelColor
+  },
+  shareSelectImage: {
+    width: verticalScale(25), 
+    height: verticalScale(25)
+  },
+  backButtonView: {
+    flex: 2, 
+    justifyContent: 'center', 
+    alignItems: 'flex-start'
+  },
+  reportProblemTextStyle: {
+    fontFamily: fonts.heavy, 
+    fontSize: verticalScale(16),
+    color: colors.blackCommonColor 
+  },
+  reportProblemView: {
+    flex: 4,
+     alignItems: 'flex-start' 
+  },
+  textInputStyle: {
+    fontFamily: fonts.light,
+    paddingRight: verticalScale(10),
   }
 });
 

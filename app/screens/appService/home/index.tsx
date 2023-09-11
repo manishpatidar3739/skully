@@ -174,7 +174,7 @@ const Home = () => {
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
           <Text style={styles.offerMainBoldHeading}>{item?.attributes?.title}</Text>
-          <Text style={styles.offerUpToText}>{item?.attributes?.description}</Text>
+          <Text numberOfLines={2} style={styles.offerUpToText}>{item?.attributes?.description}</Text>
         </View>
       </TouchableOpacity>
     )
@@ -217,6 +217,7 @@ const Home = () => {
         isSearching={isSearching}
         handleSeeAll={handleSeeAll}
         isLoading={isLoading}
+        handleDetail={handleDetail}
         handleCart={handleCart}
       />
     </View>

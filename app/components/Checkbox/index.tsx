@@ -49,7 +49,6 @@ const CheckBox = (props: CheckBoxProps) => {
             contentContainerStyle={[horizontal ? styles.contentHorizontalStyle : styles.contentStyle]}
             horizontal={horizontal}
             renderItem={(val: any) => {
-                console.log("val:", val)
                 return (
                     <>
                         <View style={styles.itemContainer}>

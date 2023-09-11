@@ -1,5 +1,5 @@
 import React, { useContext, useRef, useState } from "react";
-import { FlatList, Image, TouchableOpacity, Text, View } from 'react-native';
+import { FlatList, Image, TouchableOpacity, Text, View, Platform } from 'react-native';
 import EditProfileView from "./components/editprofile";
 import { useNavigation } from "@react-navigation/native";
 import * as yup from 'yup';

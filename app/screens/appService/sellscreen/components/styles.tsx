@@ -236,19 +236,20 @@ const styles = StyleSheet.create({
     backgroundColor: colors.commonWhiteColor,
   },
   firstContainPayment: {
-    flex: 2,
+    flex: 1,
     width: '100%',
     height: '100%',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   secondContainPayment: {
-    flex: 4,
+    flex: 5,
     paddingHorizontal: verticalScale(20)
   },
   skullyBlanceCard: {
-    height: verticalScale(210),
-    width: verticalScale(400)
+    height: DimensionsScale.height / 3.2,
+    width: '100%',
+    alignSelf:'center'
   },
   cardBalanceView: {
     position: 'absolute',

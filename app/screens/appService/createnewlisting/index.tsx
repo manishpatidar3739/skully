@@ -15,47 +15,11 @@ import { verticalScale } from "../../../utils/scale";
 import { ImageSourcePropType } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { ImageBackground } from "react-native";
+import DeviceInfo from "react-native-device-info";
 
 const CreateNewListingScreen = () => {
   const navigation: any = useNavigation();
-  const [photosList, setPhotosList] = useState<any>([
-    {
-      id: 0,
-      image: HAT6_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
+  const [photosList, setPhotosList] = useState<any>([]);
   const [isImageGrid, setIsImageGrid] = useState(false);
   const [selectedImages, setSelectedImages] = useState<any>([]);
   const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
@@ -137,14 +101,13 @@ const CreateNewListingScreen = () => {
     } else {
       setSelectedImages([...selectedImages, index]);
     }
-
   };
 
   const renderImageGridItem = ({ item, index }: any) => {
     return (
       <TouchableOpacity onPress={() => handleImageSelector(item, index)} style={[styles.itemGrid]} >
-        <Image source={item.image} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} />
-        {/* <Image source={{ uri: item?.node?.image?.uri }} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} /> */}
+        {/* <Image source={item.image} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} /> */}
+        <Image source={{ uri: item?.node?.image?.uri }} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} />
         {item.isSelected && (
           <View style={[styles.innerItem, { height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9, left: verticalScale(2) }]} />
         )}
@@ -154,18 +117,19 @@ const CreateNewListingScreen = () => {
       </TouchableOpacity>
     );
   };
+  const version:any= DeviceInfo.getSystemVersion();
 
   useEffect(() => {
     async function fetchPhotos() {
       if (Platform.OS === 'android') {
-        check(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
+        check(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
           .then((result) => {
             switch (result) {
               case RESULTS.UNAVAILABLE:
                 console.log('This feature is not available (on this device / in this context)');
                 break;
               case RESULTS.DENIED:
-                request(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then((result) => {
+                request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then((result) => {
                   if (result == 'blocked') {
                     Alert.alert(
                       strings.photoLibraryLabel || "",
@@ -280,8 +244,7 @@ const CreateNewListingScreen = () => {
       first: 20, // Change this to the number of photos you want to fetch
       assetType: 'Photos',
     });
-
-    // setPhotosList(response.edges);
+    setPhotosList(response.edges);
   };
 
 
@@ -300,9 +263,7 @@ const CreateNewListingScreen = () => {
   function handleSelectedImages({ item, index }: any) {
     return (
       <TouchableOpacity style={styles.listContain}>
-      
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          {/* <Image style={styles.mainHatImageStyle} source={{ uri: item?.node?.image?.uri }} /> */}
+          <Image style={styles.mainHatImageStyle} source={{ uri: item?.node?.image?.uri }} />
         <ImageBackground imageStyle={{borderRadius: verticalScale(6),borderTopLeftRadius:0,borderTopRightRadius:0}} style={[styles.mainHatImageStyle,{position:'absolute',height:verticalScale(30),justifyContent:'center',alignItems:'center',bottom:0,borderRadius:0}]}  source={IMAGE_BG_BLACK} >
           <Text style={{fontFamily:fonts.light,fontSize:verticalScale(13),color:colors.commonWhiteColor}}>Change image</Text>
           </ImageBackground> 

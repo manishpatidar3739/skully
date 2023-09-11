@@ -48,6 +48,9 @@ const ProfileView = (props: ProfileViewInterface) => {
           RightImage2={SETTINGS_ICON}
           onPressRightImage={props.handleNotification}
           onPressRightImage2={props.handleLogout}
+          leftHeaderContainer={{flex:1.5}}
+          rightHeaderContainer={{flex:1.5}}
+          MainHeadStyle={{flex:3}}
         />
       </View>
       <View style={styles.secondContainer}>

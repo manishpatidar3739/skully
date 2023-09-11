@@ -34,30 +34,36 @@ const SearchView = (props: SearchViewInterface) => {
           leftHeaderText={strings.searchLabel}
           noMiddleLabel={true}
           RightImage={CART_IMAGE}
+          leftHeaderContainer={{flex:1.5}}
+          rightHeaderContainer={{flex:1.5}}
+          MainHeadStyle={{flex:3}}
         />
       </View>
       <View style={styles.secondContainer}>
         <View style={{ paddingHorizontal: verticalScale(20) }}>
-
-          <TouchableOpacity style={{}} onPress={props.handleSearchBar}>
-            <View pointerEvents='none'>
-              <RNTextInput
-                mainContainerInput={styles.mainInputContainer}
-                editable={false}
-                rightImage={SEARCH_ICON_HEADER}
-                placeholder="Search by name"
-                keyboardType="default"
-                showRightImage={true}
-                style={{
-                  width: '82%',
-                  fontFamily: fonts.light
-                }}
-                notValidWithFormik={true}
-                rightIconStyle={styles.rightIconStylesInput}
-              />
-            </View>
-          </TouchableOpacity>
-
+          {props.isLoading ? <SkeletonPlaceholder borderRadius={4}>
+            <TouchableOpacity style={{ paddingTop: verticalScale(30) }} >
+              <View style={styles.mainInputContainer} />
+            </TouchableOpacity>
+          </SkeletonPlaceholder> :
+            <TouchableOpacity style={{}} onPress={props.handleSearchBar}>
+              <View pointerEvents='none'>
+                <RNTextInput
+                  mainContainerInput={styles.mainInputContainer}
+                  editable={false}
+                  rightImage={SEARCH_ICON_HEADER}
+                  placeholder="Search by name"
+                  keyboardType="default"
+                  showRightImage={true}
+                  style={{
+                    width: '82%',
+                    fontFamily: fonts.light
+                  }}
+                  notValidWithFormik={true}
+                  rightIconStyle={styles.rightIconStylesInput}
+                />
+              </View>
+            </TouchableOpacity>}
         </View>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
           <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(15) }]}>
@@ -139,7 +145,7 @@ const SearchView = (props: SearchViewInterface) => {
                 <Image style={styles.borderStyles} source={LINE_IMAGE} />
                 <View style={styles.contentTextContainer}>
                   <Text style={styles.contentTitleStyle}>Recent Viewed</Text>
-                  <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, 'Recent Viewed')} style={styles.seeAllContainer}>
+                  <TouchableOpacity onPress={() => props.handleSeeAll(props.recentViewed, 'Recent Viewed')} style={styles.seeAllContainer}>
                     <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                     <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                   </TouchableOpacity>

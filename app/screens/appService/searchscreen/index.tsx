@@ -2,8 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
-import { HAT4_IMAGE, HAT_IMAGE, HAT6_IMAGE, RIGHT_ARROW, HAT1_IMAGE, HAT3_IMAGE, HAT2_IMAGE, HAT5_IMAGE, UN_LIKE_IMAGE, LINE_IMAGE, CROSS_ICON, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE } from "../../../theme/constantImages";
-import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import { RIGHT_ARROW, UN_LIKE_IMAGE, LINE_IMAGE, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./components/styles";
 import SearchingHats from "./components/searchinghats";
 import { verticalScale } from "../../../utils/scale";
@@ -18,6 +17,7 @@ import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
+import LinearGradient from "react-native-linear-gradient";
 
 const SearchScreen = () => {
   const { userData }: any = useContext(UserContext);
@@ -368,7 +368,7 @@ const SearchScreen = () => {
 
   function handlefilterData({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)}  style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
@@ -380,7 +380,7 @@ const SearchScreen = () => {
         </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
         <Text style={styles.hatPriceStyle} >{item.attributes.price}</Text>
-      </View>
+      </TouchableOpacity>
     )
   };
 
@@ -408,7 +408,6 @@ const SearchScreen = () => {
           "filters": filtersValue
         };
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-        console.log("res----->>>>:", res.data)
         if (res.status == 200) {
           // setSearchInput('')
           setfilterData(res.data.data)
@@ -445,7 +444,7 @@ const SearchScreen = () => {
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
         if (res.status == 200) {
           // setSearchInput('')
-          setfilterData(res.data.data)
+          setfilterData(res?.data?.data)
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -464,6 +463,17 @@ const SearchScreen = () => {
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
   };
+
+  function handleClearFilter() {
+    const updatedOption = sections.map((option:any) => ({
+      ...option,
+      data: option?.data?.map((item:any) => ({
+          ...item,
+          checked: false,
+      })),
+  }));
+  setSections(updatedOption);
+  }
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
@@ -507,14 +517,17 @@ const SearchScreen = () => {
         <View style={{ justifyContent: 'flex-end', height: '100%', backgroundColor: colors.primaryThemeGradient }}>
           <View style={styles.deletModalMainContainer}>
             <View style={styles.firstModalContainer}>
-              <View style={{ flex: 2 }}>
+              <View style={{ flex: 1 }}>
                 <TouchableOpacity onPress={() => setFilterModal(false)}>
                   <Image style={{ width: verticalScale(25), height: verticalScale(25) }} source={BACK_ICON} />
                 </TouchableOpacity>
               </View>
-              <View style={{ flex: 4 }}>
+              <View style={{ flex: 4, alignItems: 'center', justifyContent: 'center' }}>
                 <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(20) }}>Search by filter</Text>
               </View>
+              <TouchableOpacity onPress={() => handleClearFilter()} style={{ flex: 1, alignItems: 'flex-end', justifyContent: 'center', height: verticalScale(30) }}>
+                <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy, fontSize: verticalScale(12) }}>Clear All</Text>
+              </TouchableOpacity>
             </View>
             <View style={styles.modalSecondContainer}>
               <FlatList

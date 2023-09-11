@@ -26,7 +26,7 @@ const Followingfollowlist = (props: any) => {
   const [isSearching, setIsSearching] = useState(false);
 
   useEffect(() => {
-    if (props?.route?.params?.data.id == userData.data.data.id) {
+    if (props?.route?.params?.data?.id == userData?.data?.data?.id) {
       currentUserFollowingFollow();
     } else {
       userFollowingFollow();
@@ -42,11 +42,11 @@ const Followingfollowlist = (props: any) => {
         'uid': userData.headers.uid
       }
       try {
-        const followers_list = await apiCall('GET', apiEndPoints.FOLLOWING_FOLLOWERS_USER + `${props?.route?.params?.data.id}` + '/followers', null, header);
+        const followers_list = await apiCall('GET', apiEndPoints.FOLLOWING_FOLLOWERS_USER + `${props?.route?.params?.data?.id}` + '/followers', null, header);
         if (followers_list.status == 200) {
           setFollowersList(followers_list.data.data)
         }
-        const following_list = await apiCall('GET', apiEndPoints.FOLLOWING_FOLLOWERS_USER + `${props?.route?.params?.data.id}` + '/followings', null, header);
+        const following_list = await apiCall('GET', apiEndPoints.FOLLOWING_FOLLOWERS_USER + `${props?.route?.params?.data?.id}` + '/followings', null, header);
         if (following_list.status == 200) {
           setFollowingList(following_list.data.data)
         }
@@ -91,7 +91,7 @@ const Followingfollowlist = (props: any) => {
   };
 
   function handleFollowerUser(item: any) {
-    if (item.id == userData.data.data.id) {
+    if (item.id == userData?.data?.data?.id) {
       navigation.navigate("Profile", { data: item })
     } else {
       navigation.navigate("OtherUserProfile", { data: item })
@@ -99,7 +99,7 @@ const Followingfollowlist = (props: any) => {
   };
 
   function handleFollowingUser(item: any) {
-    if (item.id == userData.data.data.id) {
+    if (item.id == userData?.data?.data?.id) {
       navigation.navigate("Profile", { data: item })
     } else {
       navigation.navigate("OtherUserProfile", { data: item })
@@ -115,7 +115,7 @@ const Followingfollowlist = (props: any) => {
               <Image resizeMode="contain" style={styles.userImageStyle} source={{ uri: BASEURL + item?.attributes?.profile_picture_url }} />
               <View style={styles.userDetailContain}>
                 <Text style={styles.userNameText}>{item?.attributes?.name}</Text>
-                {props?.route?.params?.data.id == userData.data.data.id &&
+                {props?.route?.params?.data?.id == userData?.data?.data?.id &&
                   (!item?.attributes?.is_followed_by_me && <TouchableOpacity onPress={() => handleFollowingFollowApi(item?.attributes?.is_followed_by_me, item)}>
                     <Text style={styles.followTextStyle}>{strings.followLabel}</Text>
                   </TouchableOpacity>)}
@@ -123,7 +123,7 @@ const Followingfollowlist = (props: any) => {
             </View>
           </View>
           <View style={{ flex: 1.8 }}>
-            {props?.route?.params?.data.id == userData.data.data.id && (<Button
+            {props?.route?.params?.data?.id == userData?.data?.data?.id && (<Button
               buttonText={strings.removeLabel}
               style={{ paddingVertical: verticalScale(10), height: verticalScale(38) }}
               buttonType={'tertiary'}
@@ -179,7 +179,7 @@ const Followingfollowlist = (props: any) => {
             </View>
           </View>
           <View style={{ flex: 1.8 }}>
-            {props?.route?.params?.data.id == userData.data.data.id && (item?.attributes?.is_followed_by_me ?
+            {props?.route?.params?.data?.id == userData?.data?.data?.id && (item?.attributes?.is_followed_by_me ?
               <Button
                 buttonText={strings.followingLabel}
                 style={{ paddingVertical: verticalScale(10), height: verticalScale(38) }}

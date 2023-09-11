@@ -345,33 +345,32 @@ const OtherUserProfile = (props: any) => {
               <TouchableOpacity onPress={() => setShowShareModal(false)} style={styles.mainShareView}>
                 <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
               </TouchableOpacity>
-              <View style={{ flex: 3.8, alignItems: 'flex-start' }}>
-                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor }}>{strings.shareUserLabel}</Text>
+              <View style={styles.shareUserViewStyle}>
+                <Text style={styles.shareUserModalText}>{strings.shareUserLabel}</Text>
               </View>
             </View>
             <View style={styles.modalSecondContainer}>
-              <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingHorizontal: '32%' }}>
-                <View style={{ alignItems: 'center' }}>
-                  <Image resizeMode="contain" style={{ width: verticalScale(45), height: verticalScale(45) }} source={MESSAGE_ICON_OTHER_USER} />
-                  <Text style={{ fontFamily: fonts.light, color: colors.blackCommonColor, fontSize: verticalScale(12), paddingTop: verticalScale(5) }}>{strings.SMSLabel}</Text>
+              <View style={styles.emailSmsMainContainer}>
+                <View style={styles.smsContainer}>
+                  <Image resizeMode="contain" style={styles.messageIconStyle} source={MESSAGE_ICON_OTHER_USER} />
+                  <Text style={styles.smsTextStyle}>{strings.SMSLabel}</Text>
                 </View>
-                <View style={{ alignItems: 'center' }}>
-                  <Image resizeMode="contain" style={{ width: verticalScale(45), height: verticalScale(45) }} source={EMAIL_ICON_OTHER_USER} />
-                  <Text style={{ fontFamily: fonts.light, color: colors.blackCommonColor, fontSize: verticalScale(12), paddingTop: verticalScale(5) }}>{strings.Email}</Text>
+                <View style={styles.smsContainer}>
+                  <Image resizeMode="contain" style={styles.messageIconStyle} source={EMAIL_ICON_OTHER_USER} />
+                  <Text style={styles.smsTextStyle}>{strings.Email}</Text>
                 </View>
               </View>
               <Image style={styles.borderStyles} source={LINE_IMAGE} />
               <View style={{ paddingHorizontal: verticalScale(20) }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Image style={{ width: verticalScale(45), height: verticalScale(45), borderRadius: verticalScale(30) }} source={USER_ICON} />
+                <View style={styles.userContentDetailView}>
+                  <View style={[styles.smsContainer, { flexDirection: 'row' }]}>
+                    <Image style={[styles.messageIconStyle, { borderRadius: verticalScale(30) }]} source={USER_ICON} />
                     <View style={{ paddingLeft: verticalScale(5) }}>
-                      <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Mohit2355</Text>
-                      <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.inputLabelColor }}>Mohit Soni</Text>
+                      <Text style={styles.userNameStyle}>Mohit2355</Text>
+                      <Text style={styles.nameTextStyle}>Mohit Soni</Text>
                     </View>
                   </View>
-
-                  <Image style={{ width: verticalScale(25), height: verticalScale(25) }} source={SHARE_SELECT_ICON} />
+                  <Image style={styles.shareSelectImage} source={SHARE_SELECT_ICON} />
                 </View>
                 <Image style={styles.borderStyles} source={LINE_IMAGE} />
               </View>
@@ -385,21 +384,18 @@ const OtherUserProfile = (props: any) => {
         >
           <View style={[styles.userOptionModalContainer, { height: '45%', backgroundColor: colors.commonWhiteColor }]}>
             <View style={styles.firstReportModalContainer}>
-              <TouchableOpacity onPress={() => setShowReportModal(false)} style={{ flex: 2, justifyContent: 'center', alignItems: 'flex-start' }}>
+              <TouchableOpacity onPress={() => setShowReportModal(false)} style={styles.backButtonView}>
                 <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
               </TouchableOpacity>
-              <View style={{ flex: 4, alignItems: 'flex-start' }}>
-                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor }}>{strings.reportProblemLabel}</Text>
+              <View style={styles.reportProblemView}>
+                <Text style={styles.reportProblemTextStyle}>{strings.reportProblemLabel}</Text>
               </View>
             </View>
             <View style={styles.modalReportSecondContainer}>
               <RNTextInput
                 mainContainerInput={styles.mainInputContainer}
                 editable={true}
-                style={{
-                  fontFamily: fonts.light,
-                  paddingRight: verticalScale(10),
-                }}
+                style={styles.textInputStyle}
                 multiline={true}
                 placeholder="What is your reason for report?"
                 keyboardType="default"

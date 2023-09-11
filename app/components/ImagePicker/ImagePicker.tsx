@@ -10,6 +10,7 @@ import { check, PERMISSIONS, RESULTS, request } from 'react-native-permissions';
 import PickerModal from "../ImagePickerModal/PickerModal";
 import ImageCropPicker from "react-native-image-crop-picker";
 import { showCustomAlertMessage } from "../showAlertMessage";
+import DeviceInfo from "react-native-device-info";
 
 const FormImagePicker = ({
   value,
@@ -22,6 +23,8 @@ const FormImagePicker = ({
 }: any) => {
   const [isVisible, setVisible] = useState(false);
  
+ 
+  
   const selectImage = () => {
     return (
       setVisible(true)
@@ -37,12 +40,15 @@ const FormImagePicker = ({
   };
 
   async function handleCamera() {
+    console.log("handleCamera setTimeout ~---------")
+
     try {
       setTimeout(() => {
         ImageCropPicker.openCamera({
           cropping: true,
           mediaType: "photo",
         }).then((image: any) => {
+          console.log("handleCamera setTimeout ~ image:", image)
           onImageChange({
             uri: image.path,
             fileName: image.filename,
@@ -77,6 +83,7 @@ const FormImagePicker = ({
       console.log("error open album", error)
     }
   };
+  const version:any= DeviceInfo.getSystemVersion();
   // const errors = error && touched ? error : undefined;
   return (
     <>
@@ -197,23 +204,25 @@ const FormImagePicker = ({
                   });
               });
             } else {
-              request(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then(async (result) => {
-                await check(PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
+              request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then(async (result) => {
+                console.log("firstttt result:", result)
+
+                await check(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
                   .then((result) => {
+                    console.log("secondd result:", result)
                     switch (result) {
                       case RESULTS.UNAVAILABLE:
                         console.log('This feature is not available (on this device / in this context)');
                         break;
                       case RESULTS.DENIED:
-                        // Alert.alert(
-                        //   strings.photoLibraryLabel || "",
-                        //   strings.photoLibraryDescriptionLabel || "",
-                        //   [
-                        //     { text: strings.cancelLabel, style: 'cancel' },
-                        //     { text: strings.openSettings, onPress: openSettings },
-                        //   ]
-                        // );
-                        handleImageLibrary();
+                        Alert.alert(
+                          strings.photoLibraryLabel || "",
+                          strings.photoLibraryDescriptionLabel || "",
+                          [
+                            { text: strings.cancelLabel, style: 'cancel' },
+                            { text: strings.openSettings, onPress: openSettings },
+                          ]
+                        );
                         break;
                       case RESULTS.LIMITED:
                         showCustomAlertMessage('Warning', 'The permission is limited: some actions are possible', 'warning');

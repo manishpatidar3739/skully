@@ -132,7 +132,8 @@ const styles = StyleSheet.create({
     offerMainBoldHeading: {
         fontSize: verticalScale(20),
         fontFamily: fonts.heavy,
-        color: colors.commonWhiteColor
+        color: colors.commonWhiteColor,
+        textTransform:'capitalize'
     },
     offerUpToText: {
         fontSize: verticalScale(11),
@@ -141,9 +142,9 @@ const styles = StyleSheet.create({
         width: '50%'
     },
     hatImageLookingFor: {
-        width: verticalScale(162),
-        height: verticalScale(162),
-        borderRadius: verticalScale(8)
+        width: verticalScale(155),
+        height: verticalScale(155),
+        borderRadius: verticalScale(8),
     },
     deletModalMainContainer: {
         height: Platform.OS == 'ios' ? '95%' : '98%',

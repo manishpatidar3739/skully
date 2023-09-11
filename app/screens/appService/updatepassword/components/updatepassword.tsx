@@ -118,9 +118,9 @@ const UpdatePasswordView = (props: UpdatePassword) => {
                 loading={props.loading}
                 style={{ marginTop: verticalScale(20) }}
               />
-              <TouchableOpacity onPress={props.handleForgotPassword}>
+              {/* <TouchableOpacity onPress={props.handleForgotPassword}>
                 <Text style={[styles.forgotPasswordStyle]}>{strings.ForgetPassword}?</Text>
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </>
           )}
         </Formik>
