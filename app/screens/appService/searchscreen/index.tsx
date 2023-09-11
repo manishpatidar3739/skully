@@ -8,7 +8,6 @@ import SearchingHats from "./components/searchinghats";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
 import Modal from "react-native-modal";
-import Checkbox from "../../../components/Checkbox";
 import strings from "../../../components/locales";
 import Button from "../../../components/Button";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -17,8 +16,6 @@ import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
-import LinearGradient from "react-native-linear-gradient";
-import { ImageBackground } from "react-native";
 
 const SearchScreen = () => {
   const { userData }: any = useContext(UserContext);
