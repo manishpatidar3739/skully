@@ -18,9 +18,13 @@ const LikesView = (props: likesInterface) => {
        {props?.isLoading ?
                 <FlatList
                   data={[{}, {}, {}]}
-                  numColumns={3}
+                  contentContainerStyle={{
+                    flexDirection: 'row',
+                    flexWrap: 'wrap',
+                    paddingHorizontal: verticalScale(20),
+                    paddingTop: verticalScale(15)
+                  }}
                   showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ paddingTop: verticalScale(15), paddingHorizontal:verticalScale(20) }}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
                   renderItem={() => {
                     return (
@@ -39,9 +43,15 @@ const LikesView = (props: likesInterface) => {
               data={props.likesData}
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
-              columnWrapperStyle={styles.likesFlatListContentStyle}
-              contentContainerStyle={{ paddingTop: verticalScale(15) }}
-              numColumns={3}
+              // columnWrapperStyle={styles.likesFlatListContentStyle}
+              // contentContainerStyle={{  }}
+              // numColumns={3}
+              contentContainerStyle={{
+                flexDirection: 'row',
+                flexWrap: 'wrap',
+                paddingHorizontal: verticalScale(20),
+                paddingTop: verticalScale(15)
+              }}
               ListEmptyComponent={() => {
                 return(
                   <View>
