@@ -60,7 +60,8 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           contentContainerStyle={{
             flexDirection: 'row',
             flexWrap: 'wrap',
-            paddingHorizontal:verticalScale(20)
+            // justifyContent: 'space-between',
+            paddingHorizontal:verticalScale(25)
           }}
         />:
         <FlatList

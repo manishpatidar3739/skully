@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy
   },
   likesFlatListContentStyle: {
-    paddingHorizontal: verticalScale(15),
+    paddingHorizontal: verticalScale(25),
   },
   deletModalMainContainer: {
     height: Platform.OS == 'ios' ? '95%' : '98%',

@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   },
   flatListContentStyle: {
     // justifyContent: "space-between",
-    paddingHorizontal: verticalScale(10),
+    paddingHorizontal: verticalScale(25),
   },
   listContain: {
     margin: verticalScale(5),
