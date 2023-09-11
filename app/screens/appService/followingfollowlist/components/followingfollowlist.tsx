@@ -53,8 +53,8 @@ const Followingfollowlist = (props: FollowingfollowlistInterface) => {
             handleBackButton={props.handleSearch}
             onPressRightImage={props.handleSearch}
             rightHeaderContainer={{ flex: 1 }}
-            HeaderMiddleTxt={{ flex: props?.selectedUserData?.username ? 3.5 : 4.2 }}
-            leftHeaderContainer={{ flex: props?.selectedUserData?.username ? 1.5 : 0.8 }}
+            HeaderMiddleTxt={{ flex: props?.selectedUserData?.username ? 3.2 : 4.2 }}
+            leftHeaderContainer={{ flex: props?.selectedUserData?.username ? 1.8 : 0.8 }}
           />
         }
       </View>
