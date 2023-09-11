@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
     margin: verticalScale(10)
   },
   hatImageLookingFor: {
-    width: verticalScale(165),
-    height: verticalScale(165),
+    width: verticalScale(175),
+    height: verticalScale(175),
     borderRadius: verticalScale(8)
   },
   rightArrowStyle: {
