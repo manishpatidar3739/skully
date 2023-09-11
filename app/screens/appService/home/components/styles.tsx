@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(10),
   },
   listContain: {
-    margin: verticalScale(5)
+    margin: verticalScale(5),
   },
   imageMainContain: {
     height: verticalScale(95)

@@ -51,17 +51,17 @@ const HomeView = (props: HomeViewInterface) => {
               notValidWithFormik={true}
               rightIconStyle={styles.rightIconStylesInput}
             /> : */}
-            <Header
-              leftImg={SEARCH_ICON_HEADER}
-              isLeftHeaderText={false}
-              noMiddleLabel={true}
-              RightImage={CART_IMAGE}
-              onPressRightImage={props.handleCart}
-              handleBackButton={props.handleSearch}
-              leftHeaderContainer={{flex:1.5}}
-              rightHeaderContainer={{flex:1.5}}
-              MainHeadStyle={{flex:3}}
-            />
+          <Header
+            leftImg={SEARCH_ICON_HEADER}
+            isLeftHeaderText={false}
+            noMiddleLabel={true}
+            RightImage={CART_IMAGE}
+            onPressRightImage={props.handleCart}
+            handleBackButton={props.handleSearch}
+            leftHeaderContainer={{ flex: 1.5 }}
+            rightHeaderContainer={{ flex: 1.5 }}
+            MainHeadStyle={{ flex: 3 }}
+          />
           {/* } */}
         </View>
         <View style={styles.mainBodyContainer}>
@@ -88,7 +88,7 @@ const HomeView = (props: HomeViewInterface) => {
               <Slider
                 isLoading={props.isLoading}
                 imageArray={props.hatWeeks}
-                handleDetails={(item,index) =>  props?.handleDetail(item,index)}
+                handleDetails={(item, index) => props?.handleDetail(item, index)}
               />}
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               {props?.mostPopular?.length > 0 && <View style={styles.contentTextContainer}>
@@ -101,10 +101,13 @@ const HomeView = (props: HomeViewInterface) => {
               {props?.isLoading ?
                 <FlatList
                   data={[{}, {}]}
-                  numColumns={3}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  contentContainerStyle={styles.flatListContentStyle}
+                  contentContainerStyle={{
+                    flexDirection: 'row',
+                    flexWrap: 'wrap',
+                    paddingHorizontal: verticalScale(20)
+                  }}
                   renderItem={() => {
                     return (
                       <SkeletonPlaceholder borderRadius={4}>
@@ -124,8 +127,14 @@ const HomeView = (props: HomeViewInterface) => {
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
                   renderItem={props.handleMostPopularHats}
-                  numColumns={3}
-                  columnWrapperStyle={styles.flatListContentStyle} />}
+                  contentContainerStyle={{
+                    flexDirection: 'row',
+                    flexWrap: 'wrap',
+                    paddingHorizontal: verticalScale(20),
+                  }}
+                />
+              }
+
 
               {props?.lookingForData.length > 0 &&
                 <>
@@ -158,7 +167,7 @@ const HomeView = (props: HomeViewInterface) => {
                   numColumns={2}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  columnWrapperStyle={[styles.flatListContentStyle,{justifyContent:'space-between'}]}
+                  columnWrapperStyle={[styles.flatListContentStyle, { justifyContent: 'space-between' }]}
                   renderItem={props.handleLookingForItem}
                 />}
               {props?.yourLikes?.length > 0 &&
