@@ -29,7 +29,9 @@ const ContentDetail = (props: any) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sellerInfoModal, setSellerInfoModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isAddedToCart, setIsAddedToCart] = useState(false);
   const [contentData, setContentData] = useState<any>({});
+  console.log("🚀 ~ file: index.tsx:33 ~ ContentDetail ~ contentData:", contentData)
   const [favourite, setFavourite] = useState(false);
   const [imageArray, setImageArray] = useState([
     {
@@ -108,6 +110,7 @@ const ContentDetail = (props: any) => {
         if (res.status == 200) {
           setContentData(res?.data?.data)
           setFavourite(res?.data?.data?.attributes?.is_liked)
+          // setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
           setIsLoading(false);
         }
       } catch (error: any) {
@@ -145,10 +148,39 @@ const ContentDetail = (props: any) => {
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
+
+ async function handleAddToCart() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
+        if (res.status == 200) {
+          setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
+          setIsLoading(false);
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+
+  function handleGoToCart() {
+    navigation.navigate("CartScreen")
+  };
   
   return (
     <View style={{ flex: 1 }}>
       <ContentDetailView
+        handleGoToCart={handleGoToCart}
+        isAddedToCart={isAddedToCart}
+        handleAddToCart={handleAddToCart}
         handleSellerInfo={handleSellerInfo}
         handleBack={handleBack}
         renderItem={renderItem}

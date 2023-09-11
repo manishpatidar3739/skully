@@ -90,7 +90,8 @@ const styles = StyleSheet.create({
   userNameTextStyle: {
     fontFamily: fonts.heavy,
     color: colors.blackCommonColor,
-    fontSize: verticalScale(15)
+    fontSize: verticalScale(15),
+    textTransform:'capitalize'
   },
   starRatingStyle: {
     width: verticalScale(18),

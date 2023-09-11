@@ -137,6 +137,7 @@ const strings = new LocalizedStrings({
         createNewListing: "Create New Listing",
         verifyIdentifyLabel: "Verify Your Identify",
         addToCartLabel: "Add To Cart",
+        goToCartLabel: "Go To Cart",
         buyNowLabel: "Buy Now",
         bankAccountLabel: "Bank Account",
         defaultCardLabel: "Default Card",

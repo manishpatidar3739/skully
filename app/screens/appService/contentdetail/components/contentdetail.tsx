@@ -13,6 +13,9 @@ import { BASEURL } from "../../../../services/config";
 
 
 interface ContentDetailInterface {
+  handleGoToCart: ((event: GestureResponderEvent) => void) | undefined;
+  isAddedToCart: any;
+  handleAddToCart: ((event: GestureResponderEvent) => void) | undefined;
   contentData: any;
   favourite: any;
   handleFvrtContent(id: any, arg1: boolean): void;
@@ -150,11 +153,20 @@ const ContentDetailView = (props: ContentDetailInterface) => {
             </View>
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
             <View style={styles.addToCartContainer}>
-              <Button
+            {/* {props?.isAddedToCart ?
+            <Button
+                buttonText={strings.goToCartLabel}
+                style={styles.buttonStyle}
+                onPress={props.handleGoToCart}
+                buttonType={'tertiary'}
+              />: */}
+            <Button
                 buttonText={strings.addToCartLabel}
                 style={styles.buttonStyle}
+                // onPress={props.handleAddToCart}
                 buttonType={'tertiary'}
               />
+            {/* } */}
               <Button
                 buttonText={strings.buyNowLabel}
                 style={styles.buttonStyle}

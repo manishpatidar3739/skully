@@ -10,10 +10,13 @@ import { FlatList } from "react-native";
 import strings from "../../../components/locales";
 import { colors } from "../../../theme/colors";
 import { UserContext } from "../../../utils/UserContext";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { apiCall } from "../../../utils/httpClient";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 
 const CartScreenView = (props: any) => {
-  const { productData, setProductData }: any = useContext(UserContext);
-  const [cartData, setCartData] = useState([1, 2, 3])
+  const { productData, userData, setProductData }: any = useContext(UserContext);
+  const [cartData, setCartData] = useState([1,2,3])
   const [cartItems, setCartItems] = useState<any>([
     {
       id: 0,
@@ -29,15 +32,30 @@ const CartScreenView = (props: any) => {
     },
   ]);
 
-  // useEffect(() =>{
-  //  handleItemLogic()
-  // },[])
-  // function handleItemLogic() {
-  //   const lastIndex = cartItems.length - 1;
-  //   const lastItem = cartItems[lastIndex];
-  //   // const updatedData = [...cartItems, { key: '4', text: 'tesing' }];
-  //   // setCartItems(updatedData);
-  // }
+  useEffect(() => {
+    // handleCartListing();
+  }, [userData])
+  async function handleCartListing() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.GET_CART_ITEMS, null, header);
+        console.log("🚀 ~ file: index.tsx:47 ~ handleCartListing ~ res:", res)
+        if (res.status == 200) {
+          setCartData(res.data.data);
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
   function handleCartItem({ item, index }: any) {
     return (
@@ -51,10 +69,10 @@ const CartScreenView = (props: any) => {
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.title}</Text>
         <Text style={styles.hatPriceStyle}>{item?.price}</Text>
       </TouchableOpacity>
-      
-         {item.text === 'tesing' && <ImageBackground resizeMode="contain" style={{ width: verticalScale(100), height: verticalScale(80), alignItems:'center',justifyContent:'center' }} source={RECTANGLE_IMAGE}>
-            <Image style={{ width: verticalScale(25), height: verticalScale(25) }} source={ADD_ICON} />
-          </ImageBackground>}
+
+        {item.text === 'tesing' && <ImageBackground resizeMode="contain" style={{ width: verticalScale(100), height: verticalScale(80), alignItems: 'center', justifyContent: 'center' }} source={RECTANGLE_IMAGE}>
+          <Image style={{ width: verticalScale(25), height: verticalScale(25) }} source={ADD_ICON} />
+        </ImageBackground>}
       </>
     )
   };
@@ -62,7 +80,8 @@ const CartScreenView = (props: any) => {
 
   function handleCartData({ item, index }: any) {
     return (
-      <><View style={styles.mainCartItemContainer}>
+      <>
+      <View style={styles.mainCartItemContainer}>
         <View style={styles.userProfileContainer}>
           <Image resizeMode="contain" style={styles.userProfileStyle} source={USER_ICON} />
           <View style={styles.mainProfileFirstContain}>

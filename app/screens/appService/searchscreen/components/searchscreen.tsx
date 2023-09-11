@@ -41,11 +41,6 @@ const SearchView = (props: SearchViewInterface) => {
       </View>
       <View style={styles.secondContainer}>
         <View style={{ paddingHorizontal: verticalScale(20) }}>
-          {props.isLoading ? <SkeletonPlaceholder borderRadius={4}>
-            <TouchableOpacity style={{ paddingTop: verticalScale(30) }} >
-              <View style={styles.mainInputContainer} />
-            </TouchableOpacity>
-          </SkeletonPlaceholder> :
             <TouchableOpacity style={{}} onPress={props.handleSearchBar}>
               <View pointerEvents='none'>
                 <RNTextInput
@@ -63,7 +58,7 @@ const SearchView = (props: SearchViewInterface) => {
                   rightIconStyle={styles.rightIconStylesInput}
                 />
               </View>
-            </TouchableOpacity>}
+            </TouchableOpacity>
         </View>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
           <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(15) }]}>

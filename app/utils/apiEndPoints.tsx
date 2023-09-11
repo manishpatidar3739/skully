@@ -22,4 +22,6 @@ export default {
     FOLLOWERS_CURRENT_USER: '/api/v1/my_followers',
     FOLLOWING_CURRENT_USER: '/api/v1/my_followings',
     FOLLOWING_FOLLOWERS_USER: '/api/v1/users/',
+    ADD_TO_CART: '/api/v1/cart/add_item/',
+    GET_CART_ITEMS: '/api/v1/cart/cart_items',
 }
