@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
     margin: verticalScale(10)
   },
   hatImageLookingFor: {
-    width: verticalScale(155),
-    height: verticalScale(155),
+    width: verticalScale(165),
+    height: verticalScale(165),
     borderRadius: verticalScale(8)
   },
   rightArrowStyle: {
@@ -143,9 +143,13 @@ const styles = StyleSheet.create({
   },
   mainContainerLookingOffer: {
     position: 'absolute',
-    left: 10,
-    top: 5
   },
+  descrptnView: {
+    zIndex: 999,
+    position: 'absolute',
+    left: verticalScale(10),
+    top: verticalScale(5)
+},
   offerMainBoldHeading: {
     fontSize: verticalScale(20),
     fontFamily: fonts.heavy,

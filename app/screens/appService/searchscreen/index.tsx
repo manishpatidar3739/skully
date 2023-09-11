@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
-import { RIGHT_ARROW, UN_LIKE_IMAGE, LINE_IMAGE, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE } from "../../../theme/constantImages";
+import { RIGHT_ARROW, UN_LIKE_IMAGE, LINE_IMAGE, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
 import styles from "./components/styles";
 import SearchingHats from "./components/searchinghats";
 import { verticalScale } from "../../../utils/scale";
@@ -18,6 +18,7 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
 import LinearGradient from "react-native-linear-gradient";
+import { ImageBackground } from "react-native";
 
 const SearchScreen = () => {
   const { userData }: any = useContext(UserContext);
@@ -227,14 +228,17 @@ const SearchScreen = () => {
 
   function handleHatTypes({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.lookinForNewMainContain}>
-        <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-        <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
-        <View style={styles.mainContainerLookingOffer}>
-          <Text style={styles.offerMainBoldHeading}>{item.attributes.name}</Text>
-          <Text style={styles.offerUpToText}>{item.attributes.description}</Text>
-        </View>
-      </TouchableOpacity>
+        <TouchableOpacity style={styles.lookinForNewMainContain}>
+          <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
+          <View style={styles.mainContainerLookingOffer}>
+            <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
+            <View style={styles.descrptnView}>
+            <Text style={styles.offerMainBoldHeading}>{item.attributes.name}</Text>
+            <Text style={styles.offerUpToText}>{item.attributes.description}</Text>
+            </View>
+          </View>
+        </TouchableOpacity>
     )
   };
 
@@ -368,7 +372,7 @@ const SearchScreen = () => {
 
   function handlefilterData({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleDetail(item)}  style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
@@ -465,14 +469,14 @@ const SearchScreen = () => {
   };
 
   function handleClearFilter() {
-    const updatedOption = sections.map((option:any) => ({
+    const updatedOption = sections.map((option: any) => ({
       ...option,
-      data: option?.data?.map((item:any) => ({
-          ...item,
-          checked: false,
+      data: option?.data?.map((item: any) => ({
+        ...item,
+        checked: false,
       })),
-  }));
-  setSections(updatedOption);
+    }));
+    setSections(updatedOption);
   }
 
   return (

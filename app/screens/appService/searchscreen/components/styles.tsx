@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
         lineHeight: 20,
         paddingTop: verticalScale(5),
         width: '95%',
-        textTransform:'capitalize'
+        textTransform: 'capitalize'
     },
     hatPriceStyle: {
         fontSize: verticalScale(15),
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     lookinForNewMainContain: {
         // margin: verticalScale(10),
         marginBottom: verticalScale(10),
-        marginTop: 0
+        marginTop: 0,
     },
     rightArrowStyle: {
         width: verticalScale(25),
@@ -124,16 +124,20 @@ const styles = StyleSheet.create({
         right: 10,
         bottom: 10
     },
+    descrptnView: {
+        zIndex: 999,
+        position: 'absolute',
+        left: verticalScale(10),
+        top: verticalScale(5)
+    },
     mainContainerLookingOffer: {
         position: 'absolute',
-        left: 10,
-        top: 5
     },
     offerMainBoldHeading: {
         fontSize: verticalScale(20),
         fontFamily: fonts.heavy,
         color: colors.commonWhiteColor,
-        textTransform:'capitalize'
+        textTransform: 'capitalize'
     },
     offerUpToText: {
         fontSize: verticalScale(11),
