@@ -52,7 +52,8 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
         />
       </View>
       <View style={styles.secondContainer}>
-     {props?.isGridView ?    <FlatList
+     {props?.isGridView ?   
+      <FlatList
           data={props.renderdata}
           showsHorizontalScrollIndicator={false}
           keyExtractor={(_item, index) => `_key${index.toString()}`}
@@ -60,10 +61,10 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           contentContainerStyle={{
             flexDirection: 'row',
             flexWrap: 'wrap',
-            // justifyContent: 'space-between',
-            paddingHorizontal:verticalScale(25)
+            paddingHorizontal:verticalScale(15)
           }}
-        />:
+        />
+        :
         <FlatList
           data={props.renderdata}
           showsVerticalScrollIndicator={false}

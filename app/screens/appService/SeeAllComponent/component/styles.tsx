@@ -79,7 +79,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(20)
   },
   listDataView: {
-    flex: 1, flexDirection: 'row',
+    flex: 1, 
+    flexDirection: 'row',
     marginBottom: verticalScale(10),
     backgroundColor: colors.commonWhiteColor,
     borderRadius: verticalScale(6),
@@ -94,8 +95,9 @@ const styles = StyleSheet.create({
     top: 10
   },
   contentSecondData: {
-    flex: 4,
-    paddingHorizontal: verticalScale(20)
+    width:'70%',
+    paddingHorizontal: verticalScale(20),
+    paddingLeft:verticalScale(15)
   },
   contentTitle: {
     fontFamily: fonts.heavy,
@@ -113,8 +115,8 @@ const styles = StyleSheet.create({
     width: verticalScale(30),
     height: verticalScale(30),
     position: 'absolute',
-    right: 0,
-    top: 0
+    right: 5,
+    top: 0,
   },
   priceTextStyle: {
     fontFamily: fonts.heavy,
@@ -125,6 +127,7 @@ const styles = StyleSheet.create({
   addToCarytMainView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    bottom:verticalScale(10)
   },
   buyNowView: {
     justifyContent: 'center',

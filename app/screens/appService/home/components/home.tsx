@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollView, Text, View, Image, FlatList, ListRenderItem, Keyboard, TouchableOpacity } from "react-native";
+import { ScrollView, Text, View, Image, FlatList, ListRenderItem, Keyboard, TouchableOpacity, Platform } from "react-native";
 import styles from "./styles";
 import { SEE_ALL_ARROW, CART_IMAGE, LINE_IMAGE, SEARCH_ICON_HEADER, CROSS_ICON, CROSS_MODAL_ICON, CLOSE_ICON } from "../../../../theme/constantImages";
 import Slider from "../../../../components/Slider/Slider";
@@ -142,7 +142,7 @@ const HomeView = (props: HomeViewInterface) => {
                   numColumns={2}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  columnWrapperStyle={styles.flatListContentStyle}
+                  columnWrapperStyle={[styles.flatListContentStyle,{paddingHorizontal:Platform.OS == 'ios' ?verticalScale(8) : verticalScale(10)}]}
                   renderItem={() => {
                     return (
                       <SkeletonPlaceholder borderRadius={4}>
@@ -159,7 +159,7 @@ const HomeView = (props: HomeViewInterface) => {
                   numColumns={2}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  columnWrapperStyle={[styles.flatListContentStyle,{justifyContent:'space-between'}]}
+                  columnWrapperStyle={[styles.flatListContentStyle,{paddingHorizontal:Platform.OS == 'ios' ?verticalScale(8) : verticalScale(10)}]}
                   renderItem={props.handleLookingForItem}
                 />}
               {props?.yourLikes?.length > 0 &&

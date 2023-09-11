@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   },
   flatListContentStyle: {
     // justifyContent: "space-between",
-    paddingHorizontal: verticalScale(25),
+    paddingHorizontal: Platform.OS == 'ios' ? verticalScale(15) : verticalScale(25),
   },
   listContain: {
     margin: verticalScale(5),
@@ -127,11 +127,11 @@ const styles = StyleSheet.create({
     marginVertical: verticalScale(10)
   },
   lookinForNewMainContain: {
-    margin: verticalScale(10)
+    margin: verticalScale(10),
   },
   hatImageLookingFor: {
-    width: verticalScale(175),
-    height: verticalScale(175),
+    width: verticalScale(168),
+    height: verticalScale(168),
     borderRadius: verticalScale(8)
   },
   rightArrowStyle: {

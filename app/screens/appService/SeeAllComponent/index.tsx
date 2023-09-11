@@ -107,7 +107,7 @@ const SeeAllView = (props: any) => {
   function handleListData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listDataView}>
-        <View style={{ flex: 2 }}>
+        <View style={{ width:'32%' }}>
           <Image style={[styles.mainHatImageStyle, { height: verticalScale(115) }]} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
