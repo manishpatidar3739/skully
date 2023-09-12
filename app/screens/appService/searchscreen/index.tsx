@@ -209,13 +209,13 @@ const SearchScreen = () => {
   function handleSuggestedForYou({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
-            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
-          </TouchableOpacity> :
-            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, true)}>
-              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </TouchableOpacity>}
+        <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+        {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
+          <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+        </TouchableOpacity> :
+          <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, true)}>
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          </TouchableOpacity>}
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
@@ -224,24 +224,24 @@ const SearchScreen = () => {
 
   function handleHatTypes({ item, index }: any) {
     return (
-        <TouchableOpacity style={styles.lookinForNewMainContain}>
-          <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
-          <View style={styles.mainContainerLookingOffer}>
-            <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
-            <View style={styles.descrptnView}>
+      <TouchableOpacity style={styles.lookinForNewMainContain}>
+        <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+        <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
+        <View style={styles.mainContainerLookingOffer}>
+          <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
+          <View style={styles.descrptnView}>
             <Text style={styles.offerMainBoldHeading}>{item?.attributes?.name}</Text>
             <Text style={styles.offerUpToText}>{item?.attributes?.description}</Text>
-            </View>
           </View>
-        </TouchableOpacity>
+        </View>
+      </TouchableOpacity>
     )
   };
 
   function handleRecentData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor, textTransform:'capitalize' }}>{item}</Text>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
     )
@@ -249,7 +249,7 @@ const SearchScreen = () => {
   function handlePopularList({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor, textTransform:'capitalize'  }}>{item}</Text>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
     )
@@ -262,6 +262,18 @@ const SearchScreen = () => {
   function handleBack() {
     setSearchInput('');
     setShowSearch(0);
+    // Loop through the initialOption array and reset the 'checked' property to false
+    const updatedOptions = sections.map((optionGroup: any) => {
+      const updatedOptionData = optionGroup.data.map((option: any) => ({
+        ...option,
+        checked: false,
+      }));
+      return {
+        ...optionGroup,
+        data: updatedOptionData,
+      };
+    });
+    setSections(updatedOptions)
   };
   function handleFilterModal() {
     setFilterModal(true);
@@ -278,7 +290,7 @@ const SearchScreen = () => {
       <TouchableOpacity activeOpacity={1} onPress={() => handleCheckboxToggle(sectionIndex, index)}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: verticalScale(10) }}>
           <Image resizeMode="contain" style={{ width: verticalScale(24), height: verticalScale(24) }} source={item.checked ? CHECKED_BOX : UN_CHECKED_BOX} />
-          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.light, paddingLeft: verticalScale(5), textTransform:'capitalize' }}>{item.name}</Text>
+          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.light, paddingLeft: verticalScale(5), textTransform: 'capitalize' }}>{item.name}</Text>
         </View>
       </TouchableOpacity>
     )
@@ -286,7 +298,7 @@ const SearchScreen = () => {
 
   const renderSectionHeader = (section: string) => {
     return (
-      <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, textTransform:'capitalize' }}>{section}</Text>
+      <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, textTransform: 'capitalize' }}>{section}</Text>
     )
   };
 
@@ -420,7 +432,7 @@ const SearchScreen = () => {
     }
   };
   async function handleSearchKey() {
-    if(searchInput){
+    if (searchInput) {
       const formattedData: any = {
         filters: {}
       };
@@ -453,8 +465,39 @@ const SearchScreen = () => {
       } catch (error: any) {
         // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
+    } else {
+      const formattedData: any = {
+        filters: {}
+      };
+      sections.forEach((option: { data: any[]; title: string; }) => {
+        const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+        formattedData.filters[option.title.toLowerCase()] = checkedItems;
+      });
+      const filtersValue = formattedData.filters;
+      setFilteredData(true);
+      try {
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData.headers['access-token'],
+          'client': userData.headers.client,
+          'uid': userData.headers.uid
+        }
+        try {
+          const params = {
+            "filters": filtersValue
+          };
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+          if (res.status == 200) {
+            // setSearchInput('')
+            setfilterData(res?.data?.data)
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+      } catch (error: any) {
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
     }
-   
   };
 
   function handleInputSearchKey(e: any) {
