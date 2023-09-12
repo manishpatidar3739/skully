@@ -2,13 +2,12 @@ import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
-import { RIGHT_ARROW, UN_LIKE_IMAGE, LINE_IMAGE, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE } from "../../../theme/constantImages";
+import { RIGHT_ARROW, UN_LIKE_IMAGE, LINE_IMAGE, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
 import styles from "./components/styles";
 import SearchingHats from "./components/searchinghats";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
 import Modal from "react-native-modal";
-import Checkbox from "../../../components/Checkbox";
 import strings from "../../../components/locales";
 import Button from "../../../components/Button";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -17,7 +16,6 @@ import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
-import LinearGradient from "react-native-linear-gradient";
 
 const SearchScreen = () => {
   const { userData }: any = useContext(UserContext);
@@ -53,6 +51,7 @@ const SearchScreen = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEARCH_LIST, null, header);
+        console.log("SEARCH_LIST🚀 ~ file: index.tsx:54 ~ handleList ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setHatTypes(res?.data?.data?.hat_types);
@@ -194,15 +193,15 @@ const SearchScreen = () => {
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
+          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, true)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
-        <Text style={styles.hatPriceStyle}>{item.attributes.price}</Text>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
   };
@@ -210,31 +209,32 @@ const SearchScreen = () => {
   function handleSuggestedForYou({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
+          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, true)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
-        </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.attributes.price}</Text>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
   };
 
   function handleHatTypes({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.lookinForNewMainContain}>
-        <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-        <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
-        <View style={styles.mainContainerLookingOffer}>
-          <Text style={styles.offerMainBoldHeading}>{item.attributes.name}</Text>
-          <Text style={styles.offerUpToText}>{item.attributes.description}</Text>
-        </View>
-      </TouchableOpacity>
+        <TouchableOpacity style={styles.lookinForNewMainContain}>
+          <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
+          <View style={styles.mainContainerLookingOffer}>
+            <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
+            <View style={styles.descrptnView}>
+            <Text style={styles.offerMainBoldHeading}>{item?.attributes?.name}</Text>
+            <Text style={styles.offerUpToText}>{item?.attributes?.description}</Text>
+            </View>
+          </View>
+        </TouchableOpacity>
     )
   };
 
@@ -278,7 +278,7 @@ const SearchScreen = () => {
       <TouchableOpacity activeOpacity={1} onPress={() => handleCheckboxToggle(sectionIndex, index)}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: verticalScale(10) }}>
           <Image resizeMode="contain" style={{ width: verticalScale(24), height: verticalScale(24) }} source={item.checked ? CHECKED_BOX : UN_CHECKED_BOX} />
-          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.light, paddingLeft: verticalScale(5) }}>{item.name}</Text>
+          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.light, paddingLeft: verticalScale(5), textTransform:'capitalize' }}>{item.name}</Text>
         </View>
       </TouchableOpacity>
     )
@@ -286,7 +286,7 @@ const SearchScreen = () => {
 
   const renderSectionHeader = (section: string) => {
     return (
-      <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy }}>{section}</Text>
+      <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, textTransform:'capitalize' }}>{section}</Text>
     )
   };
 
@@ -368,18 +368,18 @@ const SearchScreen = () => {
 
   function handlefilterData({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleDetail(item)}  style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
+          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.attributes.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.attributes.price}</Text>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
   };
@@ -420,38 +420,41 @@ const SearchScreen = () => {
     }
   };
   async function handleSearchKey() {
-    const formattedData: any = {
-      filters: {}
-    };
-    sections.forEach((option: { data: any[]; title: string; }) => {
-      const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
-      formattedData.filters[option.title.toLowerCase()] = checkedItems;
-    });
-    const filtersValue = formattedData.filters;
-    setFilteredData(true);
-    try {
-      const header = {
-        'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
-      }
+    if(searchInput){
+      const formattedData: any = {
+        filters: {}
+      };
+      sections.forEach((option: { data: any[]; title: string; }) => {
+        const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+        formattedData.filters[option.title.toLowerCase()] = checkedItems;
+      });
+      const filtersValue = formattedData.filters;
+      setFilteredData(true);
       try {
-        const params = {
-          "q": searchInput ? searchInput : '',
-          "filters": filtersValue
-        };
-        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-        if (res.status == 200) {
-          // setSearchInput('')
-          setfilterData(res?.data?.data)
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData.headers['access-token'],
+          'client': userData.headers.client,
+          'uid': userData.headers.uid
+        }
+        try {
+          const params = {
+            "q": searchInput ? searchInput : '',
+            "filters": filtersValue
+          };
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+          if (res.status == 200) {
+            // setSearchInput('')
+            setfilterData(res?.data?.data)
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
-    } catch (error: any) {
-      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
+   
   };
 
   function handleInputSearchKey(e: any) {
@@ -465,14 +468,14 @@ const SearchScreen = () => {
   };
 
   function handleClearFilter() {
-    const updatedOption = sections.map((option:any) => ({
+    const updatedOption = sections.map((option: any) => ({
       ...option,
-      data: option?.data?.map((item:any) => ({
-          ...item,
-          checked: false,
+      data: option?.data?.map((item: any) => ({
+        ...item,
+        checked: false,
       })),
-  }));
-  setSections(updatedOption);
+    }));
+    setSections(updatedOption);
   }
 
   return (
@@ -539,7 +542,7 @@ const SearchScreen = () => {
                 keyExtractor={(section, sectionIndex) => sectionIndex.toString()}
                 renderItem={(item) => {
                   return (
-                    <View style={{ paddingHorizontal: 20, width: '60%' }}>
+                    <View style={{ paddingHorizontal: 20, width: '56%' }}>
                       <View style={{ paddingTop: 15 }}>
                         {renderSectionHeader(item?.item?.title)}
                       </View>

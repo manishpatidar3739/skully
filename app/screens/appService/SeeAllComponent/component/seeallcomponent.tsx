@@ -8,10 +8,11 @@ import styles from "./styles";
 import { colors } from "../../../../theme/colors";
 
 interface SeeAllComponentInterface {
-  renderdata: readonly any[] | null | undefined;
+  renderdata: any;
   handleFilterModal: any;
   handleListData: ListRenderItem<any> | null | undefined;
   handleListGridView: any;
+  handleIsListGridView: any;
   isGridView: any;
   data: any;
   handleRenderData: ListRenderItem<any> | null | undefined;
@@ -29,9 +30,9 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           RightImage={ICON_FILTER_ICON}
           RightImage2={ICON_LIST_ICON}
           RightImage3={ICON_GRID_ICON}
-          onPressRightImage={props.handleFilterModal}
+          // onPressRightImage={props.handleFilterModal}
           onPressRightImage2={props.handleListGridView}
-          onPressRightImage3={props.handleListGridView}
+          onPressRightImage3={props.handleIsListGridView}
           rightImageStyle1={{
             paddingHorizontal: verticalScale(0),
             marginRight: verticalScale(0),
@@ -39,38 +40,34 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           rightImageStyle2={{
             paddingHorizontal: verticalScale(0),
             marginRight: verticalScale(0),
-            tintColor: props.isGridView ? colors.blackCommonColor: colors.primaryRedColor
+            tintColor: props.isGridView ? colors.blackCommonColor : colors.primaryRedColor
           }}
           rightImageStyle3={{
             paddingHorizontal: verticalScale(0),
             marginRight: verticalScale(0),
-            tintColor: props.isGridView ? colors.primaryRedColor:  colors.blackCommonColor
+            tintColor: props.isGridView ? colors.primaryRedColor : colors.blackCommonColor
           }}
-          rightHeaderContainer={{flex:2.5}}
-          HeaderMiddleTxt={{flex:3.5}}
-          leftHeaderContainer={{flex:1.5}}
+          rightHeaderContainer={{ flex: 2.5 }}
+          HeaderMiddleTxt={{ flex: 3.5 }}
+          leftHeaderContainer={{ flex: 1.5 }}
         />
       </View>
       <View style={styles.secondContainer}>
-     {props?.isGridView ?    <FlatList
-          data={props.renderdata}
-          showsHorizontalScrollIndicator={false}
-          keyExtractor={(_item, index) => `_key${index.toString()}`}
-          renderItem={props.handleRenderData}
-          contentContainerStyle={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            // justifyContent: 'space-between',
-            paddingHorizontal:verticalScale(15)
-          }}
-        />:
-        <FlatList
-          data={props.renderdata}
-          showsVerticalScrollIndicator={false}
-          keyExtractor={(_item, index) => `_key${index.toString()}`}
-          renderItem={props.handleListData}
-          contentContainerStyle={styles.likesFlatListContentStyle}
-        />}
+        {props?.isGridView ?
+          <FlatList
+            data={props.renderdata}
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(_item, index) => `_key${index.toString()}`}
+            renderItem={props.handleRenderData}
+            contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap',alignSelf: props.renderdata.length > 2 ? 'center' :'flex-start' }}
+          />
+          :
+          <FlatList
+            data={props.renderdata}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(_item, index) => `_key${index.toString()}`}
+            renderItem={props.handleListData}
+          />}
       </View>
 
     </View>

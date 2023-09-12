@@ -182,7 +182,7 @@ const OtherUserProfile = (props: any) => {
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item.attributes.is_liked ? <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+          {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
@@ -197,16 +197,14 @@ const OtherUserProfile = (props: any) => {
 
   function handlesoldHat({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <View style={styles.imageMainContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item.attributes.is_liked ? <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+          {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
-        </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>

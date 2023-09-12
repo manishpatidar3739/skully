@@ -127,7 +127,7 @@ const Followingfollowlist = (props: any) => {
               buttonText={strings.removeLabel}
               style={{ paddingVertical: verticalScale(10), height: verticalScale(38) }}
               buttonType={'tertiary'}
-              buttonLabelStyle={{ fontSize: verticalScale(13) }}
+              buttonLabelStyle={{ fontSize: verticalScale(10) }}
               onPress={() => handleFollowingFollowApi(item?.attributes?.is_followed_by_me, item)}
             />)}
           </View>
@@ -182,15 +182,15 @@ const Followingfollowlist = (props: any) => {
             {props?.route?.params?.data?.id == userData?.data?.data?.id && (item?.attributes?.is_followed_by_me ?
               <Button
                 buttonText={strings.followingLabel}
-                style={{ paddingVertical: verticalScale(10), height: verticalScale(38) }}
-                buttonLabelStyle={{ fontSize: verticalScale(13) }}
+                style={{ paddingVertical: verticalScale(10), height: verticalScale(38), width:'100%' }}
+                buttonLabelStyle={{ fontSize: verticalScale(10) }}
                 buttonType={'tertiary'}
                 onPress={() => followingConfirmation(item?.attributes?.is_followed_by_me, item)}
               /> :
               <Button
                 buttonText={strings.followLabel}
-                buttonLabelStyle={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(13) }}
-                style={{ paddingVertical: verticalScale(10), backgroundColor: colors.blackCommonColor, height: verticalScale(38) }}
+                buttonLabelStyle={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(10) }}
+                style={{ paddingVertical: verticalScale(10), backgroundColor: colors.blackCommonColor, height: verticalScale(38), width:'100%' }}
                 buttonType={'tertiary'}
                 onPress={() => handleFollowingFollowApi(item?.attributes?.is_followed_by_me, item)}
               />)

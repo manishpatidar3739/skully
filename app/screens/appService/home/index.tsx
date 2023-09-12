@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import HomeView from "./components/home";
 import styles from "./components/styles";
-import { UN_LIKE_IMAGE, RIGHT_ARROW, OTHER_HATS1, OTHER_HATS3, OTHER_HATS2, LIKE_IMAGE } from "../../../theme/constantImages";
+import { UN_LIKE_IMAGE, RIGHT_ARROW, OTHER_HATS1, OTHER_HATS3, OTHER_HATS2, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
 import { verticalScale } from "../../../utils/scale";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import apiEndPoints from "../../../utils/apiEndPoints";
@@ -133,17 +133,15 @@ const Home = () => {
 
   function handleMostPopularHats({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <View style={styles.imageMainContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item.attributes.is_liked ?
+          {item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
             </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, true)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
-        </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
@@ -155,7 +153,7 @@ const Home = () => {
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item.attributes.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>
+          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, true)}>
@@ -173,8 +171,11 @@ const Home = () => {
         <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
-          <Text style={styles.offerMainBoldHeading}>{item?.attributes?.title}</Text>
-          <Text numberOfLines={2} style={styles.offerUpToText}>{item?.attributes?.description}</Text>
+          <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
+          <View style={styles.descrptnView}>
+            <Text style={styles.offerMainBoldHeading}>{item?.attributes?.title}</Text>
+            <Text numberOfLines={2} style={styles.offerUpToText}>{item?.attributes?.description}</Text>
+          </View>
         </View>
       </TouchableOpacity>
     )

@@ -131,7 +131,6 @@ const AccountView = (props: AccountViewInterface) => {
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
               </TouchableOpacity>
             </View></>}
-
           {props?.isLoading ?
             <FlatList
               data={[{}, {}]}
@@ -158,7 +157,8 @@ const AccountView = (props: AccountViewInterface) => {
               numColumns={3}
               renderItem={props.handleSuggestedList}
             // columnWrapperStyle={styles.flatListContentStyle}
-            />}
+            />
+            }
         </View>
 
       </ScrollView>
