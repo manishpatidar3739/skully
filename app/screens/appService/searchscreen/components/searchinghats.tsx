@@ -112,7 +112,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               numColumns={3}
               ListEmptyComponent={() => {
                 return (
-                  <View style={{ width: '100%' }}>
+                  <View style={{ width: DimensionsScale.width/1,height:300 }}>
                     <Text style={styles.nofilterData}>No data found !!</Text>
                   </View>
                 )
