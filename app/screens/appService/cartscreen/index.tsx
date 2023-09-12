@@ -33,7 +33,7 @@ const CartScreenView = (props: any) => {
   ]);
 
   useEffect(() => {
-    // handleCartListing();
+    handleCartListing();
   }, [userData])
   async function handleCartListing() {
     try {

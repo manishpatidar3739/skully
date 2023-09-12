@@ -61,7 +61,7 @@ const SearchView = (props: SearchViewInterface) => {
           </TouchableOpacity>
         </View>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
-          <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(15) }]}>
+          <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(0) }]}>
 
             {props.suggestedForYou.length > 0 && <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>Suggested for You</Text>

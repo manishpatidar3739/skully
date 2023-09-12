@@ -150,13 +150,13 @@ const styles = StyleSheet.create({
     top: verticalScale(5)
   },
   offerMainBoldHeading: {
-    fontSize: verticalScale(20),
+    fontSize: verticalScale(18),
     fontFamily: fonts.heavy,
     color: colors.commonWhiteColor,
     width: '100%'
   },
   offerUpToText: {
-    fontSize: verticalScale(11),
+    fontSize: verticalScale(10),
     fontFamily: fonts.light,
     color: colors.commonWhiteColor,
     width: '20%',

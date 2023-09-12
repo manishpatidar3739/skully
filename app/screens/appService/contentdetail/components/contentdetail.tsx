@@ -44,7 +44,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
           <Image style={styles.userImageStyle} source={props?.contentData?.attributes?.published_by?.profile_picture_url ? { uri: BASEURL + props?.contentData?.attributes?.published_by?.profile_picture_url } : NO_IMAGE_PROFILE} />
           <View style={styles.userViewStyle}>
             <Text style={styles.userNameStyle}>{props?.contentData?.attributes?.published_by?.name}</Text>
-            <StarRating disable={true}  starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.published_by?.rating} onRate={(e: any) => { }} />
+            <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.published_by?.rating} onRate={(e: any) => { }} />
           </View>
         </View>
         <TouchableOpacity onPress={props.handleSellerInfo} style={styles.sellerInfoView}>
@@ -77,7 +77,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                 { useNativeDriver: false },
               )}
             />
-        {props?.favourite ?
+            {props?.favourite ?
               <TouchableOpacity style={styles.heartContainer} onPress={() => props.handleFvrtContent(props.params.id, false)}>
                 <Image resizeMode="contain" style={styles.likeImageStyle} source={LIKE_IMAGE} />
               </TouchableOpacity> :
@@ -106,7 +106,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                   {strings.sizeLabel}
                 </Text>
                 <Text style={styles.largeTextStyle}>
-                {props?.contentData?.attributes?.hat_size_name}
+                  {props?.contentData?.attributes?.hat_size_name}
                 </Text>
               </View>
               <View style={styles.sizeViewContainer}>
@@ -114,7 +114,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                   {strings.colorLabel}
                 </Text>
                 <Text style={styles.largeTextStyle}>
-                {props?.contentData?.attributes?.hat_color_name}
+                  {props?.contentData?.attributes?.hat_color_name}
                 </Text>
               </View>
             </View>
@@ -124,7 +124,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                   {strings.styleLabel}
                 </Text>
                 <Text style={styles.largeTextStyle}>
-                {props?.contentData?.attributes?.hat_type_name}
+                  {props?.contentData?.attributes?.hat_type_name}
                 </Text>
               </View>
               <View style={styles.sizeViewContainer}>
@@ -153,20 +153,20 @@ const ContentDetailView = (props: ContentDetailInterface) => {
             </View>
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
             <View style={styles.addToCartContainer}>
-            {/* {props?.isAddedToCart ?
-            <Button
-                buttonText={strings.goToCartLabel}
-                style={styles.buttonStyle}
-                onPress={props.handleGoToCart}
-                buttonType={'tertiary'}
-              />: */}
-            <Button
-                buttonText={strings.addToCartLabel}
-                style={styles.buttonStyle}
-                // onPress={props.handleAddToCart}
-                buttonType={'tertiary'}
-              />
-            {/* } */}
+              {props?.isAddedToCart ?
+                <Button
+                  buttonText={strings.goToCartLabel}
+                  style={styles.buttonStyle}
+                  onPress={props.handleGoToCart}
+                  buttonType={'tertiary'}
+                /> :
+                <Button
+                  buttonText={strings.addToCartLabel}
+                  style={styles.buttonStyle}
+                  onPress={props.handleAddToCart}
+                  buttonType={'tertiary'}
+                />
+              }
               <Button
                 buttonText={strings.buyNowLabel}
                 style={styles.buttonStyle}

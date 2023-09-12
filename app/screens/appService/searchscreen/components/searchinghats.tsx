@@ -54,6 +54,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               }}
               value={props.searchInput}
               onSubmitEditing={props.handleSearchKey}
+              handleRightImage={props.handleSearchKey}
               notValidWithFormik={true}
               rightIconStyle={styles.rightIconStylesInput}
             />
@@ -100,9 +101,8 @@ const SearchingHats = (props: SearchingHatsInterface) => {
         <View style={{ paddingTop: Platform.OS == 'ios' ? verticalScale(0) : verticalScale(20) }}>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
         </View>
-
         {props?.filteredData ?
-          <View style={{ width: '100%', alignItems: 'center' }}>
+          <View style={{ width: '100%', alignItems: props.filterData.length > 2 ? 'center' : 'flex-start' }}>
             <FlatList
               data={props.filterData}
               showsHorizontalScrollIndicator={false}
@@ -122,18 +122,18 @@ const SearchingHats = (props: SearchingHatsInterface) => {
           </View>
           :
           <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
-            {props.recentData.length > 0 &&
+            {props?.recentData?.length > 0 &&
               <>
                 <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
                   <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Recent</Text>
-                  {/* <TouchableOpacity onPress={() => props.handleSeeAll(props.recentData,'Recent')} style={styles.seeAllContainer}>
+                  {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.recentData,'Recent')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                 </TouchableOpacity> */}
                 </View>
 
                 <FlatList
-                  data={props.recentData}
+                  data={props?.recentData}
                   ListEmptyComponent={() => {
                     return (
                       <View>
@@ -149,7 +149,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
             }
             <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
               <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Popular</Text>
-              {/* <TouchableOpacity onPress={() => props.handleSeeAll(props.recentData,'Popular')} style={styles.seeAllContainer}>
+              {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.recentData,'Popular')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                 </TouchableOpacity> */}

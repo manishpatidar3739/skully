@@ -110,7 +110,7 @@ const ContentDetail = (props: any) => {
         if (res.status == 200) {
           setContentData(res?.data?.data)
           setFavourite(res?.data?.data?.attributes?.is_liked)
-          // setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
+          setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
           setIsLoading(false);
         }
       } catch (error: any) {

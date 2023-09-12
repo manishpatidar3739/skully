@@ -51,7 +51,7 @@ const SearchScreen = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEARCH_LIST, null, header);
-        console.log("SEARCH_LIST🚀 ~ file: index.tsx:54 ~ handleList ~ res:", res)
+        console.log("SEARCH_LIST~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setHatTypes(res?.data?.data?.hat_types);
@@ -241,7 +241,7 @@ const SearchScreen = () => {
   function handleRecentData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor }}>{item}</Text>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor, textTransform:'capitalize' }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
     )
@@ -249,7 +249,7 @@ const SearchScreen = () => {
   function handlePopularList({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
-        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor }}>{item}</Text>
+        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor, textTransform:'capitalize'  }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
     )
