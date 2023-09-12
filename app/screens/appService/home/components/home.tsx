@@ -51,17 +51,17 @@ const HomeView = (props: HomeViewInterface) => {
               notValidWithFormik={true}
               rightIconStyle={styles.rightIconStylesInput}
             /> : */}
-            <Header
-              leftImg={SEARCH_ICON_HEADER}
-              isLeftHeaderText={false}
-              noMiddleLabel={true}
-              RightImage={CART_IMAGE}
-              onPressRightImage={props.handleCart}
-              handleBackButton={props.handleSearch}
-              leftHeaderContainer={{flex:1.5}}
-              rightHeaderContainer={{flex:1.5}}
-              MainHeadStyle={{flex:3}}
-            />
+          <Header
+            leftImg={SEARCH_ICON_HEADER}
+            isLeftHeaderText={false}
+            noMiddleLabel={true}
+            RightImage={CART_IMAGE}
+            onPressRightImage={props.handleCart}
+            handleBackButton={props.handleSearch}
+            leftHeaderContainer={{ flex: 1.5 }}
+            rightHeaderContainer={{ flex: 1.5 }}
+            MainHeadStyle={{ flex: 3 }}
+          />
           {/* } */}
         </View>
         <View style={styles.mainBodyContainer}>
@@ -88,7 +88,7 @@ const HomeView = (props: HomeViewInterface) => {
               <Slider
                 isLoading={props.isLoading}
                 imageArray={props.hatWeeks}
-                handleDetails={(item,index) =>  props?.handleDetail(item,index)}
+                handleDetails={(item, index) => props?.handleDetail(item, index)}
               />}
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               {props?.mostPopular?.length > 0 && <View style={styles.contentTextContainer}>
@@ -99,34 +99,38 @@ const HomeView = (props: HomeViewInterface) => {
                 </TouchableOpacity>
               </View>}
               {props?.isLoading ?
-                <FlatList
-                  data={[{}, {}]}
-                  numColumns={3}
-                  showsHorizontalScrollIndicator={false}
-                  keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  contentContainerStyle={styles.flatListContentStyle}
-                  renderItem={() => {
-                    return (
-                      <SkeletonPlaceholder borderRadius={4}>
-                        <TouchableOpacity style={styles.listContain}>
-                          <View style={styles.imageMainContain}>
-                            <View style={styles.mainHatImageStyle} />
-                          </View>
-                        </TouchableOpacity>
-                      </SkeletonPlaceholder>
-                    )
-                  }}
-                />
+                <View style={{ alignItems: 'center' }}>
+                  <FlatList
+                    data={[{}, {}, {}]}
+                    numColumns={3}
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={(_item, index) => `_key${index.toString()}`}
+                    renderItem={() => {
+                      return (
+                        <SkeletonPlaceholder borderRadius={4}>
+                          <TouchableOpacity style={styles.listContain}>
+                            <View style={styles.imageMainContain}>
+                              <View style={styles.mainHatImageStyle} />
+                            </View>
+                          </TouchableOpacity>
+                        </SkeletonPlaceholder>
+                      )
+                    }}
+                  />
+                 
+                </View>
                 :
-                <FlatList
-                  data={props?.mostPopular}
-                  extraData={props?.mostPopular}
-                  showsHorizontalScrollIndicator={false}
-                  keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  renderItem={props.handleMostPopularHats}
-                  numColumns={3}
-                  columnWrapperStyle={styles.flatListContentStyle}
-                  />}
+                <View style={{ alignItems: props?.mostPopular.length > 2 ? 'center' : 'flex-start' }}>
+                  <FlatList
+                    data={props?.mostPopular?.slice(0, 6)}
+                    extraData={props?.mostPopular}
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={(_item, index) => `_key${index.toString()}`}
+                    renderItem={props.handleMostPopularHats}
+                    numColumns={3}
+                  />
+                </View>
+              }
 
               {props?.lookingForData.length > 0 &&
                 <>
@@ -142,7 +146,7 @@ const HomeView = (props: HomeViewInterface) => {
                   numColumns={2}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  columnWrapperStyle={[styles.flatListContentStyle,{paddingHorizontal:Platform.OS == 'ios' ?verticalScale(8) : verticalScale(10)}]}
+                  columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
                   renderItem={() => {
                     return (
                       <SkeletonPlaceholder borderRadius={4}>
@@ -159,7 +163,7 @@ const HomeView = (props: HomeViewInterface) => {
                   numColumns={2}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  columnWrapperStyle={[styles.flatListContentStyle,{paddingHorizontal:Platform.OS == 'ios' ?verticalScale(8) : verticalScale(10)}]}
+                  columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
                   renderItem={props.handleLookingForItem}
                 />}
               {props?.yourLikes?.length > 0 &&

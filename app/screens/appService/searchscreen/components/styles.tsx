@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
         flex: 0.6,
         justifyContent: 'flex-end',
         backgroundColor: colors.primaryThemeGradient,
-        paddingHorizontal: verticalScale(10),
+        // paddingHorizontal: verticalScale(10),
     },
     secondContainer: {
         flex: 5.4,
@@ -41,25 +41,24 @@ const styles = StyleSheet.create({
         alignSelf: 'center'
     },
     flatListContentStyle: {
-        justifyContent: "space-between",
         paddingHorizontal: verticalScale(20),
     },
     listContain: {
         margin: verticalScale(5)
     },
-    imageMainContain: {
-        height: verticalScale(95)
-    },
     nofilterData: {
         fontFamily: fonts.heavy,
         fontSize: verticalScale(16),
         textAlign: 'center',
-        color: colors.blackCommonColor
+        color: colors.blackCommonColor,
+    },
+    imageMainContain: {
+        height: verticalScale(110),
     },
     mainHatImageStyle: {
-        width: verticalScale(110),
-        height: verticalScale(95),
-        borderRadius: verticalScale(8)
+        width: DimensionsScale.width * 0.3 - 10,
+        height: DimensionsScale.width * 0.3 - 10,
+        borderRadius: verticalScale(8),
     },
     likeIconStyle: {
         width: verticalScale(22),
@@ -113,9 +112,8 @@ const styles = StyleSheet.create({
         tintColor: colors.primaryRedColor
     },
     lookinForNewMainContain: {
-        // margin: verticalScale(10),
-        marginBottom: verticalScale(10),
-        marginTop: 0,
+        marginBottom: verticalScale(5),
+        marginTop: verticalScale(5),
     },
     rightArrowStyle: {
         width: verticalScale(25),
@@ -146,9 +144,9 @@ const styles = StyleSheet.create({
         width: '50%'
     },
     hatImageLookingFor: {
-        width: verticalScale(168),
-        height: verticalScale(168),
-        borderRadius: verticalScale(8),
+        width: DimensionsScale.width * 0.4 + 10,
+        height: DimensionsScale.width * 0.4 + 10,
+        borderRadius: verticalScale(8)
     },
     deletModalMainContainer: {
         height: Platform.OS == 'ios' ? '95%' : '98%',
@@ -179,7 +177,6 @@ const styles = StyleSheet.create({
         borderColor: colors.inputLabelColor,
         height: verticalScale(24),
         paddingHorizontal: verticalScale(5),
-        // width:'30%'
     },
     filterCrossImage: {
         width: verticalScale(16),
@@ -187,7 +184,7 @@ const styles = StyleSheet.create({
     },
     filterButtonMain: {
         marginVertical: 0,
-        width: DimensionsScale.width / 4,
+        width: '35%',
         alignSelf: 'flex-start',
         paddingVertical: verticalScale(10),
         flexDirection: 'row',

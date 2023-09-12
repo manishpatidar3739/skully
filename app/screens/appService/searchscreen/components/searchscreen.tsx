@@ -34,31 +34,31 @@ const SearchView = (props: SearchViewInterface) => {
           leftHeaderText={strings.searchLabel}
           noMiddleLabel={true}
           RightImage={CART_IMAGE}
-          leftHeaderContainer={{flex:1.5}}
-          rightHeaderContainer={{flex:1.5}}
-          MainHeadStyle={{flex:3}}
+          leftHeaderContainer={{ flex: 1.5 }}
+          rightHeaderContainer={{ flex: 1.5 }}
+          MainHeadStyle={{ flex: 3 }}
         />
       </View>
       <View style={styles.secondContainer}>
         <View style={{ paddingHorizontal: verticalScale(20) }}>
-            <TouchableOpacity style={{}} onPress={props.handleSearchBar}>
-              <View pointerEvents='none'>
-                <RNTextInput
-                  mainContainerInput={styles.mainInputContainer}
-                  editable={false}
-                  rightImage={SEARCH_ICON_HEADER}
-                  placeholder="Search by name"
-                  keyboardType="default"
-                  showRightImage={true}
-                  style={{
-                    width: '82%',
-                    fontFamily: fonts.light
-                  }}
-                  notValidWithFormik={true}
-                  rightIconStyle={styles.rightIconStylesInput}
-                />
-              </View>
-            </TouchableOpacity>
+          <TouchableOpacity style={{}} onPress={props.handleSearchBar}>
+            <View pointerEvents='none'>
+              <RNTextInput
+                mainContainerInput={styles.mainInputContainer}
+                editable={false}
+                rightImage={SEARCH_ICON_HEADER}
+                placeholder="Search by name"
+                keyboardType="default"
+                showRightImage={true}
+                style={{
+                  width: '82%',
+                  fontFamily: fonts.light
+                }}
+                notValidWithFormik={true}
+                rightIconStyle={styles.rightIconStylesInput}
+              />
+            </View>
+          </TouchableOpacity>
         </View>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
           <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(15) }]}>
@@ -72,7 +72,7 @@ const SearchView = (props: SearchViewInterface) => {
             </View>}
             {props?.isLoading ?
               <FlatList
-                data={[{}, {}]}
+                data={[{}, {}, {}]}
                 numColumns={3}
                 showsHorizontalScrollIndicator={false}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
@@ -90,15 +90,17 @@ const SearchView = (props: SearchViewInterface) => {
                 }}
               />
               :
-              <FlatList
-                data={props.suggestedForYou}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(_item, index) => `_key${index.toString()}`}
-                renderItem={props.handleSuggestedForYou}
-                numColumns={3}
-                contentContainerStyle={styles.flatListContentStyle}
-              // columnWrapperStyle={styles.flatListContentStyle}
-              />
+              <View style={{ alignItems: props?.suggestedForYou.length > 2 ? 'center' : 'flex-start' }}>
+                <FlatList
+                  data={props?.suggestedForYou?.slice(0, 6)}
+                  extraData={props?.suggestedForYou}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  renderItem={props.handleSuggestedForYou}
+                  numColumns={3}
+                  contentContainerStyle={styles.flatListContentStyle}
+                />
+              </View>
             }
             {props.hatTypes?.length > 0 &&
               <>
@@ -114,7 +116,7 @@ const SearchView = (props: SearchViewInterface) => {
                 numColumns={2}
                 showsHorizontalScrollIndicator={false}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
-                columnWrapperStyle={styles.flatListContentStyle}
+                columnWrapperStyle={{ justifyContent: 'space-between', paddingHorizontal: verticalScale(20) }}
                 renderItem={() => {
                   return (
                     <SkeletonPlaceholder borderRadius={4}>
@@ -131,8 +133,8 @@ const SearchView = (props: SearchViewInterface) => {
                 data={props.hatTypes}
                 numColumns={2}
                 showsHorizontalScrollIndicator={false}
+                columnWrapperStyle={{ justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: verticalScale(20) }}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
-                columnWrapperStyle={styles.flatListContentStyle}
                 renderItem={props.handleHatTypes}
               />}
             {props.recentViewed.length > 0 &&

@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import { BACK_ICON, CHECKED_BOX, LIKE_IMAGE, UN_CHECKED_BOX, UN_LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import SeeAllComponent from "./component/seeallcomponent";
@@ -15,6 +15,7 @@ import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { useNavigation } from "@react-navigation/native";
+import { DimensionsScale } from "../../../theme/Dimensions";
 
 const SeeAllView = (props: any) => {
   const data = props?.route?.params;
@@ -84,7 +85,6 @@ const SeeAllView = (props: any) => {
   function handleRenderData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
@@ -93,7 +93,6 @@ const SeeAllView = (props: any) => {
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, true)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
-        </View>
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
@@ -107,8 +106,7 @@ const SeeAllView = (props: any) => {
   function handleListData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listDataView}>
-        <View style={{ width:'32%' }}>
-          <Image style={[styles.mainHatImageStyle, { height: verticalScale(115) }]} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+        <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: BASEURL + item?.attributes?.picture_url }} >
           {item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
@@ -116,7 +114,7 @@ const SeeAllView = (props: any) => {
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, true)}>
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
-        </View>
+        </ImageBackground>
         <View style={styles.contentSecondData}>
           <Text style={styles.contentTitle}>{item?.attributes?.title}</Text>
           <Text numberOfLines={2} style={styles.contentDescription}>{item?.attributes?.description}</Text>
@@ -135,7 +133,10 @@ const SeeAllView = (props: any) => {
   };
 
   function handleListGridView() {
-    setIsGridView(!isGridView);
+    setIsGridView(false);
+  };
+  function handleIsListGridView() {
+    setIsGridView(true);
   };
   const renderSectionHeader = (section: string) => {
     return (
@@ -212,6 +213,7 @@ const SeeAllView = (props: any) => {
         isGridView={isGridView}
         data={data}
         handleListGridView={handleListGridView}
+        handleIsListGridView={handleIsListGridView}
         handleRenderData={handleRenderData}
         handleListData={handleListData}
         handleFilterModal={handleFilterModal}

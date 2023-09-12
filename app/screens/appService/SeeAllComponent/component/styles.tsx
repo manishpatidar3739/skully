@@ -3,6 +3,7 @@ import { Platform } from "react-native";
 import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
 import { fonts } from "../../../../theme/Fonts";
+import { DimensionsScale } from "../../../../theme/Dimensions";
 
 export const windowWidth = Dimensions.get("window").width;
 export const windowHeight = Dimensions.get("window").height;
@@ -18,7 +19,8 @@ const styles = StyleSheet.create({
   secondContainer: {
     flex: 5.4,
     backgroundColor: colors.primaryThemeGradient,
-    paddingTop: verticalScale(20)
+    paddingTop: verticalScale(20),
+    paddingHorizontal: verticalScale(20),
   },
   listContain: {
     margin: verticalScale(5),
@@ -28,19 +30,24 @@ const styles = StyleSheet.create({
     fontFamily: fonts.normal
   },
   imageMainContain: {
-    height: verticalScale(95)
+    height: verticalScale(110),
   },
   mainHatImageStyle: {
-    width: verticalScale(110),
-    height: verticalScale(95),
+    width: DimensionsScale.width * 0.3 - verticalScale(12),
+    height: DimensionsScale.width * 0.3 - verticalScale(15),
+    borderRadius: verticalScale(8)
+  },
+  mainListHatImageStyle: {
+    width: DimensionsScale.width * 0.3 - 10,
+    height: DimensionsScale.width * 0.3 - 10,
     borderRadius: verticalScale(8)
   },
   likeIconStyle: {
     width: verticalScale(22),
     height: verticalScale(22),
     position: 'absolute',
-    right: 10,
-    top: 10
+    right: 5,
+    top: 5
   },
   contentMainTitle: {
     fontSize: verticalScale(13),
@@ -79,25 +86,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(20)
   },
   listDataView: {
-    flex: 1, 
+    flex: 1,
     flexDirection: 'row',
     marginBottom: verticalScale(10),
     backgroundColor: colors.commonWhiteColor,
     borderRadius: verticalScale(6),
-    paddingHorizontal: verticalScale(10),
-    paddingVertical: verticalScale(10)
+    paddingHorizontal: verticalScale(20),
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: verticalScale(5)
   },
   likeUnLikeImage: {
     width: verticalScale(22),
     height: verticalScale(22),
     position: 'absolute',
-    right: 0,
-    top: 10
+    right: 5,
+    top: 5
   },
   contentSecondData: {
-    width:'70%',
-    paddingHorizontal: verticalScale(20),
-    paddingLeft:verticalScale(15)
+    width: '70%',
+    paddingLeft: verticalScale(10),
+    top: verticalScale(10)
   },
   contentTitle: {
     fontFamily: fonts.heavy,
@@ -115,7 +124,7 @@ const styles = StyleSheet.create({
     width: verticalScale(30),
     height: verticalScale(30),
     position: 'absolute',
-    right: 5,
+    right: 0,
     top: 0,
   },
   priceTextStyle: {
@@ -126,8 +135,7 @@ const styles = StyleSheet.create({
   },
   addToCarytMainView: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    bottom:verticalScale(10)
+    bottom: verticalScale(25),
   },
   buyNowView: {
     justifyContent: 'center',
@@ -148,7 +156,8 @@ const styles = StyleSheet.create({
     width: verticalScale(90),
     height: verticalScale(35),
     borderRadius: 6,
-    borderWidth: 1
+    borderWidth: 1,
+    left: verticalScale(10)
   },
   addToCartText: {
     fontFamily: fonts.heavy,

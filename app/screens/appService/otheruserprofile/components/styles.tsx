@@ -111,12 +111,12 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor
   },
   imageMainContain: {
-    height: verticalScale(95)
+    height: DimensionsScale.width * 0.3 - 10,
   },
   mainHatImageStyle: {
-    width: verticalScale(110),
-    height: verticalScale(95),
-    borderRadius: verticalScale(8)
+    width: DimensionsScale.width * 0.3 - 10,
+    height: DimensionsScale.width * 0.3 - 10,
+    borderRadius: verticalScale(8),
   },
   likeIconStyle: {
     width: verticalScale(22),

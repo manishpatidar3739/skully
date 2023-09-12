@@ -50,10 +50,11 @@ const AccountView = (props: AccountViewInterface) => {
             </TouchableOpacity>
           </View></>}
         <FlatList
-          data={props?.soldHat}
+          data={props?.soldHat?.slice(0, 6)}
           showsHorizontalScrollIndicator={false}
           keyExtractor={(_item, index) => `_key${index.toString()}`}
           numColumns={3}
+          contentContainerStyle={{ alignSelf: props?.soldHat.length > 2 ? 'center' : 'flex-start' }}
           renderItem={props.handlesoldHat}
         />
       </ScrollView>

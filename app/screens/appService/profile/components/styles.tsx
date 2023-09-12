@@ -109,11 +109,16 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor
   },
   imageMainContain: {
-    height: verticalScale(95)
+    height: DimensionsScale.width * 0.3 - verticalScale(10),
   },
   mainHatImageStyle: {
-    width: verticalScale(110),
-    height: verticalScale(95),
+    width: DimensionsScale.width * 0.3 - verticalScale(10),
+    height: DimensionsScale.width * 0.3 - verticalScale(10),
+    borderRadius: verticalScale(8)
+  },
+  mainLikesHatImageStyle: {
+    width: DimensionsScale.width * 0.3 - verticalScale(12),
+    height: DimensionsScale.width * 0.3 - verticalScale(12),
     borderRadius: verticalScale(8)
   },
   likeIconStyle: {
@@ -239,8 +244,8 @@ const styles = StyleSheet.create({
     paddingTop: verticalScale(10)
   },
   mainreviewItem: {
-    flexDirection: 'row', 
-    justifyContent: 'space-between' 
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
   touchlikeIconStyle: {
     width: verticalScale(30),
@@ -250,10 +255,10 @@ const styles = StyleSheet.create({
     top: 0
   },
   bioDataText: {
-    fontSize: verticalScale(14), 
-    fontFamily: fonts.light, 
+    fontSize: verticalScale(14),
+    fontFamily: fonts.light,
     color: colors.blackCommonColor,
-     textAlign: 'center'
+    textAlign: 'center'
   }
 });
 

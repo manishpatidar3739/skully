@@ -19,12 +19,12 @@ const styles = StyleSheet.create({
     flex: 0.6,
     justifyContent: 'flex-end',
     backgroundColor: colors.primaryThemeGradient,
-    paddingHorizontal: verticalScale(10),
-    paddingBottom:verticalScale(10),
+    // paddingHorizontal: verticalScale(10),
+    paddingBottom: verticalScale(10),
   },
   secondContainer: {
     flex: 5.4,
-    paddingHorizontal: verticalScale(20),
+    // paddingHorizontal: verticalScale(20),
     backgroundColor: colors.primaryThemeGradient,
   },
   headerSecondContainer: {
@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: verticalScale(20),
+    paddingHorizontal: verticalScale(25),
     paddingVertical: verticalScale(15)
   },
   contentTitleStyle: {
@@ -81,19 +81,18 @@ const styles = StyleSheet.create({
     tintColor: colors.primaryRedColor
   },
   flatListContentStyle: {
-    // justifyContent: "space-between",
-    paddingHorizontal: Platform.OS == 'ios' ? verticalScale(15) : verticalScale(25),
+    paddingHorizontal: verticalScale(20),
   },
   listContain: {
     margin: verticalScale(5),
   },
   imageMainContain: {
-    height: verticalScale(95)
+    height: verticalScale(110),
   },
   mainHatImageStyle: {
-    width: verticalScale(110),
-    height: verticalScale(95),
-    borderRadius: verticalScale(8)
+    width: DimensionsScale.width * 0.3 - 10,
+    height: DimensionsScale.width * 0.3 - 10,
+    borderRadius: verticalScale(8),
   },
   likeIconStyle: {
     width: verticalScale(22),
@@ -130,8 +129,8 @@ const styles = StyleSheet.create({
     margin: verticalScale(10),
   },
   hatImageLookingFor: {
-    width: verticalScale(168),
-    height: verticalScale(168),
+    width: DimensionsScale.width * 0.4,
+    height: DimensionsScale.height * 0.2,
     borderRadius: verticalScale(8)
   },
   rightArrowStyle: {
@@ -149,7 +148,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: verticalScale(10),
     top: verticalScale(5)
-},
+  },
   offerMainBoldHeading: {
     fontSize: verticalScale(20),
     fontFamily: fonts.heavy,
@@ -164,7 +163,7 @@ const styles = StyleSheet.create({
   },
   brandItemView: {
     margin: verticalScale(5),
-    marginHorizontal: verticalScale(10),
+    // marginHorizontal: verticalScale(10),
     alignItems: 'center'
   },
   otherOptionImage: {
@@ -175,7 +174,7 @@ const styles = StyleSheet.create({
   otherOptionText: {
     fontSize: verticalScale(15),
     fontFamily: fonts.heavy,
-    color:colors.blackCommonColor
+    color: colors.blackCommonColor
   },
   imageSliderContainer: {
     height: verticalScale(350),
