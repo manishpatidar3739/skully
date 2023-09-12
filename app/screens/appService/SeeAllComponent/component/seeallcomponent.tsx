@@ -30,7 +30,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           RightImage={ICON_FILTER_ICON}
           RightImage2={ICON_LIST_ICON}
           RightImage3={ICON_GRID_ICON}
-          onPressRightImage={props.handleFilterModal}
+          // onPressRightImage={props.handleFilterModal}
           onPressRightImage2={props.handleListGridView}
           onPressRightImage3={props.handleIsListGridView}
           rightImageStyle1={{

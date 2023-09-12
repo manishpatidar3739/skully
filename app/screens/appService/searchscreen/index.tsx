@@ -278,7 +278,7 @@ const SearchScreen = () => {
       <TouchableOpacity activeOpacity={1} onPress={() => handleCheckboxToggle(sectionIndex, index)}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: verticalScale(10) }}>
           <Image resizeMode="contain" style={{ width: verticalScale(24), height: verticalScale(24) }} source={item.checked ? CHECKED_BOX : UN_CHECKED_BOX} />
-          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.light, paddingLeft: verticalScale(5) }}>{item.name}</Text>
+          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.light, paddingLeft: verticalScale(5), textTransform:'capitalize' }}>{item.name}</Text>
         </View>
       </TouchableOpacity>
     )
@@ -286,7 +286,7 @@ const SearchScreen = () => {
 
   const renderSectionHeader = (section: string) => {
     return (
-      <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy }}>{section}</Text>
+      <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, textTransform:'capitalize' }}>{section}</Text>
     )
   };
 
@@ -542,7 +542,7 @@ const SearchScreen = () => {
                 keyExtractor={(section, sectionIndex) => sectionIndex.toString()}
                 renderItem={(item) => {
                   return (
-                    <View style={{ paddingHorizontal: 20, width: '60%' }}>
+                    <View style={{ paddingHorizontal: 20, width: '56%' }}>
                       <View style={{ paddingTop: 15 }}>
                         {renderSectionHeader(item?.item?.title)}
                       </View>
