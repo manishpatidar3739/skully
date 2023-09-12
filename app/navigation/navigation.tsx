@@ -39,7 +39,7 @@ import OtherUserProfile from '../screens/appService/otheruserprofile';
 import SellScreen from '../screens/appService/sellscreen';
 import CreateNewListingScreen from '../screens/appService/createnewlisting';
 import ListingPreview from '../screens/appService/listingpreview';
-import SeeAllView from '../screens/appService/seeallcomponent';
+import SeeAllView from '../screens/appService/SeeAllComponent';
 import MyAddressScreen from '../screens/appService/myaddress_screen';
 import AnimatedLottieView from 'lottie-react-native';
 import AddNewAddress from '../screens/appService/addnewaddress';
