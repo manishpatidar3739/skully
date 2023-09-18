@@ -59,9 +59,11 @@
     "react-native-select-dropdown": "^3.3.2",
     "react-native-skeleton-placeholder": "^5.2.4",
     "react-native-splash-screen": "^3.3.0",
+    "react-native-svg": "^13.13.0",
     "react-redux": "^8.0.5",
     "redux": "^4.2.1",
     "redux-saga": "^1.2.3",
+    "victory-native": "^36.6.11",
     "yarn": "^1.22.19",
     "yup": "^1.1.1"
   },

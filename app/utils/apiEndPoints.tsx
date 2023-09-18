@@ -24,4 +24,5 @@ export default {
     FOLLOWING_FOLLOWERS_USER: '/api/v1/users/',
     ADD_TO_CART: '/api/v1/cart/add_item/',
     GET_CART_ITEMS: '/api/v1/cart/cart_items',
+    DELETE_ITEM_FROM_CART: '/api/v1/cart/remove_items',
 }

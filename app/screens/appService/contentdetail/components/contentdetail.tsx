@@ -13,6 +13,7 @@ import { BASEURL } from "../../../../services/config";
 
 
 interface ContentDetailInterface {
+  hatDetail: readonly any[] | null | undefined;
   handleGoToCart: ((event: GestureResponderEvent) => void) | undefined;
   isAddedToCart: any;
   handleAddToCart: ((event: GestureResponderEvent) => void) | undefined;
@@ -100,42 +101,26 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                 {props?.contentData?.attributes?.description}
               </Text>
             </View>
-            <View style={styles.capMainContentContain}>
-              <View style={styles.sizeViewContainer}>
-                <Text style={styles.sizeTextStyle}>
-                  {strings.sizeLabel}
-                </Text>
-                <Text style={styles.largeTextStyle}>
-                  {props?.contentData?.attributes?.hat_size_name}
-                </Text>
-              </View>
-              <View style={styles.sizeViewContainer}>
-                <Text style={styles.sizeTextStyle}>
-                  {strings.colorLabel}
-                </Text>
-                <Text style={styles.largeTextStyle}>
-                  {props?.contentData?.attributes?.hat_color_name}
-                </Text>
-              </View>
-            </View>
-            <View style={styles.capMainContentContain}>
-              <View style={styles.sizeViewContainer}>
-                <Text style={styles.sizeTextStyle}>
-                  {strings.styleLabel}
-                </Text>
-                <Text style={styles.largeTextStyle}>
-                  {props?.contentData?.attributes?.hat_type_name}
-                </Text>
-              </View>
-              <View style={styles.sizeViewContainer}>
-                <Text style={styles.sizeTextStyle}>
-                  {strings.conditionLabel}
-                </Text>
-                <Text style={styles.largeTextStyle}>
-                  {props?.contentData?.attributes?.hat_condition_name}
-                </Text>
-              </View>
-            </View>
+
+            <FlatList
+              data={props?.hatDetail}
+              numColumns={2}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
+              renderItem={({item}:any) => {
+                return (
+                  <View style={styles.sizeViewContainer}>
+                    <Text style={styles.sizeTextStyle}>
+                      {item?.keyname}
+                    </Text>
+                    <Text style={styles.largeTextStyle}>
+                      {item?.detail}
+                    </Text>
+                  </View>
+                )
+              }}
+            />
             <View style={{ flexDirection: 'row' }}>
               <Button
                 buttonText={strings.contactSellerLabel}

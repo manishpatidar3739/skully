@@ -130,14 +130,16 @@ const styles = StyleSheet.create({
   },
   itemTitleStyle: {
     fontSize: verticalScale(15),
-    color: colors.secondaryThemeColor,
-    fontFamily: fonts.light,
-    textTransform:'capitalize'
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.heavy,
+    textTransform: 'capitalize',
+    paddingBottom: verticalScale(20)
   },
   imageItemContainer: {
     flex: 4.8,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    backgroundColor: 'red'
   },
   crossIconStyle: {
     width: verticalScale(22),
@@ -173,7 +175,8 @@ const styles = StyleSheet.create({
   headerMainText: {
     fontSize: verticalScale(20),
     color: colors.commonWhiteColor,
-    fontFamily: fonts.heavy
+    fontFamily: fonts.heavy,
+    textTransform: 'capitalize'
   },
   headerImageView: {
     flex: 2.5,

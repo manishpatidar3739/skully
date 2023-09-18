@@ -44,8 +44,15 @@ const AccountView = (props: AccountViewInterface) => {
               <Image style={styles.userProfileStyle} source={props?.userData?.data?.data?.attributes?.profile_picture ? { uri: BASEURL + props?.userData?.data?.data?.attributes?.profile_picture } : NO_IMAGE_PROFILE} />
             </View>}
 
-          <Text style={styles.userNameTextStyle}>{props?.userData?.data?.data?.attributes?.name}</Text>
-          <Text style={styles.dateOfBirthText}>{props?.userData?.data?.data?.attributes?.birthday ? moment(props?.userData?.data?.data?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>
+          {props.isLoading ?
+            <>
+              <View style={{ width: verticalScale(40), height: verticalScale(20), alignSelf: 'center' }} />
+            </>
+            : <>
+              <Text style={styles.userNameTextStyle}>{props?.userData?.data?.data?.attributes?.name}</Text>
+              <Text style={styles.dateOfBirthText}>{props?.userData?.data?.data?.attributes?.birthday ? moment(props?.userData?.data?.data?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>
+            </>
+          }
           <View>
             {props.isLoading ?
               <SkeletonPlaceholder>
@@ -57,20 +64,20 @@ const AccountView = (props: AccountViewInterface) => {
         </ImageBackground>
         <View style={{ flex: 1, paddingHorizontal: verticalScale(15) }}>
           <View style={{ paddingTop: verticalScale(15) }}>
-          {props.isLoading ?
-              <SkeletonPlaceholder>
-                <View style={[styles.followingViewContainer]} />
-              </SkeletonPlaceholder>: <Text style={styles.bioDataText}>
-              {props.displayedContent}
-              {props?.longText?.length > props.maxLength && (
-                <TouchableOpacity onPress={props.toggleExpand}>
-                  <Text style={{ color: colors.primaryRedColor, top: verticalScale(2), textDecorationLine: 'underline', fontFamily: fonts.light, fontSize: verticalScale(15) }}>{props.isExpanded ? ' less' : '...more'}</Text>
-                </TouchableOpacity>
-              )}
-            </Text>}
             {props.isLoading ?
               <SkeletonPlaceholder>
                 <View style={[styles.followingViewContainer]} />
+              </SkeletonPlaceholder> : <Text style={styles.bioDataText}>
+                {props.displayedContent}
+                {props?.longText?.length > props.maxLength && (
+                  <TouchableOpacity onPress={props.toggleExpand}>
+                    <Text style={{ color: colors.primaryRedColor, top: verticalScale(2), textDecorationLine: 'underline', fontFamily: fonts.light, fontSize: verticalScale(15) }}>{props.isExpanded ? ' less' : '...more'}</Text>
+                  </TouchableOpacity>
+                )}
+              </Text>}
+            {props.isLoading ?
+              <SkeletonPlaceholder>
+                <View style={[styles.followingViewContainer, { marginVertical: 10 }]} />
               </SkeletonPlaceholder> :
               <View style={styles.followingViewContainer}>
                 <TouchableOpacity onPress={() => props.handleFollowFollowing(1)}>
@@ -158,7 +165,7 @@ const AccountView = (props: AccountViewInterface) => {
               renderItem={props.handleSuggestedList}
             // columnWrapperStyle={styles.flatListContentStyle}
             />
-            }
+          }
         </View>
 
       </ScrollView>

@@ -8,7 +8,7 @@ import * as yup from 'yup';
 import { useAuth } from "../../../contexts/Auth";
 import { TouchableOpacity } from "react-native";
 import styles from "./components/styles";
-import { CROSS_ICON, CROSS_MODAL_ICON, LINE_IMAGE, RIGHT_ICON, SEARCH_ICON } from "../../../theme/constantImages";
+import { CROSS_ICON, CROSS_MODAL_ICON, HAT_TYPES_OVERLAY, LINE_IMAGE, RIGHT_ICON, SEARCH_ICON } from "../../../theme/constantImages";
 import { colors } from "../../../theme/colors";
 import SelectHatView from "./components/selectHat";
 import CountryCode from "../../../components/CountryCode";
@@ -24,6 +24,7 @@ import RNTextInput from "../../../components/Input/RNTextInput";
 import { Platform } from "react-native";
 import moment from "moment";
 import { BASEURL } from "../../../services/config";
+import { ImageBackground } from "react-native";
 const SignUp = ({ props }: any) => {
     const auth = useAuth();
     const { setUserData, userData }: any = useContext(UserContext);
@@ -99,7 +100,7 @@ const SignUp = ({ props }: any) => {
     }
 
     async function handleRegistration() {
-            setIsHatSelected(1);
+        setIsHatSelected(1);
     }
 
     async function handleContinue() {
@@ -153,20 +154,26 @@ const SignUp = ({ props }: any) => {
             <>
                 <TouchableOpacity onPress={() => handleInterest(item, index)} style={styles.mainContainList}>
                     <View style={[styles.imageViewStyle, { backgroundColor: item.isSelected ? colors.commonWhiteColor : colors.darkGreyColor }]}>
-                        <View style={styles.crossIconView}>
-                            <Image resizeMethod={'auto'} resizeMode="contain" style={styles.crossIconStyle} source={item.isSelected ? CROSS_ICON : RIGHT_ICON} />
-                        </View>
-                        <View style={styles.imageItemContainer}>
-                            <Image resizeMethod={'auto'} resizeMode="contain" style={styles.mainImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-                        </View>
-                        <View style={{ flex: 1.2 }}>
+                        <ImageBackground
+                            imageStyle={{ borderRadius: 8 }}
+                            style={{
+                                width: DimensionsScale.width / 2.4,
+                                height: DimensionsScale.height / 4.8,
+                                backgroundColor: colors.darkGreyColor,
+                                justifyContent: "flex-end",
+                                alignItems: "center",
+                                borderRadius: 8,
+                            }} source={{ uri: BASEURL + item?.attributes?.picture_url }}>
+                            <View style={styles.crossIconView}>
+                                <Image resizeMethod={'auto'} resizeMode="contain" style={[styles.crossIconStyle, { tintColor: item.isSelected ? colors.commonWhiteColor : colors.blackCommonColor }]} source={item.isSelected ? CROSS_ICON : RIGHT_ICON} />
+                            </View>
                             <Text style={styles.itemTitleStyle}>{item?.attributes?.name}</Text>
-                        </View>
+                        </ImageBackground>
                     </View>
                 </TouchableOpacity>
             </>
         )
-    }
+    };
     function handlebackButton() {
         navigation.goBack(null);
     };
@@ -223,7 +230,7 @@ const SignUp = ({ props }: any) => {
             <Modalize
                 childrenStyle={styles.modalizeStyle}
                 handleStyle={styles.modalMainStyle}
-                overlayStyle={{backgroundColor:'rgba(0,0,0,0.9)'}}
+                overlayStyle={{ backgroundColor: 'rgba(0,0,0,0.9)' }}
                 ref={modalizeRef}
                 modalHeight={80}
                 modalStyle={{ flex: 1 }}

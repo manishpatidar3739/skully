@@ -11,6 +11,7 @@ import { verticalScale } from "../../../../utils/scale";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface HomeViewInterface {
+  cartItemCount: any;
   handleDetail: any;
   handleSeeAll(mostPopular: readonly any[] | null | undefined, arg1: string): void;
   isSearching: any;
@@ -61,6 +62,7 @@ const HomeView = (props: HomeViewInterface) => {
             leftHeaderContainer={{ flex: 1.5 }}
             rightHeaderContainer={{ flex: 1.5 }}
             MainHeadStyle={{ flex: 3 }}
+            isCartCount={props?.cartItemCount > 0 ? props.cartItemCount : false}
           />
           {/* } */}
         </View>

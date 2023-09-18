@@ -3,7 +3,7 @@ import { FlatList, Image, TouchableOpacity, Text, View } from 'react-native';
 
 import SellScreenView from "./components/sellscreen";
 import styles from "./components/styles";
-import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import { useNavigation } from "@react-navigation/native";
 import { UserContext } from "../../../utils/UserContext";
 import { colors } from "../../../theme/colors";
@@ -16,10 +16,10 @@ import { verticalScale } from "../../../utils/scale";
 const SellScreen = () => {
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
+  const [isChecked, setIsChecked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const { userData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
-
   const [likesData, setLikesData] = useState([
     {
       id: 0,
@@ -140,7 +140,6 @@ const SellScreen = () => {
       price: '$ 260',
     },
   ]);
-
   const [activeListings, setactiveListings] = useState([
     {
       id: 0,
@@ -184,7 +183,7 @@ const SellScreen = () => {
   useEffect(() => {
     setTimeout(() => {
       setTermsAndConfitionModal(false);
-    }, 2000);
+    }, 1500);
   }, [])
 
   async function handleLogout(params: any) {
@@ -296,6 +295,12 @@ const SellScreen = () => {
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
   };
+  function handleVerifyAccount() {
+    navigation.navigate("VerifyAccount")
+  };
+  function handleChecked() {
+    setIsChecked(!isChecked)
+  };
   return (
     <View style={{ flex: 1 }}>
       <SellScreenView
@@ -303,6 +308,7 @@ const SellScreen = () => {
         handleSelectTab={handleSelectTab}
         selectedTab={selectedTab}
         likesData={likesData}
+        handleVerifyAccount={handleVerifyAccount}
         soldItems={soldItems}
         handlesoldItems={handlesoldItems}
         activeListings={activeListings}
@@ -335,7 +341,6 @@ const SellScreen = () => {
             <Text style={[styles.termsOfServiceStyle]}>{strings.privacyPolicyLabel}</Text>
 
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
-
             <View style={{ width: '100%', alignItems: 'center', marginVertical: verticalScale(10) }}>
               <Button
                 buttonText={strings.agreeLabel}
@@ -346,15 +351,19 @@ const SellScreen = () => {
             </View>
             <View style={{ flexDirection: 'row' }}>
               <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
-                <Image style={{ width: verticalScale(15), height: verticalScale(15) }} source={CHECKED_TERMS_ICON} />
+                <TouchableOpacity onPress={() => handleChecked()}>
+                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isChecked ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+                </TouchableOpacity>
               </View>
               <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
                 <Text style={styles.readTermsOfServicesStyle}>{strings.readTermsOfServicesLabel}</Text>
               </View>
             </View>
-            <View style={{ flexDirection: 'row' }}>
+            <View style={{ flexDirection: 'row',marginTop:verticalScale(5) }}>
               <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
-                <Image style={{ width: verticalScale(15), height: verticalScale(15) }} source={CHECKED_TERMS_ICON} />
+                <TouchableOpacity onPress={() => handleChecked()}>
+                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isChecked ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+                </TouchableOpacity>
               </View>
               <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
                 <Text style={styles.readTermsOfServicesStyle}>{strings.readPrivacyPolicyLabel}</Text>

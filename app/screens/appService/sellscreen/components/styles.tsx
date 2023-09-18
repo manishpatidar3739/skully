@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   borderStyles: {
     width: '100%',
     height: 1,
-    marginVertical:verticalScale(10)
+    marginVertical: verticalScale(10)
   },
   userNameTextStyle: {
     fontSize: verticalScale(20),
@@ -88,12 +88,12 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor
   },
   imageMainContain: {
-    height: verticalScale(95)
+    height: verticalScale(110),
   },
   mainHatImageStyle: {
-    width: verticalScale(110),
-    height: verticalScale(95),
-    borderRadius: verticalScale(8)
+    width: DimensionsScale.width * 0.3 - 10,
+    height: DimensionsScale.width * 0.3 - 10,
+    borderRadius: verticalScale(8),
   },
   likeIconStyle: {
     width: verticalScale(22),
@@ -220,7 +220,8 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    backgroundColor: colors.secondaryTabColor
   },
   youtStoreText: {
     color: colors.commonWhiteColor,
@@ -236,20 +237,17 @@ const styles = StyleSheet.create({
     backgroundColor: colors.commonWhiteColor,
   },
   firstContainPayment: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
+    height: '13%',
     alignItems: 'center',
     justifyContent: 'center',
   },
   secondContainPayment: {
-    flex: 5,
-    paddingHorizontal: verticalScale(20)
+    marginTop: verticalScale(30)
   },
   skullyBlanceCard: {
-    height: DimensionsScale.height / 3.2,
+    height: DimensionsScale.height / 4,
     width: '100%',
-    alignSelf:'center'
+    alignSelf: 'center'
   },
   cardBalanceView: {
     position: 'absolute',
@@ -263,22 +261,7 @@ const styles = StyleSheet.create({
   skullyBalanceText: {
     fontFamily: fonts.light,
     color: colors.commonWhiteColor,
-    fontSize: verticalScale(18)
-  },
-  skullyTextMainStyle: {
-    fontFamily: fonts.heavy,
-    color: colors.commonWhiteColor
-  },
-  balanceMainText: {
-    fontFamily: fonts.light,
-    color: colors.commonWhiteColor,
-    fontSize: verticalScale(17)
-  },
-  toDoStyleText: {
-    fontFamily: fonts.heavy,
-    fontSize: verticalScale(16),
-    paddingBottom: verticalScale(10),
-    color: colors.blackCommonColor
+    fontSize: verticalScale(11)
   },
   createNewButtonStyle: {
     alignSelf: 'center',
@@ -295,17 +278,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: verticalScale(10),
-    paddingBottom: 0
+    paddingBottom: 0,
+    paddingHorizontal: verticalScale(20)
   },
   payoutsTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(16),
     color: colors.blackCommonColor,
-    paddingTop: verticalScale(10)
+    paddingTop: verticalScale(10),
   },
   seeAllTextView: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   seeAllMainTextStyle: {
     fontFamily: fonts.light,
@@ -323,7 +307,12 @@ const styles = StyleSheet.create({
     padding: verticalScale(10),
     borderRadius: verticalScale(6),
     paddingHorizontal: verticalScale(10),
-    marginVertical: verticalScale(5)
+    marginVertical: verticalScale(5),
+    elevation: 5,
+    shadowColor: colors.primaryRedColor, // Shadow color
+    shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
+    shadowOpacity: 0.1, // Shadow opacity (0-1)
+    shadowRadius: 4, // Shadow radius
   },
   mainPayoutsCardStyle: {
     flexDirection: 'row'
@@ -368,7 +357,12 @@ const styles = StyleSheet.create({
     height: verticalScale(95),
     borderRadius: verticalScale(6),
     marginVertical: verticalScale(5),
-    flexDirection: 'row'
+    flexDirection: 'row',
+    elevation: 5,
+    shadowColor: colors.primaryRedColor, // Shadow color
+    shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
+    shadowOpacity: 0.1, // Shadow opacity (0-1)
+    shadowRadius: 4, // Shadow radius
   },
   hatRecentSaleView: {
     flex: 1.2
@@ -394,6 +388,7 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: verticalScale(6),
     marginVertical: verticalScale(10),
+    marginHorizontal: verticalScale(20)
   },
   bankAccountContainer: {
     flexDirection: 'row',
@@ -468,6 +463,38 @@ const styles = StyleSheet.create({
     padding: 20,
     alignItems: 'flex-end'
   },
+  cardContainer: {
+    elevation: 5,
+    shadowColor: colors.primaryRedColor, // Shadow color
+    shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
+    shadowOpacity: 0.1, // Shadow opacity (0-1)
+    shadowRadius: 4, // Shadow radius
+    backgroundColor: colors.commonWhiteColor,
+    width: '90%',
+    borderRadius: verticalScale(10),
+    padding: verticalScale(20),
+    paddingVertical: verticalScale(12),
+    position: 'absolute',
+    bottom: -50,
+    marginBottom: verticalScale(20),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  priceTextStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(16),
+    color: '#6BC874'
+  },
+  priceTextIncomeStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(12),
+    color: colors.blackCommonColor
+  },
+  lineStraightStyle: {
+    width: verticalScale(20),
+    height: verticalScale(60)
+  }
 });
 
 export default styles;

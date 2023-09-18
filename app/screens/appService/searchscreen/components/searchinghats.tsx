@@ -1,5 +1,5 @@
 import React from "react";
-import { View, ScrollView, TouchableOpacity, ListRenderItem, FlatList, GestureResponderEvent, Text, Platform } from "react-native";
+import { View, ScrollView, TouchableOpacity, ListRenderItem, FlatList, GestureResponderEvent, Text, Platform, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import styles from "./styles";
 import { fonts } from "../../../../theme/Fonts";
@@ -19,6 +19,7 @@ interface SearchingHatsInterface {
   handleRemoveFilterItem(item: any, index: number, val: any): void;
   handlePopularList(item: any, index: number): void;
   sections: any;
+  isLoading: any;
   handleFilterModal: ((event: GestureResponderEvent) => void) | undefined;
   recentData: any;
   handleRecentData: ListRenderItem<any> | null | undefined;
@@ -112,7 +113,11 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               numColumns={3}
               ListEmptyComponent={() => {
                 return (
-                  <View style={{ width: DimensionsScale.width/1,height:300 }}>
+                  props.isLoading ? (
+                    <View style={{ alignItems: 'center', paddingVertical: 10,justifyContent:'center', width:DimensionsScale.width/1}}>
+                      <ActivityIndicator size="large" color={colors.primaryRedColor} />
+                    </View>
+                  ) :<View style={{ width: DimensionsScale.width/1,height:300 }}>
                     <Text style={styles.nofilterData}>No data found !!</Text>
                   </View>
                 )

@@ -23,26 +23,28 @@ const AccountView = (props: AccountViewInterface) => {
   return (
     <View style={{ flex: 1, paddingHorizontal: verticalScale(15), paddingTop: verticalScale(10) }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-        
-      {props?.activeListing?.length > 0 && 
-      <View style={styles.contentTextContainer}>
-          <Text style={styles.contentTitleStyle}>Active Listing</Text>
-          <TouchableOpacity onPress={() => props.handleSeeAll(props.activeListing, 'Active Listing')} style={styles.seeAllContainer}>
-            <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-            <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-          </TouchableOpacity>
-        </View>}
-        <FlatList
-          data={props?.activeListing}
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-          keyExtractor={(_item, index) => `_key${index.toString()}`}
-          contentContainerStyle={styles.flatListContentStyle}
-          renderItem={props.handleactiveListing}
-        />
-       
-        {props?.soldHat?.length > 0 &&  
-         <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
+
+        {props?.activeListing?.length > 0 &&
+          <View style={styles.contentTextContainer}>
+            <Text style={styles.contentTitleStyle}>Active Listing</Text>
+            <TouchableOpacity onPress={() => props.handleSeeAll(props.activeListing, 'Active Listing')} style={styles.seeAllContainer}>
+              <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+              <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+            </TouchableOpacity>
+          </View>}
+        <View style={{ alignItems: props?.activeListing.length > 2 ? 'center' : 'flex-start', paddingHorizontal: verticalScale(20) }}>
+          <FlatList
+            data={props?.activeListing?.slice(0, 6)}
+            extraData={props?.activeListing}
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(_item, index) => `_key${index.toString()}`}
+            renderItem={props.handleactiveListing}
+            numColumns={3}
+          />
+        </View>
+
+        {props?.soldHat?.length > 0 &&
+          <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
             <Text style={styles.contentTitleStyle}>Sold Hat</Text>
             <TouchableOpacity onPress={() => props.handleSeeAll(props.soldHat, 'Sold Hat')} style={styles.seeAllContainer}>
               <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>

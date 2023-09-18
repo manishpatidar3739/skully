@@ -10,6 +10,8 @@ import { verticalScale } from "../../../../utils/scale";
 interface ChatScreenViewInterface {
   chattingList: any;
   handleChattingList: any;
+  handleCart: any;
+  cartItemCount: any;
 }
 
 const ChatScreenView = (props: ChatScreenViewInterface) => {
@@ -22,9 +24,11 @@ const ChatScreenView = (props: ChatScreenViewInterface) => {
           leftHeaderText={'Chat'}
           noMiddleLabel={true}
           RightImage={CART_IMAGE}
-          leftHeaderContainer={{flex:1.5}}
-          rightHeaderContainer={{flex:1.5}}
-          MainHeadStyle={{flex:3}}
+          onPressRightImage={props.handleCart}
+          leftHeaderContainer={{ flex: 1.5 }}
+          rightHeaderContainer={{ flex: 1.5 }}
+          MainHeadStyle={{ flex: 3 }}
+          isCartCount={props?.cartItemCount > 0 ? props.cartItemCount : false}
         />
       </View>
       <View style={styles.secondContainer}>

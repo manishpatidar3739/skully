@@ -71,6 +71,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center'
   },
+  skeletonStyle: {
+    width: '90%',
+    height: verticalScale(40),
+    margin: verticalScale(20),
+    marginVertical: verticalScale(10),
+    alignSelf: 'center'
+  },
   userImageStyle: {
     width: verticalScale(45),
     height: verticalScale(45),

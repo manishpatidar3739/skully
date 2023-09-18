@@ -5,6 +5,7 @@ import { verticalScale } from '../../utils/scale';
 import { APP_ICON_HEADER, HAT_ICON, HEADER_BACK_ICON } from '../../theme/constantImages';
 import { colors } from '../../theme/colors';
 import { fonts } from '../../theme/Fonts';
+import { DimensionsScale } from '../../theme/Dimensions';
 
 
 interface HeaderInterface {
@@ -33,6 +34,7 @@ interface HeaderInterface {
     RightImage2?: any;
     RightImage3?: any;
     onPressRightImage3?: any;
+    isCartCount?: any;
 
 }
 const Header = (props: HeaderInterface) => {
@@ -51,7 +53,7 @@ const Header = (props: HeaderInterface) => {
             />
             <View style={[container, props.mncontainer]}>
                 <View style={[HeaderView, props.leftHeaderContainer]}>
-                    <TouchableOpacity disabled={props.isHeaderWithBackBtn ? false :  props.isLeftHeaderText ? true : false} onPress={() => props.isGoBack ? navigation.goBack() : props.handleBackButton()}>
+                    <TouchableOpacity disabled={props.isHeaderWithBackBtn ? false : props.isLeftHeaderText ? true : false} onPress={() => props.isGoBack ? navigation.goBack() : props.handleBackButton()}>
                         {props.leftImg &&
                             <Image
                                 resizeMode={"contain"}
@@ -61,8 +63,8 @@ const Header = (props: HeaderInterface) => {
                         }
                     </TouchableOpacity>
                     {props.isLeftHeaderText &&
-                            <Text style={styles.leftHeaderLabelText}>{props.leftHeaderText}</Text>
-                        }
+                        <Text style={styles.leftHeaderLabelText}>{props.leftHeaderText}</Text>
+                    }
                 </View>
                 <View style={[HeaderMiddleView, props.HeaderMiddleTxt]}>
                     {!props.noMiddleLabel ? <Text style={[MainHeadTxt, props.MainHeadStyle]}>
@@ -73,11 +75,17 @@ const Header = (props: HeaderInterface) => {
                 </View>
                 <View style={[HeaderView, props.rightHeaderContainer]}>
                     <TouchableOpacity onPress={props.onPressRightImage} style={{ flexDirection: 'row', alignItems: 'center' }}>
-                        {props.RightImage && <Image
-                            resizeMode={"contain"}
-                            style={[leftRightImage, props.rightImageStyle1]}
-                            source={props.RightImage}
-                        />
+                        {props.RightImage &&
+                            <>
+                                <Image
+                                    resizeMode={"contain"}
+                                    style={[leftRightImage, props.rightImageStyle1]}
+                                    source={props.RightImage}
+                                />
+                              {props.isCartCount && <View style={styles.cartItemCountContainer} >
+                                    <Text style={styles.countTextStyle}>{props?.isCartCount}</Text>
+                                </View>}
+                            </>
                         }
                         {props.isRightHeaderText &&
                             <Text style={[styles.leftHeaderLabelText, props.headerRightTextStyle]}>{props.headerRightText}</Text>
@@ -145,7 +153,24 @@ const styles = StyleSheet.create({
     leftHeaderLabelText: {
         color: colors.headerRightTextColor,
         fontFamily: fonts.heavy,
-        fontSize: verticalScale(18)
+        fontSize: verticalScale(18),
+        textTransform: 'capitalize'
+    },
+    cartItemCountContainer: {
+        position: "absolute",
+        right: -5,
+        top: -6,
+        borderRadius: 40,
+        width: DimensionsScale.width * 0.061,
+        height: DimensionsScale.width * 0.061,
+        backgroundColor: colors.primaryRedColor,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
+    countTextStyle: {
+        color: colors.commonWhiteColor,
+        fontFamily: fonts.light,
+        fontSize: verticalScale(11)
     }
 })
 export default Header;

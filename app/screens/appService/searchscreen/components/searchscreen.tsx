@@ -13,6 +13,7 @@ import { colors } from "../../../../theme/colors";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface SearchViewInterface {
+  handleCart: any;
   handleSeeAll(suggestedForYou: readonly any[] | null | undefined, arg1: string): void;
   handleSearchBar: ((event: GestureResponderEvent) => void) | undefined;
   recentViewed: any;
@@ -22,6 +23,7 @@ interface SearchViewInterface {
   suggestedForYou: any;
   handleSuggestedForYou: ListRenderItem<any> | null | undefined;
   isLoading: any;
+  cartItemCount: any;
 }
 const SearchView = (props: SearchViewInterface) => {
   const navigation: any = useNavigation();
@@ -33,32 +35,37 @@ const SearchView = (props: SearchViewInterface) => {
           isLeftHeaderText={true}
           leftHeaderText={strings.searchLabel}
           noMiddleLabel={true}
+          onPressRightImage={props.handleCart}
           RightImage={CART_IMAGE}
           leftHeaderContainer={{ flex: 1.5 }}
           rightHeaderContainer={{ flex: 1.5 }}
           MainHeadStyle={{ flex: 3 }}
+          isCartCount={props?.cartItemCount > 0 ? props.cartItemCount : false}
         />
       </View>
       <View style={styles.secondContainer}>
         <View style={{ paddingHorizontal: verticalScale(20) }}>
-          <TouchableOpacity style={{}} onPress={props.handleSearchBar}>
-            <View pointerEvents='none'>
-              <RNTextInput
-                mainContainerInput={styles.mainInputContainer}
-                editable={false}
-                rightImage={SEARCH_ICON_HEADER}
-                placeholder="Search by name"
-                keyboardType="default"
-                showRightImage={true}
-                style={{
-                  width: '82%',
-                  fontFamily: fonts.light
-                }}
-                notValidWithFormik={true}
-                rightIconStyle={styles.rightIconStylesInput}
-              />
-            </View>
-          </TouchableOpacity>
+          {props?.isLoading ? (<SkeletonPlaceholder borderRadius={4}>
+            <View style={[styles.mainInputContainer, { marginTop: verticalScale(20), marginBottom: verticalScale(10), marginHorizontal: 5 }]} />
+          </SkeletonPlaceholder>)
+            : <TouchableOpacity style={{}} onPress={props.handleSearchBar}>
+              <View pointerEvents='none'>
+                <RNTextInput
+                  mainContainerInput={styles.mainInputContainer}
+                  editable={false}
+                  rightImage={SEARCH_ICON_HEADER}
+                  placeholder="Search by name"
+                  keyboardType="default"
+                  showRightImage={true}
+                  style={{
+                    width: '82%',
+                    fontFamily: fonts.light
+                  }}
+                  notValidWithFormik={true}
+                  rightIconStyle={styles.rightIconStylesInput}
+                />
+              </View>
+            </TouchableOpacity>}
         </View>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
           <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(0) }]}>

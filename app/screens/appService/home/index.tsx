@@ -4,12 +4,11 @@ import HomeView from "./components/home";
 import styles from "./components/styles";
 import { UN_LIKE_IMAGE, RIGHT_ARROW, OTHER_HATS1, OTHER_HATS3, OTHER_HATS2, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
 import { verticalScale } from "../../../utils/scale";
-import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
-import { useFocusEffect, useIsFocused, useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { BASEURL } from "../../../services/config";
 
 const Home = () => {
@@ -39,6 +38,7 @@ const Home = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSearching, setIsSearching] = useState(false);
   const [hatWeeks, setHatWeeks] = useState([]);
+  const [cartItemCount, setCartItemCount] = useState(0);
 
   useEffect(() => {
     handleList()
@@ -60,6 +60,7 @@ const Home = () => {
           setHatWeeks(res?.data?.data?.hats_of_the_week);
           setMostPopular(res?.data?.data?.most_liked_hats);
           setYourLikes(res?.data?.data?.my_liked_hats);
+          setCartItemCount(res?.data?.data?.my_cart_items_count);
           setLookingForData(res?.data?.data?.what_are_you_looking_for);
         }
       } catch (error: any) {
@@ -208,6 +209,7 @@ const Home = () => {
       <HomeView
         handleMostPopularHats={handleMostPopularHats}
         handleYourLikes={handleYourLikes}
+        cartItemCount={cartItemCount}
         handleLookingForItem={handleLookingForItem}
         handleOtherOption={handleOtherOption}
         mostPopular={mostPopular}

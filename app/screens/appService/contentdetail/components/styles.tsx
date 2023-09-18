@@ -118,6 +118,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
     color: colors.blackCommonColor,
+    textTransform:'capitalize'
   },
   descrptionStyles: {
     fontFamily: fonts.light,

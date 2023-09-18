@@ -39,7 +39,6 @@ import OtherUserProfile from '../screens/appService/otheruserprofile';
 import SellScreen from '../screens/appService/sellscreen';
 import CreateNewListingScreen from '../screens/appService/createnewlisting';
 import ListingPreview from '../screens/appService/listingpreview';
-import SeeAllView from '../screens/appService/SeeAllComponent';
 import MyAddressScreen from '../screens/appService/myaddress_screen';
 import AnimatedLottieView from 'lottie-react-native';
 import AddNewAddress from '../screens/appService/addnewaddress';
@@ -49,6 +48,8 @@ import BankAccountList from '../screens/appService/bankaccountlist';
 import CartScreenView from '../screens/appService/cartscreen';
 import SellerPolicyScreen from '../screens/appService/sellerpolicy';
 import ContentDetail from '../screens/appService/contentdetail';
+import SeeAllView from '../screens/appService/seeallcomponent';
+import CheckoutScreen from '../screens/appService/checkout';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -176,6 +177,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={SellerPolicyScreen} name="SellerPolicy" />
       <AppStack.Screen component={ContentDetail} name="ContentDetail" />
       <AppStack.Screen component={Followingfollowlist} name="FollowFollowing" />
+      <AppStack.Screen component={CheckoutScreen} name="Checkout" />
     </AppStack.Navigator>
   );
 };
@@ -199,8 +201,6 @@ const Route = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isInternetReachable, toggleIsInternetReachable] = useState(true);
   const [appState, setAppState] = useState(AppState.currentState);
-  useEffect(() => {
-  }, []);
 
   // logged in user data from asyncstorage
   useEffect(() => {

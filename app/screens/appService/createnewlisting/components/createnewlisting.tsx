@@ -24,6 +24,7 @@ interface CreateNewListingInterface {
   handleCreateNewListing(titleName: any, productDescription: any, buyPrice: any): unknown;
   newListingSchema: any;
   handleUpload: any;
+  styleData: any;
 }
 
 const CreateNewListing = (props: CreateNewListingInterface) => {
@@ -53,7 +54,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
 
                 {props.isSelectedImages.length > 0 ?
                   (
-                    <View style={[styles.imageUploadView, { paddingHorizontal: verticalScale(20),paddingRight:0 }]}>
+                    <View style={[styles.imageUploadView, { paddingHorizontal: verticalScale(20), paddingRight: 0 }]}>
                       <FlatList
                         data={props.isSelectedImages}
                         horizontal={true}
@@ -109,7 +110,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                     }) => (
                       <>
                         <RNTextInput
-                          textName={strings.nameLabel}
+                          textName={strings.titleLabel}
                           editable={true}
                           placeholder="Add title of your listing"
                           keyboardType="default"
@@ -150,11 +151,11 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
 
                         <View style={styles.mobileMainContainer}>
                           <Text style={styles.mobileNumberlabel}>{strings.buyNowPriceLabel}</Text>
-                          <View style={[styles.mainMobileContain, { borderColor: touched.buyPrice && errors.buyPrice ? colors.commonRedColor : colors.darkGreyColor }]}>
+                          <View style={[styles.mainMobileContain, { borderColor: colors.darkGreyColor }]}>
                             <View style={styles.mobileCodeView}>
                               <Text style={styles.countryCodeText}>{'$'}</Text>
                             </View>
-                            <View style={[styles.mobileContainLineView, { backgroundColor: touched.buyPrice && errors.buyPrice ? colors.commonRedColor : colors.darkGreyColor }]} />
+                            <View style={[styles.mobileContainLineView, { backgroundColor: colors.darkGreyColor }]} />
                             <View style={styles.textInputMobileView}>
                               <TextInput
                                 editable={true}
@@ -175,24 +176,19 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                           }
                         </View>
 
-                        <RNTextInput
-                          textName={strings.nameLabel}
-                          editable={true}
-                          placeholder="Add title of your listing"
-                          keyboardType="default"
-                          showLeftImage={true}
-                          autoCapitalize="none"
-                          value={values.titleName}
-                          notValidWithFormik={true}
-                          onChangeText={handleChange('titleName')}
-                          onBlur={handleBlur('titleName')}
-                          error={String(errors.titleName || undefined)}
-                          isError={touched.titleName && errors.titleName}
-                          textStylelabel={{ color: colors.commonGreyColor }}
-                          textInputContainer={{ color: colors.blackCommonColor }}
-                        />
-
                         <View style={styles.boxContainer}>
+                          <View style={{ flex: 3 }}>
+                            <Dropdown
+                              dropDownMainStyle={styles.dropdownContainer}
+                              dropDownLabelText={'Size'}
+                              placeholder={'Size'}
+                              renderSelectedItem={(value: any) => console.log("value", value)}
+                              labelField={"name"}
+                              isDropDownText={false}
+                              data_list={props.sizeData}
+                              isMultiple={true}
+                            />
+                          </View>
                           <View style={{ flex: 3 }}>
                             <Dropdown
                               dropDownMainStyle={styles.dropdownContainer}
@@ -205,20 +201,20 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               isMultiple={true}
                             />
                           </View>
+                        </View>
+                        <View style={styles.boxContainer}>
                           <View style={{ flex: 3 }}>
                             <Dropdown
                               dropDownMainStyle={styles.dropdownContainer}
-                              dropDownLabelText={'Name'}
-                              placeholder={'Size'}
+                              dropDownLabelText={'Style'}
+                              placeholder={'Style'}
                               renderSelectedItem={(value: any) => console.log("value", value)}
                               labelField={"name"}
                               isDropDownText={false}
-                              data_list={props.sizeData}
+                              data_list={props.styleData}
                               isMultiple={true}
                             />
                           </View>
-                        </View>
-                        <View style={styles.boxContainer}>
                           <View style={{ flex: 3 }}>
                             <Dropdown
                               dropDownMainStyle={styles.dropdownContainer}
@@ -228,18 +224,6 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.conditionData}
-                              isMultiple={true}
-                            />
-                          </View>
-                          <View style={{ flex: 3 }}>
-                            <Dropdown
-                              dropDownMainStyle={styles.dropdownContainer}
-                              dropDownLabelText={'Size'}
-                              placeholder={'Size'}
-                              renderSelectedItem={(value: any) => console.log("value", value)}
-                              labelField={"name"}
-                              isDropDownText={false}
-                              data_list={props.sizeData}
                               isMultiple={true}
                             />
                           </View>

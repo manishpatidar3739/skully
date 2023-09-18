@@ -19,6 +19,7 @@ interface FollowingfollowlistInterface {
   handleFollowersList: any;
   handleFollowingList: any;
   selectedUserData: any;
+  isLoading: any;
   handleSelectTab(arg0: number): void;
 }
 const Followingfollowlist = (props: FollowingfollowlistInterface) => {
@@ -71,6 +72,7 @@ const Followingfollowlist = (props: FollowingfollowlistInterface) => {
         {props.selectedTab == 1 &&
           <Followers
             handleFollowersList={props.handleFollowersList}
+            isLoading={props.isLoading}
             followersList={props.followersList}
           />
         }
@@ -78,6 +80,7 @@ const Followingfollowlist = (props: FollowingfollowlistInterface) => {
           <Following
             handleFollowingList={props.handleFollowingList}
             followingList={props.followingList}
+            isLoading={props.isLoading}
           />
         }
       </View>

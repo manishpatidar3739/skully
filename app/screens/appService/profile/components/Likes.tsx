@@ -18,13 +18,9 @@ const LikesView = (props: likesInterface) => {
       {props?.isLoading ?
         <FlatList
           data={[{}, {}, {}]}
-          contentContainerStyle={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            paddingHorizontal: verticalScale(20),
-            paddingTop: verticalScale(15)
-          }}
+          contentContainerStyle={{  paddingTop: verticalScale(15) }}
           showsHorizontalScrollIndicator={false}
+          horizontal
           keyExtractor={(_item, index) => `_key${index.toString()}`}
           renderItem={() => {
             return (

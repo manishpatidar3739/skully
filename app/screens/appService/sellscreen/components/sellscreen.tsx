@@ -14,6 +14,7 @@ interface SellScreenViewInterface {
   handleDefaultCard: any;
   handleBankAddress: ((event: GestureResponderEvent) => void) | undefined;
   handleRecentSales: any;
+  handleVerifyAccount: any;
   handlePayouts: ListRenderItem<number> | null | undefined;
   handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
   draftListing: readonly any[] | null | undefined;
@@ -34,16 +35,17 @@ const SellScreenView = (props: SellScreenViewInterface) => {
   return (
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
-        <LinearGradient colors={[
+        {/* <LinearGradient colors={[
           'rgba(0, 0, 0, 0.7)',
           'rgba(0, 0, 0, 1)',
           'rgba(0, 0, 0, 1)']
-        }>
-          <ImageBackground style={styles.mainImageHeaderBack} source={HEADER_POSTER} >
-            <Text style={styles.youtStoreText}>{strings.yourStoreLabel}</Text>
-          </ImageBackground>
-        </LinearGradient>
-
+        }> */}
+          {/* <ImageBackground style={styles.mainImageHeaderBack} source={HEADER_POSTER} > */}
+          <View style={styles.mainImageHeaderBack} >
+          <Text style={styles.youtStoreText}>{strings.yourStoreLabel}</Text>
+          </View>
+          {/* </ImageBackground> */}
+        {/* </LinearGradient> */}
       </View>
       <View style={styles.secondContainer}>
         <View style={styles.tabContainerStyle}>
@@ -72,6 +74,7 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             handleNewListing={props.handleNewListing}
             handleDefaultCard={props.handleDefaultCard}
             handlePayouts={props.handlePayouts}
+            handleVerifyAccount={props.handleVerifyAccount}
             handleRecentSales={props.handleRecentSales}
             handleBankDetails={props.handleBankDetails}
             handleBankAddress={props.handleBankAddress}

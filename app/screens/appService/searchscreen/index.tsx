@@ -34,6 +34,7 @@ const SearchScreen = () => {
   const [filterData, setfilterData] = useState([]);
   const isFocused = useIsFocused();
   const [sections, setSections] = useState<any>([]);
+  const [cartItemCount, setCartItemCount] = useState(0);
 
   useEffect(() => {
     handleList();
@@ -51,7 +52,6 @@ const SearchScreen = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEARCH_LIST, null, header);
-        console.log("SEARCH_LIST~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setHatTypes(res?.data?.data?.hat_types);
@@ -59,9 +59,10 @@ const SearchScreen = () => {
           setSuggestedForYou(res?.data?.data?.suggested_for_you);
           setPopularList(res?.data?.data?.popular_queries);
           setRecentData(res?.data?.data?.recent_queries);
+          setCartItemCount(res?.data?.data?.my_cart_items_count);
+
         }
       } catch (error: any) {
-        setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
@@ -303,7 +304,7 @@ const SearchScreen = () => {
   };
 
   function handleFilter() {
-    handleSearchKey();
+    handleSearchKey('isFilter');
     setFilteredData(true);
     setFilterModal(false);
   };
@@ -395,6 +396,9 @@ const SearchScreen = () => {
       </TouchableOpacity>
     )
   };
+  function handleCart() {
+    navigation.navigate("CartScreen")
+  }
 
   async function handleRecentPopularSearch(query: any) {
     setSearchInput(query)
@@ -431,8 +435,8 @@ const SearchScreen = () => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
-  async function handleSearchKey() {
-    if (searchInput) {
+  async function handleSearchKey(funType:any) {
+    if (searchInput.length > 0) {
       const formattedData: any = {
         filters: {}
       };
@@ -465,7 +469,7 @@ const SearchScreen = () => {
       } catch (error: any) {
         // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
-    } else {
+    } else if(funType === 'isFilter') {
       const formattedData: any = {
         filters: {}
       };
@@ -537,6 +541,7 @@ const SearchScreen = () => {
           handleRemoveFilterItem={handleRemoveFilterItem}
           filteredData={filteredData}
           handleSearchKey={handleSearchKey}
+          isLoading={isLoading}
           handleSeeAll={handleSeeAll}
           popularList={popularList}
           handlePopularList={handlePopularList}
@@ -553,6 +558,8 @@ const SearchScreen = () => {
           handleSearchBar={handleSearchBar}
           handleSeeAll={handleSeeAll}
           isLoading={isLoading}
+          cartItemCount={cartItemCount}
+          handleCart={handleCart}
         />
       }
       <Modal

@@ -131,7 +131,8 @@ const styles = StyleSheet.create({
     fontFamily: fonts.light,
     lineHeight: 20,
     paddingTop: verticalScale(5),
-    width: '95%'
+    width: '95%',
+    textTransform:'capitalize'
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),

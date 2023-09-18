@@ -3,6 +3,7 @@ import { Platform } from "react-native";
 import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
 import { fonts } from "../../../../theme/Fonts";
+import { DimensionsScale } from "../../../../theme/Dimensions";
 
 export const windowWidth = Dimensions.get("window").width;
 export const windowHeight = Dimensions.get("window").height;
@@ -27,12 +28,12 @@ const styles = StyleSheet.create({
     marginBottom: 0,
   },
   imageMainContain: {
-    height: verticalScale(95)
+    height: verticalScale(110),
   },
   mainHatImageStyle: {
-    width: verticalScale(100),
-    height: verticalScale(90),
-    borderRadius: verticalScale(8)
+    width: DimensionsScale.width * 0.3 - 10,
+    height: DimensionsScale.width * 0.3 - 10,
+    borderRadius: verticalScale(8),
   },
   likeIconStyle: {
     width: verticalScale(22),
@@ -63,7 +64,7 @@ const styles = StyleSheet.create({
     width: '95%',
     height: 1.5,
     alignSelf: 'center',
-    marginVertical:verticalScale(10)
+    marginVertical: verticalScale(10)
   },
   mainCartItemContainer: {
     marginVertical: verticalScale(5),
@@ -91,7 +92,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     color: colors.blackCommonColor,
     fontSize: verticalScale(15),
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
   },
   starRatingStyle: {
     width: verticalScale(18),
@@ -154,7 +155,20 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(12),
     color: colors.commonWhiteColor,
     fontFamily: fonts.heavy
-  }
+  },
+  uploadSquareContainer: {
+    width: DimensionsScale.width * 0.3 - 10,
+    height: DimensionsScale.width * 0.3 - 10,
+    borderRadius: verticalScale(8),
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: colors.inputLabelColor,
+    borderTopColor: colors.inputLabelColor,
+    alignItems: 'center',
+    justifyContent: 'center',
+    top: verticalScale(5),
+    marginLeft:verticalScale(5),
+  },
 });
 
 export default styles;

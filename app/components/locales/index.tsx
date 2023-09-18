@@ -90,6 +90,7 @@ const strings = new LocalizedStrings({
         saveLabel: "Save",
         changePasswordLabel: "Change Password",
         verifyAccountLabel: "Verify Account",
+        verifyYourIdentityLabel: "Account Verification",
         currentPasswordLabel: "Current Password",
         currentPasswordRequiredLabel: "Current password is required",
         verifyMyAccount: "Verify my account",
@@ -182,6 +183,14 @@ const strings = new LocalizedStrings({
         contactSellerLabel: "Contact Seller",
         followersText: "Followers",
         reportUser: "Report User",
+        titleLabel: "Ttile",
+        priceLabel: "Price Details",
+        shipToLabel: "Ships to",
+        changeLabel: "Change",
+        totalLabel: "Total",
+        selectPaymentMethodLabel: "Select a Payment Option",
+        addNewLabel: "Add New",
+        purchaseLabel: "Purchase",
     },
     fr: {
         continue: "test"

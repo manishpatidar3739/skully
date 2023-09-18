@@ -60,7 +60,7 @@ const OtherUserProfile = (props: any) => {
         if (res.status == 200) {
           setIsFollowing(res?.data?.data?.attributes.is_followed_by_me)
           setOtherUserProfile(res?.data?.data)
-          setActiveListing(res?.data?.data?.attributes?.active_listing)
+          // setActiveListing(res?.data?.data?.attributes?.active_listing)
           setSoldHat(res?.data?.data?.attributes?.sold_hats)
         }
       } catch (error: any) {
@@ -179,7 +179,7 @@ const OtherUserProfile = (props: any) => {
 
   function handleactiveListing({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >

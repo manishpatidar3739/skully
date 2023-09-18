@@ -10,7 +10,7 @@ import {
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import styles from "./components/styles";
 import { BACK_ICON, LISTING_PREVIEW } from "../../../theme/constantImages";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import Modal from "react-native-modal";
 import { colors } from "../../../theme/colors";
 import { verticalScale } from "../../../utils/scale";
@@ -21,17 +21,21 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { BASEURL } from "../../../services/config";
+import { CART_PREPARING } from "../../../theme/lottiejson";
+import AnimatedLottieView from "lottie-react-native";
 
 const ContentDetail = (props: any) => {
   const params = props?.route?.params?.data
   const navigation: any = useNavigation();
+  const isFocused = useIsFocused();
   const { userData }: any = useContext(UserContext);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sellerInfoModal, setSellerInfoModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isAddedToCart, setIsAddedToCart] = useState(false);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [contentData, setContentData] = useState<any>({});
-  console.log("🚀 ~ file: index.tsx:33 ~ ContentDetail ~ contentData:", contentData)
+  const [hatDetail, setHatDetail] = useState<any>([]);
   const [favourite, setFavourite] = useState(false);
   const [imageArray, setImageArray] = useState([
     {
@@ -95,7 +99,7 @@ const ContentDetail = (props: any) => {
 
   useEffect(() => {
     handleDetails()
-  }, [userData]);
+  }, [userData, isFocused]);
 
   async function handleDetails() {
     try {
@@ -106,9 +110,19 @@ const ContentDetail = (props: any) => {
         'uid': userData.headers.uid
       }
       try {
-        const res = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
+        const res: any = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
         if (res.status == 200) {
           setContentData(res?.data?.data)
+          const outputArray = [
+            res?.data?.data?.attributes?.hat_color_name && { keyname: "Color", detail: res?.data?.data?.attributes?.hat_color_name },
+            res?.data?.data?.attributes?.hat_size_name && { keyname: "Size", detail: res?.data?.data?.attributes?.hat_size_name },
+            res?.data?.data?.attributes?.hat_condition_name && { keyname: "Condition", detail: res?.data?.data?.attributes?.hat_condition_name },
+            res?.data?.data?.attributes?.hat_type_name && { keyname: "Style", detail: res?.data?.data?.attributes?.hat_type_name },
+          ];
+          const filteredArray = outputArray.filter(item => {
+            return item !== false && item !== undefined && item !== null;
+          });
+          setHatDetail(filteredArray);
           setFavourite(res?.data?.data?.attributes?.is_liked)
           setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
           setIsLoading(false);
@@ -124,7 +138,7 @@ const ContentDetail = (props: any) => {
 
   function handleFvrtContent(id: any, isLiked: any) {
     setFavourite(!favourite);
-    handleLikeDislike(id,isLiked);
+    handleLikeDislike(id, isLiked);
   }
   async function handleLikeDislike(id: any, isLiked: any) {
     try {
@@ -149,7 +163,11 @@ const ContentDetail = (props: any) => {
     }
   };
 
- async function handleAddToCart() {
+  async function handleAddToCart() {
+    setIsAddingToCart(true);
+    setTimeout(() => {
+      setIsAddingToCart(false);
+    }, 4000);
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -160,6 +178,7 @@ const ContentDetail = (props: any) => {
       try {
         const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
         if (res.status == 200) {
+          // showCustomAlertMessage('Success !!', 'Item has been added to your cart', 'success')
           setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
           setIsLoading(false);
         }
@@ -174,9 +193,21 @@ const ContentDetail = (props: any) => {
   function handleGoToCart() {
     navigation.navigate("CartScreen")
   };
-  
+
   return (
     <View style={{ flex: 1 }}>
+      {isAddingToCart &&
+        <Modal
+          isVisible={isAddingToCart}
+          style={{ margin: 0, backgroundColor: 'rgba(0,0,0,0.5)' }}
+        >
+          <AnimatedLottieView
+            source={CART_PREPARING}
+            autoPlay
+            loop
+          />
+        </Modal>
+      }
       <ContentDetailView
         handleGoToCart={handleGoToCart}
         isAddedToCart={isAddedToCart}
@@ -195,8 +226,8 @@ const ContentDetail = (props: any) => {
         favourite={favourite}
         handleSellerProfile={handleSellerProfile}
         handleFvrtContent={handleFvrtContent}
+        hatDetail={hatDetail}
       />
-
       <Modal
         isVisible={sellerInfoModal}
         style={{ margin: 0 }}
@@ -216,15 +247,13 @@ const ContentDetail = (props: any) => {
               </View>
             </View>
             <View style={{ flex: 5.8, paddingHorizontal: verticalScale(20) }}>
-              <Text style={[styles.sellerInfoDescription,{ textAlign: contentData?.attributes?.published_by?.bio ?  'left' : 'center' }]}>
-                {contentData?.attributes?.published_by?.bio ? contentData?.attributes?.published_by?.bio: "There is no seller info"}
+              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.published_by?.bio ? 'left' : 'center' }]}>
+                {contentData?.attributes?.published_by?.bio ? contentData?.attributes?.published_by?.bio : "There is no seller info"}
               </Text>
             </View>
           </View>
         </View>
       </Modal>
-
-
     </View>
   );
 };

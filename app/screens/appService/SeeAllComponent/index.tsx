@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import { BACK_ICON, CHECKED_BOX, LIKE_IMAGE, UN_CHECKED_BOX, UN_LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./component/styles";
-import SeeAllComponent from "./component/seeallcomponent";
 import { colors } from "../../../theme/colors";
 import { verticalScale } from "../../../utils/scale";
 import Button from "../../../components/Button";
@@ -14,11 +13,13 @@ import { UserContext } from "../../../utils/UserContext";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { DimensionsScale } from "../../../theme/Dimensions";
+import SeeAllComponent from "./component/seeallcomponent";
 
 const SeeAllView = (props: any) => {
   const data = props?.route?.params;
+  const isFocused = useIsFocused();
   const navigation: any = useNavigation();
   const [isGridView, setIsGridView] = useState(false);
   const [filterModal, setFilterModal] = useState(false);
@@ -28,7 +29,7 @@ const SeeAllView = (props: any) => {
 
   useEffect(() => {
     handleFilterList()
-  }, [userData])
+  }, [userData,isFocused])
 
   async function handleFilterList() {
     try {
@@ -103,6 +104,34 @@ const SeeAllView = (props: any) => {
     navigation.navigate("ContentDetail", { data: item })
   };
 
+  async function handleAddToCart(params:any,index:number) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + params?.id, null, header);
+        if (res.status == 200) {
+          const renderData = renderdata;
+          let data: any = [...renderData];
+          data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
+          setRenderdata(data);
+          showCustomAlertMessage('Success !!', 'Item has been added to your cart', 'success')
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+ 
+  function handleGoToCart() {
+    navigation.navigate("CartScreen")
+  };
   function handleListData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listDataView}>
@@ -123,9 +152,9 @@ const SeeAllView = (props: any) => {
             <View style={styles.buyNowView}>
               <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
             </View>
-            <View style={styles.addToCartView}>
-              <Text style={styles.addToCartText}>{strings.addToCartLabel}</Text>
-            </View>
+            <TouchableOpacity onPress={() => item?.attributes.in_cart ? handleGoToCart() : handleAddToCart(item,index)} style={styles.addToCartView}>
+              <Text style={styles.addToCartText}>{item?.attributes.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
+            </TouchableOpacity>
           </View>
         </View>
       </TouchableOpacity>

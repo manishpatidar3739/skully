@@ -13,7 +13,6 @@ import { BASEURL } from "../../../services/config";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Profile = () => {
   const navigation: any = useNavigation();
@@ -236,9 +235,9 @@ const Profile = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers.client,
+        'uid': userData?.headers.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.PROFILE_LIST, null, header);
@@ -251,7 +250,6 @@ const Profile = () => {
           setIsLoading(false);
         }
       } catch (error: any) {
-        setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {

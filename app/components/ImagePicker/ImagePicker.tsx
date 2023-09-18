@@ -205,8 +205,6 @@ const FormImagePicker = ({
               });
             } else {
               request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then(async (result) => {
-                console.log("firstttt result:", result)
-
                 await check(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
                   .then((result) => {
                     console.log("secondd result:", result)

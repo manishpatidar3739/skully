@@ -1,3 +1,5 @@
 //*> Forgot Password
 export const SPLASH_LOGO = require('../assets/LottieAnimation/HatLogo.json');
 export const BUTTON_LOADER = require('../assets/LottieAnimation/ButtonLoader.json');
+export const CART_EMPTY = require('../assets/LottieAnimation/cart.json');
+export const CART_PREPARING = require('../assets/LottieAnimation/cartprparing.json');

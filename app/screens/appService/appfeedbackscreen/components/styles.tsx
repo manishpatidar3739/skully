@@ -52,7 +52,8 @@ const styles = StyleSheet.create({
   headerMainText: {
     fontSize: verticalScale(20),
     color: colors.commonWhiteColor,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    textTransform:'capitalize'
   },
   headerImageView: {
     flex: 2,

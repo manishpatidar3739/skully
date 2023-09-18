@@ -50,6 +50,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(20),
     color: colors.commonWhiteColor,
     fontFamily: fonts.heavy,
+    textTransform:'capitalize'
   },
   mainLocationView: {
     flex: 3,

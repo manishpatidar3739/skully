@@ -59,7 +59,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
             showsHorizontalScrollIndicator={false}
             keyExtractor={(_item, index) => `_key${index.toString()}`}
             renderItem={props.handleRenderData}
-            contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap',alignSelf: props.renderdata.length > 2 ? 'center' :'flex-start' }}
+            contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', alignSelf: props.renderdata.length > 2 ? 'center' : 'flex-start' }}
           />
           :
           <FlatList

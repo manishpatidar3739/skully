@@ -47,6 +47,14 @@ const CreateNewListingScreen = () => {
     { value: 4, name: 'Option 4' },
     { value: 5, name: 'Option 5' },
   ]);
+  const [styleData, setStyle] = useState([
+    { name: 'Option 1', checked: false },
+    { name: 'Option 2', checked: false },
+    { name: 'Option 3', checked: false },
+    { name: 'Option 4', checked: false },
+    { name: 'Option 5', checked: false },
+  ]);
+  
   const [listingData, setListingData] = useState({
     titleName: "",
     productDescription: "",
@@ -72,6 +80,118 @@ const CreateNewListingScreen = () => {
   };
   function handleUpload() {
     setIsImageGrid(true);
+  };
+  useEffect(() =>{
+    fetchPhotos();
+  },[])
+  async function fetchPhotos() {
+    if (Platform.OS === 'android') {
+      check(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
+        .then((result) => {
+          switch (result) {
+            case RESULTS.UNAVAILABLE:
+              console.log('This feature is not available (on this device / in this context)');
+              break;
+            case RESULTS.DENIED:
+              request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then((result) => {
+                if (result == 'blocked') {
+                  Alert.alert(
+                    strings.photoLibraryLabel || "",
+                    strings.photoLibraryDescriptionLabel || "",
+                    [
+                      { text: strings.cancelLabel, style: 'cancel' },
+                      { text: strings.openSettings, onPress: openSettings },
+                    ]
+                  );
+                }
+              });
+              break;
+            case RESULTS.LIMITED:
+              console.log('The permission is limited: some actions are possible');
+              break;
+            case RESULTS.GRANTED:
+              handleFetchPhotos();
+              break;
+            case RESULTS.BLOCKED:
+              request(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then((result) => {
+                if (result == 'blocked') {
+                  Alert.alert(
+                    strings.cameraLibraryLabel || "",
+                    strings.cameraLibraryDescriptionLabel || "",
+                    [
+                      { text: strings.cancelLabel, style: 'cancel' },
+                      { text: strings.openSettings, onPress: openSettings },
+                    ]
+                  );
+                }
+              });
+              break;
+          }
+        })
+        .catch((error) => {
+          console.log("error", error);
+        });
+    } else if (Platform.OS === 'ios') {
+      check(PERMISSIONS.IOS.PHOTO_LIBRARY)
+        .then((result) => {
+          switch (result) {
+            case RESULTS.UNAVAILABLE:
+              if (result == 'unavailable') {
+                Alert.alert(
+                  strings.photoLibraryLabel || "",
+                  strings.photoLibraryDescriptionLabel || "",
+                  [
+                    { text: strings.cancelLabel, style: 'cancel' },
+                    { text: strings.openSettings, onPress: openSettings },
+                  ]
+                );
+              }
+              break;
+            case RESULTS.DENIED:
+              request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
+                if (result == 'blocked') {
+                  Alert.alert(
+                    strings.photoLibraryLabel || "",
+                    strings.photoLibraryDescriptionLabel || "",
+                    [
+                      { text: strings.cancelLabel, style: 'cancel' },
+                      { text: strings.openSettings, onPress: openSettings },
+                    ]
+                  );
+                }
+              });
+              break;
+            case RESULTS.LIMITED:
+              request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
+                if (result == 'limited') {
+                  handleFetchPhotos();
+                }
+              });
+              break;
+            case RESULTS.GRANTED:
+              handleFetchPhotos();
+              console.log('The permission is granted');
+              break;
+            case RESULTS.BLOCKED:
+              request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
+                if (result == 'blocked') {
+                  Alert.alert(
+                    strings.photoLibraryLabel || "",
+                    strings.photoLibraryDescriptionLabel || "",
+                    [
+                      { text: strings.cancelLabel, style: 'cancel' },
+                      { text: strings.openSettings, onPress: openSettings },
+                    ]
+                  );
+                }
+              });
+              break;
+          }
+        })
+        .catch((error) => {
+          console.log("error", error);
+        });
+    }
   }
   function handleBack() {
     setIsImageGrid(false);
@@ -118,126 +238,6 @@ const CreateNewListingScreen = () => {
     );
   };
   const version:any= DeviceInfo.getSystemVersion();
-
-  useEffect(() => {
-    async function fetchPhotos() {
-      if (Platform.OS === 'android') {
-        check(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
-          .then((result) => {
-            switch (result) {
-              case RESULTS.UNAVAILABLE:
-                console.log('This feature is not available (on this device / in this context)');
-                break;
-              case RESULTS.DENIED:
-                request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then((result) => {
-                  if (result == 'blocked') {
-                    Alert.alert(
-                      strings.photoLibraryLabel || "",
-                      strings.photoLibraryDescriptionLabel || "",
-                      [
-                        { text: strings.cancelLabel, style: 'cancel' },
-                        { text: strings.openSettings, onPress: openSettings },
-                      ]
-                    );
-                  }
-                });
-                break;
-              case RESULTS.LIMITED:
-                console.log('The permission is limited: some actions are possible');
-                break;
-              case RESULTS.GRANTED:
-                handleFetchPhotos();
-                break;
-              case RESULTS.BLOCKED:
-                request(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then((result) => {
-                  if (result == 'blocked') {
-                    Alert.alert(
-                      strings.cameraLibraryLabel || "",
-                      strings.cameraLibraryDescriptionLabel || "",
-                      [
-                        { text: strings.cancelLabel, style: 'cancel' },
-                        { text: strings.openSettings, onPress: openSettings },
-                      ]
-                    );
-                  }
-                });
-                break;
-            }
-          })
-          .catch((error) => {
-            console.log("error", error);
-          });
-      } else if (Platform.OS === 'ios') {
-        check(PERMISSIONS.IOS.PHOTO_LIBRARY)
-          .then((result) => {
-            switch (result) {
-              case RESULTS.UNAVAILABLE:
-                if (result == 'unavailable') {
-                  Alert.alert(
-                    strings.photoLibraryLabel || "",
-                    strings.photoLibraryDescriptionLabel || "",
-                    [
-                      { text: strings.cancelLabel, style: 'cancel' },
-                      { text: strings.openSettings, onPress: openSettings },
-                    ]
-                  );
-                }
-                break;
-              case RESULTS.DENIED:
-                request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
-                  if (result == 'blocked') {
-                    Alert.alert(
-                      strings.photoLibraryLabel || "",
-                      strings.photoLibraryDescriptionLabel || "",
-                      [
-                        { text: strings.cancelLabel, style: 'cancel' },
-                        { text: strings.openSettings, onPress: openSettings },
-                      ]
-                    );
-                  }
-                });
-                break;
-              case RESULTS.LIMITED:
-                request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
-                  if (result == 'limited') {
-                    Alert.alert(
-                      strings.photoLibraryLabel || "",
-                      strings.photoLibraryDescriptionLabel || "",
-                      [
-                        { text: strings.cancelLabel, style: 'cancel' },
-                        { text: strings.openSettings, onPress: openSettings },
-                      ]
-                    );
-                  }
-                });
-                break;
-              case RESULTS.GRANTED:
-                handleFetchPhotos();
-                console.log('The permission is granted');
-                break;
-              case RESULTS.BLOCKED:
-                request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
-                  if (result == 'blocked') {
-                    Alert.alert(
-                      strings.photoLibraryLabel || "",
-                      strings.photoLibraryDescriptionLabel || "",
-                      [
-                        { text: strings.cancelLabel, style: 'cancel' },
-                        { text: strings.openSettings, onPress: openSettings },
-                      ]
-                    );
-                  }
-                });
-                break;
-            }
-          })
-          .catch((error) => {
-            console.log("error", error);
-          });
-      }
-    }
-    fetchPhotos();
-  }, []);
 
   async function handleFetchPhotos() {
     const response = await CameraRoll.getPhotos({
@@ -294,6 +294,7 @@ const CreateNewListingScreen = () => {
           handleCreateNewListing={handleCreateNewListing}
           handlePublish={handlePublish}
           handleUpload={handleUpload}
+          styleData={styleData}
         />
       }
     </View>

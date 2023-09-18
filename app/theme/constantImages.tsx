@@ -65,6 +65,9 @@ export const CAP_ICON = require('../assets/SelectHat/cap.png');
 export const RIGHT_ICON = require('../assets/SelectHat/right.png');
 export const CROSS_ICON = require('../assets/SelectHat/cross.png');
 
+// checkout
+export const CHECKOUT_EDIT = require('../assets/Checkout/edit.png');
+
 // search
 export const SEARCH_BACK_ICON = require('../assets/Search/searchback.png');
 export const FILTER_ICON = require('../assets/Search/filter.png');
@@ -87,10 +90,13 @@ export const EMAIL_ICON_OTHER_USER = require('../assets/OtherUser/email.png');
 export const SHARE_SELECT_ICON = require('../assets/OtherUser/checkbox.png');
 
 // Sell
-export const HEADER_POSTER = require('../assets/Sell/headerposter.png');
+export const HEADER_POSTER = require('../assets/Sell/bgheader.png');
 export const NEW_LISTING_ICON = require('../assets/Sell/newlistingicon.png');
-export const PAYMENT_BG_IMAGE = require('../assets/Sell/balance-card-bg.png');
+export const PAYMENT_BG_IMAGE = require('../assets/Sell/balance-card-bg.jpg');
 export const CHECKED_TERMS_ICON = require('../assets/Sell/checkedterms.png');
+export const UN_CHECKED_TERMS_ICON = require('../assets/Sell/unchecked.png');
+export const STRAIGHT_LINE_IMAGE = require('../assets/Sell/straightline.png');
+export const VERIFY_IMAGE = require('../assets/Sell/verify.png');
 
 // Profile
 export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');

@@ -24,6 +24,7 @@ const Followingfollowlist = (props: any) => {
   const [followingList, setFollowingList] = useState<any>([]);
   const { userData }: any = useContext(UserContext);
   const [isSearching, setIsSearching] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (props?.route?.params?.data?.id == userData?.data?.data?.id) {
@@ -44,13 +45,16 @@ const Followingfollowlist = (props: any) => {
       try {
         const followers_list = await apiCall('GET', apiEndPoints.FOLLOWING_FOLLOWERS_USER + `${props?.route?.params?.data?.id}` + '/followers', null, header);
         if (followers_list.status == 200) {
+          setIsLoading(false);
           setFollowersList(followers_list.data.data)
         }
         const following_list = await apiCall('GET', apiEndPoints.FOLLOWING_FOLLOWERS_USER + `${props?.route?.params?.data?.id}` + '/followings', null, header);
         if (following_list.status == 200) {
+          setIsLoading(false);
           setFollowingList(following_list.data.data)
         }
       } catch (error: any) {
+        setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
@@ -68,13 +72,16 @@ const Followingfollowlist = (props: any) => {
       try {
         const followers_list = await apiCall('GET', apiEndPoints.FOLLOWERS_CURRENT_USER, null, header);
         if (followers_list.status == 200) {
+          setIsLoading(false);
           setFollowersList(followers_list.data.data)
         }
         const following_list = await apiCall('GET', apiEndPoints.FOLLOWING_CURRENT_USER, null, header);
         if (following_list.status == 200) {
+          setIsLoading(false);
           setFollowingList(following_list.data.data)
         }
       } catch (error: any) {
+        setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
@@ -182,7 +189,7 @@ const Followingfollowlist = (props: any) => {
             {props?.route?.params?.data?.id == userData?.data?.data?.id && (item?.attributes?.is_followed_by_me ?
               <Button
                 buttonText={strings.followingLabel}
-                style={{ paddingVertical: verticalScale(10), height: verticalScale(38), width:'100%' }}
+                style={{ paddingVertical: verticalScale(10), height: verticalScale(38), width: '100%' }}
                 buttonLabelStyle={{ fontSize: verticalScale(10) }}
                 buttonType={'tertiary'}
                 onPress={() => followingConfirmation(item?.attributes?.is_followed_by_me, item)}
@@ -190,7 +197,7 @@ const Followingfollowlist = (props: any) => {
               <Button
                 buttonText={strings.followLabel}
                 buttonLabelStyle={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(10) }}
-                style={{ paddingVertical: verticalScale(10), backgroundColor: colors.blackCommonColor, height: verticalScale(38), width:'100%' }}
+                style={{ paddingVertical: verticalScale(10), backgroundColor: colors.blackCommonColor, height: verticalScale(38), width: '100%' }}
                 buttonType={'tertiary'}
                 onPress={() => handleFollowingFollowApi(item?.attributes?.is_followed_by_me, item)}
               />)
@@ -205,6 +212,7 @@ const Followingfollowlist = (props: any) => {
   return (
     <View style={{ flex: 1 }}>
       <FollowingfollowlistView
+        isLoading={isLoading}
         selectedUserData={selectedUserData}
         selectedTab={selectedTab}
         handleSearch={handleSearch}
