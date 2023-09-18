@@ -119,10 +119,10 @@ const HomeView = (props: HomeViewInterface) => {
                       )
                     }}
                   />
-                 
+
                 </View>
                 :
-                <View style={{ alignItems: props?.mostPopular.length > 2 ? 'center' : 'flex-start',paddingHorizontal:verticalScale(20) }}>
+                <View style={{ alignItems: props?.mostPopular.length > 2 ? 'center' : 'flex-start', paddingHorizontal: verticalScale(20) }}>
                   <FlatList
                     data={props?.mostPopular?.slice(0, 6)}
                     extraData={props?.mostPopular}
@@ -160,14 +160,19 @@ const HomeView = (props: HomeViewInterface) => {
                     )
                   }}
                 />
-                : <FlatList
-                  data={props?.lookingForData?.slice(0, 4)}
-                  numColumns={2}
-                  showsHorizontalScrollIndicator={false}
-                  keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
-                  renderItem={props.handleLookingForItem}
-                />}
+                :
+                <View style={{ alignItems: props?.lookingForData.length > 1 ? 'center' : 'flex-start', paddingLeft: props?.lookingForData.length > 1 ? 0 : 20 }}>
+                  <FlatList
+                    data={props?.lookingForData}
+                    numColumns={2}
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={(_item, index) => `_key${index.toString()}`}
+                    // columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
+                    renderItem={props.handleLookingForItem}
+                  />
+                </View>
+
+              }
               {props?.yourLikes?.length > 0 &&
                 <>
                   <Image style={styles.borderStyles} source={LINE_IMAGE} />
