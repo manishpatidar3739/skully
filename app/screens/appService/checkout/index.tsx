@@ -5,11 +5,13 @@ import styles from "./component/styles";
 import { verticalScale } from "../../../utils/scale";
 import CheckoutScreen from "./component/checkout";
 import { colors } from "../../../theme/colors";
+import { useNavigation } from "@react-navigation/native";
 
 const CheckoutScreenView = (props: any) => {
   const [hatArray, setHatArray] = useState([1, 2, 3]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const scrollX = new Animated.Value(0);
+  const navigation:any = useNavigation();
   const flatListRef: any = useRef();
   const onViewRef = React.useRef((viewableItems: any, changed: any) => {
     const currentIndex: any = viewableItems.changed.length > 0 && viewableItems.changed[0].index;
@@ -72,6 +74,9 @@ const CheckoutScreenView = (props: any) => {
         </View>
       </View>
     )
+  };
+  function handleChangeAddress() {
+    navigation.navigate("MyAddressScreen")
   }
 
   return (
@@ -84,6 +89,7 @@ const CheckoutScreenView = (props: any) => {
         renderItem={handleHatListRenderItem}
         scrollX={scrollX}
         currentIndex={currentIndex}
+        handleChangeAddress={handleChangeAddress}
       />
     </View>
   );

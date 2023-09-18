@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(20),
     color: colors.commonWhiteColor,
     fontFamily: fonts.heavy,
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
   },
   headerImageView: {
     flex: 2,
@@ -90,25 +90,41 @@ const styles = StyleSheet.create({
   },
   addNewAddressView: {
     flexDirection: 'row',
-     alignItems: 'center',
+    alignItems: 'center',
+    marginTop: verticalScale(30)
   },
   imageBackGroundStyle: {
     width: verticalScale(65),
-     height: verticalScale(50),
-      justifyContent: 'center', 
-      alignItems: 'center' 
+    height: verticalScale(50),
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   addAddressImageStyle: {
-    justifyContent: 'center', 
-    alignItems: 'center', 
-    width: verticalScale(20), 
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: verticalScale(20),
     height: verticalScale(20)
   },
   addNewAddressText: {
-    color: colors.primaryRedColor, 
-    fontFamily: fonts.light, 
-    fontSize: verticalScale(15), 
-    paddingLeft: verticalScale(10) 
+    color: colors.primaryRedColor,
+    fontFamily: fonts.light,
+    fontSize: verticalScale(15),
+    paddingLeft: verticalScale(10)
+  },
+  mainMenuModalView: {
+    width: verticalScale(150),
+    position: 'absolute',
+    backgroundColor: colors.secondaryThemeColor,
+    right: 0
+  },
+  menuOptionItem: {
+    paddingVertical: verticalScale(15),
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  menuOptionText: {
+    fontFamily: fonts.light,
+    color: colors.commonWhiteColor
   }
 });
 

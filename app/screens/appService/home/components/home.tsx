@@ -161,7 +161,7 @@ const HomeView = (props: HomeViewInterface) => {
                   }}
                 />
                 : <FlatList
-                  data={props?.lookingForData}
+                  data={props?.lookingForData?.slice(0, 4)}
                   numColumns={2}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}

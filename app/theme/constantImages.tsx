@@ -162,6 +162,8 @@ export const ICON_LIST_ICON = require('../assets/SeeAll/Icon-list.png');
 export const ADD_ADDRESS_ICON = require('../assets/MyAddress/addAddress.png');
 export const ADD_ADDRESS_ICON_PLUS = require('../assets/MyAddress/addplusIcon.png');
 export const LOCATION_POINT = require('../assets/MyAddress/MdMyLocation.png');
+export const UN_CHECK_IMAGE = require('../assets/MyAddress/uncheck.png');
+export const CHECK_IMAGE = require('../assets/MyAddress/check.png');
 
 // card details
 export const BANK_CARD_ICON = require('../assets/CardDetails/bank.png');

@@ -25,4 +25,5 @@ export default {
     ADD_TO_CART: '/api/v1/cart/add_item/',
     GET_CART_ITEMS: '/api/v1/cart/cart_items',
     DELETE_ITEM_FROM_CART: '/api/v1/cart/remove_items',
+    LOOKING_FOR_DATA: '/api/v1/what_are_you_looking_for',
 }

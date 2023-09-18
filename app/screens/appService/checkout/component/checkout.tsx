@@ -12,6 +12,7 @@ import { TouchableOpacity } from "react-native";
 import Button from "../../../../components/Button";
 
 interface CheckoutScreenInterface {
+  handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
   flatListRef: LegacyRef<FlatList<any>> | undefined;
   onViewRef: any;
   viewConfigRef: any;
@@ -107,10 +108,10 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
           <View style={styles.priceDetailHeadingView}>
             <Text style={styles.priceDetailHeadingText}>{strings.shipToLabel}:</Text>
-            <View style={styles.shipsToView}>
+            <TouchableOpacity onPress={props.handleChangeAddress} style={styles.shipsToView}>
               <Text style={styles.changeTextStyle}>{strings.changeLabel}</Text>
               <Image style={styles.changeIconStyle} source={SEE_ALL_ARROW} />
-            </View>
+            </TouchableOpacity>
           </View>
           <View style={styles.priceDetailContainer}>
             <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>Mohit@123</Text>

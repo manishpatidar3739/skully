@@ -42,6 +42,7 @@ const Home = () => {
 
   useEffect(() => {
     handleList()
+    handleLookingForData()
   }, [userData, isFocused]);
 
   async function handleList() {
@@ -54,14 +55,34 @@ const Home = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
-        console.log("HOME_LISTandleList ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setHatWeeks(res?.data?.data?.hats_of_the_week);
           setMostPopular(res?.data?.data?.most_liked_hats);
           setYourLikes(res?.data?.data?.my_liked_hats);
           setCartItemCount(res?.data?.data?.my_cart_items_count);
-          setLookingForData(res?.data?.data?.what_are_you_looking_for);
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+  async function handleLookingForData() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.LOOKING_FOR_DATA, null, header);
+        console.log("LOOKING_FOR_DATA ~ res:", res)
+        if (res.status == 200) {
+          setIsLoading(false);
+          setLookingForData(res?.data?.data);
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -170,13 +191,13 @@ const Home = () => {
   function handleLookingForItem({ item, index }: any) {
     return (
       <TouchableOpacity style={styles.lookinForNewMainContain}>
-        <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+        <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.picture_url }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
           <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
           <View style={styles.descrptnView}>
-            <Text style={styles.offerMainBoldHeading}>{item?.attributes?.title}</Text>
-            <Text numberOfLines={2} style={styles.offerUpToText}>{item?.attributes?.description}</Text>
+            <Text style={styles.offerMainBoldHeading}>{item?.name}</Text>
+            <Text numberOfLines={2} style={styles.offerUpToText}>{item?.description}</Text>
           </View>
         </View>
       </TouchableOpacity>

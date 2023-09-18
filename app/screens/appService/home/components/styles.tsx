@@ -153,13 +153,14 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(18),
     fontFamily: fonts.heavy,
     color: colors.commonWhiteColor,
-    width: '100%'
+    width: '100%',
+    textTransform:'capitalize'
   },
   offerUpToText: {
     fontSize: verticalScale(10),
     fontFamily: fonts.light,
     color: colors.commonWhiteColor,
-    width: '20%',
+    width: '40%',
   },
   brandItemView: {
     margin: verticalScale(5),
