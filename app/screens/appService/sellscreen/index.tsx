@@ -18,52 +18,9 @@ const SellScreen = () => {
   const [selectedTab, setSelectedTab] = useState(1);
   const [isChecked, setIsChecked] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const { userData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
-  const [likesData, setLikesData] = useState([
-    {
-      id: 0,
-      image: HAT_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
   const [soldItems, setsoldItems] = useState([
     {
       id: 0,
@@ -92,12 +49,6 @@ const SellScreen = () => {
     {
       id: 4,
       image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
       title: 'Orange Trilby Hat',
       price: '$ 260',
     },
@@ -179,8 +130,10 @@ const SellScreen = () => {
     },
   ]);
 
-
   useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false)
+    }, 3000);
     setTimeout(() => {
       setTermsAndConfitionModal(false);
     }, 1500);
@@ -287,7 +240,8 @@ const SellScreen = () => {
     )
   };
   function handleBankAddress() {
-    navigation.navigate("MyAddressScreen")
+    navigation.navigate("AddNewAddress")
+    // navigation.navigate("MyAddressScreen")
   };
   function handleDefaultCard() {
     navigation.navigate("CardDetails")
@@ -307,7 +261,6 @@ const SellScreen = () => {
         handleLogout={handleLogout}
         handleSelectTab={handleSelectTab}
         selectedTab={selectedTab}
-        likesData={likesData}
         handleVerifyAccount={handleVerifyAccount}
         soldItems={soldItems}
         handlesoldItems={handlesoldItems}
@@ -318,6 +271,7 @@ const SellScreen = () => {
         draftListing={draftListing}
         handleSeeAll={handleSeeAll}
         handlePayouts={handlePayouts}
+        isLoading={isLoading}
         handleRecentSales={handleRecentSales}
         handleNewListing={handleNewListing}
         handleBankAddress={handleBankAddress}

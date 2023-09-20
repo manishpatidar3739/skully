@@ -26,4 +26,8 @@ export default {
     GET_CART_ITEMS: '/api/v1/cart/cart_items',
     DELETE_ITEM_FROM_CART: '/api/v1/cart/remove_items',
     LOOKING_FOR_DATA: '/api/v1/what_are_you_looking_for',
+    CREATE_SHIPPING_ADDRESS: '/api/v1/addresses',
+    CHECKOUT_DETAIL: '/api/v1/cart/checkout_datasource/',
+    REMOVE_CHECKOUT_ADDRESS: '/api/v1/addresses/',
+    GET_LOCATION: '/api/v1/addresses/lat_lng_to_address',
 }

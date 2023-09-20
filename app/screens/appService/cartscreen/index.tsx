@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Image, ImageBackground, ScrollView, Text, View } from "react-native";
 import CartScreen from "./component/cartscreen";
-import { ADD_ICON, HAT3_IMAGE, HAT_IMAGE, LINE_IMAGE, RECTANGLE_IMAGE, REMOVE_CART_ICON, USER_ICON } from "../../../theme/constantImages";
+import { ADD_ICON, LINE_IMAGE, REMOVE_CART_ICON } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import { TouchableOpacity } from "react-native";
 import StarRating from "../../../components/RatingComponent/Rating";
@@ -87,7 +87,7 @@ const CartScreenView = (props: any) => {
 
   function handleDetail(item: any) {
     navigation.navigate("ContentDetail", { data: item })
-  }
+  };
 
   function handleCartItem({ item, index }: any) {
     return (
@@ -158,7 +158,7 @@ const CartScreenView = (props: any) => {
                   <Text style={[styles.editTextStyle, { color: colors.primaryRedColor }]}>{strings.removeLabel}</Text>
                 </TouchableOpacity>
               </View>
-              <TouchableOpacity onPress={() => handleCheckout()} style={[styles.checkoutView]}>
+              <TouchableOpacity onPress={() => handleCheckout(item)} style={[styles.checkoutView]}>
                 <Text style={styles.checkoutTextStyle}>{strings.checkoutLabel}</Text>
               </TouchableOpacity>
             </View>
@@ -169,8 +169,8 @@ const CartScreenView = (props: any) => {
     )
   };
 
-  function handleCheckout() {
-      navigation.navigate("Checkout")
+  function handleCheckout(item:any) {
+      navigation.navigate("Checkout", { data: item })
   }
 
   return (

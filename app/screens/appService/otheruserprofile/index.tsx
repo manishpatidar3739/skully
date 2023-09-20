@@ -31,6 +31,7 @@ const OtherUserProfile = (props: any) => {
   const [showReportModal, setShowReportModal] = useState(false);
   const { userData }: any = useContext(UserContext);
   const [activeListing, setActiveListing] = useState([]);
+  const [publishedHat, setPublishedHat] = useState([]);
   const [soldHat, setSoldHat] = useState([]);
 
   const longText = otherUserProfile?.attributes?.bio ? otherUserProfile?.attributes?.bio : '';
@@ -60,7 +61,8 @@ const OtherUserProfile = (props: any) => {
         if (res.status == 200) {
           setIsFollowing(res?.data?.data?.attributes.is_followed_by_me)
           setOtherUserProfile(res?.data?.data)
-          // setActiveListing(res?.data?.data?.attributes?.active_listing)
+          setActiveListing(res?.data?.data?.attributes?.active_listing)
+          setPublishedHat(res?.data?.data?.attributes?.published_hats)
           setSoldHat(res?.data?.data?.attributes?.sold_hats)
         }
       } catch (error: any) {
@@ -99,6 +101,18 @@ const OtherUserProfile = (props: any) => {
         }
       });
       setActiveListing(arr);
+      let publish: any = [...publishedHat];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(arr);
+      setPublishedHat(publisharr);
     } else {
       let suggest: any = [...activeListing];
       let arr = suggest.filter((item: any) => {
@@ -111,6 +125,18 @@ const OtherUserProfile = (props: any) => {
         }
       });
       setActiveListing(arr);
+      let publish: any = [...publishedHat];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(arr);
+      setPublishedHat(publisharr);
     }
     setSoldHat(data);
     handleLikeDislike(id, isLiked)
@@ -133,6 +159,17 @@ const OtherUserProfile = (props: any) => {
         }
       });
       setSoldHat(arr);
+      let publish: any = [...publishedHat];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setPublishedHat(publisharr);
     } else {
       let suggest: any = [...soldHat];
       let arr = suggest.filter((item: any) => {
@@ -145,10 +182,74 @@ const OtherUserProfile = (props: any) => {
         }
       });
       setSoldHat(arr);
+      let publish: any = [...publishedHat];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setPublishedHat(publisharr);
     }
     setActiveListing(data);
     handleLikeDislike(id, isLiked)
+  };
 
+  function handlePublishedFvrt(index: any, id: any, isLiked: any) {
+    let data: any = [...publishedHat];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    if (isLiked) {
+      let suggest: any = [...soldHat];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      let active: any = [...activeListing];
+      let ativearr = active.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(ativearr);
+      setSoldHat(arr);
+    } else {
+      let suggest: any = [...soldHat];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      let active: any = [...activeListing];
+      let ativearr = active.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(ativearr);
+      setSoldHat(arr);
+    }
+    setPublishedHat(data);
+    handleLikeDislike(id, isLiked)
   };
 
   async function handleLikeDislike(id: any, isLiked: any) {
@@ -186,6 +287,23 @@ const OtherUserProfile = (props: any) => {
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
             <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
+        </View>
+        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
+      </TouchableOpacity>
+    )
+  };
+  function handlePublishedHat({ item, index }: any) {
+    return (
+      <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
+        <View style={styles.imageMainContain}>
+          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handlePublishedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity onPress={() => handlePublishedFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
@@ -290,12 +408,14 @@ const OtherUserProfile = (props: any) => {
         selectedTab={selectedTab}
         activeListing={activeListing}
         handleactiveListing={handleactiveListing}
+        handlePublishedHat={handlePublishedHat}
         soldHat={soldHat}
         handlesoldHat={handlesoldHat}
         handleReviewList={handleReviewList}
         handleMenuIcon={handleMenuIcon}
         maxLength={maxLength}
         longText={longText}
+        publishedHat={publishedHat}
         displayedContent={displayedContent}
         toggleExpand={toggleExpand}
         isExpanded={isExpanded}

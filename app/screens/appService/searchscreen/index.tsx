@@ -232,7 +232,7 @@ const SearchScreen = () => {
           <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
           <View style={styles.descrptnView}>
             <Text style={styles.offerMainBoldHeading}>{item?.attributes?.name}</Text>
-            <Text style={styles.offerUpToText}>{item?.attributes?.description}</Text>
+            <Text numberOfLines={2} style={styles.offerUpToText}>{item?.attributes?.description}</Text>
           </View>
         </View>
       </TouchableOpacity>

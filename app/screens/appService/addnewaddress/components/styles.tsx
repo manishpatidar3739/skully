@@ -52,6 +52,20 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     textTransform:'capitalize'
   },
+  defaultAddressView:{
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    paddingTop: verticalScale(10)
+  },
+  checkedImage:{
+    width: verticalScale(24),
+     height: verticalScale(24)
+  },
+  defaultAddressText:{
+    color: colors.commonWhiteColor, 
+    fontFamily: fonts.heavy, 
+    left: 5
+  },
   mainLocationView: {
     flex: 3,
      bottom: verticalScale(2)

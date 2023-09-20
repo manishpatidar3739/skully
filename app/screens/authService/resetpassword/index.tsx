@@ -54,7 +54,6 @@ const ResetPassword = (props: ResetPasswordInterface) => {
           }
           setLoading(false);
         } catch (error: any) {
-          console.log("handleResetPassword ~ error:", error)
           setLoading(false);
           showCustomAlertMessage('Error', error.errors[0], 'danger');
         }

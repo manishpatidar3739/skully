@@ -5,16 +5,18 @@ import { LINE_IMAGE, NEW_LISTING_ICON, SEE_ALL_ARROW, } from "../../../../theme/
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import Button from "../../../../components/Button";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface ListingsInterface {
   handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
   handledraftListing: ListRenderItem<any> | null | undefined;
-  draftListing: readonly any[] | null | undefined;
+  draftListing: any;
   userData: any;
+  isLoading: any;
   handleSeeAll(soldItems: readonly any[] | null | undefined, arg1: string): void;
-  soldItems: readonly any[] | null | undefined;
+  soldItems: any;
   handlesoldItems: ListRenderItem<any> | null | undefined;
-  activeListings: readonly any[] | null | undefined;
+  activeListings: any;
   handleactiveListings: ListRenderItem<any> | null | undefined;
 }
 
@@ -24,54 +26,132 @@ const Listings = (props: ListingsInterface) => {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
 
         <View>
-          <View style={styles.contentTextContainer}>
-            <Text style={styles.contentTitleStyle}>Sold Items</Text>
-            <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Sold Items')} style={styles.seeAllContainer}>
-              <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-              <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-            </TouchableOpacity>
+          {props?.soldItems?.length > 0 &&
+            <>
+              <View style={styles.contentTextContainer}>
+                <Text style={styles.contentTitleStyle}>Sold Items</Text>
+                <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Sold Items')} style={styles.seeAllContainer}>
+                  <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                  <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+                </TouchableOpacity>
+              </View>
+            </>
+          }
+
+          {props?.isLoading ?
+            <FlatList
+              data={[{}, {}]}
+              horizontal={true}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              contentContainerStyle={styles.flatListContentStyle}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+            :
+            <FlatList
+              data={props.soldItems}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={props.handlesoldItems}
+              horizontal={true}
+              contentContainerStyle={{ paddingBottom: verticalScale(10) }}
+            />}
+        </View>
+
+
+
+        {props?.activeListings?.length > 0 &&
+          <>
+            <Image style={styles.borderStyles} source={LINE_IMAGE} />
+            <View style={styles.contentTextContainer}>
+              <Text style={styles.contentTitleStyle}>Active Listing</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Active Listing')} style={styles.seeAllContainer}>
+                <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+              </TouchableOpacity>
+            </View>
+          </>
+        }
+        {props?.isLoading ?
+          <View style={{ alignItems: 'center' }}>
+            <FlatList
+              data={[{}, {}, {}, {}, {}, {}]}
+              numColumns={3}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+
           </View>
+          :
           <FlatList
-            data={props.soldItems}
+            data={props.activeListings}
             showsHorizontalScrollIndicator={false}
             keyExtractor={(_item, index) => `_key${index.toString()}`}
-            renderItem={props.handlesoldItems}
-            horizontal={true}
-            contentContainerStyle={{paddingBottom:verticalScale(10)}}
-          />
-        </View>
-        <Image style={styles.borderStyles} source={LINE_IMAGE} />
+            numColumns={3}
+            contentContainerStyle={{ paddingBottom: verticalScale(10) }}
+            renderItem={props.handleactiveListings}
+          />}
+        {props?.draftListing?.length > 0 &&
+          <>
+            <Image style={styles.borderStyles} source={LINE_IMAGE} />
+            <View style={styles.contentTextContainer}>
+              <Text style={styles.contentTitleStyle}>Draft Listing</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Draft Listing')} style={styles.seeAllContainer}>
+                <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+              </TouchableOpacity>
+            </View>
+          </>
+        }
 
-        <View style={styles.contentTextContainer}>
-          <Text style={styles.contentTitleStyle}>Active Listing</Text>
-          <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Active Listing')} style={styles.seeAllContainer}>
-            <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-            <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-          </TouchableOpacity>
-        </View>
-        <FlatList
-          data={props.activeListings}
-          showsHorizontalScrollIndicator={false}
-          keyExtractor={(_item, index) => `_key${index.toString()}`}
-          numColumns={3}
-          contentContainerStyle={{paddingBottom:verticalScale(10)}}
-          renderItem={props.handleactiveListings}
-        />
-        <Image style={styles.borderStyles} source={LINE_IMAGE} />
-        <View style={styles.contentTextContainer}>
-          <Text style={styles.contentTitleStyle}>Draft Listing</Text>
-          <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Draft Listing')} style={styles.seeAllContainer}>
-            <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-            <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-          </TouchableOpacity>
-        </View>
-        <FlatList
-          data={props.draftListing}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          keyExtractor={(_item, index) => `_key${index.toString()}`}
-          renderItem={props.handledraftListing}
-        />
+        {props?.isLoading ?
+          <FlatList
+            data={[{}, {}]}
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(_item, index) => `_key${index.toString()}`}
+            contentContainerStyle={styles.flatListContentStyle}
+            renderItem={() => {
+              return (
+                <SkeletonPlaceholder borderRadius={4}>
+                  <TouchableOpacity style={styles.listContain}>
+                    <View style={styles.imageMainContain}>
+                      <View style={styles.mainHatImageStyle} />
+                    </View>
+                  </TouchableOpacity>
+                </SkeletonPlaceholder>
+              )
+            }}
+          />
+          :
+          <FlatList
+            data={props.draftListing}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(_item, index) => `_key${index.toString()}`}
+            renderItem={props.handledraftListing}
+          />}
         <View style={{ marginVertical: verticalScale(15) }}>
           <Button
             buttonText={strings.createListing}
@@ -80,7 +160,7 @@ const Listings = (props: ListingsInterface) => {
             leftIconStyle={{ top: verticalScale(1) }}
             leftIconImage={NEW_LISTING_ICON}
             onPress={props.handleNewListing}
-            style={{ width: '85%', alignSelf: 'center', paddingVertical:verticalScale(12) }}
+            style={{ width: '85%', alignSelf: 'center', paddingVertical: verticalScale(12) }}
           />
         </View>
 

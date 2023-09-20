@@ -31,8 +31,10 @@ interface OtherUserProfileInterface {
   handleSelectTab(arg0: number): void;
   selectedTab: number;
   activeListing: any;
+  publishedHat: any;
   handleSeeAll: any;
   handleactiveListing: any;
+  handlePublishedHat: any;
   soldHat: any;
   handlesoldHat: any;
   handleReviewList: any;
@@ -57,7 +59,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
         />
       </View>
       <View style={styles.secondContainer}>
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
 
           <ImageBackground source={{ uri: BASEURL + props?.otherUserProfile?.attributes?.banner_picture_url }} style={styles.profileDetialView}>
             <View style={styles.profileViewContainer}>
@@ -114,7 +116,9 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
           {props.selectedTab == 1 &&
             <AccountView
               activeListing={props.activeListing}
+              publishedHat={props.publishedHat}
               handleactiveListing={props.handleactiveListing}
+              handlePublishedHat={props.handlePublishedHat}
               soldHat={props.soldHat}
               handlesoldHat={props.handlesoldHat}
               longText={props.longText}

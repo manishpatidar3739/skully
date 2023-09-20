@@ -1,7 +1,7 @@
 import React, { LegacyRef } from "react";
-import { Animated, FlatList, ScrollView, Text, View } from "react-native";
+import { Animated, FlatList, GestureResponderEvent, ScrollView, Text, View } from "react-native";
 import Header from "../../../../components/Header";
-import { ADD_ICON, BACK_ICON, BANK_ICON, BILLING_ADDRESS_ICON, CHECKOUT_EDIT, DEFAULT_CARD_ICON, LINE_IMAGE, RIGHT_ARROW_PAYMENTS, SEE_ALL_ARROW } from "../../../../theme/constantImages";
+import { ADD_ICON, BACK_ICON, BANK_ICON, CHECKOUT_EDIT, DEFAULT_CARD_ICON, LINE_IMAGE, RIGHT_ARROW_PAYMENTS, SEE_ALL_ARROW } from "../../../../theme/constantImages";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { verticalScale } from "../../../../utils/scale";
@@ -10,16 +10,21 @@ import { Image } from "react-native";
 import { fonts } from "../../../../theme/Fonts";
 import { TouchableOpacity } from "react-native";
 import Button from "../../../../components/Button";
+import AnimatedLottieView from "lottie-react-native";
+import { NO_SHIPPING } from "../../../../theme/lottiejson";
 
 interface CheckoutScreenInterface {
+  handleCheckoutEdit: any;
   handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
   flatListRef: LegacyRef<FlatList<any>> | undefined;
   onViewRef: any;
   viewConfigRef: any;
   hatArray: any;
+  checkoutDetail: any;
   renderItem(item: any, index: number): React.ReactElement<any, string | React.JSXElementConstructor<any>> | null;
   scrollX: any;
   currentIndex: any;
+  shippingAddress: any;
 }
 
 const CheckoutScreen = (props: CheckoutScreenInterface) => {
@@ -32,6 +37,7 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
           isRightHeaderText={true}
           isGoBack={true}
           RightImage={CHECKOUT_EDIT}
+          onPressRightImage={props.handleCheckoutEdit}
           leftHeaderContainer={{ flex: 1.5 }}
           rightHeaderContainer={{ flex: 1.5 }}
           MainHeadStyle={{ flex: 3 }}
@@ -92,17 +98,17 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
           </View>
           <View style={styles.priceDetailContainer}>
             <View style={styles.priceDetailSecondContainer}>
-              <Text style={styles.priceDetailTextStyle}>Price (3 Items)</Text>
-              <Text style={styles.priceDetailTextStyle}>$ 200.00</Text>
+              <Text style={styles.priceDetailTextStyle}>Price ({props?.checkoutDetail?.attributes?.item_count} Items)</Text>
+              <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.items_total_price}</Text>
             </View>
             <View style={styles.deliveryChargesContain}>
               <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
-              <Text style={styles.priceDetailTextStyle}>$20.00</Text>
+              <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.shipping_price}</Text>
             </View>
             <Image style={styles.lineStyles} source={LINE_IMAGE} />
             <View style={styles.deliveryChargesContain}>
               <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalLabel}</Text>
-              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>$20.00</Text>
+              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.checkoutDetail?.attributes?.total_price}</Text>
             </View>
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -113,12 +119,21 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
               <Image style={styles.changeIconStyle} source={SEE_ALL_ARROW} />
             </TouchableOpacity>
           </View>
-          <View style={styles.priceDetailContainer}>
-            <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>Mohit@123</Text>
-            <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>502 Becker Knolls, West Leopoldton California - 51087-9887</Text>
-            <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>America</Text>
-            <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, paddingTop: verticalScale(20) }]}>773-201-5616 x407</Text>
-          </View>
+          {props?.shippingAddress ? <View style={styles.priceDetailContainer}>
+            <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy,textTransform:'capitalize' }]}>{props?.shippingAddress?.fullname}</Text>
+            <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.shippingAddress?.line1}</Text>
+            <Text style={styles.priceDetailTextStyle}>{props?.shippingAddress?.city}  • {props?.shippingAddress?.pincode}  • {props?.shippingAddress?.state}</Text>
+            {/* <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.shippingAddress?.country}</Text> */}
+            <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, paddingTop: verticalScale(20) }]}>{props?.shippingAddress?.phone_number}</Text>
+          </View> :
+            <View style={[styles.priceDetailContainer, { alignItems: 'center' }]}>
+              <AnimatedLottieView
+                autoPlay
+                loop
+                style={{ width: verticalScale(80), height: verticalScale(80) }}
+                source={NO_SHIPPING} />
+            </View>
+          }
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
           <View style={styles.priceDetailHeadingView}>
             <Text style={styles.priceDetailHeadingText}>{strings.selectPaymentMethodLabel}</Text>

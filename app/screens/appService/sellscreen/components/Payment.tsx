@@ -22,7 +22,7 @@ interface PaymentInterface {
 
 const PaymentView = (props: PaymentInterface) => {
 
-  const data = [
+  const data: any[] = [
     { date: '04 Sep', earnings: "$50" },
     { date: '05 Sep', earnings: "$30" },
     { date: '06 Sep', earnings: "$44" },
@@ -32,7 +32,7 @@ const PaymentView = (props: PaymentInterface) => {
     // Add more data points here
   ];
 
-  const data1 = [
+  const data1:any[] = [
     { date: '04 Sep', earnings: "$40" },
     { date: '05 Sep', earnings: "$32" },
     { date: '06 Sep', earnings: "$28" },
@@ -48,12 +48,12 @@ const PaymentView = (props: PaymentInterface) => {
 
 
   // Convert the earnings strings to numbers
-  const parsedData = data.map((item) => ({
+  const parsedData = data?.length > 0 && data.map((item) => ({
     date: item.date,
     earnings: parseEarnings(item.earnings),
   }));
 
-  const parsedData1 = data1.map((item) => ({
+  const parsedData1 = data1?.length > 0 && data1.map((item) => ({
     date: item.date,
     earnings: parseEarnings(item.earnings),
   }));
@@ -101,15 +101,15 @@ const PaymentView = (props: PaymentInterface) => {
             </View>
 
             <View style={{ paddingHorizontal: 0, alignItems: 'center' }}>
-              <VictoryChart width={DimensionsScale.width / 0.8}>
+              <VictoryChart width={parsedData || parsedData1 ? DimensionsScale.width / 0.8 : DimensionsScale.width / 1 }>
                 <VictoryGroup
                   offset={26}
-                // animate={{
-                //   duration: 2000,
-                //   onLoad: { duration: 1000 }
-                // }}
+                animate={{
+                  duration: 2000,
+                  onLoad: { duration: 1000 }
+                }}
                 >
-                  <VictoryBar
+                 {parsedData && <VictoryBar
                     cornerRadius={2}
                     colorScale={COLORS}
                     data={parsedData}
@@ -124,8 +124,8 @@ const PaymentView = (props: PaymentInterface) => {
                       },
                     }}
                     barWidth={24}
-                  />
-                  <VictoryBar
+                  />}
+                 {parsedData1 && <VictoryBar
                     cornerRadius={2}
                     colorScale={COLORS}
                     data={parsedData1}
@@ -140,7 +140,7 @@ const PaymentView = (props: PaymentInterface) => {
                       },
                     }}
                     barWidth={24}
-                  />
+                  />}
                 </VictoryGroup>
                 <VictoryAxis
                   crossAxis={false}

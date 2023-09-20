@@ -28,7 +28,6 @@ export async function apiCall(method: string, url: string, data: any = null, hea
         return new Promise((resolve, reject) => {
             axios(result)
                 .then(async (response) => {
-                    console.log("🚀 ~ file: httpClient.tsx:31 ~ .then ~ response:", response)
                     resolve(response);
                 })
                 .catch(async (error) => {

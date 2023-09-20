@@ -21,6 +21,7 @@ interface SellScreenViewInterface {
   handledraftListing: ListRenderItem<any> | null | undefined;
   userData: any;
   handleLogout: any;
+  isLoading: any;
   handleSelectTab(arg0: number): void;
   selectedTab: number;
   soldItems: any;
@@ -28,7 +29,6 @@ interface SellScreenViewInterface {
   handlesoldItems: any;
   activeListings: any;
   handleactiveListings: any;
-  likesData: any;
 }
 
 const SellScreenView = (props: SellScreenViewInterface) => {
@@ -66,6 +66,7 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             userData={props.userData}
             handledraftListing={props.handledraftListing}
             handleNewListing={props.handleNewListing}
+            isLoading={props.isLoading}
             draftListing={props.draftListing}
           />
         }

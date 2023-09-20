@@ -82,7 +82,8 @@ const styles = StyleSheet.create({
   nameTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(17),
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform:'capitalize'
   },
   menuIconStyle: {
     width: verticalScale(20),
@@ -111,21 +112,19 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(15),
     paddingLeft: verticalScale(10)
   },
-  mainMenuModalView: {
-    width: verticalScale(150),
-    position: 'absolute',
-    backgroundColor: colors.secondaryThemeColor,
-    right: 0
-  },
   menuOptionItem: {
     paddingVertical: verticalScale(15),
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   menuOptionText: {
     fontFamily: fonts.light,
     color: colors.commonWhiteColor
-  }
+  },
+  modalMainContainer: {
+    backgroundColor: colors.primaryRedColor,
+    borderRadius: verticalScale(10)
+  },
 });
 
 export default styles;

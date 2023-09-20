@@ -8,8 +8,15 @@ import { ADD_ADDRESS_ICON, ADD_ADDRESS_ICON_PLUS, BACK_ICON } from "../../../../
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
 import { fonts } from "../../../../theme/Fonts";
+import Button from "../../../../components/Button";
+import { ScrollView } from "react-native";
+import { DimensionsScale } from "../../../../theme/Dimensions";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface MyAddressScreenInterface {
+  isLoading: any;
+  loading: any;
+  handleDeliverHere: any;
   setMenuModal(arg0: boolean): void;
   handlebackButton: ((event: GestureResponderEvent) => void) | undefined;
   addressList: readonly any[] | null | undefined;
@@ -33,7 +40,7 @@ const MyAddressScreen = (props: MyAddressScreenInterface) => {
 
   return (
     <TouchableWithoutFeedback onPress={() => props.setMenuModal(false)} style={styles.mainContainer} >
-      <View style={styles.mainContainer}>
+      <View onStartShouldSetResponder={() => true} style={styles.mainContainer}>
         <View style={styles.headerContainer}>
           <Header
             HeaderText={''}
@@ -52,16 +59,40 @@ const MyAddressScreen = (props: MyAddressScreenInterface) => {
             </View>
           </View>
           <View style={{ flex: 1, width: '100%' }}>
-            <FlatList
-              data={props.addressList}
-              renderItem={props.handleAddressItem}
-              contentContainerStyle={{ marginTop: verticalScale(10) }}
-              ListFooterComponent={MyFooter}
-            />
+            <ScrollView bounces={false} style={{ flex: 1, width: '100%' }} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+              <View onStartShouldSetResponder={() => true} style={{ flex: 1, width: '100%' }}>
+                {props.isLoading ? <FlatList
+                  data={[{}, {}, {}]}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  showsVerticalScrollIndicator={false}
+                  renderItem={() => {
+                    return (
+                      <SkeletonPlaceholder backgroundColor={colors.secondaryThemeColor} borderRadius={4}>
+                        <View style={{ width: DimensionsScale.width * 0.9, height: verticalScale(120), marginVertical: 20 }} />
+                      </SkeletonPlaceholder>
+                    )
+                  }}
+                /> :
+                  <FlatList
+                    data={props.addressList}
+                    renderItem={props.handleAddressItem}
+                    contentContainerStyle={{ marginTop: verticalScale(10) }}
+                    ListFooterComponent={MyFooter}
+                    ListEmptyComponent={() => {
+                      return (
+                        <View style={{ height: 20, alignItems: 'center' }}>
+                          <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: 18 }}>No address found !!</Text>
+                        </View>
+                      )
+                    }}
+                  />}
+              </View>
+            </ScrollView>
+            {/* <Button loading={props.loading} onPress={props.handleDeliverHere} buttonText={'Deliver Here'} style={{ marginBottom: verticalScale(20) }} /> */}
           </View>
         </View>
       </View>
-
     </TouchableWithoutFeedback>
   );
 };

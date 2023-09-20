@@ -152,8 +152,8 @@ const SeeAllView = (props: any) => {
             <View style={styles.buyNowView}>
               <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
             </View>
-            <TouchableOpacity onPress={() => item?.attributes.in_cart ? handleGoToCart() : handleAddToCart(item,index)} style={styles.addToCartView}>
-              <Text style={styles.addToCartText}>{item?.attributes.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
+            <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item,index)} style={styles.addToCartView}>
+              <Text style={styles.addToCartText}>{item?.attributes?.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
             </TouchableOpacity>
           </View>
         </View>

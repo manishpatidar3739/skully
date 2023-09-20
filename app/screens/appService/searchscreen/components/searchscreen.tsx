@@ -69,7 +69,6 @@ const SearchView = (props: SearchViewInterface) => {
         </View>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
           <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(0) }]}>
-
             {props.suggestedForYou.length > 0 && <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>Suggested for You</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, 'Suggested for You')} style={styles.seeAllContainer}>
@@ -137,7 +136,7 @@ const SearchView = (props: SearchViewInterface) => {
               />
               :
               <FlatList
-                data={props.hatTypes}
+                data={props?.hatTypes}
                 numColumns={2}
                 showsHorizontalScrollIndicator={false}
                 columnWrapperStyle={{ justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: verticalScale(20) }}
