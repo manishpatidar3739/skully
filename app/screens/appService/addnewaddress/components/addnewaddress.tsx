@@ -7,7 +7,7 @@ import Button from "../../../../components/Button";
 import Header from "../../../../components/Header";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
-import { BACK_ICON, CHECKED_BOX, LOCATION_POINT, UN_CHECKED_BOX } from "../../../../theme/constantImages";
+import { BACK_ICON, CHECKED_BOX, DOWN_ARROW_ICON, LOCATION_POINT, UN_CHECKED_BOX } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import moment from 'moment';
 import { colors } from "../../../../theme/colors";
@@ -16,6 +16,7 @@ import { fonts } from "../../../../theme/Fonts";
 interface AddNewAddressInterface {
   handleMyLocation: any;
   setLocalState: any;
+  handleCountryCode: ((event: GestureResponderEvent) => void) | undefined;
   localState: any;
   navigationType: any;
   loading: boolean | undefined;
@@ -23,6 +24,7 @@ interface AddNewAddressInterface {
   shippingAddressData: any;
   handleSetDefault: any;
   isDefault: any;
+  selectedCountryCode: any;
   setShippingAddressData(arg0: any): unknown;
   handleshippingAddress(fullName: any, phoneNumber: any, pinCode: any, state: any, city: any, address1: any, address2: any): unknown;
   shippingAddressValidationSchema: any;
@@ -82,7 +84,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                     });
                     props.handleshippingAddress(values.fullName, values.phoneNumber, values.pinCode, values.state, values.city, values.address1, values.address2);
                   }}
-                  
+
                   validationSchema={props.shippingAddressValidationSchema}
                 >
                   {({
@@ -106,7 +108,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                         showLeftImage={true}
                         autoCapitalize="none"
                         value={values.fullName}
-                        onChangeText={(text)=>{
+                        onChangeText={(text) => {
                           handleChange('fullName')(text);
                           props.setLocalState({
                             ...props.localState,
@@ -117,26 +119,39 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                         error={String(errors.fullName || undefined)}
                         isError={touched.fullName && errors.fullName}
                       />
-                      <RNTextInput
-                        textName={strings.phoneNumberLabel}
-                        editable={true}
-                        placeholder="Phone Number"
-                        keyboardType="number-pad"
-                        showLeftImage={true}
-                        autoCapitalize="none"
-                        value={values.phoneNumber}
-                        // onChangeText={handleChange('phoneNumber')}
-                        onChangeText={(text)=>{
-                          handleChange('phoneNumber')(text);
-                          props.setLocalState({
-                            ...props.localState,
-                            phone_number: text
-                          })
-                        }}
-                        onBlur={handleBlur('phoneNumber')}
-                        error={String(errors.phoneNumber || undefined)}
-                        isError={touched.phoneNumber && errors.phoneNumber}
-                      />
+                      <View style={styles.mobileMainContainer}>
+                        <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
+                        <View style={[styles.mainMobileContain, { borderColor: touched.phoneNumber && errors.phoneNumber ? colors.commonRedColor : colors.commonWhiteColor }]}>
+                          <TouchableOpacity onPress={props.handleCountryCode} style={styles.mobileCodeView}>
+                            <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+91'}</Text>
+                            <Image style={styles.countryCodeDownArrow} source={DOWN_ARROW_ICON} />
+                          </TouchableOpacity>
+                          <View style={[styles.mobileContainLineView, { backgroundColor: touched.phoneNumber && errors.phoneNumber ? colors.commonRedColor : colors.commonWhiteColor }]} />
+                          <View style={styles.textInputMobileView}>
+                            <TextInput
+                              editable={true}
+                              placeholder="Mobile Number"
+                              keyboardType="number-pad"
+                              autoCapitalize="none"
+                              value={values.phoneNumber}
+                              onChangeText={(text) => {
+                                handleChange('phoneNumber')(text);
+                                props.setLocalState({
+                                  ...props.localState,
+                                  phone_number: text
+                                })
+                              }}
+                              onBlur={handleBlur('phoneNumber')}
+                              style={styles.mobileNumberTextInput}
+                              placeholderTextColor={colors.darkGreyColor}
+                              selectionColor={colors.darkGreyColor}
+                            />
+                          </View>
+                        </View>
+                        {touched.phoneNumber && errors.phoneNumber &&
+                          <Text style={styles.error}>{String(errors.phoneNumber || undefined)}</Text>
+                        }
+                      </View>
 
                       <View style={styles.pinCodeContainer}>
                         <View style={{ flex: 3 }}>

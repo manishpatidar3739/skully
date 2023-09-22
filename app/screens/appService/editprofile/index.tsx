@@ -18,7 +18,6 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
-import { BASEURL } from "../../../services/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import moment from "moment";
 
@@ -29,9 +28,10 @@ const EditProfile = () => {
   const [filterCountryData, setFilterCountryData] = useState<any>(CountryCode);
   const [countryCodeSearch, setCountryCodeSearch] = useState('');
   const [deleteConfirmationModal, setDeleteConfirmationModal] = useState(false);
-  const [selectedCountryCode, setSelectedCountryCode] = useState('+91');
+  const [selectedCountryCode, setSelectedCountryCode] = useState(userData?.data?.data?.attributes?.isd);
   const [imagePickerData, setImagePickerData] = useState<any>();
   const [bannerPickerData, setBannerPickerData] = useState<any>();
+  const [countryModal, setCountryModal] = useState(false);
 
   const [userProfileData, setUserProfileData] = useState({
     email: userData?.data?.data?.attributes?.email,
@@ -112,16 +112,18 @@ const EditProfile = () => {
     }
   };
 
-  const modalizeRef = useRef<Modalize>(null);
+  // const modalizeRef = useRef<Modalize>(null);
 
   const onOpen = () => {
-    modalizeRef.current?.open();
+    // modalizeRef.current?.open();
+    setCountryModal(true)
   };
 
   function handleCountryCode(item: any) {
     setSelectedCountryCode(item.dial_code)
     setFilterCountryData(CountryCode);
-    modalizeRef.current?.close();
+    // modalizeRef.current?.close();
+    setCountryModal(false)
   };
 
   function handleCountrySearching(params: any) {
@@ -191,56 +193,63 @@ const EditProfile = () => {
         </View>
       </Modal>
 
-      {/* // country code picker */}
-      <Modalize
-        childrenStyle={styles.modalizeStyle}
-        handleStyle={styles.modalMainStyle}
-        overlayStyle={{ backgroundColor: 'rgba(0,0,0,0.9)' }}
-        ref={modalizeRef}
-
-        modalHeight={80}
-        modalStyle={{ flex: 1 }}
-
-        onClose={() => {
-          setFilterCountryData(CountryCode);
-        }}
-      >
-        <View style={styles.modalContainer}>
-          <View style={styles.searchMainContainer}>
-            <View style={{ flex: 5.8 }}>
-              <RNTextInput
-                mainContainerInput={styles.mainInputContainer}
-                editable={true}
-                rightImage={CROSS_MODAL_ICON}
-                placeholder="Search"
-                keyboardType="default"
-                handleRightImage={() => { setCountryCodeSearch(''), setFilterCountryData(CountryCode) }}
-                showRightImage={countryCodeSearch.length > 0 ? true : false}
-                onChangeText={(e) => handleCountrySearching(e)}
-                value={countryCodeSearch}
-                style={styles.searchInputContainer}
-                notValidWithFormik={true}
-                rightIconStyle={styles.rightIconStylesInput}
-              />
-            </View>
-            <View style={styles.searchIconContainer}>
-              <Image resizeMode="contain" source={SEARCH_ICON} style={styles.searchImageStyle} />
-            </View>
-          </View>
-          <FlatList
-            data={filterCountryData}
-            contentContainerStyle={{ marginTop: verticalScale(20) }}
-            renderItem={({ item }: any) => {
-              return (
-                <TouchableOpacity onPress={() => handleCountryCode(item)} style={styles.countryItemContainer}>
-                  <Text style={styles.countryNameText}>{item?.name}</Text>
-                  <Image style={styles.borderStyles} source={LINE_IMAGE} />
-                </TouchableOpacity>
-              )
-            }}
-          />
-        </View>
-      </Modalize>
+      <Modal
+                isVisible={countryModal}
+                animationInTiming={500}
+                animationOutTiming={1000}
+                backdropTransitionInTiming={500}
+                backdropTransitionOutTiming={1000}
+                onBackdropPress={() => setCountryModal(!countryModal)}
+                onBackButtonPress={() => setCountryModal(!countryModal)}
+                style={{
+                    justifyContent: 'flex-end',
+                    margin: 0,
+                    position: 'absolute',
+                }}
+                avoidKeyboard={false}
+            >
+                <View style={[styles.modalContainer, { paddingTop: Platform.OS == 'ios' ? verticalScale(20) : 0 }]}>
+                    <TouchableOpacity onPress={() => setCountryModal(false)} style={{ width: verticalScale(30), height: verticalScale(30), alignItems: 'center', justifyContent: 'center', position: 'absolute', right: verticalScale(20), top: Platform.OS == 'ios' ? verticalScale(40) : verticalScale(20),zIndex:99999 }}>
+                        <Image style={{ width: verticalScale(20), height: verticalScale(20) }} source={CROSS_MODAL_ICON} />
+                    </TouchableOpacity>
+                    <View style={styles.searchMainContainer}>
+                        <View style={{ flex: 5.8 }}>
+                            <RNTextInput
+                                mainContainerInput={styles.mainInputContainer}
+                                editable={true}
+                                rightImage={CROSS_MODAL_ICON}
+                                placeholder="Search"
+                                keyboardType="default"
+                                handleRightImage={() => { setCountryCodeSearch(''), setFilterCountryData(CountryCode) }}
+                                showRightImage={countryCodeSearch.length > 0 ? true : false}
+                                onChangeText={(e) => handleCountrySearching(e)}
+                                value={countryCodeSearch}
+                                style={styles.searchInputContainer}
+                                notValidWithFormik={true}
+                                rightIconStyle={styles.rightIconStylesInput}
+                            />
+                        </View>
+                        <View style={styles.searchIconContainer}>
+                            <Image resizeMode="contain" source={SEARCH_ICON} style={styles.searchImageStyle} />
+                        </View>
+                    </View>
+                    <View onStartShouldSetResponder={() => true}>
+                        <FlatList
+                            data={filterCountryData}
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={{ marginTop: verticalScale(20) }}
+                            renderItem={({ item }: any) => {
+                                return (
+                                    <TouchableOpacity onPress={() => handleCountryCode(item)} style={styles.countryItemContainer}>
+                                        <Text style={styles.countryNameText}>{item?.name}</Text>
+                                        <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                                    </TouchableOpacity>
+                                )
+                            }}
+                        />
+                    </View>
+                </View>
+            </Modal>
 
     </View>
   );

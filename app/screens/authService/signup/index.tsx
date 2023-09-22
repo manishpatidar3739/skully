@@ -1,6 +1,6 @@
 
 import React, { useContext, useEffect, useRef, useState } from "react";
-import { Alert, Dimensions, FlatList, Image, KeyboardAvoidingView, Text, View } from 'react-native';
+import { Alert, Dimensions, FlatList, Image, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
 import SignUpView from "./components/signupEmail";
 import { useNavigation } from "@react-navigation/native";
 import strings from "../../../components/locales";
@@ -8,12 +8,11 @@ import * as yup from 'yup';
 import { useAuth } from "../../../contexts/Auth";
 import { TouchableOpacity } from "react-native";
 import styles from "./components/styles";
-import { CROSS_ICON, CROSS_MODAL_ICON, HAT_TYPES_OVERLAY, LINE_IMAGE, RIGHT_ICON, SEARCH_ICON } from "../../../theme/constantImages";
+import { BACK_ICON, CROSS_ICON, CROSS_MODAL_ICON, LINE_IMAGE, RIGHT_ICON, SEARCH_ICON } from "../../../theme/constantImages";
 import { colors } from "../../../theme/colors";
 import SelectHatView from "./components/selectHat";
 import CountryCode from "../../../components/CountryCode";
 import { verticalScale } from "../../../utils/scale";
-import { fonts } from "../../../theme/Fonts";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
@@ -21,10 +20,12 @@ import { UserContext } from "../../../utils/UserContext";
 import { DimensionsScale } from "../../../theme/Dimensions";
 import { Modalize } from 'react-native-modalize';
 import RNTextInput from "../../../components/Input/RNTextInput";
-import { Platform } from "react-native";
 import moment from "moment";
 import { BASEURL } from "../../../services/config";
 import { ImageBackground } from "react-native";
+import Modal from "react-native-modal";
+import { Platform } from "react-native";
+
 const SignUp = ({ props }: any) => {
     const auth = useAuth();
     const { setUserData, userData }: any = useContext(UserContext);
@@ -46,6 +47,7 @@ const SignUp = ({ props }: any) => {
     });
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [countryModal, setCountryModal] = useState(false);
     const [countryCodeSearch, setCountryCodeSearch] = useState('');
     const [selectedCountryCode, setSelectedCountryCode] = useState('+91');
 
@@ -183,16 +185,19 @@ const SignUp = ({ props }: any) => {
         setIsHatSelected(0);
     };
 
-    const modalizeRef = useRef<Modalize>(null);
+    // const modalizeRef = useRef<Modalize>(null);
 
     const onOpen = () => {
-        modalizeRef.current?.open();
+        // modalizeRef.current?.open();
+        setCountryModal(true)
     };
 
     function handleCountryCode(item: any) {
         setSelectedCountryCode(item.dial_code)
         setFilterCountryData(CountryCode);
-        modalizeRef.current?.close();
+        // modalizeRef.current?.close();
+        setCountryModal(false)
+
     };
 
     function handleCountrySearching(params: any) {
@@ -227,18 +232,26 @@ const SignUp = ({ props }: any) => {
                     handleCountryCode={onOpen}
                 />
             }
-            <Modalize
-                childrenStyle={styles.modalizeStyle}
-                handleStyle={styles.modalMainStyle}
-                overlayStyle={{ backgroundColor: 'rgba(0,0,0,0.9)' }}
-                ref={modalizeRef}
-                modalHeight={80}
-                modalStyle={{ flex: 1 }}
-                onClose={() => {
-                    setFilterCountryData(CountryCode);
+            
+            <Modal
+                isVisible={countryModal}
+                animationInTiming={500}
+                animationOutTiming={1000}
+                backdropTransitionInTiming={500}
+                backdropTransitionOutTiming={1000}
+                onBackdropPress={() => setCountryModal(!countryModal)}
+                onBackButtonPress={() => setCountryModal(!countryModal)}
+                style={{
+                    justifyContent: 'flex-end',
+                    margin: 0,
+                    position: 'absolute',
                 }}
+                avoidKeyboard={false}
             >
-                <View style={styles.modalContainer}>
+                <View style={[styles.modalContainer, { paddingTop: Platform.OS == 'ios' ? verticalScale(20) : 0 }]}>
+                    <TouchableOpacity onPress={() => setCountryModal(false)} style={{ width: verticalScale(30), height: verticalScale(30), alignItems: 'center', justifyContent: 'center', position: 'absolute', right: verticalScale(20), top: Platform.OS == 'ios' ? verticalScale(40) : verticalScale(20),zIndex:99999 }}>
+                        <Image style={{ width: verticalScale(20), height: verticalScale(20) }} source={CROSS_MODAL_ICON} />
+                    </TouchableOpacity>
                     <View style={styles.searchMainContainer}>
                         <View style={{ flex: 5.8 }}>
                             <RNTextInput
@@ -260,20 +273,25 @@ const SignUp = ({ props }: any) => {
                             <Image resizeMode="contain" source={SEARCH_ICON} style={styles.searchImageStyle} />
                         </View>
                     </View>
-                    <FlatList
-                        data={filterCountryData}
-                        contentContainerStyle={{ marginTop: verticalScale(20) }}
-                        renderItem={({ item }: any) => {
-                            return (
-                                <TouchableOpacity onPress={() => handleCountryCode(item)} style={styles.countryItemContainer}>
-                                    <Text style={styles.countryNameText}>{item?.name}</Text>
-                                    <Image style={styles.borderStyles} source={LINE_IMAGE} />
-                                </TouchableOpacity>
-                            )
-                        }}
-                    />
+                    <View onStartShouldSetResponder={() => true}>
+                        <FlatList
+                            data={filterCountryData}
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={{ marginTop: verticalScale(20) }}
+                            renderItem={({ item }: any) => {
+                                return (
+                                    <TouchableOpacity onPress={() => handleCountryCode(item)} style={styles.countryItemContainer}>
+                                        <Text style={styles.countryNameText}>{item?.name}</Text>
+                                        <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                                    </TouchableOpacity>
+                                )
+                            }}
+                        />
+                    </View>
                 </View>
-            </Modalize>
+            </Modal>
+
+
         </View>
     );
 };

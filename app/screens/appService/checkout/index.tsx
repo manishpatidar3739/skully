@@ -113,7 +113,7 @@ const CheckoutScreenView = (props: any) => {
           </ImageBackground>
           <View style={styles.contentSecondData}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text style={styles.contentTitle}>{item?.attributes?.title}</Text>
+              <Text numberOfLines={1} style={[styles.contentTitle,{width:'50%'}]}>{item?.attributes?.title}</Text>
               <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
             </View>
             <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
@@ -161,12 +161,20 @@ const CheckoutScreenView = (props: any) => {
   }
   function handleCheckoutEdit() {
     navigation.navigate("OtherUserProfile", { data: params?.data })
-  }
+  };
+  function handleDefaultCard() {
+    navigation.navigate("CardDetails")
+  };
+  function handleBankDetails() {
+    navigation.navigate("BankAccountList")
+  };
   return (
     <View style={{ flex: 1 }}>
       <CheckoutScreen
         flatListRef={flatListRef}
         onViewRef={onViewRef}
+        handleBankDetails={handleBankDetails}
+        handleDefaultCard={handleDefaultCard}
         viewConfigRef={viewConfigRef}
         handleCheckoutEdit={handleCheckoutEdit}
         hatArray={hatArray}

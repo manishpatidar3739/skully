@@ -12,24 +12,24 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   modalContainer: {
-    height: DimensionsScale.height * 0.9,
+    height: DimensionsScale.height,
     width: DimensionsScale.width,
-    backgroundColor: colors.commonWhiteColor,
-    borderTopLeftRadius: verticalScale(20),
-    borderTopRightRadius: verticalScale(20),
+    backgroundColor: colors.primaryThemeGradient,
   },
   searchMainContainer: {
     flexDirection: 'row',
     paddingHorizontal: verticalScale(20),
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingTop: verticalScale(30)
   },
   countryItemContainer: {
     paddingHorizontal: verticalScale(20),
-    paddingTop: verticalScale(18)
+    paddingTop: verticalScale(18),
   },
   countryNameText: {
     fontFamily: fonts.medium,
-    fontSize: verticalScale(15)
+    fontSize: verticalScale(15),
+    color: colors.blackCommonColor
   },
   searchImageStyle: {
     width: verticalScale(21),

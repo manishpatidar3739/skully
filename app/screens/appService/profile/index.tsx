@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Image, Text, View } from "react-native";
 import ProfileView from "./components/profile";
 import styles from "./components/styles";
-import {  LIKE_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON } from "../../../theme/constantImages";
+import { LIKE_IMAGE, LINE_IMAGE, UN_LIKE_IMAGE, USER_ICON } from "../../../theme/constantImages";
 import StarRating from "../../../components/RatingComponent/Rating";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
@@ -79,14 +79,14 @@ const Profile = () => {
   function handleLikesData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-          <Image style={styles.mainLikesHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleLikedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
-            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
-          </TouchableOpacity> :
-            <TouchableOpacity onPress={() => handleLikedFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
-              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </TouchableOpacity>}
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Image style={styles.mainLikesHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+        {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleLikedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+          <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+        </TouchableOpacity> :
+          <TouchableOpacity onPress={() => handleLikedFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          </TouchableOpacity>}
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -97,14 +97,14 @@ const Profile = () => {
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
-          {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleYourPurchaseFvrt(index, item.id, false)}  style={styles.touchlikeIconStyle} >
+          {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleYourPurchaseFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
-            <TouchableOpacity onPress={() => handleYourPurchaseFvrt(index, item.id, true)}  style={styles.touchlikeIconStyle}>
+            <TouchableOpacity onPress={() => handleYourPurchaseFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -181,7 +181,7 @@ const Profile = () => {
 
   function handleSuggestedList({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleDetail(item)}  style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleSuggestedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
@@ -205,7 +205,7 @@ const Profile = () => {
           </View>
           <View style={styles.ratingReviewsContain}>
             <View style={styles.starRatingView}>
-              <StarRating  disable={true}  starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
+              <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
               <View style={styles.mainreviewItem}>
                 <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>Rahul Rajput</Text></Text>
                 <Text style={styles.dateTextStyle}>12 May 2023</Text>
@@ -221,7 +221,7 @@ const Profile = () => {
     )
   }
   function handleFollowFollowing(params: any) {
-    navigation.navigate("FollowFollowing", { data: userData?.data?.data, navType: params  })
+    navigation.navigate("FollowFollowing", { data: userData?.data?.data, navType: params })
   };
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })

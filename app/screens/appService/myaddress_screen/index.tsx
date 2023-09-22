@@ -132,7 +132,7 @@ const MyAddressScreen = (props: any) => {
             <TouchableOpacity onPress={() => handleSelectAddress(item, index)}>
               <Image style={{ height: verticalScale(25), width: verticalScale(25), right: 5 }} source={item?.attributes?.default ? CHECK_IMAGE : UN_CHECK_IMAGE} />
             </TouchableOpacity>
-            <Text style={styles.nameTextStyle}>{item?.attributes?.fullname}</Text>
+            <Text numberOfLines={1} style={styles.nameTextStyle}>{item?.attributes?.fullname}</Text>
           </View>
           <TouchableOpacity onPress={() => handleSelectMenu(item, index)}>
             <Image style={styles.menuIconStyle} source={MENU_ICON} />

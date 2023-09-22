@@ -83,7 +83,8 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     fontSize: verticalScale(17),
     color: colors.blackCommonColor,
-    textTransform:'capitalize'
+    textTransform:'capitalize',
+    width:'70%'
   },
   menuIconStyle: {
     width: verticalScale(20),

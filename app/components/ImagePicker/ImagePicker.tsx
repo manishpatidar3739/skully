@@ -251,8 +251,6 @@ const FormImagePicker = ({
                     console.log("error", error);
                   });
               });
-
-
             }
           }
         }}

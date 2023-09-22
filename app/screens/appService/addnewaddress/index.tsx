@@ -1,6 +1,6 @@
 
 import React, { useState, useContext } from "react";
-import { Alert, Linking, Platform, View } from 'react-native';
+import { Alert, Dimensions, Linking, FlatList, Image, TouchableOpacity, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
 import AddNewAddressView from "./components/addnewaddress";
 import { useNavigation } from "@react-navigation/native";
 import strings from "../../../components/locales";
@@ -14,7 +14,12 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
-import axios from "axios";
+import Modal from "react-native-modal";
+import { verticalScale } from "../../../utils/scale";
+import styles from "./components/styles";
+import { BACK_ICON, CROSS_ICON, CROSS_MODAL_ICON, LINE_IMAGE, RIGHT_ICON, SEARCH_ICON } from "../../../theme/constantImages";
+import RNTextInput from "../../../components/Input/RNTextInput";
+import { Platform } from "react-native";
 
 const AddNewAddress = (props: any) => {
     const params = props?.route?.params;
@@ -25,6 +30,10 @@ const AddNewAddress = (props: any) => {
         fullname: params?.data?.attributes?.fullname,
         phone_number: params?.data?.attributes?.phone_number,
     });
+    const [countryModal, setCountryModal] = useState(false);
+    const [filterCountryData, setFilterCountryData] = useState<any>(CountryCode);
+    const [countryCodeSearch, setCountryCodeSearch] = useState('');
+    const [selectedCountryCode, setSelectedCountryCode] = useState(params?.data?.attributes?.isd);
     const [isDefault, setIsDefault] = useState(params?.data?.attributes?.default);
 
     const [shippingAddressData, setShippingAddressData] = useState<any>({
@@ -74,7 +83,7 @@ const AddNewAddress = (props: any) => {
                     "city": city,
                     "state": state,
                     "pincode": pinCode,
-                    "isd": "+91",
+                    "isd": selectedCountryCode,
                     "default": isDefault,
                 }
                 try {
@@ -224,25 +233,6 @@ const AddNewAddress = (props: any) => {
                 } catch (error: any) {
                     // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
                 }
-                // const response = await axios.get(
-                //     `https://api.opencagedata.com/geocode/v1/json?q=${position?.coords?.latitude}+${position?.coords.longitude}&key=${GOOGLE_API_KEY}`
-                // );
-                // if (response?.data?.results?.length > 0) {
-                //     const result = response.data.results[0];
-                //     console.log(" result:", result)
-                //     setShippingAddressData({
-                //         ...shippingAddressData,
-                //         pinCode: result.components.postcode,
-                //         state: result.components.state,
-                //         city: result.components.city,
-                //         address1: result.formatted,
-                //         fullName: localState?.fullname,
-                //         phoneNumber: localState?.phone_number,
-                //     })
-                //     //   getAddressObject(result)
-                // } else {
-                //     showCustomAlertMessage('Error', 'No address found', 'danger');
-                // }
             } catch (error) {
                 showCustomAlertMessage('Error', 'Error fetching address', 'danger');
             }
@@ -318,7 +308,29 @@ const AddNewAddress = (props: any) => {
 
     function handleSetDefault() {
         setIsDefault(!isDefault)
-    }
+    };
+
+
+    const onOpen = () => {
+        // modalizeRef.current?.open();
+        setCountryModal(true)
+    };
+
+    function handleCountryCode(item: any) {
+        setSelectedCountryCode(item.dial_code)
+        setFilterCountryData(CountryCode);
+        // modalizeRef.current?.close();
+        setCountryModal(false)
+
+    };
+
+    function handleCountrySearching(params: any) {
+        setCountryCodeSearch(params);
+        const lowerCased = params.toLowerCase();
+        let list = CountryCode.filter(data => data.name.toLowerCase().includes(lowerCased))
+        setFilterCountryData(list.length > 0 ? list : CountryCode);
+    };
+
     return (
         <View style={{ flex: 1 }}>
             <AddNewAddressView
@@ -334,7 +346,68 @@ const AddNewAddress = (props: any) => {
                 localState={localState}
                 navigationType={params?.navType}
                 shippingAddressValidationSchema={shippingAddressValidationSchema}
+                selectedCountryCode={selectedCountryCode}
+                handleCountryCode={onOpen}
             />
+
+            <Modal
+                isVisible={countryModal}
+                animationInTiming={500}
+                animationOutTiming={1000}
+                backdropTransitionInTiming={500}
+                backdropTransitionOutTiming={1000}
+                onBackdropPress={() => setCountryModal(!countryModal)}
+                onBackButtonPress={() => setCountryModal(!countryModal)}
+                style={{
+                    justifyContent: 'flex-end',
+                    margin: 0,
+                    position: 'absolute',
+                }}
+                avoidKeyboard={false}
+            >
+                <View style={[styles.modalContainer, { paddingTop: Platform.OS == 'ios' ? verticalScale(20) : 0 }]}>
+                    <TouchableOpacity onPress={() => setCountryModal(false)} style={{ width: verticalScale(30), height: verticalScale(30), alignItems: 'center', justifyContent: 'center', position: 'absolute', right: verticalScale(20), top: Platform.OS == 'ios' ? verticalScale(40) : verticalScale(20), zIndex: 99999 }}>
+                        <Image style={{ width: verticalScale(20), height: verticalScale(20) }} source={CROSS_MODAL_ICON} />
+                    </TouchableOpacity>
+                    <View style={styles.searchMainContainer}>
+                        <View style={{ flex: 5.8 }}>
+                            <RNTextInput
+                                mainContainerInput={styles.mainInputContainer}
+                                editable={true}
+                                rightImage={CROSS_MODAL_ICON}
+                                placeholder="Search"
+                                keyboardType="default"
+                                handleRightImage={() => { setCountryCodeSearch(''), setFilterCountryData(CountryCode) }}
+                                showRightImage={countryCodeSearch.length > 0 ? true : false}
+                                onChangeText={(e) => handleCountrySearching(e)}
+                                value={countryCodeSearch}
+                                style={styles.searchInputContainer}
+                                notValidWithFormik={true}
+                                rightIconStyle={styles.rightIconStylesInput}
+                            />
+                        </View>
+                        <View style={styles.searchIconContainer}>
+                            <Image resizeMode="contain" source={SEARCH_ICON} style={styles.searchImageStyle} />
+                        </View>
+                    </View>
+                    <View onStartShouldSetResponder={() => true}>
+                        <FlatList
+                            data={filterCountryData}
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={{ marginTop: verticalScale(20) }}
+                            renderItem={({ item }: any) => {
+                                return (
+                                    <TouchableOpacity onPress={() => handleCountryCode(item)} style={styles.countryItemContainer}>
+                                        <Text style={styles.countryNameText}>{item?.name}</Text>
+                                        <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                                    </TouchableOpacity>
+                                )
+                            }}
+                        />
+                    </View>
+                </View>
+            </Modal>
+
         </View>
     );
 };

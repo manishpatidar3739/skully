@@ -99,7 +99,7 @@ const CartScreenView = (props: any) => {
               <Image resizeMode="contain" style={styles.likeIconStyle} source={REMOVE_CART_ICON} />
             </TouchableOpacity>
           </View>
-          <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+          <Text numberOfLines={2} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
           <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
         </TouchableOpacity>
 
@@ -169,8 +169,8 @@ const CartScreenView = (props: any) => {
     )
   };
 
-  function handleCheckout(item:any) {
-      navigation.navigate("Checkout", { data: item })
+  function handleCheckout(item: any) {
+    navigation.navigate("Checkout", { data: item })
   }
 
   return (
