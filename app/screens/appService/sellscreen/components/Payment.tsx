@@ -104,10 +104,10 @@ const PaymentView = (props: PaymentInterface) => {
               <VictoryChart width={parsedData || parsedData1 ? DimensionsScale.width / 0.8 : DimensionsScale.width / 1 }>
                 <VictoryGroup
                   offset={26}
-                animate={{
-                  duration: 2000,
-                  onLoad: { duration: 1000 }
-                }}
+                // animate={{
+                //   duration: 2000,
+                //   onLoad: { duration: 1000 }
+                // }}
                 >
                  {parsedData && <VictoryBar
                     cornerRadius={2}

@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Image, ImageBackground, ScrollView, Text, View } from "react-native";
+import { Image, Text, View } from "react-native";
 import CartScreen from "./component/cartscreen";
 import { ADD_ICON, LINE_IMAGE, REMOVE_CART_ICON } from "../../../theme/constantImages";
 import styles from "./component/styles";
@@ -14,11 +14,12 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { BASEURL } from "../../../services/config";
-import { DimensionsScale } from "../../../theme/Dimensions";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
+import QuantityDropdown from "../../../components/QuantityDropDown";
 
 const CartScreenView = (props: any) => {
   const navigation: any = useNavigation();
+  const isFocused: any = useIsFocused();
   const { productData, userData }: any = useContext(UserContext);
   const [cartData, setCartData] = useState([])
   const [cartItems, setCartItems] = useState<any>([]);
@@ -26,7 +27,7 @@ const CartScreenView = (props: any) => {
 
   useEffect(() => {
     handleCartListing();
-  }, [userData])
+  }, [userData,isFocused])
   async function handleCartListing() {
     try {
       const header = {
@@ -84,7 +85,6 @@ const CartScreenView = (props: any) => {
     }
   };
 
-
   function handleDetail(item: any) {
     navigation.navigate("ContentDetail", { data: item })
   };
@@ -100,7 +100,36 @@ const CartScreenView = (props: any) => {
             </TouchableOpacity>
           </View>
           <Text numberOfLines={2} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
-          <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
+            {/* <Dropdown
+              dropDownMainStyle={styles?.dropdownContainer}
+              dropDownLabelText={''}
+              placeholder={'Qty:'}
+              renderSelectedItem={(value: any) => console.log("value", value)}
+              labelField={"name"}
+              isDropDownText={true}
+              placeHolderMainStyle={{ fontSize: verticalScale(12) }}
+              data_list={quantityData}
+              isMultiple={false}
+              dropDownImageStyle={{ width: verticalScale(12), height: verticalScale(12) }}
+            /> */}
+            {/* <Dropdown
+              dropDownMainStyle={styles.dropdownContainer}
+              dropDownLabelText={''}
+              placeholder={''}
+              renderSelectedItem={(value: any) => console.log("value", value)}
+              labelField={"quantity"}
+              isDropDownText={true}
+              data_list={quantityData}
+              isMultiple={false}
+              placeHolderMainStyle={{ fontSize: verticalScale(15) }}
+              dropDownImageStyle={{ width: verticalScale(12), height: verticalScale(12) }}
+            /> */}
+            <QuantityDropdown
+              handleQuantityCount={(val: any) => console.log("val", val)}
+            />
+          </View>
         </TouchableOpacity>
 
       </>

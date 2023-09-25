@@ -214,21 +214,45 @@ const HomeView = (props: HomeViewInterface) => {
                   extraData={props?.yourLikes}
                 />}
 
-              <Image style={styles.borderStyles} source={LINE_IMAGE} />
-              <View style={styles.contentTextContainer}>
-                <Text style={styles.contentTitleStyle}>Other Option</Text>
-                <View style={styles.seeAllContainer}>
-                  <Text style={styles.seeAllTextStyle}></Text>
-                </View>
-              </View>
-              <FlatList
-                data={props.otherOption}
-                horizontal={true}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(_item, index) => `_key${index.toString()}`}
-                contentContainerStyle={[styles.flatListContentStyle, { paddingBottom: 20 }]}
-                renderItem={props.handleOtherOption}
-              />
+              {props?.otherOption?.length > 0 &&
+                <>
+                  <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                  <View style={styles.contentTextContainer}>
+                    <Text style={styles.contentTitleStyle}>Other Option</Text>
+                    <View style={styles.seeAllContainer}>
+                      <Text style={styles.seeAllTextStyle}></Text>
+                    </View>
+                  </View>
+                </>
+              }
+              {props?.isLoading ?
+                <FlatList
+                  data={[{}, {}]}
+                  horizontal={true}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  contentContainerStyle={styles.flatListContentStyle}
+                  renderItem={() => {
+                    return (
+                      <SkeletonPlaceholder borderRadius={4}>
+                        <TouchableOpacity style={styles.brandItemView}>
+                          <View style={styles.imageMainContain}>
+                            <View style={styles.otherOptionImage} />
+                          </View>
+                        </TouchableOpacity>
+                      </SkeletonPlaceholder>
+                    )
+                  }}
+                />
+                :
+                <FlatList
+                  data={props.otherOption}
+                  horizontal={true}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  contentContainerStyle={[styles.flatListContentStyle, { paddingBottom: 20 }]}
+                  renderItem={props.handleOtherOption}
+                />}
             </View>
           </ScrollView>
         </View>

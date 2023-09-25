@@ -19,23 +19,7 @@ const Home = () => {
   const [mostPopular, setMostPopular] = useState([]);
   const [yourLikes, setYourLikes] = useState([]);
   const [lookingForData, setLookingForData] = useState([]);
-  const [otherOption, setOtherOption] = useState([
-    {
-      id: 0,
-      image: OTHER_HATS1,
-      title: 'Brand',
-    },
-    {
-      id: 1,
-      image: OTHER_HATS2,
-      title: 'Team',
-    },
-    {
-      id: 2,
-      image: OTHER_HATS3,
-      title: 'Sport',
-    }
-  ]);
+  const [otherOption, setOtherOption] = useState([ ]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSearching, setIsSearching] = useState(false);
   const [hatWeeks, setHatWeeks] = useState([]);
@@ -61,6 +45,7 @@ const Home = () => {
           setHatWeeks(res?.data?.data?.hats_of_the_week);
           setMostPopular(res?.data?.data?.most_liked_hats);
           setYourLikes(res?.data?.data?.my_liked_hats);
+          setOtherOption(res?.data?.data?.other_options);
           setCartItemCount(res?.data?.data?.my_cart_items_count);
         }
       } catch (error: any) {
@@ -152,7 +137,7 @@ const Home = () => {
 
   function handleDetail(item: any) {
     navigation.navigate("ContentDetail", { data: item })
-  }
+  };
 
   function handleMostPopularHats({ item, index }: any) {
     return (
@@ -207,24 +192,24 @@ const Home = () => {
     return (
       <TouchableOpacity style={styles.brandItemView}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.otherOptionImage} source={item.image} />
+          <Image style={styles.otherOptionImage} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
         </View>
         <View style={{ top: verticalScale(10) }}>
-          <Text style={styles.otherOptionText} >{item.title}</Text>
+          <Text style={styles.otherOptionText} >{item?.attributes?.name}</Text>
         </View>
       </TouchableOpacity>
     )
-  }
+  };
   function handleSearch() {
     // setIsSearching(!isSearching)
     navigation.navigate("Search")
-  }
+  };
   function handleCart() {
     navigation.navigate("CartScreen")
-  }
+  };
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
-  }
+  };
   return (
     <View style={{ flex: 1 }}>
       <HomeView

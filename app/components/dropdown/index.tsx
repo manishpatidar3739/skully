@@ -22,6 +22,7 @@ interface RNDropDownProps {
   isDropDownText?: any;
   notValidWithFormik?: any;
   isError?: any;
+  dropDownImageStyle?: any;
 }
 const DropDownView = (props: RNDropDownProps) => {
   const [selected, setSelected] = useState([]);
@@ -35,7 +36,7 @@ const DropDownView = (props: RNDropDownProps) => {
           }
           <MultiSelect
             style={[styles.dropdown, props.dropDownMainStyle]}
-            iconStyle={styles.iconStyle}
+            iconStyle={[styles.iconStyle,props.dropDownImageStyle]}
             placeholderStyle={[styles.placeholderStyle, props.placeHolderMainStyle]}
             search={true}
             data={props.data_list}
@@ -61,7 +62,7 @@ const DropDownView = (props: RNDropDownProps) => {
           <Dropdown
             style={[styles.dropdown, props.dropDownMainStyle]}
             selectedTextStyle={styles.selectedTextStyle}
-            iconStyle={styles.iconStyle}
+            iconStyle={[styles.iconStyle,props.dropDownImageStyle]}
             placeholderStyle={[styles.placeholderStyle, props.placeHolderMainStyle]}
             search={true}
             data={props.data_list}
@@ -71,6 +72,7 @@ const DropDownView = (props: RNDropDownProps) => {
             valueField={props.valueField}
             placeholder={props.placeholder}
             value={selected}
+            isQTY={true}
             onChange={(item: any) => {
               console.log("item", item)
               // setSelected(item)

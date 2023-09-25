@@ -1,5 +1,5 @@
 import React from "react";
-import { FlatList, Image, ListRenderItem, ScrollView, Text, View } from "react-native";
+import { FlatList, Image, ListRenderItem, ScrollView, Text, TouchableWithoutFeedback, View } from "react-native";
 import Header from "../../../../components/Header";
 import { BACK_ICON } from "../../../../theme/constantImages";
 import styles from "./styles";
@@ -22,6 +22,7 @@ interface CartScreenInterface {
 
 const CartScreen = (props: CartScreenInterface) => {
   return (
+    <TouchableWithoutFeedback style={styles.mainContainer}>
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
         <Header
@@ -71,6 +72,8 @@ const CartScreen = (props: CartScreenInterface) => {
         </ScrollView>
       </View>
     </View>
+
+    </TouchableWithoutFeedback>
   );
 };
 

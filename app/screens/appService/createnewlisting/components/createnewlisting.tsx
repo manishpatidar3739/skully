@@ -186,7 +186,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.sizeData}
-                              isMultiple={true}
+                              isMultiple={false}
                             />
                           </View>
                           <View style={{ flex: 3 }}>

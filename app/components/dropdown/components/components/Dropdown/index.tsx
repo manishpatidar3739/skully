@@ -29,7 +29,7 @@ import { useDetectDevice } from '../../toolkits';
 import { useDeviceOrientation } from '../../useDeviceOrientation';
 import { DropdownProps } from './model';
 import { styles } from './styles';
-import { DROPDOWN_ICON } from '../../../../../theme/constantImages';
+import { CROSS_ICON, DROPDOWN_ICON } from '../../../../../theme/constantImages';
 
 const { isTablet } = useDetectDevice;
 
@@ -87,6 +87,7 @@ const DropdownComponent: <T>(
       accessibilityLabel,
       itemAccessibilityLabelField,
       mode = 'default',
+      isQTY = false,
     } = props;
 
     const ref = useRef<View>(null);

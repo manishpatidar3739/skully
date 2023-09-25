@@ -167,8 +167,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     top: verticalScale(5),
-    marginLeft:verticalScale(5),
+    marginLeft: verticalScale(5),
   },
+  dropdownContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 0.8,
+    borderColor: colors.darkGreyColor,
+    borderRadius: verticalScale(4),
+    height: verticalScale(20),
+    paddingLeft: 0,
+  },
+  mainMenuModalView: {
+    width: verticalScale(150),
+    backgroundColor: '#F6F7F8',
+    position: 'absolute',
+    left: 20,
+    zIndex: 99999
+  },
+  menuOptionItem: {
+    paddingVertical: verticalScale(15),
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 0.3,
+    height: verticalScale(40),
+  },
+  menuOptionText: {
+    fontFamily: fonts.light,
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(10)
+  }
 });
 
 export default styles;

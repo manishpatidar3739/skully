@@ -90,6 +90,7 @@ const SignUp = ({ props }: any) => {
             }
             try {
                 const res = await apiCall('GET', apiEndPoints.HAT_TYPES, null, header);
+                console.log("HAT_TYPES handleHatTypes ~ res:", res)
                 if (res.status == 200) {
                     setInterestList(res?.data?.data)
                 }

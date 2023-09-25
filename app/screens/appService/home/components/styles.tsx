@@ -175,7 +175,8 @@ const styles = StyleSheet.create({
   otherOptionText: {
     fontSize: verticalScale(15),
     fontFamily: fonts.heavy,
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform:'capitalize'
   },
   imageSliderContainer: {
     height: verticalScale(350),

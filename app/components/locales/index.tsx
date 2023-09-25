@@ -171,6 +171,7 @@ const strings = new LocalizedStrings({
         addCardLabel: "Add Card",
         cardNumberLabel: "Card Number",
         validLabel: "Valid",
+        orderDetailsLabel: "Order Details",
         cardHolderNumber: "Card Holder Number",
         cardNumberRequired: "Card Number Required",
         validRequired: "Month/Year Required",
@@ -193,6 +194,8 @@ const strings = new LocalizedStrings({
         selectPaymentMethodLabel: "Select a Payment Option",
         addNewLabel: "Add New",
         purchaseLabel: "Purchase",
+        purchaseByLabel: "Purchase By",
+        downloadReceiptLabel: "Download Receipt",
     },
     fr: {
         continue: "test"

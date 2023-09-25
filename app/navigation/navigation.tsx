@@ -50,6 +50,7 @@ import SellerPolicyScreen from '../screens/appService/sellerpolicy';
 import ContentDetail from '../screens/appService/contentdetail';
 import SeeAllView from '../screens/appService/seeallcomponent';
 import CheckoutScreen from '../screens/appService/checkout';
+import OrderDetailsScreenView from '../screens/appService/orderdetails';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -178,6 +179,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={ContentDetail} name="ContentDetail" />
       <AppStack.Screen component={Followingfollowlist} name="FollowFollowing" />
       <AppStack.Screen component={CheckoutScreen} name="Checkout" />
+      <AppStack.Screen component={OrderDetailsScreenView} name="OrderDetails" />
     </AppStack.Navigator>
   );
 };

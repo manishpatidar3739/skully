@@ -27,6 +27,7 @@ export const CART_IMAGE = require('../assets/Home/cart.png');
 
 // dropdown
 export const DROPDOWN_ICON = require('../assets/Dropdown/sort-arrows.png');
+export const QUANTITY_DROPDOWN_ICON = require('../assets/Dropdown/dropdownqty.png');
 
 // listing preview
 export const LISTING_PREVIEW = require('../assets/ListingPreview/cap.png');

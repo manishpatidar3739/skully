@@ -12,6 +12,7 @@ import { UserProvider } from './app/utils/UserContext';
 import FlashMessage from 'react-native-flash-message';
 import { colors } from './app/theme/colors';
 import ChatComponent from './app/components/ChatComponent/ChatComponent';
+import Progress from './app/components/OrderTracking/ordertracking';
 
 const App = () => {
   LogBox.ignoreLogs(['Warning: ...']); // Ignore log notification by message

@@ -221,7 +221,7 @@ const SellScreen = () => {
   }
   function handleRecentSales() {
     return (
-      <View style={styles.recentItemView}>
+      <TouchableOpacity onPress={() => handleRecentItem()} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>
           <Image style={styles.hatImageStyles} source={HAT1_IMAGE} />
         </View>
@@ -236,7 +236,7 @@ const SellScreen = () => {
           <Text style={styles.dateGreyTextStyle}>Playboy x UM - baseball</Text>
           <Text style={styles.cardLastDigitNumberStyle}>22/08/2023</Text>
         </View>
-      </View>
+      </TouchableOpacity>
     )
   };
   function handleBankAddress() {
@@ -248,6 +248,9 @@ const SellScreen = () => {
   };
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
+  };
+  function handleRecentItem() {
+    navigation.navigate("OrderDetails")
   };
   function handleVerifyAccount() {
     navigation.navigate("VerifyAccount")
