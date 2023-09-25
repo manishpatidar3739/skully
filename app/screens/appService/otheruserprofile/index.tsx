@@ -282,7 +282,7 @@ const OtherUserProfile = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -299,7 +299,7 @@ const OtherUserProfile = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handlePublishedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -316,7 +316,7 @@ const OtherUserProfile = (props: any) => {
   function handlesoldHat({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :

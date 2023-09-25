@@ -52,7 +52,7 @@ const EditProfileView = (props: editProfileInterface) => {
         props?.userProfileData.profile_picture ?
           <View style={styles.mainImageView}>
             <Image
-              source={{ uri: BASEURL + props?.userProfileData.profile_picture }}
+              source={{ uri:  props?.userProfileData.profile_picture }}
               style={styles.imageSelectedStyle}
             />
           </View>
@@ -103,7 +103,7 @@ const EditProfileView = (props: editProfileInterface) => {
                     renderTrigger={(selectImg: any) =>
                       <>
                         <View>
-                          <ImageBackground resizeMode="cover" source={{ uri: props.bannerPicker ?  props.bannerPicker :  BASEURL + props?.userProfileData.banner_picture }} style={styles.imageBackGroundStyle}>
+                          <ImageBackground resizeMode="cover" source={{ uri: props.bannerPicker ?  props.bannerPicker : props?.userProfileData.banner_picture }} style={styles.imageBackGroundStyle}>
                             <TouchableOpacity  onPress={() => selectImg()} style={{ position: 'absolute', right: verticalScale(20), top: verticalScale(20) }}>
                               <Image style={{ width: verticalScale(25), height: verticalScale(25) }} source={BANNER_EDIT} />
                             </TouchableOpacity>

@@ -77,7 +77,7 @@ const ContentDetail = (props: any) => {
         <TouchableOpacity>
           <View key={index} style={styles.imageSliderContainer}>
             <Image
-              source={{ uri: BASEURL + contentData?.attributes?.picture_url }}
+              source={{ uri:  contentData?.attributes?.picture_url }}
               // source={item.image}
               style={styles.imageSliderContainer}
             />
@@ -111,6 +111,7 @@ const ContentDetail = (props: any) => {
       }
       try {
         const res: any = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
+        console.log("CONTENT_DETAIL ~ res:", res)
         if (res.status == 200) {
           setContentData(res?.data?.data)
           const outputArray = [

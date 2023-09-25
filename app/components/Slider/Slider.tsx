@@ -82,7 +82,7 @@ const Slider = (props: sliderInterface) => {
         <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
           <View key={index} style={styles.imageSliderContainer}>
             <Image
-              source={{ uri: BASEURL + item?.attributes?.picture_url }}
+              source={{ uri:  item?.attributes?.picture_url }}
               style={styles.imageSliderContainer}
             />
             <View style={styles.overlay}>

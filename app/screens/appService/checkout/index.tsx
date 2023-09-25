@@ -99,7 +99,7 @@ const CheckoutScreenView = (props: any) => {
     return (
       <View style={styles.listDataView}>
         <View style={styles.sliderContainer}>
-          <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: BASEURL + item?.attributes?.picture_url }} >
+          <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri:  item?.attributes?.picture_url }} >
             <TouchableOpacity style={styles.touchlikeIconStyle} >
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
             </TouchableOpacity>

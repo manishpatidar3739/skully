@@ -142,7 +142,7 @@ const Home = () => {
   function handleMostPopularHats({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
@@ -160,7 +160,7 @@ const Home = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -176,7 +176,7 @@ const Home = () => {
   function handleLookingForItem({ item, index }: any) {
     return (
       <TouchableOpacity style={styles.lookinForNewMainContain}>
-        <Image style={styles.hatImageLookingFor} source={{ uri: BASEURL + item?.picture_url }} />
+        <Image style={styles.hatImageLookingFor} source={{ uri: item?.picture_url }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
           <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
@@ -192,7 +192,7 @@ const Home = () => {
     return (
       <TouchableOpacity style={styles.brandItemView}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.otherOptionImage} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.otherOptionImage} source={{ uri:  item?.attributes?.picture_url }} />
         </View>
         <View style={{ top: verticalScale(10) }}>
           <Text style={styles.otherOptionText} >{item?.attributes?.name}</Text>

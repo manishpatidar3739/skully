@@ -94,7 +94,7 @@ const CartScreenView = (props: any) => {
       <>
         <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
           <View style={styles.imageMainContain}>
-            <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+            <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
             <TouchableOpacity onPress={() => handleRemoveCartItem(item, false)} style={styles.touchlikeIconStyle}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={REMOVE_CART_ICON} />
             </TouchableOpacity>
@@ -144,7 +144,7 @@ const CartScreenView = (props: any) => {
       <>
         <View style={styles.mainCartItemContainer}>
           <View style={styles.userProfileContainer}>
-            <Image resizeMode="contain" style={styles.userProfileStyle} source={{ uri: BASEURL + item?.attributes?.profile_picture_url }} />
+            <Image resizeMode="contain" style={styles.userProfileStyle} source={{ uri:  item?.attributes?.profile_picture_url }} />
             <View style={styles.mainProfileFirstContain}>
               <View style={styles.userNameContainer}>
                 <Text style={styles.userNameTextStyle}>{item?.attributes?.name}</Text>

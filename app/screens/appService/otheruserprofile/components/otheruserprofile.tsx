@@ -61,9 +61,9 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
       <View style={styles.secondContainer}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
 
-          <ImageBackground source={{ uri: BASEURL + props?.otherUserProfile?.attributes?.banner_picture_url }} style={styles.profileDetialView}>
+          <ImageBackground source={{ uri:  props?.otherUserProfile?.attributes?.banner_picture_url }} style={styles.profileDetialView}>
             <View style={styles.profileViewContainer}>
-              <Image style={styles.userProfileStyle} source={{ uri: BASEURL + props?.otherUserProfile?.attributes?.profile_picture_url }} />
+              <Image style={styles.userProfileStyle} source={{ uri:  props?.otherUserProfile?.attributes?.profile_picture_url }} />
             </View>
             <Text style={styles.userNameTextStyle}>{props?.otherUserProfile?.attributes?.name}</Text>
             <Text style={styles.dateOfBirthText}>{props?.otherUserProfile?.attributes?.birthday ? moment(props?.otherUserProfile?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>

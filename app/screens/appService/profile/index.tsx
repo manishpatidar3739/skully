@@ -79,7 +79,7 @@ const Profile = () => {
   function handleLikesData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <Image style={styles.mainLikesHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+        <Image style={styles.mainLikesHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
         {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleLikedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
           <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
         </TouchableOpacity> :
@@ -96,7 +96,7 @@ const Profile = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleYourPurchaseFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -183,7 +183,7 @@ const Profile = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: BASEURL + item?.attributes?.picture_url }} />
+          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleSuggestedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :

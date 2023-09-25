@@ -166,7 +166,7 @@ const SignUp = ({ props }: any) => {
                                 justifyContent: "flex-end",
                                 alignItems: "center",
                                 borderRadius: 8,
-                            }} source={{ uri: BASEURL + item?.attributes?.picture_url }}>
+                            }} source={{ uri: item?.attributes?.picture_url }}>
                             <View style={styles.crossIconView}>
                                 <Image resizeMethod={'auto'} resizeMode="contain" style={[styles.crossIconStyle, { tintColor: item.isSelected ? colors.commonWhiteColor : colors.blackCommonColor }]} source={item.isSelected ? CROSS_ICON : RIGHT_ICON} />
                             </View>

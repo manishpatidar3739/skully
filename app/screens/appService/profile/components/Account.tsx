@@ -30,10 +30,12 @@ interface AccountViewInterface {
 }
 
 const AccountView = (props: AccountViewInterface) => {
+  console.log("🚀 ~ file: Account.tsx:37 ~ AccountView ~ props?.userData?.data?.data?.attributes:", props?.userData?.data?.data?.attributes)
+  
   return (
     <View style={{ flex: 1, paddingTop: verticalScale(10) }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-        <ImageBackground style={styles.imageBackGroundStyle} source={{ uri: BASEURL + props?.userData?.data?.data?.attributes?.banner_picture }}>
+        <ImageBackground style={styles.imageBackGroundStyle} source={{ uri:  props?.userData?.data?.data?.attributes?.banner_picture }}>
 
           {props.isLoading ? <SkeletonPlaceholder>
             <View style={styles.profileViewContainer}>
@@ -41,7 +43,7 @@ const AccountView = (props: AccountViewInterface) => {
             </View>
           </SkeletonPlaceholder> :
             <View style={styles.profileViewContainer}>
-              <Image style={styles.userProfileStyle} source={props?.userData?.data?.data?.attributes?.profile_picture ? { uri: BASEURL + props?.userData?.data?.data?.attributes?.profile_picture } : NO_IMAGE_PROFILE} />
+              <Image style={styles.userProfileStyle} source={props?.userData?.data?.data?.attributes?.profile_picture ? { uri:  props?.userData?.data?.data?.attributes?.profile_picture } : NO_IMAGE_PROFILE} />
             </View>}
 
           {props.isLoading ?
