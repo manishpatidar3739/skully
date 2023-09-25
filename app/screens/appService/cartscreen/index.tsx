@@ -126,12 +126,11 @@ const CartScreenView = (props: any) => {
               placeHolderMainStyle={{ fontSize: verticalScale(15) }}
               dropDownImageStyle={{ width: verticalScale(12), height: verticalScale(12) }}
             /> */}
-            <QuantityDropdown
+            {/* <QuantityDropdown
               handleQuantityCount={(val: any) => console.log("val", val)}
-            />
+            /> */}
           </View>
         </TouchableOpacity>
-
       </>
     )
   };
