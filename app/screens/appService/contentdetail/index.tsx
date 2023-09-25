@@ -111,7 +111,6 @@ const ContentDetail = (props: any) => {
       }
       try {
         const res: any = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
-        console.log("CONTENT_DETAIL ~ res:", res)
         if (res.status == 200) {
           setContentData(res?.data?.data)
           const outputArray = [

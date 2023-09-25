@@ -250,7 +250,7 @@ const SellScreen = () => {
     navigation.navigate("BankAccountList")
   };
   function handleRecentItem() {
-    navigation.navigate("OrderDetails")
+    // navigation.navigate("OrderDetails")
   };
   function handleVerifyAccount() {
     navigation.navigate("VerifyAccount")
