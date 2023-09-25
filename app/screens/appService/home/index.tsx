@@ -65,6 +65,7 @@ const Home = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.LOOKING_FOR_DATA, null, header);
+        console.log("LOOKING_FOR_DATA ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setLookingForData(res?.data?.data);

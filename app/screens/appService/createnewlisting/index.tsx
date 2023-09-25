@@ -86,6 +86,7 @@ const CreateNewListingScreen = () => {
   },[])
   async function fetchPhotos() {
     if (Platform.OS === 'android') {
+      request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then((result) => {
       check(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
         .then((result) => {
           switch (result) {
@@ -93,8 +94,6 @@ const CreateNewListingScreen = () => {
               console.log('This feature is not available (on this device / in this context)');
               break;
             case RESULTS.DENIED:
-              request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then((result) => {
-                if (result == 'blocked') {
                   Alert.alert(
                     strings.photoLibraryLabel || "",
                     strings.photoLibraryDescriptionLabel || "",
@@ -103,8 +102,6 @@ const CreateNewListingScreen = () => {
                       { text: strings.openSettings, onPress: openSettings },
                     ]
                   );
-                }
-              });
               break;
             case RESULTS.LIMITED:
               console.log('The permission is limited: some actions are possible');
@@ -113,8 +110,6 @@ const CreateNewListingScreen = () => {
               handleFetchPhotos();
               break;
             case RESULTS.BLOCKED:
-              request(Platform.OS == 'ios' ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA).then((result) => {
-                if (result == 'blocked') {
                   Alert.alert(
                     strings.cameraLibraryLabel || "",
                     strings.cameraLibraryDescriptionLabel || "",
@@ -123,20 +118,19 @@ const CreateNewListingScreen = () => {
                       { text: strings.openSettings, onPress: openSettings },
                     ]
                   );
-                }
-              });
               break;
           }
         })
         .catch((error) => {
           console.log("error", error);
         });
+        });
     } else if (Platform.OS === 'ios') {
+      request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
       check(PERMISSIONS.IOS.PHOTO_LIBRARY)
         .then((result) => {
           switch (result) {
             case RESULTS.UNAVAILABLE:
-              if (result == 'unavailable') {
                 Alert.alert(
                   strings.photoLibraryLabel || "",
                   strings.photoLibraryDescriptionLabel || "",
@@ -145,11 +139,8 @@ const CreateNewListingScreen = () => {
                     { text: strings.openSettings, onPress: openSettings },
                   ]
                 );
-              }
               break;
             case RESULTS.DENIED:
-              request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
-                if (result == 'blocked') {
                   Alert.alert(
                     strings.photoLibraryLabel || "",
                     strings.photoLibraryDescriptionLabel || "",
@@ -158,8 +149,6 @@ const CreateNewListingScreen = () => {
                       { text: strings.openSettings, onPress: openSettings },
                     ]
                   );
-                }
-              });
               break;
             case RESULTS.LIMITED:
               request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
@@ -173,8 +162,6 @@ const CreateNewListingScreen = () => {
               console.log('The permission is granted');
               break;
             case RESULTS.BLOCKED:
-              request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
-                if (result == 'blocked') {
                   Alert.alert(
                     strings.photoLibraryLabel || "",
                     strings.photoLibraryDescriptionLabel || "",
@@ -183,14 +170,13 @@ const CreateNewListingScreen = () => {
                       { text: strings.openSettings, onPress: openSettings },
                     ]
                   );
-                }
-              });
               break;
           }
         })
         .catch((error) => {
           console.log("error", error);
         });
+      });
     }
   }
   function handleBack() {
