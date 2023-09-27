@@ -122,6 +122,7 @@ const AddNewAddress = (props: any) => {
 
     function handlePermission() {
         if (Platform.OS == 'ios') {
+            request(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE).then((result: any) => {
             check(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE)
                 .then((result: any) => {
                     switch (result) {
@@ -158,6 +159,7 @@ const AddNewAddress = (props: any) => {
                 })
                 .catch((error) => {
                     console.log("error", error);
+                });
                 });
         } else {
             request(PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION).then((result: any) => {

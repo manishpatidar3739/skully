@@ -26,12 +26,12 @@ interface AccountViewInterface {
   suggestedList: any;
   followerCount: any;
   followingCount: any;
+  purchasedHatsLabel: any;
+  suggestedForYouLabel: any;
   handleSuggestedList: ListRenderItem<any> | null | undefined;
 }
 
 const AccountView = (props: AccountViewInterface) => {
-  console.log("🚀 ~ file: Account.tsx:37 ~ AccountView ~ props?.userData?.data?.data?.attributes:", props?.userData?.data?.data?.attributes)
-  
   return (
     <View style={{ flex: 1, paddingTop: verticalScale(10) }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
@@ -95,8 +95,8 @@ const AccountView = (props: AccountViewInterface) => {
             <>
               <Image style={styles.borderStyles} source={LINE_IMAGE} />
               <View style={styles.contentTextContainer}>
-                <Text style={styles.contentTitleStyle}>Your Purchase</Text>
-                <TouchableOpacity onPress={() => props.handleSeeAll(props.yourPurchase, 'Your Purchase')} style={styles.seeAllContainer}>
+                <Text style={styles.contentTitleStyle}>{props?.purchasedHatsLabel}</Text>
+                <TouchableOpacity onPress={() => props.handleSeeAll(props.yourPurchase, props.purchasedHatsLabel)} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                 </TouchableOpacity>
@@ -134,8 +134,8 @@ const AccountView = (props: AccountViewInterface) => {
 
           {props.suggestedList.length > 0 &&
             <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
-              <Text style={styles.contentTitleStyle}>Suggested for You</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedList, 'Suggested for You')} style={styles.seeAllContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.suggestedForYouLabel}</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedList, props?.suggestedForYouLabel)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
               </TouchableOpacity>

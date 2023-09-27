@@ -175,7 +175,6 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             <Text style={styles.error}>{String(errors.buyPrice || undefined)}</Text>
                           }
                         </View>
-
                         <View style={styles.boxContainer}>
                           <View style={{ flex: 3 }}>
                             <Dropdown
@@ -198,7 +197,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.colorsData}
-                              isMultiple={true}
+                              isMultiple={false}
                             />
                           </View>
                         </View>
@@ -212,7 +211,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.styleData}
-                              isMultiple={true}
+                              isMultiple={false}
                             />
                           </View>
                           <View style={{ flex: 3 }}>
@@ -224,7 +223,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.conditionData}
-                              isMultiple={true}
+                              isMultiple={false}
                             />
                           </View>
                         </View>
@@ -250,7 +249,6 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                   </Formik>
                 </View>
               </View>
-
             </ScrollView>
           </View>
         </View>

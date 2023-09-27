@@ -29,7 +29,6 @@ const PaymentView = (props: PaymentInterface) => {
     { date: '07 Sep', earnings: "$44" },
     { date: '08 Sep', earnings: "$50" },
     { date: '09 Sep', earnings: "$46" },
-    // Add more data points here
   ];
 
   const data1:any[] = [
@@ -39,13 +38,12 @@ const PaymentView = (props: PaymentInterface) => {
     { date: '07 Sep', earnings: "$28" },
     { date: '08 Sep', earnings: "$01" },
     { date: '09 Sep', earnings: "$20" },
-    // Add more data points here
   ];
+  
   // Function to parse the earnings string to a number
   const parseEarnings = (earnings: string) => {
     return parseFloat(earnings.replace('$', ''));
   };
-
 
   // Convert the earnings strings to numbers
   const parsedData = data?.length > 0 && data.map((item) => ({

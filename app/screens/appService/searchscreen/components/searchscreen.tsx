@@ -22,8 +22,11 @@ interface SearchViewInterface {
   handleHatTypes: ListRenderItem<any> | null | undefined;
   suggestedForYou: any;
   handleSuggestedForYou: ListRenderItem<any> | null | undefined;
+  recentViewedLabel: any;
   isLoading: any;
   cartItemCount: any;
+  hatTypesLabel: any;
+  suggestedForYouLabel: any;
 }
 const SearchView = (props: SearchViewInterface) => {
   const navigation: any = useNavigation();
@@ -70,8 +73,8 @@ const SearchView = (props: SearchViewInterface) => {
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
           <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(0) }]}>
             {props.suggestedForYou.length > 0 && <View style={styles.contentTextContainer}>
-              <Text style={styles.contentTitleStyle}>Suggested for You</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, 'Suggested for You')} style={styles.seeAllContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.suggestedForYouLabel}</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, props?.suggestedForYouLabel)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
               </TouchableOpacity>
@@ -112,7 +115,7 @@ const SearchView = (props: SearchViewInterface) => {
               <>
                 <Image style={styles.borderStyles} source={LINE_IMAGE} />
                 <View style={styles.contentTextContainer}>
-                  <Text style={styles.contentTitleStyle}>Hat Types</Text>
+                  <Text style={styles.contentTitleStyle}>{props?.hatTypesLabel}</Text>
                 </View>
               </>
             }
@@ -147,8 +150,8 @@ const SearchView = (props: SearchViewInterface) => {
               <>
                 <Image style={styles.borderStyles} source={LINE_IMAGE} />
                 <View style={styles.contentTextContainer}>
-                  <Text style={styles.contentTitleStyle}>Recent Viewed</Text>
-                  <TouchableOpacity onPress={() => props.handleSeeAll(props.recentViewed, 'Recent Viewed')} style={styles.seeAllContainer}>
+                  <Text style={styles.contentTitleStyle}>{props?.recentViewedLabel}</Text>
+                  <TouchableOpacity onPress={() => props.handleSeeAll(props.recentViewed, props?.recentViewedLabel)} style={styles.seeAllContainer}>
                     <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                     <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                   </TouchableOpacity>

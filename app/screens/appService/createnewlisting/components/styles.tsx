@@ -98,7 +98,8 @@ const styles = StyleSheet.create({
   },
   dropdownContainer: {
     paddingHorizontal: 20,
-    width: '95%'
+    width: '95%',
+    paddingVertical: verticalScale(5)
   },
   boxContainer: {
     flexDirection: 'row',
@@ -123,7 +124,7 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
     height: '100%',
     width: '100%',
-    paddingVertical:verticalScale(15),
+    paddingVertical: verticalScale(15),
     marginBottom: 10,
     borderWidth: 1,
     borderStyle: 'dashed',
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
   currentIndexLabel: {
     fontFamily: fonts.light,
     fontSize: verticalScale(14),
-    color:colors.blackCommonColor
+    color: colors.blackCommonColor
   },
   containerImageGrid: {
     flex: 1,

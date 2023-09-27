@@ -37,7 +37,10 @@ interface OtherUserProfileInterface {
   handlePublishedHat: any;
   soldHat: any;
   handlesoldHat: any;
+  activeLisitngLabel: any;
+  soldHatsLabel: any;
   handleReviewList: any;
+  publishedHatsLabel: any;
 }
 
 const OtherUserProfile = (props: OtherUserProfileInterface) => {
@@ -128,6 +131,9 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
               toggleExpand={props.toggleExpand}
               isExpanded={props.isExpanded}
               userData={props.userData}
+              activeLisitngLabel={props.activeLisitngLabel}
+              publishedHatsLabel={props.publishedHatsLabel}
+              soldHatsLabel={props.soldHatsLabel}
             />
           }
           {props.selectedTab == 2 &&

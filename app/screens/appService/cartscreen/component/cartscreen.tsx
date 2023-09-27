@@ -43,7 +43,7 @@ const CartScreen = (props: CartScreenInterface) => {
               renderItem={() => {
                 return (
                   <SkeletonPlaceholder borderRadius={4}>
-                    <View style={{ width: DimensionsScale.width, height: verticalScale(120), marginVertical: 20 }} />
+                    <View style={{ width: DimensionsScale.width/1.1, height: verticalScale(120), marginVertical: 20,marginHorizontal:30,alignSelf:'center' }} />
                   </SkeletonPlaceholder>
                 )
               }}

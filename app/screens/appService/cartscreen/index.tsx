@@ -27,7 +27,7 @@ const CartScreenView = (props: any) => {
 
   useEffect(() => {
     handleCartListing();
-  }, [userData,isFocused])
+  }, [userData, isFocused])
   async function handleCartListing() {
     try {
       const header = {
@@ -38,6 +38,7 @@ const CartScreenView = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.GET_CART_ITEMS, null, header);
+        console.log("carttttt~ res:", res)
         if (res.status == 200) {
           setIsLoading(false)
           setCartData(res.data.data);
@@ -84,6 +85,30 @@ const CartScreenView = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
+  async function handleQuantityUpdate(params: any, item: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      const data = {
+        "cart_item": { "quantity": params },
+        "item_id": item.id
+      }
+      try {
+        const res = await apiCall('PUT', apiEndPoints.QUANTITY_UPDATE, data, header);
+        if (res.status == 200) {
+          handleCartListing();
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
   function handleDetail(item: any) {
     navigation.navigate("ContentDetail", { data: item })
@@ -94,12 +119,12 @@ const CartScreenView = (props: any) => {
       <>
         <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
           <View style={styles.imageMainContain}>
-            <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+            <Image style={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
             <TouchableOpacity onPress={() => handleRemoveCartItem(item, false)} style={styles.touchlikeIconStyle}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={REMOVE_CART_ICON} />
             </TouchableOpacity>
           </View>
-          <Text numberOfLines={2} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
+          <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(80) }]}>{item?.attributes?.title}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
             {/* <Dropdown
@@ -126,9 +151,11 @@ const CartScreenView = (props: any) => {
               placeHolderMainStyle={{ fontSize: verticalScale(15) }}
               dropDownImageStyle={{ width: verticalScale(12), height: verticalScale(12) }}
             /> */}
-            {/* <QuantityDropdown
-              handleQuantityCount={(val: any) => console.log("val", val)}
-            /> */}
+            <QuantityDropdown
+              availableQty={item?.attributes?.available_quantity}
+              quantityCount={item?.attributes?.item_quantity_in_cart}
+              handleQuantityCount={(val: any) => handleQuantityUpdate(val, item)}
+            />
           </View>
         </TouchableOpacity>
       </>
@@ -144,7 +171,7 @@ const CartScreenView = (props: any) => {
       <>
         <View style={styles.mainCartItemContainer}>
           <View style={styles.userProfileContainer}>
-            <Image resizeMode="contain" style={styles.userProfileStyle} source={{ uri:  item?.attributes?.profile_picture_url }} />
+            <Image resizeMode="contain" style={styles.userProfileStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
             <View style={styles.mainProfileFirstContain}>
               <View style={styles.userNameContainer}>
                 <Text style={styles.userNameTextStyle}>{item?.attributes?.name}</Text>
@@ -192,7 +219,7 @@ const CartScreenView = (props: any) => {
             </View>
           </View>
         </View>
-        <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
+        <Image style={[styles.borderStyles,{ width:'90%' }]} source={LINE_IMAGE} />
       </>
     )
   };

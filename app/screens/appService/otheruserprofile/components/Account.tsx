@@ -18,6 +18,9 @@ interface AccountViewInterface {
   handleactiveListing: ListRenderItem<any> | null | undefined;
   handlePublishedHat: ListRenderItem<any> | null | undefined;
   soldHat: any;
+  publishedHatsLabel: any;
+  activeLisitngLabel: any;
+  soldHatsLabel: any;
   handlesoldHat: ListRenderItem<any> | null | undefined;
 }
 
@@ -28,8 +31,8 @@ const AccountView = (props: AccountViewInterface) => {
         {props?.publishedHat?.length > 0 &&
           <>
             <View style={styles.contentTextContainer}>
-              <Text style={styles.contentTitleStyle}>Published Hats</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.publishedHat, 'Published Hats')} style={styles.seeAllContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.publishedHatsLabel}</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.publishedHat, props?.publishedHatsLabel)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
               </TouchableOpacity>
@@ -49,8 +52,8 @@ const AccountView = (props: AccountViewInterface) => {
           <>
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
-              <Text style={styles.contentTitleStyle}>Active Listing</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.activeListing, 'Active Listing')} style={styles.seeAllContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.activeLisitngLabel}</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.activeListing, props?.activeLisitngLabel)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
               </TouchableOpacity>
@@ -67,13 +70,10 @@ const AccountView = (props: AccountViewInterface) => {
             numColumns={3}
           />
         </View>
-
-
-
         {props?.soldHat?.length > 0 &&
           <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
-            <Text style={styles.contentTitleStyle}>Sold Hat</Text>
-            <TouchableOpacity onPress={() => props.handleSeeAll(props?.soldHat, 'Sold Hat')} style={styles.seeAllContainer}>
+            <Text style={styles.contentTitleStyle}>{props?.soldHatsLabel}</Text>
+            <TouchableOpacity onPress={() => props.handleSeeAll(props?.soldHat, props?.soldHatsLabel)} style={styles.seeAllContainer}>
               <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
               <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
             </TouchableOpacity>

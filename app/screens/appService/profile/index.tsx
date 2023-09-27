@@ -26,6 +26,9 @@ const Profile = () => {
   const [suggestedList, setSuggestedList] = useState([]);
   const [followerCount, setUserFollowerCount] = useState(0);
   const [followingCount, setUserFollowingCount] = useState(0);
+
+  const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
+  const [purchasedHatsLabel, setPurchasedHatsLabel] = useState('');
   const longText = userData?.data?.data?.attributes?.bio;
   const maxLength = 95;
   const displayedContent = isExpanded ? longText : longText ? longText.slice(0, maxLength) : '';
@@ -241,6 +244,7 @@ const Profile = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.PROFILE_LIST, null, header);
+        console.log("PROFILE_LIST ~ res:", res)
         if (res.status == 200) {
           setYourPurchase(res?.data?.data?.attributes?.purchased_hats)
           setSuggestedList(res?.data?.data?.attributes?.suggested_for_you)
@@ -248,6 +252,8 @@ const Profile = () => {
           setUserFollowerCount(res?.data?.data?.attributes?.followers_count);
           setUserFollowingCount(res?.data?.data?.attributes?.following_count);
           setIsLoading(false);
+          setSuggestedForYouLabel(res?.data?.metadata?.section_names?.current_user_profile_page_suggested_for_you)
+          setPurchasedHatsLabel(res?.data?.metadata?.section_names?.current_user_profile_page_your_purchase)
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -255,7 +261,7 @@ const Profile = () => {
     } catch (error: any) {
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
-  }
+  };
 
   return (
     <View style={{ flex: 1 }}>
@@ -271,6 +277,7 @@ const Profile = () => {
         handleSuggestedList={handleSuggestedList}
         handleReviewList={handleReviewList}
         handleNotification={handleNotification}
+        purchasedHatsLabel={purchasedHatsLabel}
         maxLength={maxLength}
         longText={longText}
         displayedContent={displayedContent}
@@ -282,6 +289,7 @@ const Profile = () => {
         handleSeeAll={handleSeeAll}
         followingCount={followingCount}
         followerCount={followerCount}
+        suggestedForYouLabel={suggestedForYouLabel}
       />
     </View>
   );

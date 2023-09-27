@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { Animated, FlatList, Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
-import { LIKE_IMAGE, UN_LIKE_IMAGE } from "../../../theme/constantImages";
+import { LIKE_IMAGE, QUANTITY_DROPDOWN_ICON, UN_LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import { verticalScale } from "../../../utils/scale";
 import CheckoutScreen from "./component/checkout";
@@ -11,6 +11,7 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { BASEURL } from "../../../services/config";
+import QuantityDropdown from "../../../components/QuantityDropDown";
 
 const CheckoutScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
@@ -33,7 +34,7 @@ const CheckoutScreenView = (props: any) => {
 
   useEffect(() => {
     handleCheckoutDetail();
-  }, [isFocused])
+  }, [userData, isFocused])
   async function handleCheckoutDetail() {
     try {
       const header = {
@@ -50,6 +51,7 @@ const CheckoutScreenView = (props: any) => {
           res = await apiCall('GET', apiEndPoints.CHECKOUT_DETAIL + checkoutDetail?.id, null, header);
         }
         if (res.status == 200) {
+        console.log("checkout~ res:", res?.data?.data?.attributes?.cart_items)
           setCheckoutDetail(res?.data?.data)
           setHatArray(res?.data?.data?.attributes?.cart_items)
           setShippingAddress(res?.data?.data?.attributes?.default_address)
@@ -99,7 +101,7 @@ const CheckoutScreenView = (props: any) => {
     return (
       <View style={styles.listDataView}>
         <View style={styles.sliderContainer}>
-          <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri:  item?.attributes?.picture_url }} >
+          <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: item?.attributes?.picture_url }} >
             <TouchableOpacity style={styles.touchlikeIconStyle} >
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
             </TouchableOpacity>
@@ -112,49 +114,85 @@ const CheckoutScreenView = (props: any) => {
               </TouchableOpacity>}
           </ImageBackground>
           <View style={styles.contentSecondData}>
+            <View style={{ paddingTop: verticalScale(10) }}>
+              <Text numberOfLines={1} style={[styles.contentTitle, { width: '50%' }]}>{item?.attributes?.title}</Text>
+              <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+              <FlatList
+                data={[
+                  {
+                    keyname: 'Size',
+                    detail: item?.attributes?.hat_size_name,
+                  },
+                  {
+                    keyname: 'Condition',
+                    detail: item?.attributes?.hat_condition_name,
+                  },
+                  {
+                    keyname: 'Style',
+                    detail: item?.attributes?.hat_type_name,
+                  },
+                  {
+                    keyname: 'Color',
+                    detail: item?.attributes?.hat_color_name,
+                  },
+                ]}
+                numColumns={2}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(_item, index) => `_key${index.toString()}`}
+                columnWrapperStyle={{ alignItems: 'center', paddingTop: 2, justifyContent: 'space-between', paddingRight: verticalScale(30) }}
+                renderItem={({ item }: any) => {
+                  return (
+                    <View style={styles.sizeViewContainer}>
+                      <Text style={styles.sizeTextStyle}>
+                        {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
+                      </Text>
+
+                    </View>
+                  )
+                }}
+              />
+            </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text numberOfLines={1} style={[styles.contentTitle,{width:'50%'}]}>{item?.attributes?.title}</Text>
+            <View style={{ flexDirection: 'row' }} >
+                <View style={styles.dropdownMainStyle}>
+                    <Text style={styles.qtyTextStyle}>Qty: {item?.attributes?.item_quantity_in_cart}</Text>
+                </View>
+            </View>
+              {/* <QuantityDropdown
+                availableQty={item?.attributes?.available_quantity}
+                quantityCount={item?.attributes?.item_quantity_in_cart}
+                handleQuantityCount={(val: any) => handleQuantityUpdate(val, item)}
+              /> */}
               <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
             </View>
-            <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
-            <FlatList
-              data={[
-                {
-                  keyname: 'Size',
-                  detail: item?.attributes?.hat_size_name,
-                },
-                {
-                  keyname: 'Condition',
-                  detail: item?.attributes?.hat_condition_name,
-                },
-                {
-                  keyname: 'Style',
-                  detail: item?.attributes?.hat_type_name,
-                },
-                {
-                  keyname: 'Color',
-                  detail: item?.attributes?.hat_color_name,
-                },
-              ]}
-              numColumns={2}
-              showsHorizontalScrollIndicator={false}
-              keyExtractor={(_item, index) => `_key${index.toString()}`}
-              columnWrapperStyle={{ alignItems: 'center', paddingTop: verticalScale(5), justifyContent: 'space-between', paddingRight: verticalScale(30) }}
-              renderItem={({ item }: any) => {
-                return (
-                  <View style={styles.sizeViewContainer}>
-                    <Text style={styles.sizeTextStyle}>
-                      {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
-                    </Text>
-
-                  </View>
-                )
-              }}
-            />
           </View>
         </View>
       </View>
     )
+  };
+  async function handleQuantityUpdate(params: any, item: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      const data = {
+        "cart_item": { "quantity": params },
+        "item_id": item.id
+      }
+      try {
+        const res = await apiCall('PUT', apiEndPoints.QUANTITY_UPDATE, data, header);
+        if (res?.status == 200) {
+          handleCheckoutDetail();
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
   };
   function handleChangeAddress() {
     navigation.navigate("MyAddressScreen")

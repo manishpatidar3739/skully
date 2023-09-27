@@ -20,7 +20,6 @@ const styles = StyleSheet.create({
     flex: 5.4,
     paddingTop: verticalScale(20),
     alignItems: 'center',
-    paddingHorizontal: verticalScale(20),
     backgroundColor: colors.primaryThemeGradient
   },
   listContain: {
@@ -49,7 +48,7 @@ const styles = StyleSheet.create({
     width: '95%'
   },
   hatPriceStyle: {
-    fontSize: verticalScale(15),
+    fontSize: verticalScale(13),
     color: colors.blackCommonColor,
     fontFamily: fonts.heavy
   },
@@ -69,7 +68,13 @@ const styles = StyleSheet.create({
   mainCartItemContainer: {
     marginVertical: verticalScale(5),
     backgroundColor: colors.commonWhiteColor,
-    borderRadius: verticalScale(6)
+    borderRadius: verticalScale(6),
+    elevation: 5,
+    shadowColor: colors.primaryRedColor, // Shadow color
+    shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
+    shadowOpacity: 0.1, // Shadow opacity (0-1)
+    shadowRadius: 4, // Shadow radius
+    marginHorizontal: verticalScale(20),
   },
   userProfileContainer: {
     flexDirection: 'row',

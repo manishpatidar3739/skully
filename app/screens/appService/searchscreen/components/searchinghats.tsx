@@ -99,7 +99,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
 
       </View>
       <View style={{ flex: 4 }}>
-        <View style={{ paddingTop: Platform.OS == 'ios' ? verticalScale(0) : verticalScale(20) }}>
+        <View style={{ paddingTop: Platform.OS == 'ios' ? verticalScale(20) : verticalScale(20) }}>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
         </View>
         {props?.filteredData ?

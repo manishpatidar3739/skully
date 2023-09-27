@@ -58,9 +58,10 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy
   },
   borderStyles: {
-    width: '100%',
+    width: '90%',
     height: 1,
-    marginVertical: verticalScale(10)
+    alignSelf:'center',
+    marginVertical: verticalScale(10),
   },
   userNameTextStyle: {
     fontSize: verticalScale(20),
@@ -107,7 +108,8 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor,
     fontFamily: fonts.light,
     lineHeight: 20,
-    paddingTop: verticalScale(5),
+    paddingTop: verticalScale(10),
+    textTransform: 'capitalize',
     width: '95%'
   },
   hatPriceStyle: {

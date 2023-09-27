@@ -125,9 +125,9 @@ const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
                 <Text style={styles.chatTextStyle}>Chat</Text>
               </View>
             </View>
-            {/* <View style={{ alignItems: 'flex-start' }}>
+            <View style={{ alignItems: 'flex-start' }}>
               <OrderTracking />
-            </View> */}
+            </View>
           </View>
 
           <Image style={styles.borderStyles} source={LINE_IMAGE} />

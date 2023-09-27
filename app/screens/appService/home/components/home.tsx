@@ -22,10 +22,14 @@ interface HomeViewInterface {
   yourLikes: any;
   handleYourLikes: ListRenderItem<any> | null | undefined;
   lookingForData: any;
+  yourLikesLabel: any;
   handleLookingForItem: ListRenderItem<any> | null | undefined;
   otherOption: any;
   isLoading: any;
+  lookingForYouLabel: any;
+  otherOptionLabel: any;
   handleCart: any;
+  mostPopularLabel: any;
   handleOtherOption: ListRenderItem<any> | null | undefined;
 }
 const HomeView = (props: HomeViewInterface) => {
@@ -94,8 +98,8 @@ const HomeView = (props: HomeViewInterface) => {
               />}
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               {props?.mostPopular?.length > 0 && <View style={styles.contentTextContainer}>
-                <Text style={styles.contentTitleStyle}>Most Popular Hats</Text>
-                <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular, 'Most Popular Hats')} style={styles.seeAllContainer}>
+                <Text style={styles.contentTitleStyle}>{props?.mostPopularLabel}</Text>
+                <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular,props?.mostPopularLabel)} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                 </TouchableOpacity>
@@ -138,7 +142,7 @@ const HomeView = (props: HomeViewInterface) => {
                 <>
                   <Image style={styles.borderStyles} source={LINE_IMAGE} />
                   <View style={styles.contentTextContainer}>
-                    <Text style={styles.contentTitleStyle}>What are you looking for?</Text>
+                    <Text style={styles.contentTitleStyle}>{props?.lookingForYouLabel}</Text>
                   </View>
                 </>
               }
@@ -177,8 +181,8 @@ const HomeView = (props: HomeViewInterface) => {
                 <>
                   <Image style={styles.borderStyles} source={LINE_IMAGE} />
                   <View style={styles.contentTextContainer}>
-                    <Text style={styles.contentTitleStyle}>Your Likes</Text>
-                    <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, 'Your Likes')} style={styles.seeAllContainer}>
+                    <Text style={styles.contentTitleStyle}>{props?.yourLikesLabel}</Text>
+                    <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, props?.yourLikesLabel)} style={styles.seeAllContainer}>
                       <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                       <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                     </TouchableOpacity>
@@ -218,7 +222,7 @@ const HomeView = (props: HomeViewInterface) => {
                 <>
                   <Image style={styles.borderStyles} source={LINE_IMAGE} />
                   <View style={styles.contentTextContainer}>
-                    <Text style={styles.contentTitleStyle}>Other Option</Text>
+                    <Text style={styles.contentTitleStyle}>{props?.otherOptionLabel}</Text>
                     <View style={styles.seeAllContainer}>
                       <Text style={styles.seeAllTextStyle}></Text>
                     </View>

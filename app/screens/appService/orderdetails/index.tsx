@@ -98,56 +98,56 @@ const OrderDetailsScreenView = (props: any) => {
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
             </TouchableOpacity>
             <TouchableOpacity style={styles.touchlikeIconStyle} >
-                <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
-              </TouchableOpacity> 
-            {/* {item?.attributes?.is_liked ?
-              <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFvrt(index, item?.id, false)}>
-                <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
-              </TouchableOpacity> :
-              <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFvrt(index, item?.id, true)}>
-                <Image resizeMode="contain" style={styles.likeUnLikeImage} source={UN_LIKE_IMAGE} />
-              </TouchableOpacity>} */}
+              <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
+            </TouchableOpacity>
           </ImageBackground>
-          <View style={styles.contentSecondData}>
+           <View style={styles.contentSecondData}>
+            <View style={{ paddingTop: verticalScale(10) }}>
+              <Text numberOfLines={1} style={[styles.contentTitle, { width: '60%' }]}>{item?.attributes?.title}</Text>
+              <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+              <FlatList
+                data={[
+                  {
+                    keyname: 'Size',
+                    detail: item?.attributes?.hat_size_name,
+                  },
+                  {
+                    keyname: 'Condition',
+                    detail: item?.attributes?.hat_condition_name,
+                  },
+                  {
+                    keyname: 'Style',
+                    detail: item?.attributes?.hat_type_name,
+                  },
+                  {
+                    keyname: 'Color',
+                    detail: item?.attributes?.hat_color_name,
+                  },
+                ]}
+                numColumns={2}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(_item, index) => `_key${index.toString()}`}
+                columnWrapperStyle={{ alignItems: 'center', paddingTop: 2, justifyContent: 'space-between', paddingRight: verticalScale(30) }}
+                renderItem={({ item }: any) => {
+                  return (
+                    <View style={styles.sizeViewContainer}>
+                      <Text style={styles.sizeTextStyle}>
+                        {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
+                      </Text>
+
+                    </View>
+                  )
+                }}
+              />
+            </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Text numberOfLines={1} style={[styles.contentTitle,{width:'50%'}]}>{item?.attributes?.title}</Text>
+            <View style={{ flexDirection: 'row' }} >
+                <View style={styles.dropdownMainStyle}>
+                    <Text style={styles.qtyTextStyle}>Qty: {2}</Text>
+                </View>
+            </View>
               <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
             </View>
-            <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
-            <FlatList
-              data={[
-                {
-                  keyname: 'Size',
-                  detail: item?.attributes?.hat_size_name,
-                },
-                {
-                  keyname: 'Condition',
-                  detail: item?.attributes?.hat_condition_name,
-                },
-                {
-                  keyname: 'Style',
-                  detail: item?.attributes?.hat_type_name,
-                },
-                {
-                  keyname: 'Color',
-                  detail: item?.attributes?.hat_color_name,
-                },
-              ]}
-              numColumns={2}
-              showsHorizontalScrollIndicator={false}
-              keyExtractor={(_item, index) => `_key${index.toString()}`}
-              columnWrapperStyle={{ alignItems: 'center', paddingTop: verticalScale(5), justifyContent: 'space-between', paddingRight: verticalScale(30) }}
-              renderItem={({ item }: any) => {
-                return (
-                  <View style={styles.sizeViewContainer}>
-                    <Text style={styles.sizeTextStyle}>
-                      {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
-                    </Text>
-
-                  </View>
-                )
-              }}
-            />
           </View>
         </View>
       </View>

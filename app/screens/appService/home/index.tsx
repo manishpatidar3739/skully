@@ -24,6 +24,10 @@ const Home = () => {
   const [isSearching, setIsSearching] = useState(false);
   const [hatWeeks, setHatWeeks] = useState([]);
   const [cartItemCount, setCartItemCount] = useState(0);
+  const [lookingForYouLabel, setLookingForYouLabel] = useState('');
+  const [otherOptionLabel, setOtherOptionLabel] = useState('');
+  const [yourLikesLabel, setYourLikesLabel] = useState('');
+  const [mostPopularLabel, setMostPopularLabel] = useState('');
 
   useEffect(() => {
     handleList()
@@ -40,6 +44,7 @@ const Home = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
+        console.log("HOME_LIST~ res:", res);
         if (res.status == 200) {
           setIsLoading(false);
           setHatWeeks(res?.data?.data?.hats_of_the_week);
@@ -47,6 +52,10 @@ const Home = () => {
           setYourLikes(res?.data?.data?.my_liked_hats);
           setOtherOption(res?.data?.data?.other_options);
           setCartItemCount(res?.data?.data?.my_cart_items_count);
+
+          setMostPopularLabel(res?.data?.metadata?.section_names?.home_page_most_popular_hats);
+          setOtherOptionLabel(res?.data?.metadata?.section_names?.home_page_suggested_other_option)
+          setYourLikesLabel(res?.data?.metadata?.section_names?.home_page_your_likes);
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -65,10 +74,10 @@ const Home = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.LOOKING_FOR_DATA, null, header);
-        console.log("LOOKING_FOR_DATA ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
-          setLookingForData(res?.data?.data);
+          setLookingForData(res?.data?.data?.data);
+          setLookingForYouLabel(res?.data?.data?.section_name)
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -221,11 +230,15 @@ const Home = () => {
         handleOtherOption={handleOtherOption}
         mostPopular={mostPopular}
         yourLikes={yourLikes}
+        mostPopularLabel={mostPopularLabel}
+        yourLikesLabel={yourLikesLabel}
         lookingForData={lookingForData}
         otherOption={otherOption}
         handleSearch={handleSearch}
+        otherOptionLabel={otherOptionLabel}
         hatWeeks={hatWeeks}
         isSearching={isSearching}
+        lookingForYouLabel={lookingForYouLabel}
         handleSeeAll={handleSeeAll}
         isLoading={isLoading}
         handleDetail={handleDetail}

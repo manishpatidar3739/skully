@@ -30,4 +30,5 @@ export default {
     CHECKOUT_DETAIL: '/api/v1/cart/checkout_datasource/',
     REMOVE_CHECKOUT_ADDRESS: '/api/v1/addresses/',
     GET_LOCATION: '/api/v1/addresses/lat_lng_to_address',
+    QUANTITY_UPDATE: '/api/v1/cart/update_quantity',
 }

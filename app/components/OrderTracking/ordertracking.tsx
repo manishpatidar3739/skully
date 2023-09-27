@@ -15,25 +15,23 @@ const status = [{ title: 'Ordered & Approved' }, { title: 'Packed' }, { title: '
 const activeColor = colors.greenLabelColor;
 
 export default function TrackingStatus() {
-    const [activeIndex, setActive] = useState(0-1);
+    const [activeIndex, setActive] = useState(2 - 1);
 
     const setActiveIndex = (val: any) => {
         LayoutAnimation.easeInEaseOut();
         setActive(val);
-    }
-
-    const marginTop = (((100 / (status.length - 1)) * activeIndex) - 100) + '%';
-
+    };
+    
     return (
         <View style={styles.container}>
             <View style={styles.statusContainer}>
                 <View style={styles.line}>
-                    <View style={[styles.activeLine, { marginTop }]} />
+                    <View style={[styles.activeLine, {}]} />
                 </View>
                 {status.map((status, index) => (
                     <>
                         <View style={{ flexDirection: 'row' }}>
-                            <View style={[styles.dot, { left: verticalScale(50) }]} key={index}>
+                            <View style={[styles.dot, { left: DimensionsScale.width / 7.8 }]} key={index}>
                                 <View
                                     style={[
                                         index <= activeIndex ? { width: '100%', height: '100%' } : { width: '65%', height: '65%' },
@@ -41,7 +39,8 @@ export default function TrackingStatus() {
                                     ]} />
                             </View>
                             <View style={{ left: verticalScale(60), width: '29%' }}>
-                                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14),width: DimensionsScale.width/0.1, color: colors.blackCommonColor }}>{status.title}</Text>
+                                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.blackCommonColor }}>{status.title}</Text>
+                                <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.darkGreyColor }}>23 Nov, 23</Text>
                             </View>
                         </View>
 
@@ -58,7 +57,7 @@ const styles = StyleSheet.create({
         flex: 1, // Increase the height by setting flex to 1
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: verticalScale(20)
+        marginTop: verticalScale(30)
     },
     statusContainer: {
         flexDirection: 'column', // Change to 'column'
@@ -68,18 +67,17 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
     },
     dot: {
-        height: 20,
-        width: 20,
+        height: verticalScale(20),
+        width: verticalScale(20),
         borderRadius: 10,
         backgroundColor: colors.greenLabelColor,
-        overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
-        flexDirection: 'row'
+        flexDirection: 'row',
     },
     line: {
         width: 4, // Change width to the desired value
-        height: '100%', // Change height to 100%
+        height: '95%', // Change height to 100%
         backgroundColor: colors.secondaryGreyColor,
         position: 'absolute',
         borderRadius: 5,

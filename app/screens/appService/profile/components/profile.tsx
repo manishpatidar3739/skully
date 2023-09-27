@@ -33,6 +33,8 @@ interface ProfileViewInterface {
   handleReviewList: any;
   followingCount: any;
   followerCount: any;
+  suggestedForYouLabel: any;
+  purchasedHatsLabel: any;
 }
 
 const ProfileView = (props: ProfileViewInterface) => {
@@ -82,6 +84,8 @@ const ProfileView = (props: ProfileViewInterface) => {
             isLoading={props.isLoading}
             followingCount={props.followingCount}
             followerCount={props.followerCount}
+            suggestedForYouLabel={props.suggestedForYouLabel}
+            purchasedHatsLabel={props.purchasedHatsLabel}
           />
         }
         {props.selectedTab == 2 &&

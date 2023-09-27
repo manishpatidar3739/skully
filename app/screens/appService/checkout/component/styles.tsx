@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'center',
-    paddingTop:verticalScale(10)
+    paddingTop: verticalScale(10)
   },
   mainListHatImageStyle: {
     width: DimensionsScale.width * 0.3 - 20,
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
   contentDescription: {
     fontFamily: fonts.light,
-    fontSize: verticalScale(12),
+    fontSize: verticalScale(11),
     color: colors.blackCommonColor
   },
   sizeViewContainer: {
@@ -102,9 +102,9 @@ const styles = StyleSheet.create({
     textTransform: 'capitalize'
   },
   sliderContainer: {
-    backgroundColor:colors.commonWhiteColor,
-    marginTop:verticalScale(20),
-    height:verticalScale(120),
+    backgroundColor: colors.commonWhiteColor,
+    marginTop: verticalScale(20),
+    height: verticalScale(120),
     width: '100%',
     flexDirection: 'row',
     paddingHorizontal: verticalScale(10),
@@ -121,14 +121,14 @@ const styles = StyleSheet.create({
     height: 1.2,
     marginHorizontal: verticalScale(20),
     marginVertical: verticalScale(20),
-    top:10
+    top: 10
   },
   priceDetailContainer: {
-    backgroundColor:colors.commonWhiteColor,
-    marginTop:verticalScale(20),
+    backgroundColor: colors.commonWhiteColor,
+    marginTop: verticalScale(20),
     paddingHorizontal: verticalScale(15),
-    paddingVertical:verticalScale(10),
-    marginHorizontal:verticalScale(20),
+    paddingVertical: verticalScale(10),
+    marginHorizontal: verticalScale(20),
     borderRadius: verticalScale(6),
     elevation: 5,
     shadowColor: colors.primaryRedColor, // Shadow color
@@ -137,69 +137,69 @@ const styles = StyleSheet.create({
     shadowRadius: 4, // Shadow radius
   },
   priceDetailSecondContainer: {
-    flexDirection: 'row', 
-    paddingVertical: verticalScale(10), 
+    flexDirection: 'row',
+    paddingVertical: verticalScale(10),
     justifyContent: 'space-between'
   },
   priceDetailTextStyle: {
-    fontFamily: fonts.light, 
-    fontSize: verticalScale(14), 
+    fontFamily: fonts.light,
+    fontSize: verticalScale(14),
     color: colors.blackCommonColor
   },
   priceDetailHeadingView: {
-    paddingHorizontal: verticalScale(20), 
-    paddingTop: verticalScale(10), 
-    flexDirection: 'row', 
+    paddingHorizontal: verticalScale(20),
+    paddingTop: verticalScale(10),
+    flexDirection: 'row',
     justifyContent: 'space-between'
   },
   priceDetailHeadingText: {
-    fontFamily: fonts.heavy, 
-    fontSize: verticalScale(16), 
-    color: colors.blackCommonColor 
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(16),
+    color: colors.blackCommonColor
   },
-  deliveryChargesContain :{
-    flexDirection: 'row', 
-    paddingVertical: verticalScale(10), 
-    paddingTop: 0, 
+  deliveryChargesContain: {
+    flexDirection: 'row',
+    paddingVertical: verticalScale(10),
+    paddingTop: 0,
     justifyContent: 'space-between'
   },
   lineStyles: {
-    width: '100%', 
-    alignSelf: 'center', 
-    marginVertical: verticalScale(10), 
-    height: 1 
+    width: '100%',
+    alignSelf: 'center',
+    marginVertical: verticalScale(10),
+    height: 1
   },
   shipsToView: {
-    flexDirection: 'row', 
+    flexDirection: 'row',
     alignItems: 'center'
   },
   changeTextStyle: {
-    fontFamily: fonts.light, 
-    color: colors.primaryRedColor 
+    fontFamily: fonts.light,
+    color: colors.primaryRedColor
   },
   changeIconStyle: {
-    width: verticalScale(14), 
-    height: verticalScale(14), 
+    width: verticalScale(14),
+    height: verticalScale(14),
     tintColor: colors.primaryRedColor
   },
   mainPaymentSettingContainer: {
     backgroundColor: colors.commonWhiteColor,
     borderRadius: verticalScale(6),
-    marginHorizontal:verticalScale(20),
+    marginHorizontal: verticalScale(20),
     elevation: 5,
     shadowColor: colors.primaryRedColor, // Shadow color
     shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
     shadowOpacity: 0.1, // Shadow opacity (0-1)
     shadowRadius: 4, // Shadow radius
-    marginTop:verticalScale(20),
-    paddingHorizontal:verticalScale(10),
-    paddingVertical:verticalScale(10),
+    marginTop: verticalScale(20),
+    paddingHorizontal: verticalScale(10),
+    paddingVertical: verticalScale(10),
   },
   bankAccountContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent:'center',
-    paddingVertical:verticalScale(5)
+    justifyContent: 'center',
+    paddingVertical: verticalScale(5)
   },
   bankAccountImageContain: {
     flex: 5,
@@ -224,6 +224,27 @@ const styles = StyleSheet.create({
   rightIconStyle: {
     width: verticalScale(18),
     height: verticalScale(18)
+  },
+
+  dropdownMainStyle: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.2,
+    borderColor: '#CDCDCD',
+    borderRadius: verticalScale(4),
+    paddingHorizontal: verticalScale(5),
+    height: verticalScale(20),
+    flexDirection: 'row'
+  },
+  qtyTextStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(11),
+    color:colors.blackCommonColor
+  },
+  dropDownArrow: {
+    width: verticalScale(7),
+    height: verticalScale(7),
+    left: 3
   },
 
 });

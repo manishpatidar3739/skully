@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
   contentDescription: {
     fontFamily: fonts.light,
-    fontSize: verticalScale(12),
+    fontSize: verticalScale(11),
     color: colors.blackCommonColor
   },
   sizeViewContainer: {
@@ -281,7 +281,27 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
     shadowOpacity: 0.1, // Shadow opacity (0-1)
     shadowRadius: 4, // Shadow radius
-  }
+  },
+  dropdownMainStyle: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.2,
+    borderColor: '#CDCDCD',
+    borderRadius: verticalScale(4),
+    paddingHorizontal: verticalScale(5),
+    height: verticalScale(20),
+    flexDirection: 'row'
+  },
+  qtyTextStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(11),
+    color:colors.blackCommonColor
+  },
+  dropDownArrow: {
+    width: verticalScale(7),
+    height: verticalScale(7),
+    left: 3
+  },
 
 });
 

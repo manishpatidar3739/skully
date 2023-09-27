@@ -72,7 +72,7 @@ const Listings = (props: ListingsInterface) => {
 
         {props?.activeListings?.length > 0 &&
           <>
-            <Image style={styles.borderStyles} source={LINE_IMAGE} />
+            <Image style={[styles.borderStyles,{width:'100%'}]} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>Active Listing</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Active Listing')} style={styles.seeAllContainer}>
@@ -114,7 +114,7 @@ const Listings = (props: ListingsInterface) => {
           />}
         {props?.draftListing?.length > 0 &&
           <>
-            <Image style={styles.borderStyles} source={LINE_IMAGE} />
+            <Image style={[styles.borderStyles,{width:'100%'}]} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>Draft Listing</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Draft Listing')} style={styles.seeAllContainer}>

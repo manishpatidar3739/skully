@@ -64,7 +64,8 @@ const styles = StyleSheet.create({
   contentTitleStyle: {
     fontSize: verticalScale(16),
     fontFamily: fonts.heavy,
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform: 'capitalize'
   },
   seeAllContainer: {
     flexDirection: 'row',
@@ -154,7 +155,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     color: colors.commonWhiteColor,
     width: '100%',
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
   },
   offerUpToText: {
     fontSize: verticalScale(10),
@@ -176,7 +177,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(15),
     fontFamily: fonts.heavy,
     color: colors.blackCommonColor,
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
   },
   imageSliderContainer: {
     height: verticalScale(350),

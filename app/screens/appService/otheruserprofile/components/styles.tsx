@@ -160,7 +160,8 @@ const styles = StyleSheet.create({
   contentTitleStyle: {
     fontSize: verticalScale(16),
     fontFamily: fonts.heavy,
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform: 'capitalize'
   },
   seeAllContainer: {
     flexDirection: 'row',

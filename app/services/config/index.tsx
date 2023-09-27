@@ -1,5 +1,5 @@
 //BASE_URL
-export const BASEURL = 'https://624f-103-9-12-74.ngrok-free.app';
+export const BASEURL = 'https://39ba-103-9-12-74.ngrok-free.app';
 
 // export const BASEURL = 'http://3.101.150.250';
 

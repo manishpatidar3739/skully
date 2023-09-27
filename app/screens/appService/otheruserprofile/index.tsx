@@ -34,6 +34,10 @@ const OtherUserProfile = (props: any) => {
   const [publishedHat, setPublishedHat] = useState([]);
   const [soldHat, setSoldHat] = useState([]);
 
+  const [activeLisitngLabel, setActiveLisitngLabel] = useState('');
+  const [publishedHatsLabel, setPublishedHatsLabel] = useState('');
+  const [soldHatsLabel, setSoldHatsLabel] = useState('');
+
   const longText = otherUserProfile?.attributes?.bio ? otherUserProfile?.attributes?.bio : '';
   const maxLength = 95;
   const displayedContent = isExpanded ? longText : longText.slice(0, maxLength);
@@ -64,6 +68,10 @@ const OtherUserProfile = (props: any) => {
           setActiveListing(res?.data?.data?.attributes?.active_listing)
           setPublishedHat(res?.data?.data?.attributes?.published_hats)
           setSoldHat(res?.data?.data?.attributes?.sold_hats)
+
+          setActiveLisitngLabel(res?.data?.metadata?.section_names?.other_user_profile_page_active_listing)
+          setPublishedHatsLabel(res?.data?.metadata?.section_names?.other_user_profile_page_published_hats)
+          setSoldHatsLabel(res?.data?.metadata?.section_names?.other_user_profile_page_sold_hats)
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -425,6 +433,9 @@ const OtherUserProfile = (props: any) => {
         handleFollowUnfollow={handleFollowUnfollow}
         handleSeeAll={handleSeeAll}
         otherUserProfile={otherUserProfile}
+        activeLisitngLabel={activeLisitngLabel}
+        soldHatsLabel={soldHatsLabel}
+        publishedHatsLabel={publishedHatsLabel}
       />
 
       <Modal

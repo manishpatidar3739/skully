@@ -35,6 +35,9 @@ const SearchScreen = () => {
   const isFocused = useIsFocused();
   const [sections, setSections] = useState<any>([]);
   const [cartItemCount, setCartItemCount] = useState(0);
+  const [hatTypesLabel, setHatTypesLabel] = useState('');
+  const [recentViewedLabel, setRecentViewedLabel] = useState('');
+  const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
 
   useEffect(() => {
     handleList();
@@ -52,15 +55,18 @@ const SearchScreen = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEARCH_LIST, null, header);
+        console.log("SEARCH_LIST ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
-          setHatTypes(res?.data?.data?.hat_types);
-          setRecentViewed(res?.data?.data?.recently_viewed);
-          setSuggestedForYou(res?.data?.data?.suggested_for_you);
+          setHatTypes(res?.data?.data?.hat_types?.data);
+          setRecentViewed(res?.data?.data?.recently_viewed?.data);
+          setSuggestedForYou(res?.data?.data?.suggested_for_you?.data);
           setPopularList(res?.data?.data?.popular_queries);
           setRecentData(res?.data?.data?.recent_queries);
           setCartItemCount(res?.data?.data?.my_cart_items_count);
-
+          setHatTypesLabel(res?.data?.metadata?.section_names?.search_page_suggested_hat_types)
+          setSuggestedForYouLabel(res?.data?.metadata?.section_names?.search_page_suggested_for_you);
+          setRecentViewedLabel(res?.data?.metadata?.section_names?.search_page_recently_viewed);
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -557,9 +563,12 @@ const SearchScreen = () => {
           handleRecentViewed={handleRecentViewed}
           handleSearchBar={handleSearchBar}
           handleSeeAll={handleSeeAll}
+          recentViewedLabel={recentViewedLabel}
           isLoading={isLoading}
           cartItemCount={cartItemCount}
           handleCart={handleCart}
+          suggestedForYouLabel={suggestedForYouLabel}
+          hatTypesLabel={hatTypesLabel}
         />
       }
       <Modal

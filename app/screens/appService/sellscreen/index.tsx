@@ -1,10 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, TouchableOpacity, Text, View } from 'react-native';
-
 import SellScreenView from "./components/sellscreen";
 import styles from "./components/styles";
 import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { UserContext } from "../../../utils/UserContext";
 import { colors } from "../../../theme/colors";
 import { fonts } from "../../../theme/Fonts";
@@ -16,11 +15,13 @@ import { verticalScale } from "../../../utils/scale";
 const SellScreen = () => {
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
-  const [isChecked, setIsChecked] = useState(false);
+  const [isTermsAndCondition, setIsTermsAndCondition] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const { userData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
+  const [isSellerPolicy, setIsSellerPolicy] = useState(false);
+  const isFocused = useIsFocused();
   const [soldItems, setsoldItems] = useState([
     {
       id: 0,
@@ -134,16 +135,16 @@ const SellScreen = () => {
     setTimeout(() => {
       setIsLoading(false)
     }, 3000);
+  }, [isFocused]);
+
+  useEffect(() => {
     setTimeout(() => {
-      setTermsAndConfitionModal(false);
+      setTermsAndConfitionModal(true);
     }, 1500);
   }, [])
 
   async function handleLogout(params: any) {
     navigation.navigate("Settings");
-  };
-  async function handleNotification(params: any) {
-    navigation.navigate("NotificationList");
   };
 
   function handleSelectTab(params: number) {
@@ -157,11 +158,12 @@ const SellScreen = () => {
           <Image style={styles.mainHatImageStyle} source={item.image} />
           <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item.title}</Text>
         <Text style={styles.hatPriceStyle}>{item.price}</Text>
       </View>
     )
   };
+
   function handledraftListing({ item, index }: any) {
     return (
       <View style={styles.listContain}>
@@ -169,11 +171,12 @@ const SellScreen = () => {
           <Image style={styles.mainHatImageStyle} source={item.image} />
           <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item.title}</Text>
         <Text style={styles.hatPriceStyle}>{item.price}</Text>
       </View>
     )
   };
+
   function handleactiveListings({ item, index }: any) {
     return (
       <View style={styles.listContain}>
@@ -181,7 +184,7 @@ const SellScreen = () => {
           <Image style={styles.mainHatImageStyle} source={item.image} />
           <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item.title}</Text>
         <Text style={styles.hatPriceStyle} >{item.price}</Text>
       </View>
     )
@@ -189,10 +192,12 @@ const SellScreen = () => {
 
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
-  }
+  };
+
   function handleNewListing() {
     navigation.navigate("CreateNewListing")
-  }
+  };
+
   function handlePayouts() {
     return (
       <View style={styles.payoutsItemStyle}>
@@ -218,7 +223,8 @@ const SellScreen = () => {
         </View>
       </View>
     )
-  }
+  };
+
   function handleRecentSales() {
     return (
       <TouchableOpacity onPress={() => handleRecentItem()} style={styles.recentItemView}>
@@ -239,25 +245,36 @@ const SellScreen = () => {
       </TouchableOpacity>
     )
   };
+
   function handleBankAddress() {
     navigation.navigate("AddNewAddress")
     // navigation.navigate("MyAddressScreen")
   };
+
   function handleDefaultCard() {
     navigation.navigate("CardDetails")
   };
+
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
   };
+
   function handleRecentItem() {
-    // navigation.navigate("OrderDetails")
+    navigation.navigate("OrderDetails")
   };
+
   function handleVerifyAccount() {
     navigation.navigate("VerifyAccount")
   };
-  function handleChecked() {
-    setIsChecked(!isChecked)
+  
+  function handleChecked(params: any) {
+    if (params == 1) {
+      setIsTermsAndCondition(!isTermsAndCondition)
+    } else {
+      setIsSellerPolicy(!isSellerPolicy)
+    }
   };
+
   return (
     <View style={{ flex: 1 }}>
       <SellScreenView
@@ -308,18 +325,18 @@ const SellScreen = () => {
             </View>
             <View style={{ flexDirection: 'row' }}>
               <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
-                <TouchableOpacity onPress={() => handleChecked()}>
-                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isChecked ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+                <TouchableOpacity onPress={() => handleChecked(1)}>
+                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isTermsAndCondition ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
                 </TouchableOpacity>
               </View>
               <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
                 <Text style={styles.readTermsOfServicesStyle}>{strings.readTermsOfServicesLabel}</Text>
               </View>
             </View>
-            <View style={{ flexDirection: 'row',marginTop:verticalScale(5) }}>
+            <View style={{ flexDirection: 'row', marginTop: verticalScale(5) }}>
               <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
-                <TouchableOpacity onPress={() => handleChecked()}>
-                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isChecked ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+                <TouchableOpacity onPress={() => handleChecked(2)}>
+                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isSellerPolicy ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
                 </TouchableOpacity>
               </View>
               <View style={{ flex: 4.8, alignItems: 'flex-start' }}>

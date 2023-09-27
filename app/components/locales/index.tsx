@@ -196,6 +196,8 @@ const strings = new LocalizedStrings({
         purchaseLabel: "Purchase",
         purchaseByLabel: "Purchase By",
         downloadReceiptLabel: "Download Receipt",
+        enterQtyLabel: "Enter Quantity",
+        applyLabel: "Apply",
     },
     fr: {
         continue: "test"
