@@ -76,8 +76,8 @@ const Home = () => {
         const res = await apiCall('GET', apiEndPoints.LOOKING_FOR_DATA, null, header);
         if (res.status == 200) {
           setIsLoading(false);
-          setLookingForData(res?.data?.data?.data);
-          setLookingForYouLabel(res?.data?.data?.section_name)
+          setLookingForData(res?.data?.data);
+          setLookingForYouLabel(res?.data?.metadata?.section_names?.home_page_waylf)
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');

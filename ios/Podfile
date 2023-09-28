@@ -16,6 +16,9 @@ target 'Skully' do
   pod 'FirebaseCore', :modular_headers => true
   pod 'FirebaseCoreInternal', :modular_headers => true
 
+  pod 'RNAppleAuthentication', :path => '../node_modules/@invertase/react-native-apple-authentication'
+
+
   # Flags change depending on the env values.
   flags = get_default_flags()
 

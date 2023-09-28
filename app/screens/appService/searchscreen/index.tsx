@@ -58,9 +58,9 @@ const SearchScreen = () => {
         console.log("SEARCH_LIST ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
-          setHatTypes(res?.data?.data?.hat_types?.data);
-          setRecentViewed(res?.data?.data?.recently_viewed?.data);
-          setSuggestedForYou(res?.data?.data?.suggested_for_you?.data);
+          setHatTypes(res?.data?.data?.hat_types);
+          setRecentViewed(res?.data?.data?.recently_viewed);
+          setSuggestedForYou(res?.data?.data?.suggested_for_you);
           setPopularList(res?.data?.data?.popular_queries);
           setRecentData(res?.data?.data?.recent_queries);
           setCartItemCount(res?.data?.data?.my_cart_items_count);

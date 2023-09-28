@@ -138,7 +138,7 @@ const HomeView = (props: HomeViewInterface) => {
                 </View>
               }
 
-              {props?.lookingForData.length > 0 &&
+              {props?.lookingForData?.length > 0 &&
                 <>
                   <Image style={styles.borderStyles} source={LINE_IMAGE} />
                   <View style={styles.contentTextContainer}>

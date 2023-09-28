@@ -21,6 +21,7 @@ interface SignInInterface {
   loading: any;
   handleForgotPassword: ((event: GestureResponderEvent) => void) | undefined;
   handleGoogleLogin: any;
+  handleApplelogin: any;
   loginData: loginDataOb,
   loginValidationSchema: any,
   setLoginData: (value: loginDataOb) => void,
@@ -122,6 +123,7 @@ const SignInView = (props: SignInInterface) => {
                       buttonType={'secondary'}
                       leftBtnImage={true}
                       leftIconImage={APPLE_LOGO}
+                      onPress={props.handleApplelogin}
                     />}
                     <Button
                       buttonText={strings.continueWithGoogle}

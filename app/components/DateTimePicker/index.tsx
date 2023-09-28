@@ -70,11 +70,13 @@ export default function DateTimePicker(props: RNDatePickerProps) {
           onCancel={hideDatePicker}
           maximumDate={maximumDate}
           date={selecteddate}
+          textColor={colors.blackCommonColor}
           {...props}
         />
         <DateTimePickerModal
           isVisible={isTimePickerVisible}
           mode="time"
+          textColor={colors.blackCommonColor}
           maximumDate={maximumDate}
           onConfirm={handleTimeConfirm}
           onCancel={hideTimePicker}

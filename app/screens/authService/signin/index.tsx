@@ -1,6 +1,6 @@
 
 import React, { useContext, useEffect, useState } from "react";
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 import SignInView from "./components/signin";
 import * as yup from 'yup';
 import { useAuth } from "../../../contexts/Auth";
@@ -16,8 +16,10 @@ import {
   statusCodes,
 } from '@react-native-google-signin/google-signin';
 import { colors } from "../../../theme/colors";
+import { appleAuth } from '@invertase/react-native-apple-authentication';
+import jwt_decode from 'jwt-decode';
 
-const SignInLogin = ({navigation}:any) => {
+const SignInLogin = ({ navigation }: any) => {
   const auth = useAuth();
   // const navigation: any = useNavigation();
   const { setUserData, userData }: any = useContext(UserContext);
@@ -41,80 +43,80 @@ const SignInLogin = ({navigation}:any) => {
       .required(strings.passwordIsRequired),
   });
 
-  async function handleLogin(username:string,password:string) {
+  async function handleLogin(username: string, password: string) {
     setLoading(true);
     try {
       try {
         let data = {
-            "email": username,
-            "password": password
+          "email": username,
+          "password": password
         }
         const header = {
-            'Content-Type': 'application/json'
+          'Content-Type': 'application/json'
         }
         try {
-            const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
-            if (res.status == 200) {
-              if (res.data.data.attributes.confirmed) {
-                setLoading(false);
-                await auth.signIn(res.headers.authorization);
-                await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
-                await AsyncStorage.setItem('userData', JSON.stringify(res));
-                await setUserData(res);
-              } else if(res.data.data.attributes.confirmed == null || res.data.data.attributes.confirmed == undefined || res.data.data.attributes.confirmed == "") {
-                showCustomAlertMessage('Success !!', "Please verify your account", 'success');
-                navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
-              }
-            };
-            setLoading(false);
-        } catch (error:any) {
-            setLoading(false);
-            showCustomAlertMessage('Error', error.errors[0], 'danger');
+          const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
+          if (res.status == 200) {
+            if (res.data.data.attributes.confirmed) {
+              setLoading(false);
+              await auth.signIn(res.headers.authorization);
+              await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+              await AsyncStorage.setItem('userData', JSON.stringify(res));
+              await setUserData(res);
+            } else if (res.data.data.attributes.confirmed == null || res.data.data.attributes.confirmed == undefined || res.data.data.attributes.confirmed == "") {
+              showCustomAlertMessage('Success !!', "Please verify your account", 'success');
+              navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
+            }
+          };
+          setLoading(false);
+        } catch (error: any) {
+          setLoading(false);
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
-    } catch (error: any) {
+      } catch (error: any) {
         setLoading(false);
         showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    }
+      }
     } catch (error: any) {
       setLoading(false);
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
 
-  async function handleGoogleLoginApi(userInfo:any) {
+  async function handleGoogleLoginApi(userInfo: any) {
     setLoading(true);
     try {
       try {
         let data = {
-           "provider": "google_oauth2",
-           "uid": userInfo.user.email,
-           "user_info": {
+          "provider": "google_oauth2",
+          "uid": userInfo.user.email,
+          "user_info": {
             "email": userInfo.user.email,
             "profile_picture": userInfo.user.photo,
             "name": userInfo.user.name,
-           },
+          },
         }
         const header = {
-            'Content-Type': 'application/json'
+          'Content-Type': 'application/json'
         }
         try {
-            const res = await apiCall('POST', apiEndPoints.GOOGLE_SIGNIN, data, header);
-            if (res.status == 200) {
-                setLoading(false);
-                await auth.signIn(res.headers.authorization);
-                await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
-                await AsyncStorage.setItem('userData', JSON.stringify(res));
-                await setUserData(res);
-            };
+          const res = await apiCall('POST', apiEndPoints.GOOGLE_SIGNIN, data, header);
+          if (res.status == 200) {
             setLoading(false);
-        } catch (error:any) {
-            setLoading(false);
-            showCustomAlertMessage('Error', error.errors[0], 'danger');
+            await auth.signIn(res.headers.authorization);
+            await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+            await AsyncStorage.setItem('userData', JSON.stringify(res));
+            await setUserData(res);
+          };
+          setLoading(false);
+        } catch (error: any) {
+          setLoading(false);
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
-    } catch (error: any) {
+      } catch (error: any) {
         setLoading(false);
         showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    }
+      }
     } catch (error: any) {
       setLoading(false);
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -131,8 +133,8 @@ const SignInLogin = ({navigation}:any) => {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
       if (userInfo) {
-          GoogleSignin.signOut();
-          handleGoogleLoginApi(userInfo);
+        GoogleSignin.signOut();
+        handleGoogleLoginApi(userInfo);
       }
     } catch (error: any) {
       console.log("error:", error)
@@ -145,6 +147,27 @@ const SignInLogin = ({navigation}:any) => {
       } else {
         showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
+    }
+  };
+  async function handleApplelogin() {
+    let auth = appleAuth.isSupported;
+    console.log("onPressAppleLogin+++", auth);
+    if (auth) {
+      try {
+        const appleAuthRequestResponse:any = await appleAuth.performRequest({
+          requestedOperation: appleAuth.Operation.LOGIN,
+          // Note: it appears putting FULL_NAME first is important, see issue #293
+          requestedScopes: [appleAuth.Scope.EMAIL, appleAuth.Scope.FULL_NAME],
+        });
+        console.log("onPressAppleLogin+++>>>", appleAuthRequestResponse);
+        // other fields are available, but full name is not
+        const { email }:any = jwt_decode(appleAuthRequestResponse.identityToken)
+        console.log("email:", email)
+      } catch (error) {
+        console.log("error+++", error);
+      }
+    } else {
+      Alert.alert('Device not supported apple authentication.')
     }
   };
 
@@ -169,27 +192,27 @@ const SignInLogin = ({navigation}:any) => {
       const link = await dynamicLinks().buildShortLink({
         link: 'https://skullyproject.page.link/bjYi?id="skullyDemo',
         domainUriPrefix: "https://skullyproject.page.link",
-        android:{
-          packageName:'com.Skully'
+        android: {
+          packageName: 'com.Skully'
         },
-        ios:{
-          appStoreId:'12345678',
-          bundleId:'org.reactjs.native.example.$(skully:rfc1034identifier)'
+        ios: {
+          appStoreId: '12345678',
+          bundleId: 'org.reactjs.native.example.$(skully:rfc1034identifier)'
         }
-      },dynamicLinks.ShortLinkType.DEFAULT)
+      }, dynamicLinks.ShortLinkType.DEFAULT)
       console.log("link:", link)
       // return link;
     } catch (error) {
       console.log("error:", error)
-      
+
     }
   }
-  function handleSignUp(params:any) {
-   navigation.navigate('Signup')
+  function handleSignUp(params: any) {
+    navigation.navigate('Signup')
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor:colors.commonWhiteColor }}>
+    <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       <SignInView
         showPassword={showPassword}
         setShowPassword={setShowPassword}
@@ -200,8 +223,9 @@ const SignInLogin = ({navigation}:any) => {
         loginValidationSchema={loginValidationSchema}
         handleForgotPassword={handleForgotPassword}
         handleGoogleLogin={handleGoogleLogin}
-        handleSignUp={handleSignUp} 
-         />
+        handleSignUp={handleSignUp}
+        handleApplelogin={handleApplelogin}
+      />
     </View>
   );
 };
