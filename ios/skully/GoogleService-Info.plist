@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>803368409346-0jb1hi7f2g71qlb82rj5ebjef29e0e95.apps.googleusercontent.com</string>
+	<string>803368409346-5n0st36m8fbf678nlm4cav9n8ipfpr5h.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.803368409346-0jb1hi7f2g71qlb82rj5ebjef29e0e95</string>
+	<string>com.googleusercontent.apps.803368409346-5n0st36m8fbf678nlm4cav9n8ipfpr5h</string>
 	<key>ANDROID_CLIENT_ID</key>
 	<string>803368409346-bsfpddtusqqj03r82mqtv7ro5v9dcqkp.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
@@ -15,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>org.reactjs.native.example.Skully</string>
+	<string>org.skully</string>
 	<key>PROJECT_ID</key>
 	<string>skully-2f2ff</string>
 	<key>STORAGE_BUCKET</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:803368409346:ios:8de5be3dec05f646dd4a1b</string>
+	<string>1:803368409346:ios:c6c9eb5602ef8d1edd4a1b</string>
 </dict>
 </plist>
