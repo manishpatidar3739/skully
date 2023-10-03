@@ -247,7 +247,7 @@ const SellScreen = () => {
   };
 
   function handleBankAddress() {
-    navigation.navigate("AddNewAddress")
+    // navigation.navigate("AddNewAddress")
     // navigation.navigate("MyAddressScreen")
   };
 
