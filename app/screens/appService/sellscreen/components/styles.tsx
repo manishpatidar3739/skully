@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(20)
   },
   deletModalMainContainer: {
-    height: Platform.OS == 'ios' ? '48%' : '55%',
+    height: Platform.OS == 'ios' ? DimensionsScale.height / 1.6 : DimensionsScale.height / 1.8,
     backgroundColor: colors.commonWhiteColor,
   },
   firstContainPayment: {
