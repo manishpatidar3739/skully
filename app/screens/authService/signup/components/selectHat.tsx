@@ -68,6 +68,7 @@ const SelectHatView = (props: SelectHatViewInterface) => {
                   buttonText={strings.continue}
                   onPress={props.handleContinue}
                   loading={props.loading}
+                  buttonLabelStyle={{ fontSize: verticalScale(13) }}
                 />
               </View>
             </View>

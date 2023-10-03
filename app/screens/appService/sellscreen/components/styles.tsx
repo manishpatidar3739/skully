@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(20)
   },
   deletModalMainContainer: {
-    height: Platform.OS == 'ios' ? DimensionsScale.height / 1.6 : DimensionsScale.height / 1.8,
+    height: verticalScale(390),
     backgroundColor: colors.commonWhiteColor,
   },
   firstContainPayment: {
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
   modalSecondContainer: {
     flex: 5.5,
     alignItems: 'center',
-    paddingBottom: verticalScale(30)
+    paddingBottom: verticalScale(30),
   },
   welcomeTextStyle: {
     fontFamily: fonts.heavy,
@@ -463,7 +463,7 @@ const styles = StyleSheet.create({
   firstModalContainer: {
     flex: 0.5,
     padding: 20,
-    alignItems: 'flex-end'
+    alignItems: 'flex-end',
   },
   cardContainer: {
     elevation: 5,
