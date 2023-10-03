@@ -155,17 +155,17 @@ const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
                 buttonText={strings.cancelLabel}
                 buttonType={'tertiary'}
                 style={styles.buttonStyle}
+               buttonLabelStyle={{fontSize:verticalScale(13)}}
               />
             </View>
             <View style={styles.buttonContainer}>
-
               <Button
+               buttonLabelStyle={{fontSize:verticalScale(13)}}
                 buttonText={strings.downloadReceiptLabel}
                 style={styles.buttonStyle}
               />
             </View>
           </View>
-
         </ScrollView>
       </View>
     </View>
