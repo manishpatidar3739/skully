@@ -193,6 +193,7 @@ const SignUp = ({ props }: any) => {
     };
 
     function handleCountryCode(item: any) {
+        setCountryCodeSearch("");
         setSelectedCountryCode(item.dial_code)
         setFilterCountryData(CountryCode);
         // modalizeRef.current?.close();

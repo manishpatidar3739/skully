@@ -26,7 +26,6 @@ const Profile = () => {
   const [suggestedList, setSuggestedList] = useState([]);
   const [followerCount, setUserFollowerCount] = useState(0);
   const [followingCount, setUserFollowingCount] = useState(0);
-
   const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
   const [purchasedHatsLabel, setPurchasedHatsLabel] = useState('');
   const longText = userData?.data?.data?.attributes?.bio;
@@ -243,8 +242,8 @@ const Profile = () => {
         'uid': userData?.headers.uid
       }
       try {
-        const res = await apiCall('GET', apiEndPoints.PROFILE_LIST, null, header);
-        console.log("PROFILE_LIST ~ res:", res)
+        const res = await apiCall('GET', apiEndPoints.PROFILE_DATA, null, header);
+        console.log("PROFILE_DATA ~ res:", res)
         if (res.status == 200) {
           setYourPurchase(res?.data?.data?.attributes?.purchased_hats)
           setSuggestedList(res?.data?.data?.attributes?.suggested_for_you)
@@ -259,7 +258,7 @@ const Profile = () => {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
-      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
 

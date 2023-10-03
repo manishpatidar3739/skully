@@ -139,7 +139,8 @@ const styles = StyleSheet.create({
     MainHeadTxt: {
         fontSize: verticalScale(19),
         color: colors.blackCommonColor,
-        fontFamily: fonts.heavy
+        fontFamily: fonts.heavy,
+        textTransform:'capitalize'
     },
     MainHeaderLogo: {
         height: verticalScale(33),

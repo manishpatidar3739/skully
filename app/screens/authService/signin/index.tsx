@@ -84,29 +84,75 @@ const SignInLogin = ({ navigation }: any) => {
   };
 
   async function handleGoogleLoginApi(userInfo: any) {
+    console.log("userInfo:", userInfo)
     setLoading(true);
     try {
       try {
-        let data = {
-          "provider": "google_oauth2",
-          "uid": userInfo.user.email,
+        let google_data = {
+          "uid": userInfo?.user.email,
           "user_info": {
-            "email": userInfo.user.email,
-            "profile_picture": userInfo.user.photo,
-            "name": userInfo.user.name,
+            "email": userInfo?.user.email,
+            "profile_picture_url": userInfo?.user.photo,
+            "name": userInfo?.user.name,
           },
+          "id_token": userInfo?.idToken,
+          "provider": "google",
         }
         const header = {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
         }
         try {
-          const res = await apiCall('POST', apiEndPoints.GOOGLE_SIGNIN, data, header);
-          if (res.status == 200) {
+          const res_google = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
+          if (res_google.status == 200) {
             setLoading(false);
-            await auth.signIn(res.headers.authorization);
-            await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
-            await AsyncStorage.setItem('userData', JSON.stringify(res));
-            await setUserData(res);
+            await auth.signIn(res_google.headers.authorization);
+            await AsyncStorage.setItem('userToken', JSON.stringify(res_google.headers.authorization));
+            await AsyncStorage.setItem('userData', JSON.stringify(res_google));
+            await setUserData(res_google);
+          };
+          setLoading(false);
+        } catch (error: any) {
+          setLoading(false);
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+      } catch (error: any) {
+        setLoading(false);
+        showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
+    } catch (error: any) {
+      setLoading(false);
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
+  async function handleAppleLoginApi(userInfo: any) {
+    const decodedToken :any = jwt_decode(userInfo?.identityToken);
+    // Access user information from the decoded token
+    const email = decodedToken.email; // Email
+    setLoading(true);
+    try {
+      try {
+        let apple_data = {
+          "uid": userInfo?.email ? userInfo?.email : email,
+          "user_info": {
+            "email": userInfo?.email ? userInfo?.email : email,
+            "profile_picture_url": null,
+            "name": userInfo?.fullName?.givenName ? userInfo?.fullName?.givenName + ' ' +  userInfo?.fullName?.familyName : null,
+          },
+          "id_token": userInfo?.identityToken,
+          "provider": "apple",
+        }
+        const header = {
+          'Content-Type': 'application/json',
+        }
+        try {
+          const res_apple = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, apple_data, header);
+          if (res_apple.status == 200) {
+            setLoading(false);
+            await auth.signIn(res_apple.headers.authorization);
+            await AsyncStorage.setItem('userToken', JSON.stringify(res_apple.headers.authorization));
+            await AsyncStorage.setItem('userData', JSON.stringify(res_apple));
+            await setUserData(res_apple);
           };
           setLoading(false);
         } catch (error: any) {
@@ -154,15 +200,13 @@ const SignInLogin = ({ navigation }: any) => {
     console.log("onPressAppleLogin+++", auth);
     if (auth) {
       try {
-        const appleAuthRequestResponse:any = await appleAuth.performRequest({
+        const appleAuthRequestResponse: any = await appleAuth.performRequest({
           requestedOperation: appleAuth.Operation.LOGIN,
           // Note: it appears putting FULL_NAME first is important, see issue #293
           requestedScopes: [appleAuth.Scope.EMAIL, appleAuth.Scope.FULL_NAME],
         });
         console.log("onPressAppleLogin+++>>>", appleAuthRequestResponse);
-        // other fields are available, but full name is not
-        const { email }:any = jwt_decode(appleAuthRequestResponse.identityToken)
-        console.log("email:", email)
+        handleAppleLoginApi(appleAuthRequestResponse);
       } catch (error) {
         console.log("error+++", error);
       }
@@ -197,7 +241,7 @@ const SignInLogin = ({ navigation }: any) => {
         },
         ios: {
           appStoreId: '12345678',
-          bundleId: 'org.reactjs.native.example.$(skully:rfc1034identifier)'
+          bundleId: 'org.skully'
         }
       }, dynamicLinks.ShortLinkType.DEFAULT)
       console.log("link:", link)

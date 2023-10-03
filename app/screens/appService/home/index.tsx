@@ -44,7 +44,6 @@ const Home = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
-        console.log("HOME_LIST~ res:", res);
         if (res.status == 200) {
           setIsLoading(false);
           setHatWeeks(res?.data?.data?.hats_of_the_week);

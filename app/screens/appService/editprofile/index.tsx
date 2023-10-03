@@ -1,7 +1,7 @@
-import React, { useContext, useRef, useState } from "react";
-import { FlatList, Image, TouchableOpacity, Text, View, Platform } from 'react-native';
+import React, { useContext, useEffect, useState } from "react";
+import { FlatList, Image, TouchableOpacity, Text, View, Platform, TouchableWithoutFeedback, Keyboard } from 'react-native';
 import EditProfileView from "./components/editprofile";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import * as yup from 'yup';
 import strings from "../../../components/locales";
 import CountryCode from "../../../components/CountryCode";
@@ -20,6 +20,10 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import moment from "moment";
+import OtpComponent from "../../../components/OtpVerification";
+import OTPInputView from "@twotalltotems/react-native-otp-input";
+import { Alert } from "react-native";
+import FlashMessage from 'react-native-flash-message';
 
 const EditProfile = () => {
   const { userData, setUserData }: any = useContext(UserContext);
@@ -32,19 +36,61 @@ const EditProfile = () => {
   const [imagePickerData, setImagePickerData] = useState<any>();
   const [bannerPickerData, setBannerPickerData] = useState<any>();
   const [countryModal, setCountryModal] = useState(false);
-
+  const [visibleOTPModal, setVisibleOTPModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [otp, setOtp] = useState("");
   const [userProfileData, setUserProfileData] = useState({
     email: userData?.data?.data?.attributes?.email,
     username: userData?.data?.data?.attributes?.username,
     name: userData?.data?.data?.attributes?.name,
     date: userData?.data?.data?.attributes?.birthday,
     mobileNumber: userData?.data?.data?.attributes?.phone_number,
-    profile_picture: userData?.data?.data?.attributes?.profile_picture,
-    banner_picture: userData?.data?.data?.attributes?.banner_picture,
+    profile_picture_url: userData?.data?.data?.attributes?.profile_picture_url,
+    banner_picture_url: userData?.data?.data?.attributes?.banner_picture_url,
+    has_phone_verified: userData?.data?.data?.attributes?.has_phone_verified,
   });
   const [imagePicker, setImagePicker] = useState('');
   const [bannerPicker, setBannerPicker] = useState('');
   const [bioData, setBioData] = useState(userData?.data?.data?.attributes?.bio);
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    handleList()
+  }, [isFocused]);
+
+  async function handleList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers.client,
+        'uid': userData?.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.PROFILE_DATA, null, header);
+        if (res.status == 200) {
+          await AsyncStorage.setItem('userData', JSON.stringify(res));
+          await setUserData(res);
+          await setUserProfileData({
+            email: res?.data?.data?.attributes?.email,
+            username: res?.data?.data?.attributes?.username,
+            name: res?.data?.data?.attributes?.name,
+            date: res?.data?.data?.attributes?.birthday,
+            mobileNumber: res?.data?.data?.attributes?.phone_number,
+            profile_picture_url: res?.data?.data?.attributes?.profile_picture_url,
+            banner_picture_url: res?.data?.data?.attributes?.banner_picture_url,
+            has_phone_verified: res?.data?.data?.attributes?.has_phone_verified,
+          });
+          setBioData(res?.data?.data?.attributes?.bio)
+          setSelectedCountryCode(res?.data?.data?.attributes?.isd)
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
   const editProfileSchema = yup.object().shape({
     email: yup
@@ -75,7 +121,6 @@ const EditProfile = () => {
   async function handleEditProfile(email: any, username: any, name: any, date: any, mobileNumber: any) {
     try {
       setLoading(true);
-
       let formdata = new FormData();
       formdata.append("name", name)
       formdata.append("email", email)
@@ -97,6 +142,16 @@ const EditProfile = () => {
         if (res.status == 200) {
           await AsyncStorage.setItem('userData', JSON.stringify(res));
           await setUserData(res);
+          await setUserProfileData({
+            email: res?.data?.data?.attributes?.email,
+            username: res?.data?.data?.attributes?.username,
+            name: res?.data?.data?.attributes?.name,
+            date: res?.data?.data?.attributes?.birthday,
+            mobileNumber: res?.data?.data?.attributes?.phone_number,
+            profile_picture_url: res?.data?.data?.attributes?.profile_picture_url,
+            banner_picture_url: res?.data?.data?.attributes?.banner_picture_url,
+            has_phone_verified: res?.data?.data?.attributes?.has_phone_verified,
+          });
           showCustomAlertMessage('Success !!', 'Profile update successfully updated', 'success');
           navigation.navigate("Profile");
         }
@@ -120,6 +175,7 @@ const EditProfile = () => {
   };
 
   function handleCountryCode(item: any) {
+    setCountryCodeSearch("")
     setSelectedCountryCode(item.dial_code)
     setFilterCountryData(CountryCode);
     // modalizeRef.current?.close();
@@ -139,6 +195,107 @@ const EditProfile = () => {
   function handleBioData(e: string) {
     setBioData(e);
   }
+
+  async function handleVerifyOtp(value: any) {
+    Alert.alert(
+      '',
+      'Are you sure you want to verify mobile number?',
+      [
+        { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+        { text: 'Yes', onPress: () => handleVerifingMobileNumber() },
+      ],
+      { cancelable: false }
+    )
+  }
+
+  async function handleVerifingMobileNumber() {
+    setVisibleOTPModal(true)
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.SEND_PHONE_OTP, null, header);
+        if (res.status == 200) {
+          showCustomAlertMessage('Success !!', 'OTP Successfully Sent', 'success', '', 'top', '', 2500, { height: 110 })
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger', '', 'top', '', 2500, { height: 110 });
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger', '', 'top', '', 2500, { height: 110 });
+    }
+  };
+
+  async function handleVerifyConfirmation() {
+    setIsLoading(true)
+    if (otp.length == 4) {
+      try {
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData.headers['access-token'],
+          'client': userData.headers.client,
+          'uid': userData.headers.uid
+        }
+        try {
+          const res = await apiCall('GET', apiEndPoints.PHONE_OTP_VERIFICATION + "?otp=" + otp, null, header);
+          console.log("PHONE_OTP_VERIFICATION res:", res)
+          if (res.data.success === true) {
+            setIsLoading(false)
+            await AsyncStorage.setItem('userData', JSON.stringify(res));
+            await setUserData(res);
+            await setUserProfileData({
+              email: res?.data?.data?.attributes?.email,
+              username: res?.data?.data?.attributes?.username,
+              name: res?.data?.data?.attributes?.name,
+              date: res?.data?.data?.attributes?.birthday,
+              mobileNumber: res?.data?.data?.attributes?.phone_number,
+              profile_picture_url: res?.data?.data?.attributes?.profile_picture_url,
+              banner_picture_url: res?.data?.data?.attributes?.banner_picture_url,
+              has_phone_verified: res?.data?.data?.attributes?.has_phone_verified,
+            });
+            setOtp("")
+            setVisibleOTPModal(false)
+            showCustomAlertMessage('Success !!', 'Mobile Number Successfully Verified', 'success', '', 'top', '', 2500, { height: 110 })
+          } else {
+            showCustomAlertMessage('Error', res?.data.errors[0], 'danger', '', 'top', '', 2500, { height: 110 });
+            setIsLoading(false)
+          }
+        } catch (error: any) {
+          setIsLoading(false)
+          showCustomAlertMessage('Error', error.errors[0], 'danger', '', 'top', '', 2500, { height: 110 });
+        }
+      } catch (error: any) {
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
+    } else {
+      setIsLoading(false)
+      showCustomAlertMessage('Error', 'Ensure a 4-digit OTP', 'danger', '', 'top', '', 2500, { height: 110 });
+    }
+  }
+
+  function formatPhoneNumber(phoneNumber: any) {
+    // Check if the input is a valid 10-digit number
+    if (/^\d{10}$/.test(phoneNumber)) {
+      // Extract the first two digits as the country code
+      const countryCode = selectedCountryCode;
+      // Extract the last two digits
+      const lastDigits = phoneNumber.substring(5, 10);
+      // Combine all parts to create the formatted number
+      const formattedNumber = `${countryCode}-${'X'.repeat(5)}${lastDigits}`;
+      return formattedNumber;
+    } else {
+      // Handle invalid input (not a 10-digit number)
+      return 'Invalid phone number';
+    }
+  }
+
+  // Example usage:
+  const formattedNumber = formatPhoneNumber(userData?.data?.data?.attributes?.phone_number);
+  // console.log(formattedNumber); // Output: +91-XXXX22
 
   return (
     <View style={{ flex: 1 }}>
@@ -161,8 +318,11 @@ const EditProfile = () => {
         bannerPicker={bannerPicker}
         setBannerPickerData={setBannerPickerData}
         setBannerPicker={setBannerPicker}
+        handleVerifyOtp={handleVerifyOtp}
       />
 
+
+      {/* // Modal for Delete account */}
       <Modal
         isVisible={deleteConfirmationModal}
         onBackdropPress={() => setDeleteConfirmationModal(false)}
@@ -193,6 +353,8 @@ const EditProfile = () => {
         </View>
       </Modal>
 
+
+      {/* // Modal for country code */}
       <Modal
         isVisible={countryModal}
         animationInTiming={500}
@@ -251,6 +413,72 @@ const EditProfile = () => {
         </View>
       </Modal>
 
+
+      {/* // Modal for verification code */}
+
+      {visibleOTPModal &&
+        <View style={[styles.modalContainer]}>
+          <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()} style={styles.OtpMainContainer}>
+            <View style={styles.OtpMainContainer}>
+              <View style={{ flex: 0.5, justifyContent: 'center', alignItems: 'flex-end', width: '100%' }}>
+                <TouchableOpacity onPress={() => { setVisibleOTPModal(false), setOtp("") }} style={{ width: verticalScale(30), height: verticalScale(30), alignItems: 'center', justifyContent: 'center' }}>
+                  <Image style={{ width: verticalScale(20), height: verticalScale(20) }} source={CROSS_MODAL_ICON} />
+                </TouchableOpacity>
+              </View>
+              <View style={{ flex: 1.5 }}>
+                <Text style={{ fontFamily: fonts.light, textAlign: 'center' }}>Enter OTP Code sent to {formattedNumber}</Text>
+                <OTPInputView
+                  style={{
+                    width: '80%',
+                    alignSelf: 'center'
+                  }}
+                  selectionColor={colors.blackCommonColor}
+                  keyboardType={"number-pad"}
+                  onCodeChanged={(code: string) => {
+                    setOtp(code)
+                  }}
+                  code={otp}
+                  pinCount={4}
+                  autoFocusOnLoad={true}
+                  codeInputFieldStyle={{
+                    height: verticalScale(48),
+                    width: verticalScale(35),
+                    borderColor: colors.blackCommonColor,
+                    borderRadius: 6,
+                    textAlign: "center",
+                    borderWidth: 1,
+                    fontSize: verticalScale(14),
+                    fontWeight: "500",
+                    color: colors.blackCommonColor,
+                    backgroundColor: colors.primaryThemeGradient,
+                    shadowColor: "#000000",
+                    shadowOffset: {
+                      width: 0,
+                      height: 3,
+                    },
+                    shadowRadius: 2,
+                    shadowOpacity: 0.1,
+                    elevation: 1,
+                  }}
+                  codeInputHighlightStyle={{
+                    borderColor: colors.blackCommonColor,
+                  }}
+                  onCodeFilled={(code: string) => {
+                    console.log("onCodeFilled ~ code:", code)
+                  }}
+                />
+
+              </View>
+              <View style={{ flex: 4 }}>
+                <Button
+                  loading={isLoading}
+                  onPress={handleVerifyConfirmation}
+                  buttonText={strings.verifyLabel} />
+              </View>
+            </View>
+          </TouchableWithoutFeedback>
+        </View>
+      }
     </View>
   );
 };

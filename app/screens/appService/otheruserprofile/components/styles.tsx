@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
   },
 
   userOptionModalContainer: {
-    height: '26%',
+    height: '30%',
     backgroundColor: colors.commonWhiteColor,
     borderRadius: verticalScale(10)
   },

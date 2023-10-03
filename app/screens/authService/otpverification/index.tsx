@@ -22,7 +22,7 @@ const Otpverification = (props: OtpverificationInterface) => {
 
   const auth = useAuth();
   const navigation: any = useNavigation();
-  const [timer, setTimer] = useState(0);
+  const [timer, setTimer] = useState(59);
   const [isTimerRunning, setIsTimerRunning] = useState(true);
   const [loading, setLoading] = useState(false);
   const [otpverificationData, setotpverificationData] = useState({
@@ -68,11 +68,12 @@ const Otpverification = (props: OtpverificationInterface) => {
       } catch (error: any) {
         setTimer(0);
         setLoading(false);
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        showCustomAlertMessage('Error', error.errors[0], 'danger', '', 'top', '', 2500, { height: 110 });
+
       }
     } catch (error: any) {
       setLoading(false);
-      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger', '', 'top', '', 2500, { height: 110 });
     }
   };
 

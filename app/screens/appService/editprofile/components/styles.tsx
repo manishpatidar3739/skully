@@ -125,7 +125,10 @@ const styles = StyleSheet.create({
   },
   textInputMobileView: {
     flex: 1,
-    justifyContent: 'center'
+    flexDirection:'row',
+    justifyContent:'space-between',
+    paddingRight:verticalScale(10),
+    alignItems:'center'
   },
   mobileNumberTextInput: {
     fontSize: verticalScale(15),
@@ -142,7 +145,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: verticalScale(20),
     alignItems: 'center',
-    paddingTop: verticalScale(30)
+    paddingTop: verticalScale(30),
+  },
+  OtpMainContainer: {
+    paddingHorizontal: verticalScale(20),
+    paddingTop: verticalScale(30),
+    flex: 1,
+  },
+  modalContainer: {
+    height: DimensionsScale.height,
+    width: DimensionsScale.width,
+    backgroundColor: colors.primaryThemeGradient,
   },
   countryItemContainer: {
     paddingHorizontal: verticalScale(20),
@@ -152,11 +165,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: verticalScale(15),
     color: colors.blackCommonColor
-  },
-  modalContainer: {
-    height: DimensionsScale.height,
-    width: DimensionsScale.width,
-    backgroundColor: colors.primaryThemeGradient,
   },
   mobileContainLineView: {
     width: 1.2,
@@ -209,7 +217,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(14)
   },
   deletModalMainContainer: {
-    height: '35%',
+    height: '40%',
     backgroundColor: colors.commonWhiteColor,
     borderRadius: verticalScale(10)
   },

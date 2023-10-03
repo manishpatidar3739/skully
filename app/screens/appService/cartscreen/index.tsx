@@ -38,7 +38,6 @@ const CartScreenView = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.GET_CART_ITEMS, null, header);
-        console.log("carttttt~ res:", res)
         if (res.status == 200) {
           setIsLoading(false)
           setCartData(res.data.data);

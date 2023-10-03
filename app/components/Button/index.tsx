@@ -16,6 +16,8 @@ interface ButtonInterface {
     buttonLabelStyle?: TextStyle | Falsy | RegisteredStyle<TextStyle> | RecursiveArray<TextStyle | Falsy | RegisteredStyle<TextStyle>> | readonly (TextStyle | Falsy | RegisteredStyle<TextStyle>)[];
     buttonText?: ReactNode;
     loading?: boolean;
+    buttonImageContainer?: any;
+    buttonContainer?: any;
 }
 const Button = (props: ButtonInterface) => {
     const {
@@ -45,12 +47,12 @@ const Button = (props: ButtonInterface) => {
             disabled={props.loading ? true : false}
             style={[btnStyle, props.style, { opacity: props.loading ? 0.7 : 1 }]}
         >
-            <View style={{ flex: props.leftBtnImage ? 1.8 : 0, alignItems: 'flex-end' }}>
+            <View style={[styles.buttonImage,props.buttonImageContainer]}>
                 {props.leftBtnImage &&
                     <Image resizeMode='contain' style={[styles.leftImageButton, props.leftIconStyle]} source={props.leftIconImage} />
                 }
             </View>
-            <View style={{ flex: props.leftBtnImage ? 4.2 : 0 }}>
+            <View style={[styles.buttonContainer,props.buttonContainer]}>
                 {props.loading ?
                     <AnimatedLottieView
                         style={styles.buttonLoaderStyle}
@@ -70,6 +72,13 @@ Button.defaultProps = {
     buttonType: "primary"
 };
 const styles = StyleSheet.create({
+    buttonContainer: {
+        flex:  0
+    },
+    buttonImage: {
+        flex: 0, 
+        alignItems: 'flex-end' 
+    },
     button: {
         alignItems: 'center',
         justifyContent: 'center',

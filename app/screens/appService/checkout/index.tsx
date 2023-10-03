@@ -51,7 +51,6 @@ const CheckoutScreenView = (props: any) => {
           res = await apiCall('GET', apiEndPoints.CHECKOUT_DETAIL + checkoutDetail?.id, null, header);
         }
         if (res.status == 200) {
-        console.log("checkout~ res:", res?.data?.data?.attributes?.cart_items)
           setCheckoutDetail(res?.data?.data)
           setHatArray(res?.data?.data?.attributes?.cart_items)
           setShippingAddress(res?.data?.data?.attributes?.default_address)

@@ -101,12 +101,10 @@ const OtpverificationView = (props: otpverificationInerface) => {
                   <Text style={styles.error}>{strings.invalidOTPLabel}</Text>
                 }
                 <Button
-                  buttonText={strings.verifyLabel}
-                  style={{ backgroundColor: isValid && values.otp.length === 4 ? colors.primaryButtonColor : colors.secondaryGreyColor, opacity: 0.2 }}
-                  onPress={handleSubmit}
                   loading={props.loading}
-                  disabled={isValid && values.otp.length === 4 ? false : true}
-                />
+                  onPress={handleSubmit}
+                  buttonText={strings.verifyLabel} />
+
                 <View style={{ height: verticalScale(20), marginTop: verticalScale(10) }}>
                   {props.isTimerRunning && <Text style={{ textDecorationLine: 'none', color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(16) }}> {props.formatTime(props.timer)}</Text>}
                 </View>

@@ -261,7 +261,8 @@ const styles = StyleSheet.create({
   },
   buttonStyle: {
     paddingHorizontal: 20,
-    width: '95%'
+    width: '96%',
+    height:DimensionsScale.height*0.08
   },
   userImageStyle: {
     width: verticalScale(48),

@@ -109,6 +109,7 @@ export const USER_ICON = require('../assets/Profile/userprofile.png');
 export const BACKGROUND_PROFILE_IMAGE = require('../assets/Profile/bgimage.png');
 export const EDIT_ICON = require('../assets/Profile/edit.png');
 export const BANNER_EDIT = require('../assets/Profile/banneredit.png');
+export const ICON_WARNING = require('../assets/Profile/IconWarning.png');
 
 // Notifications
 export const NOTIFICATION_TOGGLE_DISABLE = require('../assets/Notifications/radio-btn.png');

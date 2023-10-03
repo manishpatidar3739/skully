@@ -2,7 +2,7 @@ export default {
     // Authentication
     USER_SIGNUP: '/auth',
     USER_SIGNIN: '/auth/sign_in',
-    GOOGLE_SIGNIN: '/social_auth/callback',
+    GOOGLE_APPLE_SIGNIN: '/social_auth/callback',
     VERIFY_OTP: '/auth/verify_otp',
     HAT_TYPES: '/api/v1/hat_types',
     FORGOT_PASSWORD: '/auth/password',
@@ -15,7 +15,7 @@ export default {
     SEARCH_QUERY: '/api/v1/hats',
     FILTER_LIST: '/api/v1/hats/filter_datasource',
     CONTENT_DETAIL: '/api/v1/hats/',
-    PROFILE_LIST: '/api/v1/users/profile',
+    PROFILE_DATA: '/api/v1/users/profile',
     OTHER_USER_PROFILE: '/api/v1/users/',
     FOLLOW_API: '/api/v1/follow/',
     UN_FOLLOW: '/api/v1/unfollow/',
@@ -31,4 +31,6 @@ export default {
     REMOVE_CHECKOUT_ADDRESS: '/api/v1/addresses/',
     GET_LOCATION: '/api/v1/addresses/lat_lng_to_address',
     QUANTITY_UPDATE: '/api/v1/cart/update_quantity',
+    SEND_PHONE_OTP: '/api/v1/users/send_phone_otp',
+    PHONE_OTP_VERIFICATION: '/api/v1/users/phone_otp_verification',
 }

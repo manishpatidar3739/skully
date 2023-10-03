@@ -62,6 +62,7 @@ const OtherUserProfile = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.OTHER_USER_PROFILE + ID, null, header);
+        console.log("OTHER_USER_PROFILE ~ res:", res)
         if (res.status == 200) {
           setIsFollowing(res?.data?.data?.attributes.is_followed_by_me)
           setOtherUserProfile(res?.data?.data)
@@ -469,7 +470,7 @@ const OtherUserProfile = (props: any) => {
           onBackdropPress={() => setShowShareModal(false)}
           style={{ margin: 0, justifyContent: 'flex-end' }}
         >
-          <View style={[styles.userOptionModalContainer, { height: '45%', backgroundColor: colors.commonWhiteColor }]}>
+          <View style={[styles.userOptionModalContainer, { height: '55%', backgroundColor: colors.commonWhiteColor }]}>
             <View style={styles.firstModalContainer}>
               <TouchableOpacity onPress={() => setShowShareModal(false)} style={styles.mainShareView}>
                 <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
@@ -511,7 +512,7 @@ const OtherUserProfile = (props: any) => {
           onBackdropPress={() => setShowReportModal(false)}
           style={{ margin: 0, justifyContent: 'flex-end' }}
         >
-          <View style={[styles.userOptionModalContainer, { height: '45%', backgroundColor: colors.commonWhiteColor }]}>
+          <View style={[styles.userOptionModalContainer, { height: '55%', backgroundColor: colors.commonWhiteColor }]}>
             <View style={styles.firstReportModalContainer}>
               <TouchableOpacity onPress={() => setShowReportModal(false)} style={styles.backButtonView}>
                 <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />

@@ -3,7 +3,7 @@ import { Image, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, 
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { colors } from "../../../../theme/colors";
-import { BACKGROUND_PROFILE_IMAGE, BACK_ICON, BANNER_EDIT, DOWN_ARROW_ICON, EDIT_ICON, LINE_IMAGE, NO_IMAGE_PROFILE, USER_ICON, USER_ICON_TAB_BAR } from "../../../../theme/constantImages";
+import { BACKGROUND_PROFILE_IMAGE, BACK_ICON, BANNER_EDIT, DOWN_ARROW_ICON, EDIT_ICON, ICON_WARNING, LINE_IMAGE, NO_IMAGE_PROFILE, USER_ICON, USER_ICON_TAB_BAR } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import Button from "../../../../components/Button";
 import { Formik } from "formik";
@@ -13,8 +13,10 @@ import RNTextInput from "../../../../components/Input/RNTextInput";
 import Header from "../../../../components/Header";
 import FormImagePicker from "../../../../components/ImagePicker/ImagePicker";
 import { BASEURL } from "../../../../services/config";
+import { fonts } from "../../../../theme/Fonts";
 
 interface editProfileInterface {
+  handleVerifyOtp(mobileNumber: any): void;
   setImagePickerData(source: any): unknown;
   setBannerPickerData(source: any): unknown;
   bioData: string | undefined;
@@ -49,10 +51,10 @@ const EditProfileView = (props: editProfileInterface) => {
       )
     } else {
       return (
-        props?.userProfileData.profile_picture ?
+        props?.userProfileData.profile_picture_url ?
           <View style={styles.mainImageView}>
             <Image
-              source={{ uri:  props?.userProfileData.profile_picture }}
+              source={{ uri: props?.userProfileData.profile_picture_url }}
               style={styles.imageSelectedStyle}
             />
           </View>
@@ -103,8 +105,8 @@ const EditProfileView = (props: editProfileInterface) => {
                     renderTrigger={(selectImg: any) =>
                       <>
                         <View>
-                          <ImageBackground resizeMode="cover" source={{ uri: props.bannerPicker ?  props.bannerPicker : props?.userProfileData.banner_picture }} style={styles.imageBackGroundStyle}>
-                            <TouchableOpacity  onPress={() => selectImg()} style={{ position: 'absolute', right: verticalScale(20), top: verticalScale(20) }}>
+                          <ImageBackground resizeMode="cover" source={{ uri: props.bannerPicker ? props.bannerPicker : props?.userProfileData.banner_picture_url }} style={styles.imageBackGroundStyle}>
+                            <TouchableOpacity onPress={() => selectImg()} style={{ position: 'absolute', right: verticalScale(20), top: verticalScale(20) }}>
                               <Image style={{ width: verticalScale(25), height: verticalScale(25) }} source={BANNER_EDIT} />
                             </TouchableOpacity>
                             <View style={{ position: 'absolute', bottom: '-30%' }}>
@@ -258,18 +260,34 @@ const EditProfileView = (props: editProfileInterface) => {
                             </TouchableOpacity>
                             <View style={[styles.mobileContainLineView, { backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.darkGreyColor }]} />
                             <View style={styles.textInputMobileView}>
-                              <TextInput
-                                editable={true}
-                                placeholder="Mobile Number"
-                                keyboardType="number-pad"
-                                autoCapitalize="none"
-                                value={values.mobileNumber}
-                                onChangeText={handleChange('mobileNumber')}
-                                onBlur={handleBlur('mobileNumber')}
-                                style={styles.mobileNumberTextInput}
-                                placeholderTextColor={colors.darkGreyColor}
-                                selectionColor={colors.darkGreyColor}
-                              />
+                              <View style={{ flex: 5.3 }}>
+                                <TextInput
+                                  editable={true}
+                                  placeholder="Mobile Number"
+                                  keyboardType="number-pad"
+                                  autoCapitalize="none"
+                                  value={values.mobileNumber}
+                                  onChangeText={handleChange('mobileNumber')}
+                                  onBlur={handleBlur('mobileNumber')}
+                                  style={styles.mobileNumberTextInput}
+                                  placeholderTextColor={colors.darkGreyColor}
+                                  selectionColor={colors.darkGreyColor}
+                                />
+                              </View>
+                              <View style={{ flex: 0.7 }}>
+                                {props?.userProfileData?.has_phone_verified ?
+                                <View>
+                                  <Text style={{color:colors?.greenLabelColor,fontFamily:fonts.light,fontSize:verticalScale(9)}}>Verified</Text>
+                                  </View>
+                                :
+                                  <TouchableOpacity onPress={() => props.handleVerifyOtp(values)}>
+                                    <Image style={{
+                                      width: verticalScale(25),
+                                      height: verticalScale(25),
+                                    }} source={ICON_WARNING} />
+                                  </TouchableOpacity>
+                                }
+                              </View>
                             </View>
                           </View>
                           {errors.mobileNumber &&
@@ -310,6 +328,8 @@ const EditProfileView = (props: editProfileInterface) => {
                     buttonText={strings.verifyAccountLabel}
                     onPress={props?.handleVerifyAccount}
                     buttonType={'tertiary'}
+                    leftBtnImage={true}
+                    leftIconImage={ICON_WARNING}
                   />
                 </View>
 
