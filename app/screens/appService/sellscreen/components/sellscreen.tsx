@@ -29,6 +29,7 @@ interface SellScreenViewInterface {
   handlesoldItems: any;
   activeListings: any;
   handleactiveListings: any;
+  handleEarningSeeAll: any;
 }
 
 const SellScreenView = (props: SellScreenViewInterface) => {
@@ -79,6 +80,7 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             handleRecentSales={props.handleRecentSales}
             handleBankDetails={props.handleBankDetails}
             handleBankAddress={props.handleBankAddress}
+            handleEarningSeeAll={props.handleEarningSeeAll}
           />
         }
       </View>

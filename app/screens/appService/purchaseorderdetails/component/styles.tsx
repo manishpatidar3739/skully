@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
   contentDescription: {
     fontFamily: fonts.light,
-    fontSize: verticalScale(11),
+    fontSize: verticalScale(10),
     color: colors.blackCommonColor
   },
   sizeViewContainer: {
@@ -143,7 +143,7 @@ const styles = StyleSheet.create({
   },
   priceDetailTextStyle: {
     fontFamily: fonts.light,
-    fontSize: verticalScale(14),
+    fontSize: verticalScale(13),
     color: colors.blackCommonColor
   },
   priceDetailHeadingView: {
@@ -302,6 +302,11 @@ const styles = StyleSheet.create({
     height: verticalScale(7),
     left: 3
   },
+  invoiceTextStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(13),
+    color:colors.primaryRedColor
+  }
 
 });
 

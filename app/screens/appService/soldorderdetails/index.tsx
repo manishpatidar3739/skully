@@ -3,7 +3,7 @@ import { Animated, FlatList, Image, ImageBackground, Text, TouchableOpacity, Vie
 import { HAT1_IMAGE, HAT6_IMAGE, LIKE_IMAGE, UN_LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import { verticalScale } from "../../../utils/scale";
-import OrderDetailsScreen from "./component/orderdetails";
+import SoldOrderDetailsScreen from "./component/soldorderdetails";
 import { colors } from "../../../theme/colors";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { UserContext } from "../../../utils/UserContext";
@@ -12,7 +12,7 @@ import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { BASEURL } from "../../../services/config";
 
-const OrderDetailsScreenView = (props: any) => {
+const SoldOrderDetailsScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
   const params = props?.route?.params;
   const [hatArray, setHatArray] = useState([
@@ -22,7 +22,7 @@ const OrderDetailsScreenView = (props: any) => {
         id: 0,
         image: HAT6_IMAGE,
         title: 'Orange Trilby Hat',
-        description: 'Orange Trilby Hat description',
+        description: 'Go full throttle with this modern five-panel baseball cap...',
         price: '$ 240',
         hat_size_name: 'Large',
         hat_condition_name: 'Large',
@@ -36,7 +36,7 @@ const OrderDetailsScreenView = (props: any) => {
         id: 0,
         image: HAT6_IMAGE,
         title: 'Orange Trilby Hat',
-        description: 'Orange Trilby Hat description',
+        description: 'Go full throttle with this modern five-panel baseball cap...',
         price: '$ 240',
         hat_size_name: 'Large',
         hat_condition_name: 'Large',
@@ -134,7 +134,6 @@ const OrderDetailsScreenView = (props: any) => {
                       <Text style={styles.sizeTextStyle}>
                         {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
                       </Text>
-
                     </View>
                   )
                 }}
@@ -167,7 +166,7 @@ const OrderDetailsScreenView = (props: any) => {
   };
   return (
     <View style={{ flex: 1 }}>
-      <OrderDetailsScreen
+      <SoldOrderDetailsScreen
         flatListRef={flatListRef}
         onViewRef={onViewRef}
         handleBankDetails={handleBankDetails}
@@ -183,4 +182,4 @@ const OrderDetailsScreenView = (props: any) => {
     </View>
   );
 };
-export default OrderDetailsScreenView;
+export default SoldOrderDetailsScreenView;

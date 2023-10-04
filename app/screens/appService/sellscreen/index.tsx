@@ -260,11 +260,15 @@ const SellScreen = () => {
   };
 
   function handleRecentItem() {
-    navigation.navigate("OrderDetails")
+    // navigation.navigate("PurchaseOrderDetails")
+    navigation.navigate("SoldOrderDetails")
   };
 
   function handleVerifyAccount() {
     navigation.navigate("VerifyAccount")
+  };
+  function handleEarningSeeAll() {
+    navigation.navigate("PaymentHistory")
   };
   
   function handleChecked(params: any) {
@@ -297,6 +301,7 @@ const SellScreen = () => {
         handleBankAddress={handleBankAddress}
         handleDefaultCard={handleDefaultCard}
         handleBankDetails={handleBankDetails}
+        handleEarningSeeAll={handleEarningSeeAll}
       />
       <Modal
         isVisible={termsAndConfitionModal}

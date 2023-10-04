@@ -1,7 +1,7 @@
 import React, { LegacyRef } from "react";
 import { Animated, FlatList, GestureResponderEvent, ScrollView, Text, View, Image } from "react-native";
 import Header from "../../../../components/Header";
-import { BACK_ICON, HAT1_IMAGE, LINE_IMAGE } from "../../../../theme/constantImages";
+import { BACK_ICON, HAT1_IMAGE, INVOICE_ICON, LINE_IMAGE } from "../../../../theme/constantImages";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { verticalScale } from "../../../../utils/scale";
@@ -11,7 +11,7 @@ import Button from "../../../../components/Button";
 import StarRating from "../../../../components/RatingComponent/Rating";
 import OrderTracking from "../../../../components/OrderTracking/ordertracking";
 
-interface OrderDetailsScreenInterface {
+interface SoldOrderDetailsScreenInterface {
   handleCheckoutEdit: any;
   handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
   flatListRef: LegacyRef<FlatList<any>> | undefined;
@@ -25,12 +25,12 @@ interface OrderDetailsScreenInterface {
   handleDefaultCard: ((event: GestureResponderEvent) => void) | undefined;
 }
 
-const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
+const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
   return (
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
         <Header
-          HeaderText={strings.orderDetailsLabel}
+          HeaderText={strings.soldOrderDetailsLabel}
           leftImg={BACK_ICON}
           isRightHeaderText={true}
           isGoBack={true}
@@ -42,6 +42,9 @@ const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
       <View style={styles.secondContainer}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <View style={styles.container}>
+            <View style={{ alignItems: 'center', paddingBottom: verticalScale(15) }}>
+              <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.inputLabelColor }}>ORDER ID - <Text style={{ color: colors.secondaryTabColor, fontFamily: fonts.heavy }}>OD34ERDF56787</Text></Text>
+            </View>
             <FlatList
               ref={props.flatListRef}
               onViewableItemsChanged={props.onViewRef.current}
@@ -67,6 +70,7 @@ const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
               )}
             />
             <View style={styles.indicatorContainer}>
+              <Text style={{ color: colors.blackCommonColor, position: 'absolute', left: 20, top: 10, fontFamily: fonts.light, fontSize: verticalScale(14) }}>3 Items</Text>
               {props?.hatArray?.map((image: any, imageIndex: any) => {
                 return (
                   <View
@@ -80,12 +84,13 @@ const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
                       opacity: props.currentIndex === imageIndex ? 2 : 0.6,
                       borderWidth: 1,
                       borderColor: colors.secondaryThemeColor,
-                      bottom: 5,
+                      bottom: 0,
                     }}
                   />
                 );
               })}
             </View>
+
 
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -103,7 +108,7 @@ const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
             </View>
             <Image style={styles.lineStyles} source={LINE_IMAGE} />
             <View style={styles.deliveryChargesContain}>
-              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalLabel}</Text>
+              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalAmountLabel}</Text>
               <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{'$ 200'}</Text>
             </View>
           </View>
@@ -125,16 +130,34 @@ const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
                 <Text style={styles.chatTextStyle}>Chat</Text>
               </View>
             </View>
-            <View style={{ alignItems: 'flex-start' }}>
+            <View style={{ alignItems: 'flex-start', width: '100%' }}>
               <OrderTracking />
+              <View style={[styles.chatButtonStyle, { width: verticalScale(115), position: 'absolute', right: 0, bottom: 0 }]}>
+                <Text style={styles.chatTextStyle}>{strings.changeDateLabel}</Text>
+              </View>
             </View>
           </View>
 
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
           <View style={styles.priceDetailHeadingView}>
-            <Text style={styles.priceDetailHeadingText}>{strings.paymentsLabel}</Text>
+            <Text style={styles.priceDetailHeadingText}>{strings.deliveryAddressLabel}</Text>
           </View>
           <View style={styles.mainPaymentSettingContainer}>
+            <Text numberOfLines={1} style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, textTransform: 'capitalize', width: '50%', fontSize: verticalScale(15) }]}>{'Rahul Singh Rajput'}</Text>
+            <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{'2, Park St, Jaya Nagar, Ayappakkam'}</Text>
+            <Text style={[styles.priceDetailTextStyle, { paddingVertical: 4 }]}>{'Chennai'}  • {'600056'}  • {'Tamil Nadu'}</Text>
+            <Text style={[styles.priceDetailTextStyle, { width: '75%' }]}>{'India'}</Text>
+            <Text style={[styles.priceDetailTextStyle, { paddingTop: verticalScale(20) }]}>{'+91-99XXXXXXX00'}</Text>
+          </View>
+          <Image style={styles.borderStyles} source={LINE_IMAGE} />
+          <View style={styles.priceDetailHeadingView}>
+            <Text style={styles.priceDetailHeadingText}>{strings.transcationDetailsLabel}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Image style={{ width: verticalScale(14), height: verticalScale(14) }} source={INVOICE_ICON} />
+              <Text style={styles.invoiceTextStyle}> {strings.invoiceLabel}</Text>
+            </View>
+          </View>
+          <View style={[styles.priceDetailContainer, { marginBottom: verticalScale(20) }]}>
             <View style={styles.priceDetailSecondContainer}>
               <Text style={styles.priceDetailTextStyle}>Date</Text>
               <Text style={styles.priceDetailTextStyle}>23 Nov, 2023</Text>
@@ -148,28 +171,10 @@ const OrderDetailsScreen = (props: OrderDetailsScreenInterface) => {
               <Text style={styles.priceDetailTextStyle}>Credit Card</Text>
             </View>
           </View>
-          <Image style={styles.borderStyles} source={LINE_IMAGE} />
-          <View style={styles.boxContainer}>
-            <View style={styles.buttonContainer}>
-              <Button
-                buttonText={strings.cancelLabel}
-                buttonType={'tertiary'}
-                style={styles.buttonStyle}
-               buttonLabelStyle={{fontSize:verticalScale(13)}}
-              />
-            </View>
-            <View style={styles.buttonContainer}>
-              <Button
-               buttonLabelStyle={{fontSize:verticalScale(13)}}
-                buttonText={strings.downloadReceiptLabel}
-                style={styles.buttonStyle}
-              />
-            </View>
-          </View>
         </ScrollView>
       </View>
     </View>
   );
 };
 
-export default OrderDetailsScreen;
+export default SoldOrderDetailsScreen;

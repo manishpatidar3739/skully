@@ -116,6 +116,9 @@ export const NOTIFICATION_TOGGLE_DISABLE = require('../assets/Notifications/radi
 export const NOTIFICATION_TOGGLE = require('../assets/Notifications/toggle-button.png');
 export const NOTIFICATION_MENU_ICON = require('../assets/Notifications/Icon.png');
 
+// Sold Order Details
+export const INVOICE_ICON = require('../assets/OrderDetails/invoice.png');
+
 // Settings
 export const SETTING_BACK_ICON = require('../assets/Settings/cross.png');
 export const ABOUT_ICON = require('../assets/Settings/About.png');

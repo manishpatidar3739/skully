@@ -31,14 +31,14 @@ export default function TrackingStatus() {
                 {status.map((status, index) => (
                     <>
                         <View style={{ flexDirection: 'row' }}>
-                            <View style={[styles.dot, { left: DimensionsScale.width / 7.8 }]} key={index}>
+                            <View style={[styles.dot, { left: DimensionsScale.width * 0.05 }]} key={index}>
                                 <View
                                     style={[
                                         index <= activeIndex ? { width: '100%', height: '100%' } : { width: '65%', height: '65%' },
                                         { backgroundColor: index <= activeIndex ? colors.greenLabelColor : colors.primaryThemeGradient, borderRadius: 20 },
                                     ]} />
                             </View>
-                            <View style={{ left: verticalScale(60), width: '29%' }}>
+                            <View style={{ left: verticalScale(30), width: '29%' }}>
                                 <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.blackCommonColor }}>{status.title}</Text>
                                 <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.darkGreyColor }}>23 Nov, 23</Text>
                             </View>
@@ -81,7 +81,8 @@ const styles = StyleSheet.create({
         backgroundColor: colors.secondaryGreyColor,
         position: 'absolute',
         borderRadius: 5,
-        overflow: 'hidden'
+        overflow: 'hidden',
+        left:verticalScale(28)
     },
     activeLine: {
         width: '100%', // Change width to 100%
