@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     width: '48%',
     alignSelf: 'center',
+    height: verticalScale(52)
   },
   mainBackIconView: {
     flex: 0.5,
@@ -181,7 +182,8 @@ const styles = StyleSheet.create({
   },
   addToCartContainer: {
     flexDirection: 'row',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    marginBottom: verticalScale(30)
   },
   sellerProfileButton: {
     width: verticalScale(120),

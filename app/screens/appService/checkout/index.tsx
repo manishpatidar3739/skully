@@ -31,6 +31,7 @@ const CheckoutScreenView = (props: any) => {
       setCurrentIndex(currentIndex);
     }
   });
+  console.log("🚀 ~ file: index.tsx:50 ~ handleCheckoutDetail ~ params?.data:", params)
 
   useEffect(() => {
     handleCheckoutDetail();

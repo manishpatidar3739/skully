@@ -2,15 +2,11 @@ import React, { LegacyRef } from "react";
 import { Image, Text, View, ScrollView, FlatList, Animated, TouchableOpacity, GestureResponderEvent } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
-import { BACK_ICON, CONTENT_LIKE, LIKE_IMAGE, LIKE_IMAGE_ICON, LINE_IMAGE, NO_IMAGE_PROFILE, SELLER_INFO, UN_LIKE_IMAGE, USER_ICON } from "../../../../theme/constantImages";
-import Header from "../../../../components/Header";
+import { BACK_ICON, LIKE_IMAGE, LINE_IMAGE, NO_IMAGE_PROFILE, SELLER_INFO, UN_LIKE_IMAGE } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
-import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import StarRating from "../../../../components/RatingComponent/Rating";
-import { BASEURL } from "../../../../services/config";
-
 
 interface ContentDetailInterface {
   hatDetail: readonly any[] | null | undefined;
@@ -18,6 +14,7 @@ interface ContentDetailInterface {
   isAddedToCart: any;
   handleAddToCart: ((event: GestureResponderEvent) => void) | undefined;
   contentData: any;
+  handleBuyNow: any;
   favourite: any;
   handleFvrtContent(id: any, arg1: boolean): void;
   params: any;
@@ -32,6 +29,7 @@ interface ContentDetailInterface {
   viewConfigRef: any;
   imageArray: any;
 }
+
 const ContentDetailView = (props: ContentDetailInterface) => {
   return (
     <View style={styles.mainContainer}>
@@ -101,7 +99,6 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                 {props?.contentData?.attributes?.description}
               </Text>
             </View>
-
             <FlatList
               data={props?.hatDetail}
               numColumns={2}
@@ -154,7 +151,10 @@ const ContentDetailView = (props: ContentDetailInterface) => {
               }
               <Button
                 buttonText={strings.buyNowLabel}
-                style={styles.buttonStyle}
+                style={[styles.buttonStyle]}
+                loading={props?.isAddedToCart}
+                isButtonDisabled={true}
+                onPress={props.handleBuyNow}
               />
             </View>
           </View>

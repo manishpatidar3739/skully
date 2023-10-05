@@ -20,7 +20,6 @@ import { UserContext } from "../../../utils/UserContext";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
-import { BASEURL } from "../../../services/config";
 import { CART_PREPARING } from "../../../theme/lottiejson";
 import AnimatedLottieView from "lottie-react-native";
 
@@ -77,7 +76,7 @@ const ContentDetail = (props: any) => {
         <TouchableOpacity>
           <View key={index} style={styles.imageSliderContainer}>
             <Image
-              source={{ uri:  contentData?.attributes?.picture_url }}
+              source={{ uri: contentData?.attributes?.picture_url }}
               // source={item.image}
               style={styles.imageSliderContainer}
             />
@@ -95,7 +94,6 @@ const ContentDetail = (props: any) => {
   function handleSellerProfile() {
     navigation.navigate("OtherUserProfile", { data: contentData, navigation_type: 'fromContentDetail' })
   }
-
 
   useEffect(() => {
     handleDetails()
@@ -189,7 +187,31 @@ const ContentDetail = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
+  console.log("contentData:", contentData)
 
+  async function handleBuyNow() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
+        console.log("ADD_TO_CART~ res:", res)
+        if (res.status == 200) {
+          setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
+          setIsLoading(false);
+          navigation.navigate('Checkout', { data: contentData?.attributes?.published_by })
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
   function handleGoToCart() {
     navigation.navigate("CartScreen")
   };
@@ -217,6 +239,7 @@ const ContentDetail = (props: any) => {
         renderItem={renderItem}
         viewConfigRef={viewConfigRef}
         onViewRef={onViewRef}
+        handleBuyNow={handleBuyNow}
         imageArray={imageArray}
         scrollX={scrollX}
         params={params}

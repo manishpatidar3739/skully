@@ -21,6 +21,7 @@ interface editProfileInterface {
   setBannerPickerData(source: any): unknown;
   bioData: string | undefined;
   handleBioData(e: string): void;
+  formattedNumber: any;
   bannerPicker: any;
   handleDeleteAccount: any;
   handleCountryCode: ((event: GestureResponderEvent) => void) | undefined;
@@ -275,7 +276,7 @@ const EditProfileView = (props: editProfileInterface) => {
                                 />
                               </View>
                               <View style={{ flex: 0.7 }}>
-                                {props?.userProfileData?.has_phone_verified ?
+                                {props?.formattedNumber ? props?.userProfileData?.has_phone_verified ?
                                 <View>
                                   <Text style={{color:colors?.greenLabelColor,fontFamily:fonts.light,fontSize:verticalScale(9)}}>Verified</Text>
                                   </View>
@@ -285,7 +286,7 @@ const EditProfileView = (props: editProfileInterface) => {
                                       width: verticalScale(25),
                                       height: verticalScale(25),
                                     }} source={ICON_WARNING} />
-                                  </TouchableOpacity>
+                                  </TouchableOpacity>: null
                                 }
                               </View>
                             </View>

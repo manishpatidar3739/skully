@@ -289,12 +289,14 @@ const EditProfile = () => {
       return formattedNumber;
     } else {
       // Handle invalid input (not a 10-digit number)
-      return 'Invalid phone number';
+      return null;
     }
   }
 
   // Example usage:
   const formattedNumber = formatPhoneNumber(userData?.data?.data?.attributes?.phone_number);
+  console.log("🚀 ~ file: index.tsx:298 ~ EditProfile ~ formattedNumber:", formattedNumber)
+  console.log(".phone_number------:", userData?.data?.data)
   // console.log(formattedNumber); // Output: +91-XXXX22
 
   return (
@@ -319,6 +321,7 @@ const EditProfile = () => {
         setBannerPickerData={setBannerPickerData}
         setBannerPicker={setBannerPicker}
         handleVerifyOtp={handleVerifyOtp}
+        formattedNumber={formattedNumber}
       />
 
 

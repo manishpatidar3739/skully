@@ -18,6 +18,7 @@ interface ButtonInterface {
     loading?: boolean;
     buttonImageContainer?: any;
     buttonContainer?: any;
+    isButtonDisabled?: any;
 }
 const Button = (props: ButtonInterface) => {
     const {
@@ -54,9 +55,13 @@ const Button = (props: ButtonInterface) => {
             </View>
             <View style={[styles.buttonContainer,props.buttonContainer]}>
                 {props.loading ?
-                    <AnimatedLottieView
+                   !props.isButtonDisabled ? <AnimatedLottieView
                         style={styles.buttonLoaderStyle}
-                        source={BUTTON_LOADER} autoPlay loop />
+                        source={BUTTON_LOADER} autoPlay loop />:
+                        <Text
+                        style={[btnLabelStyle, props.buttonLabelStyle]}>
+                        {props.buttonText}
+                    </Text>
                     :
                     <Text
                         style={[btnLabelStyle, props.buttonLabelStyle]}>
