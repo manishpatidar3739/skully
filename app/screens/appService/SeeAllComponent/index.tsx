@@ -128,6 +128,33 @@ const SeeAllView = (props: any) => {
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
+  async function handleBuyNow(params:any,index:number) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + params?.id, null, header);
+        if (res.status == 200) {
+          const renderData = renderdata;
+          let data: any = [...renderData];
+          data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
+          setRenderdata(data);
+          navigation.navigate('Checkout', { data: params?.attributes?.published_by })
+
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+
+
+  }
  
   function handleGoToCart() {
     navigation.navigate("CartScreen")
@@ -145,17 +172,28 @@ const SeeAllView = (props: any) => {
             </TouchableOpacity>}
         </ImageBackground>
         <View style={styles.contentSecondData}>
-          <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
-          <Text numberOfLines={2} style={styles.contentDescription}>{item?.attributes?.description}</Text>
-          <Text style={styles.priceTextStyle}>{item?.attributes?.prices}</Text>
-          <View style={styles.addToCarytMainView}>
-            <View style={styles.buyNowView}>
+        <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+        <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
+        <View style={styles.addToCarytMainView}>
+            <TouchableOpacity   onPress={() => handleBuyNow(item,index)} disabled={item?.attributes?.in_cart ? true: false} style={[styles.buyNowView,{ opacity: item?.attributes?.in_cart ? 0.7 : 1 }]}>
               <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
-            </View>
+            </TouchableOpacity>
             <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item,index)} style={styles.addToCartView}>
               <Text style={styles.addToCartText}>{item?.attributes?.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
             </TouchableOpacity>
           </View>
+         {/* <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
+          <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+          <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
+          <View style={styles.addToCarytMainView}>
+            <TouchableOpacity   onPress={() => handleBuyNow(item,index)} disabled={item?.attributes?.in_cart ? true: false} style={[styles.buyNowView,{ opacity: item?.attributes?.in_cart ? 0.7 : 1 }]}>
+              <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item,index)} style={styles.addToCartView}>
+              <Text style={styles.addToCartText}>{item?.attributes?.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
+            </TouchableOpacity>
+          </View> */}
         </View>
       </TouchableOpacity>
     )

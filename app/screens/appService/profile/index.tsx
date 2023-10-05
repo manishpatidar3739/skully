@@ -13,12 +13,13 @@ import { BASEURL } from "../../../services/config";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Profile = () => {
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { userData }: any = useContext(UserContext);
+  const { userData,setUserData }: any = useContext(UserContext);
   const isFocused = useIsFocused();
   const [isLoading, setIsLoading] = useState(true);
   const [likesData, setLikesData] = useState([]);
@@ -243,7 +244,6 @@ const Profile = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.PROFILE_DATA, null, header);
-        console.log("PROFILE_DATA ~ res:", res)
         if (res.status == 200) {
           setYourPurchase(res?.data?.data?.attributes?.purchased_hats)
           setSuggestedList(res?.data?.data?.attributes?.suggested_for_you)
@@ -251,6 +251,8 @@ const Profile = () => {
           setUserFollowerCount(res?.data?.data?.attributes?.followers_count);
           setUserFollowingCount(res?.data?.data?.attributes?.following_count);
           setIsLoading(false);
+          await AsyncStorage.setItem('userData', JSON.stringify(res));
+          await setUserData(res);
           setSuggestedForYouLabel(res?.data?.metadata?.section_names?.current_user_profile_page_suggested_for_you)
           setPurchasedHatsLabel(res?.data?.metadata?.section_names?.current_user_profile_page_your_purchase)
         }

@@ -62,7 +62,6 @@ const OtherUserProfile = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.OTHER_USER_PROFILE + ID, null, header);
-        console.log("OTHER_USER_PROFILE ~ res:", res)
         if (res.status == 200) {
           setIsFollowing(res?.data?.data?.attributes.is_followed_by_me)
           setOtherUserProfile(res?.data?.data)

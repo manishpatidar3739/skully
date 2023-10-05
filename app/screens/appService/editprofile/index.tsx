@@ -242,7 +242,6 @@ const EditProfile = () => {
         }
         try {
           const res = await apiCall('GET', apiEndPoints.PHONE_OTP_VERIFICATION + "?otp=" + otp, null, header);
-          console.log("PHONE_OTP_VERIFICATION res:", res)
           if (res.data.success === true) {
             setIsLoading(false)
             await AsyncStorage.setItem('userData', JSON.stringify(res));
@@ -295,8 +294,6 @@ const EditProfile = () => {
 
   // Example usage:
   const formattedNumber = formatPhoneNumber(userData?.data?.data?.attributes?.phone_number);
-  console.log("🚀 ~ file: index.tsx:298 ~ EditProfile ~ formattedNumber:", formattedNumber)
-  console.log(".phone_number------:", userData?.data?.data)
   // console.log(formattedNumber); // Output: +91-XXXX22
 
   return (

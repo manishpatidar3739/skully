@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
     color: colors.blackCommonColor
   },
   imageMainContain: {
-    height: verticalScale(110),
+    height: DimensionsScale.width * 0.3 - verticalScale(10),
   },
   mainHatImageStyle: {
     width: DimensionsScale.width * 0.3 - 10,
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingTop: verticalScale(10),
     textTransform: 'capitalize',
-    width: '95%'
+    width: verticalScale(100),
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),

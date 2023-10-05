@@ -206,7 +206,7 @@ const SearchScreen = () => {
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )

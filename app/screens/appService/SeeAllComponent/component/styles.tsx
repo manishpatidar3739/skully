@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.normal
   },
   imageMainContain: {
-    height: verticalScale(110),
+    height: DimensionsScale.width * 0.3 - verticalScale(10),
   },
   mainHatImageStyle: {
     width: DimensionsScale.width * 0.3 - verticalScale(12),
@@ -55,7 +55,8 @@ const styles = StyleSheet.create({
     fontFamily: fonts.light,
     lineHeight: 20,
     paddingTop: verticalScale(5),
-    width: '95%'
+    width: verticalScale(100),
+    textTransform:'capitalize'
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
@@ -106,7 +107,7 @@ const styles = StyleSheet.create({
   contentSecondData: {
     width: '70%',
     paddingLeft: verticalScale(10),
-    top: verticalScale(10)
+    height: DimensionsScale.width * 0.3 - verticalScale(10),
   },
   contentTitle: {
     fontFamily: fonts.heavy,
@@ -130,12 +131,13 @@ const styles = StyleSheet.create({
   priceTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
-    paddingVertical: verticalScale(9),
+    paddingVertical: verticalScale(2),
+    paddingBottom: verticalScale(18),
     color: colors.blackCommonColor
   },
   addToCarytMainView: {
     flexDirection: 'row',
-    bottom: verticalScale(25),
+    bottom: verticalScale(10),
   },
   buyNowView: {
     justifyContent: 'center',
