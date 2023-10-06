@@ -32,7 +32,7 @@ const MyAddressScreen = (props: any) => {
   useEffect(() => {
     handleList()
     setIsLoading(true);
-  }, [userData, isFocused]);
+  }, [isFocused]);
 
   async function handleList() {
     try {

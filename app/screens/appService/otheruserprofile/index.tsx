@@ -50,7 +50,7 @@ const OtherUserProfile = (props: any) => {
 
   useEffect(() => {
     handleOtherUserData()
-  }, [userData, isFocused]);
+  }, [isFocused]);
 
   async function handleOtherUserData() {
     try {

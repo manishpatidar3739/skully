@@ -35,8 +35,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
   const navigation: any = useNavigation();
   return (
     <View style={[styles.mainContainer, { backgroundColor: colors.primaryThemeGradient }]}>
-
-      <View style={{ flex: 1 }}>
+      <View style={{}}>
         <View style={{ paddingHorizontal: verticalScale(20), flexDirection: 'row', alignItems: 'center', paddingVertical: verticalScale(30) }}>
           <View style={{ flex: 5.2 }}>
             <RNTextInput
@@ -98,10 +97,9 @@ const SearchingHats = (props: SearchingHatsInterface) => {
         </View>
 
       </View>
-      <View style={{ flex: 4 }}>
-        <View style={{ paddingTop: Platform.OS == 'ios' ? verticalScale(20) : verticalScale(20) }}>
-          <Image style={styles.borderStyles} source={LINE_IMAGE} />
-        </View>
+      <View style={{}}>
+        <ScrollView contentContainerStyle={{flexGrow:1}} style={{height:DimensionsScale.height/1.5}} >
+
         {props?.filteredData ?
           <View style={{ width: '100%', alignItems: props.filterData.length > 2 ? 'center' : 'flex-start' }}>
             <FlatList
@@ -169,6 +167,9 @@ const SearchingHats = (props: SearchingHatsInterface) => {
 
           </ScrollView>
         }
+      
+      </ScrollView>
+      
       </View>
     </View>
   );

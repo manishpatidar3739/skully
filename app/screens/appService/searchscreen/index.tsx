@@ -42,7 +42,9 @@ const SearchScreen = () => {
   useEffect(() => {
     handleList();
     handleFilterList();
-  }, [userData, searchInput, isFocused]);
+  console.log("🚀 ~ file: index.tsx:46 ~ SearchScreen ~ searchInput:", searchInput)
+
+  }, [searchInput, isFocused]);
 
   async function handleList() {
     // setIsLoading(true);

@@ -232,7 +232,7 @@ const Profile = () => {
 
   useEffect(() => {
     handleList()
-  }, [userData, isFocused]);
+  }, [isFocused]);
 
   async function handleList() {
     try {

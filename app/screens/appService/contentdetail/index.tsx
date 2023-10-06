@@ -97,7 +97,7 @@ const ContentDetail = (props: any) => {
 
   useEffect(() => {
     handleDetails()
-  }, [userData, isFocused]);
+  }, [isFocused]);
 
   async function handleDetails() {
     try {
@@ -187,7 +187,6 @@ const ContentDetail = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
-  console.log("contentData:", contentData)
 
   async function handleBuyNow() {
     try {

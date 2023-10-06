@@ -37,6 +37,8 @@ const SignUpView = (props: signUpInterface) => {
       onPress={() => Keyboard.dismiss()}
     >
       <KeyboardAvoidingView
+          {...(Platform.OS === 'ios' && { behavior: 'padding' })}
+      // keyboardVerticalOffset={Platform.select({ios: 0, android: 500})}
         behavior={Platform.OS === 'ios' ? "padding" : undefined}
         style={[styles.welcomeScreen]}
       >

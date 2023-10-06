@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
         alignSelf: 'flex-start',
         paddingVertical: verticalScale(10),
         flexDirection: 'row',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     filterSelectedText: {
         fontFamily: fonts.light,

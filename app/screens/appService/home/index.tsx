@@ -11,6 +11,7 @@ import { UserContext } from "../../../utils/UserContext";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { BASEURL } from "../../../services/config";
 import { Platform } from "react-native";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 const Home = () => {
   const { userData }: any = useContext(UserContext);
@@ -19,7 +20,7 @@ const Home = () => {
   const [mostPopular, setMostPopular] = useState([]);
   const [yourLikes, setYourLikes] = useState([]);
   const [lookingForData, setLookingForData] = useState([]);
-  const [otherOption, setOtherOption] = useState([ ]);
+  const [otherOption, setOtherOption] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSearching, setIsSearching] = useState(false);
   const [hatWeeks, setHatWeeks] = useState([]);
@@ -32,7 +33,7 @@ const Home = () => {
   useEffect(() => {
     handleList()
     handleLookingForData()
-  }, [userData, isFocused]);
+  }, [userData,isFocused]);
 
   async function handleList() {
     try {
@@ -126,9 +127,10 @@ const Home = () => {
       mostpopulardata[index]["attributes"]['is_liked'] = !mostpopulardata[index]["attributes"]['is_liked']
     } else {
       const filterArr = mostpopulardata.filter((item: any) => {
-        if (item.attributes.likes_count == 1) {
-          return item.id !== id
-        } else if (item.id == id) {
+        // if (item.attributes.likes_count == 1) {
+        //   return item.id !== id
+        // } else 
+        if (item.id == id) {
           let arr = item;
           arr.attributes.is_liked = false
           return { ...arr }
@@ -138,6 +140,7 @@ const Home = () => {
       })
       setMostPopular(filterArr);
       !isLiked && data.splice(index, 1)
+      
     }
     setYourLikes(data);
     setMostPopular(mostpopulardata);
@@ -148,7 +151,7 @@ const Home = () => {
     navigation.navigate("ContentDetail", { data: item })
   };
 
-  function handleMostPopularHats({ item, index }: any) {
+  const handleMostPopularHats = ({ item, index }: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
           <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
@@ -169,7 +172,7 @@ const Home = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+          <Image style={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -177,7 +180,7 @@ const Home = () => {
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle,{width:verticalScale(90)}]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -201,7 +204,7 @@ const Home = () => {
     return (
       <TouchableOpacity style={styles.brandItemView}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.otherOptionImage} source={{ uri:  item?.attributes?.picture_url }} />
+          <Image style={styles.otherOptionImage} source={{ uri: item?.attributes?.picture_url }} />
         </View>
         <View style={{ top: verticalScale(10) }}>
           <Text style={styles.otherOptionText} >{item?.attributes?.name}</Text>
@@ -247,4 +250,30 @@ const Home = () => {
   );
 };
 export default React.memo(Home);
+
+// const MostPopularLoading = ({ item, index, handleDetail, handlePopularFvrt }: any) => {
+//   const [mostPopularOnLoadImage, setMostPopularOnLoadImage] = useState(false);
+//   return (
+//     <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
+//       {mostPopularOnLoadImage && <View style={{ position: 'absolute', zIndex: 999 }}>
+//         <SkeletonPlaceholder>
+//           <View style={styles.mainHatImageStyle} />
+//         </SkeletonPlaceholder>
+//       </View>}
+//       <Image
+//         onLoadStart={() => setMostPopularOnLoadImage(true)}
+//         onLoadEnd={() => setMostPopularOnLoadImage(false)}
+//         style={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+//       {item?.attributes?.is_liked ?
+//         <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
+//           <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+//         </TouchableOpacity> :
+//         <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, true)}>
+//           <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+//         </TouchableOpacity>}
+//       <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+//       <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+//     </TouchableOpacity>
+//   )
+// };
 

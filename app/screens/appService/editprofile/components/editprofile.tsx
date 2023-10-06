@@ -70,6 +70,8 @@ const EditProfileView = (props: editProfileInterface) => {
     }
   };
   const formatted_date = moment(props?.userProfileData?.date ? props?.userProfileData?.date : new Date()).format('MM/DD/YYYY');
+  const momentDate = moment(formatted_date, 'MM/DD/YYYY');
+  const javascriptDate = momentDate.toDate();
 
   return (
     <TouchableOpacity
@@ -243,7 +245,7 @@ const EditProfileView = (props: editProfileInterface) => {
                           maximumDate={new Date()}
                           value={props?.userProfileData?.date ? moment(props?.userProfileData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
                           isDatePicker={true}
-                          selecteddate={formatted_date ? new Date(formatted_date) : new Date()}
+                          selecteddate={formatted_date ? javascriptDate : new Date()}
                           renderTime={(time: any) => { }}
                           textDatePicker={'Date of birth'}
                           MainCalenderIcon={{ tintColor: colors.darkGreyColor }}

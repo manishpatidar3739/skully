@@ -27,7 +27,7 @@ const CartScreenView = (props: any) => {
 
   useEffect(() => {
     handleCartListing();
-  }, [userData, isFocused])
+  }, [isFocused])
   async function handleCartListing() {
     try {
       const header = {

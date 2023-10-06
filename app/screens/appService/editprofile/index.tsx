@@ -152,6 +152,7 @@ const EditProfile = () => {
             banner_picture_url: res?.data?.data?.attributes?.banner_picture_url,
             has_phone_verified: res?.data?.data?.attributes?.has_phone_verified,
           });
+          setSelectedCountryCode(res?.data?.data?.attributes?.isd)
           showCustomAlertMessage('Success !!', 'Profile update successfully updated', 'success');
           navigation.navigate("Profile");
         }
@@ -246,6 +247,7 @@ const EditProfile = () => {
             setIsLoading(false)
             await AsyncStorage.setItem('userData', JSON.stringify(res));
             await setUserData(res);
+            setSelectedCountryCode(res?.data?.data?.attributes?.isd)
             await setUserProfileData({
               email: res?.data?.data?.attributes?.email,
               username: res?.data?.data?.attributes?.username,
