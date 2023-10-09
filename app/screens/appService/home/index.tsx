@@ -12,6 +12,7 @@ import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { BASEURL } from "../../../services/config";
 import { Platform } from "react-native";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const Home = () => {
   const { userData }: any = useContext(UserContext);
@@ -154,7 +155,7 @@ const Home = () => {
   const handleMostPopularHats = ({ item, index }: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
-          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
           {item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
@@ -172,7 +173,7 @@ const Home = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
           {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -188,7 +189,7 @@ const Home = () => {
   function handleLookingForItem({ item, index }: any) {
     return (
       <TouchableOpacity style={styles.lookinForNewMainContain}>
-        <Image style={styles.hatImageLookingFor} source={{ uri: item?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.picture_url  }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
           <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
@@ -204,7 +205,7 @@ const Home = () => {
     return (
       <TouchableOpacity style={styles.brandItemView}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.otherOptionImage} source={{ uri: item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.otherOptionImage} source={{ uri: item?.attributes?.picture_url  }} />
         </View>
         <View style={{ top: verticalScale(10) }}>
           <Text style={styles.otherOptionText} >{item?.attributes?.name}</Text>
@@ -250,30 +251,4 @@ const Home = () => {
   );
 };
 export default React.memo(Home);
-
-// const MostPopularLoading = ({ item, index, handleDetail, handlePopularFvrt }: any) => {
-//   const [mostPopularOnLoadImage, setMostPopularOnLoadImage] = useState(false);
-//   return (
-//     <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
-//       {mostPopularOnLoadImage && <View style={{ position: 'absolute', zIndex: 999 }}>
-//         <SkeletonPlaceholder>
-//           <View style={styles.mainHatImageStyle} />
-//         </SkeletonPlaceholder>
-//       </View>}
-//       <Image
-//         onLoadStart={() => setMostPopularOnLoadImage(true)}
-//         onLoadEnd={() => setMostPopularOnLoadImage(false)}
-//         style={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-//       {item?.attributes?.is_liked ?
-//         <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
-//           <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
-//         </TouchableOpacity> :
-//         <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, true)}>
-//           <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-//         </TouchableOpacity>}
-//       <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
-//       <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
-//     </TouchableOpacity>
-//   )
-// };
 

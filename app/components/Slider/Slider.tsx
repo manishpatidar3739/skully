@@ -17,6 +17,7 @@ import { fonts } from '../../theme/Fonts';
 import { colors } from '../../theme/colors';
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import { BASEURL } from '../../services/config';
+import ImageLoader from '../ImageLoader/imageloader';
 
 const styles = StyleSheet.create({
   imageSliderContainer: {
@@ -81,10 +82,7 @@ const Slider = (props: sliderInterface) => {
     return (
         <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
           <View key={index} style={styles.imageSliderContainer}>
-            <Image
-              source={{ uri:  item?.attributes?.picture_url }}
-              style={styles.imageSliderContainer}
-            />
+              <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: item?.attributes?.picture_url  }} />
             <View style={styles.overlay}>
               <LinearGradient colors={[
                 'rgba(0, 0, 0, 0.01)',

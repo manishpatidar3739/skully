@@ -22,6 +22,7 @@ import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { CART_PREPARING } from "../../../theme/lottiejson";
 import AnimatedLottieView from "lottie-react-native";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const ContentDetail = (props: any) => {
   const params = props?.route?.params?.data
@@ -75,11 +76,7 @@ const ContentDetail = (props: any) => {
         :
         <TouchableOpacity>
           <View key={index} style={styles.imageSliderContainer}>
-            <Image
-              source={{ uri: contentData?.attributes?.picture_url }}
-              // source={item.image}
-              style={styles.imageSliderContainer}
-            />
+          <ImageLoader mainImageStyle={styles.imageSliderContainer}  source={{ uri: contentData?.attributes?.picture_url }} />
           </View>
         </TouchableOpacity>
     );
@@ -87,13 +84,15 @@ const ContentDetail = (props: any) => {
 
   function handleBack() {
     navigation.goBack();
-  }
+  };
+
   function handleSellerInfo() {
     setSellerInfoModal(true);
-  }
+  };
+
   function handleSellerProfile() {
     navigation.navigate("OtherUserProfile", { data: contentData, navigation_type: 'fromContentDetail' })
-  }
+  };
 
   useEffect(() => {
     handleDetails()
@@ -202,7 +201,7 @@ const ContentDetail = (props: any) => {
         if (res.status == 200) {
           setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
           setIsLoading(false);
-          navigation.navigate('Checkout', { data: contentData?.attributes?.published_by })
+          navigation.navigate('Checkout', { data: contentData?.attributes?.uploaded_by })
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -269,8 +268,8 @@ const ContentDetail = (props: any) => {
               </View>
             </View>
             <View style={{ flex: 5.8, paddingHorizontal: verticalScale(20) }}>
-              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.published_by?.bio ? 'left' : 'center' }]}>
-                {contentData?.attributes?.published_by?.bio ? contentData?.attributes?.published_by?.bio : "There is no seller info"}
+              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.uploaded_by?.bio ? 'left' : 'center' }]}>
+                {contentData?.attributes?.uploaded_by?.bio ? contentData?.attributes?.uploaded_by?.bio : "There is no seller info"}
               </Text>
             </View>
           </View>

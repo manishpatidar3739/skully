@@ -24,6 +24,7 @@ export async function apiCall(method: string, url: string, data: any = null, hea
             },
         };
         const result = removeNullUndefinedKeys(config);
+        console.log("🚀 ~ file: httpClient.tsx:27 ~ apiCall ~ result:", result)
         return new Promise((resolve, reject) => {
             axios(result)
                 .then(async (response) => {

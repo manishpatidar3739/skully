@@ -16,6 +16,7 @@ import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const SearchScreen = () => {
   const { userData }: any = useContext(UserContext);
@@ -42,8 +43,6 @@ const SearchScreen = () => {
   useEffect(() => {
     handleList();
     handleFilterList();
-  console.log("🚀 ~ file: index.tsx:46 ~ SearchScreen ~ searchInput:", searchInput)
-
   }, [searchInput, isFocused]);
 
   async function handleList() {
@@ -200,7 +199,7 @@ const SearchScreen = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
           {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -217,7 +216,7 @@ const SearchScreen = () => {
   function handleSuggestedForYou({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
         {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
           <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
         </TouchableOpacity> :
@@ -233,7 +232,7 @@ const SearchScreen = () => {
   function handleHatTypes({ item, index }: any) {
     return (
       <TouchableOpacity style={styles.lookinForNewMainContain}>
-        <Image style={styles.hatImageLookingFor} source={{ uri:  item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.attributes?.picture_url  }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
           <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
@@ -390,7 +389,7 @@ const SearchScreen = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
           {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :

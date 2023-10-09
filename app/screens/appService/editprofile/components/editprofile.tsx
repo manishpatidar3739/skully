@@ -14,6 +14,7 @@ import Header from "../../../../components/Header";
 import FormImagePicker from "../../../../components/ImagePicker/ImagePicker";
 import { BASEURL } from "../../../../services/config";
 import { fonts } from "../../../../theme/Fonts";
+import ImageLoader from "../../../../components/ImageLoader/imageloader";
 
 interface editProfileInterface {
   handleVerifyOtp(mobileNumber: any): void;
@@ -54,10 +55,7 @@ const EditProfileView = (props: editProfileInterface) => {
       return (
         props?.userProfileData.profile_picture_url ?
           <View style={styles.mainImageView}>
-            <Image
-              source={{ uri: props?.userProfileData.profile_picture_url }}
-              style={styles.imageSelectedStyle}
-            />
+              <ImageLoader mainImageStyle={styles.imageSelectedStyle}  source={{ uri: props?.userProfileData.profile_picture_url }} />
           </View>
           :
           <View style={styles.mainImageView}>
@@ -280,7 +278,7 @@ const EditProfileView = (props: editProfileInterface) => {
                               <View style={{ flex: 0.7 }}>
                                 {props?.formattedNumber ? props?.userProfileData?.has_phone_verified ?
                                 <View>
-                                  <Text style={{color:colors?.greenLabelColor,fontFamily:fonts.light,fontSize:verticalScale(9)}}>Verified</Text>
+                                  <Text style={{color:colors?.greenLabelColor,fontFamily:fonts.light,fontSize:verticalScale(8)}}>Verified</Text>
                                   </View>
                                 :
                                   <TouchableOpacity onPress={() => props.handleVerifyOtp(values)}>

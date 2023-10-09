@@ -18,6 +18,7 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { apiCall } from "../../../utils/httpClient";
 import { BASEURL } from "../../../services/config";
 import RNTextInput from "../../../components/Input/RNTextInput";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const OtherUserProfile = (props: any) => {
   const params = props?.route?.params;
@@ -46,7 +47,7 @@ const OtherUserProfile = (props: any) => {
     setIsExpanded(!isExpanded);
   };
   const isFocused = useIsFocused();
-  const ID = params?.navigation_type == 'fromContentDetail' ? params?.data?.attributes?.published_by?.id : params?.data?.id;
+  const ID = params?.navigation_type == 'fromContentDetail' ? params?.data?.attributes?.uploaded_by?.id : params?.data?.id;
 
   useEffect(() => {
     handleOtherUserData()
@@ -290,7 +291,7 @@ const OtherUserProfile = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -307,7 +308,7 @@ const OtherUserProfile = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
         <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handlePublishedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -324,7 +325,7 @@ const OtherUserProfile = (props: any) => {
   function handlesoldHat({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
-          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :

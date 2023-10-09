@@ -1,5 +1,5 @@
-import React, { ReactNode } from "react";
-import { View, Text, Image, ScrollView, ListRenderItem, FlatList, TouchableOpacity, GestureResponderEvent, ImageBackground } from "react-native";
+import React, { ReactNode, useState } from "react";
+import { View, Text, Image, ScrollView, ListRenderItem, FlatList, TouchableOpacity, GestureResponderEvent, ImageBackground, ActivityIndicator } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
 import { LINE_IMAGE, NO_IMAGE_PROFILE, SEE_ALL_ARROW } from "../../../../theme/constantImages";
@@ -10,6 +10,8 @@ import strings from "../../../../components/locales";
 import moment from "moment";
 import { BASEURL } from "../../../../services/config";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import ImageLoader from "../../../../components/ImageLoader/imageloader";
+import { DimensionsScale } from "../../../../theme/Dimensions";
 
 interface AccountViewInterface {
   isLoading: any;
@@ -32,19 +34,20 @@ interface AccountViewInterface {
 }
 
 const AccountView = (props: AccountViewInterface) => {
-
   return (
     <View style={{ flex: 1, paddingTop: verticalScale(10) }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-        <ImageBackground style={styles.imageBackGroundStyle} source={{ uri:  props?.userData?.data?.data?.attributes?.banner_picture_url }}>
 
+        <ImageBackground
+          style={styles.imageBackGroundStyle} source={{ uri: props?.userData?.data?.data?.attributes?.banner_picture_url }}>
+          
           {props.isLoading ? <SkeletonPlaceholder>
             <View style={styles.profileViewContainer}>
               <View style={styles.userProfileStyle} />
             </View>
           </SkeletonPlaceholder> :
             <View style={styles.profileViewContainer}>
-              <Image style={styles.userProfileStyle} source={props?.userData?.data?.data?.attributes?.profile_picture_url ? { uri:  props?.userData?.data?.data?.attributes?.profile_picture_url } : NO_IMAGE_PROFILE} />
+              <ImageLoader mainImageStyle={styles.userProfileStyle} source={props?.userData?.data?.data?.attributes?.profile_picture_url ? { uri: props?.userData?.data?.data?.attributes?.profile_picture_url } : NO_IMAGE_PROFILE} />
             </View>}
 
           {props.isLoading ?
@@ -65,6 +68,9 @@ const AccountView = (props: AccountViewInterface) => {
               <StarRating disable={true} totalStars={5} selectedStars={props?.userData?.data?.data?.attributes?.rating} onRate={(e: any) => { }} />}
           </View>
         </ImageBackground>
+
+
+
         <View style={{ flex: 1, paddingHorizontal: verticalScale(15) }}>
           <View style={{ paddingTop: verticalScale(15) }}>
             {props.isLoading ?

@@ -14,6 +14,7 @@ import ReviewView from "./Review";
 import Button from "../../../../components/Button";
 import { BASEURL } from "../../../../services/config";
 import moment from "moment";
+import ImageLoader from "../../../../components/ImageLoader/imageloader";
 
 interface OtherUserProfileInterface {
   isFollowing: any;
@@ -66,7 +67,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
 
           <ImageBackground source={{ uri:  props?.otherUserProfile?.attributes?.banner_picture_url }} style={styles.profileDetialView}>
             <View style={styles.profileViewContainer}>
-              <Image style={styles.userProfileStyle} source={{ uri:  props?.otherUserProfile?.attributes?.profile_picture_url }} />
+            <ImageLoader mainImageStyle={styles.userProfileStyle}  source={{ uri:  props?.otherUserProfile?.attributes?.profile_picture_url }} />
             </View>
             <Text style={styles.userNameTextStyle}>{props?.otherUserProfile?.attributes?.name}</Text>
             <Text style={styles.dateOfBirthText}>{props?.otherUserProfile?.attributes?.birthday ? moment(props?.otherUserProfile?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>

@@ -16,6 +16,7 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { DimensionsScale } from "../../../theme/Dimensions";
 import SeeAllComponent from "./component/seeallcomponent";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const SeeAllView = (props: any) => {
   const data = props?.route?.params;
@@ -86,7 +87,7 @@ const SeeAllView = (props: any) => {
   function handleRenderData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
@@ -143,7 +144,7 @@ const SeeAllView = (props: any) => {
           let data: any = [...renderData];
           data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
           setRenderdata(data);
-          navigation.navigate('Checkout', { data: params?.attributes?.published_by })
+          navigation.navigate('Checkout', { data: params?.attributes?.uploaded_by })
 
         }
       } catch (error: any) {

@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     fontSize: verticalScale(15),
     color: colors.blackCommonColor,
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
   },
   starRatingStyle: {
     width: verticalScale(16),

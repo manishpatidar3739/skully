@@ -7,6 +7,7 @@ import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
 import Button from "../../../../components/Button";
 import StarRating from "../../../../components/RatingComponent/Rating";
+import ImageLoader from "../../../../components/ImageLoader/imageloader";
 
 interface ContentDetailInterface {
   hatDetail: readonly any[] | null | undefined;
@@ -40,10 +41,12 @@ const ContentDetailView = (props: ContentDetailInterface) => {
           </TouchableOpacity>
         </View>
         <View style={styles.middleContainer}>
-          <Image style={styles.userImageStyle} source={props?.contentData?.attributes?.published_by?.profile_picture_url ? { uri:  props?.contentData?.attributes?.published_by?.profile_picture_url } : NO_IMAGE_PROFILE} />
+          <View>
+          <ImageLoader mainImageStyle={styles.userImageStyle}  source={props?.contentData?.attributes?.uploaded_by?.profile_picture_url ? { uri:  props?.contentData?.attributes?.uploaded_by?.profile_picture_url } : NO_IMAGE_PROFILE} />
+          </View>
           <View style={styles.userViewStyle}>
-            <Text style={styles.userNameStyle}>{props?.contentData?.attributes?.published_by?.name}</Text>
-            <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.published_by?.rating} onRate={(e: any) => { }} />
+            <Text style={styles.userNameStyle}>{props?.contentData?.attributes?.uploaded_by?.name}</Text>
+            <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.uploaded_by?.rating} onRate={(e: any) => { }} />
           </View>
         </View>
         <TouchableOpacity onPress={props.handleSellerInfo} style={styles.sellerInfoView}>

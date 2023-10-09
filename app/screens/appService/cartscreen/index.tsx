@@ -16,6 +16,7 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { BASEURL } from "../../../services/config";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import QuantityDropdown from "../../../components/QuantityDropDown";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const CartScreenView = (props: any) => {
   const navigation: any = useNavigation();
@@ -118,7 +119,7 @@ const CartScreenView = (props: any) => {
       <>
         <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
           <View style={styles.imageMainContain}>
-            <Image style={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+            <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
             <TouchableOpacity onPress={() => handleRemoveCartItem(item, false)} style={styles.touchlikeIconStyle}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={REMOVE_CART_ICON} />
             </TouchableOpacity>
@@ -170,7 +171,9 @@ const CartScreenView = (props: any) => {
       <>
         <View style={styles.mainCartItemContainer}>
           <View style={styles.userProfileContainer}>
-            <Image resizeMode="contain" style={styles.userProfileStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
+            <View>
+            <ImageLoader resizeMode="contain"  mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.profile_picture_url  }} />
+            </View>
             <View style={styles.mainProfileFirstContain}>
               <View style={styles.userNameContainer}>
                 <Text style={styles.userNameTextStyle}>{item?.attributes?.name}</Text>

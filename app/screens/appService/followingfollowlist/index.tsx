@@ -14,6 +14,7 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { BASEURL } from "../../../services/config";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const Followingfollowlist = (props: any) => {
   const navigation: any = useNavigation();
@@ -119,7 +120,7 @@ const Followingfollowlist = (props: any) => {
         <View style={styles.followerItemContainer}>
           <View style={styles.firstContainer}>
             <View style={styles.imageContainer}>
-              <Image resizeMode="contain" style={styles.userImageStyle} source={{ uri:  item?.attributes?.profile_picture_url }} />
+              <ImageLoader mainImageStyle={styles.userImageStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
               <View style={styles.userDetailContain}>
                 <Text style={styles.userNameText}>{item?.attributes?.name}</Text>
                 {props?.route?.params?.data?.id == userData?.data?.data?.id &&
@@ -178,7 +179,7 @@ const Followingfollowlist = (props: any) => {
         <View style={styles.followerItemContainer}>
           <View style={styles.firstContainer}>
             <View style={styles.imageContainer}>
-              <Image resizeMode="contain" style={styles.userImageStyle} source={{ uri:  item?.attributes?.profile_picture_url }} />
+              <ImageLoader mainImageStyle={styles.userImageStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
               <View style={styles.userDetailContain}>
                 <Text style={styles.userNameText}>{item?.attributes?.username}</Text>
                 <Text style={[styles.nameTextStyle]}>{item?.attributes?.name}</Text>

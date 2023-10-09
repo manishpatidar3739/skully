@@ -98,78 +98,78 @@ const SearchingHats = (props: SearchingHatsInterface) => {
 
       </View>
       <View style={{}}>
-        <ScrollView contentContainerStyle={{flexGrow:1}} style={{height:DimensionsScale.height/1.5}} >
-
-        {props?.filteredData ?
-          <View style={{ width: '100%', alignItems: props.filterData.length > 2 ? 'center' : 'flex-start' }}>
-            <FlatList
-              data={props.filterData}
-              showsHorizontalScrollIndicator={false}
-              keyExtractor={(_item, index) => `_key${index.toString()}`}
-              columnWrapperStyle={styles.filterFlatListContentStyle}
-              contentContainerStyle={{ paddingTop: verticalScale(15), alignSelf: props.filterData.length > 2 ? 'center' : 'flex-start' }}
-              numColumns={3}
-              ListEmptyComponent={() => {
-                return (
-                  props.isLoading ? (
-                    <View style={{ alignItems: 'center', paddingVertical: 10,justifyContent:'center', width:DimensionsScale.width/1}}>
-                      <ActivityIndicator size="large" color={colors.primaryRedColor} />
-                    </View>
-                  ) :<View style={{ width: DimensionsScale.width/1,height:300 }}>
-                    <Text style={styles.nofilterData}>No data found !!</Text>
-                  </View>
-                )
-              }}
-              renderItem={props.handlefilterData}
-            />
-          </View>
-          :
-          <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
-            {props?.recentData?.length > 0 &&
-              <>
-                <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
-                  <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Recent</Text>
-                  {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.recentData,'Recent')} style={styles.seeAllContainer}>
-                  <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-                  <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </TouchableOpacity> */}
-                </View>
-
-                <FlatList
-                  data={props?.recentData}
-                  ListEmptyComponent={() => {
-                    return (
-                      <View>
-                        <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(15), textAlign: 'center', color: colors.blackCommonColor }}>No Recent data</Text>
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }} style={{ height: DimensionsScale.height / 1.5 }} >
+          <Image style={[styles.borderStyles, { marginVertical: verticalScale(0), marginHorizontal: verticalScale(20), }]} source={LINE_IMAGE} />
+          {props?.filteredData ?
+            <View style={{ width: '100%', alignItems: props.filterData.length > 2 ? 'center' : 'flex-start' }}>
+              <FlatList
+                data={props.filterData}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(_item, index) => `_key${index.toString()}`}
+                columnWrapperStyle={styles.filterFlatListContentStyle}
+                contentContainerStyle={{ paddingTop: verticalScale(15), alignSelf: props.filterData.length > 2 ? 'center' : 'flex-start' }}
+                numColumns={3}
+                ListEmptyComponent={() => {
+                  return (
+                    props.isLoading ? (
+                      <View style={{ alignItems: 'center', paddingVertical: 10, justifyContent: 'center', width: DimensionsScale.width / 1 }}>
+                        <ActivityIndicator size="large" color={colors.primaryRedColor} />
                       </View>
-                    )
-                  }}
-                  showsHorizontalScrollIndicator={false}
-                  keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  renderItem={props.handleRecentData}
-                />
-              </>
-            }
-            <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
-              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Popular</Text>
-              {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.recentData,'Popular')} style={styles.seeAllContainer}>
+                    ) : <View style={{ width: DimensionsScale.width / 1, height: 300 }}>
+                      <Text style={styles.nofilterData}>No data found !!</Text>
+                    </View>
+                  )
+                }}
+                renderItem={props.handlefilterData}
+              />
+            </View>
+            :
+            <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
+              {props?.recentData?.length > 0 &&
+                <>
+                  <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
+                    <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Recent</Text>
+                    {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.recentData,'Recent')} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                 </TouchableOpacity> */}
-            </View>
+                  </View>
 
-            <FlatList
-              data={props.popularList}
-              showsHorizontalScrollIndicator={false}
-              keyExtractor={(_item, index) => `_key${index.toString()}`}
-              renderItem={props.handlePopularList}
-            />
+                  <FlatList
+                    data={props?.recentData}
+                    ListEmptyComponent={() => {
+                      return (
+                        <View>
+                          <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(15), textAlign: 'center', color: colors.blackCommonColor }}>No Recent data</Text>
+                        </View>
+                      )
+                    }}
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={(_item, index) => `_key${index.toString()}`}
+                    renderItem={props.handleRecentData}
+                  />
+                </>
+              }
+              <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
+                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Popular</Text>
+                {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.recentData,'Popular')} style={styles.seeAllContainer}>
+                  <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                  <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+                </TouchableOpacity> */}
+              </View>
 
-          </ScrollView>
-        }
-      
-      </ScrollView>
-      
+              <FlatList
+                data={props.popularList}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(_item, index) => `_key${index.toString()}`}
+                renderItem={props.handlePopularList}
+              />
+
+            </ScrollView>
+          }
+
+        </ScrollView>
+
       </View>
     </View>
   );

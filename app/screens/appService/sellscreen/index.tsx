@@ -11,13 +11,16 @@ import Modal from "react-native-modal";
 import strings from "../../../components/locales";
 import Button from "../../../components/Button";
 import { verticalScale } from "../../../utils/scale";
+import { apiCall } from "../../../utils/httpClient";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import apiEndPoints from "../../../utils/apiEndPoints";
 
 const SellScreen = () => {
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [isTermsAndCondition, setIsTermsAndCondition] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const { userData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
@@ -132,14 +135,36 @@ const SellScreen = () => {
   ]);
 
   useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false)
-    }, 3000);
+    handleList();
   }, [isFocused]);
+
+  async function handleList() {
+    setIsLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.GET_SELLER_HATS + '?publish_status=' + "drafted", null, header);
+        console.log("GET_SELLER_HATS ~ res:", res)
+        if (res.status == 200) {
+          setIsLoading(false);
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
   useEffect(() => {
     setTimeout(() => {
-      setTermsAndConfitionModal(true);
+      setTermsAndConfitionModal(false);
     }, 1500);
   }, [])
 
