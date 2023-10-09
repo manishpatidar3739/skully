@@ -101,17 +101,21 @@ const styles = StyleSheet.create({
   capNameText: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(20),
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform:'capitalize'
   },
   sizeTextStyle: {
     fontFamily: fonts.light,
     fontSize: verticalScale(13),
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform:'capitalize'
+
   },
   largeTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
-    color: colors.blackCommonColor
+    color: colors.blackCommonColor,
+    textTransform:'capitalize'
   },
   descrptionStyles: {
     fontFamily: fonts.light,
@@ -133,7 +137,39 @@ const styles = StyleSheet.create({
     width: '70%',
     alignSelf: 'center',
     marginVertical: verticalScale(20)
-  }
+  },
+
+  modalMainContainer: {
+    height: verticalScale(390),
+    backgroundColor: colors.commonWhiteColor,
+  },
+  firstModalContainer: {
+    flex: 0.2,
+    padding: 20,
+    alignItems: 'flex-end',
+  },
+  crossImageStyle: {
+    width: verticalScale(18),
+    height: verticalScale(18)
+  },
+  modalSecondContainer: {
+    flex: 5.8,
+    alignItems: 'center',
+    paddingBottom: verticalScale(30)
+  },
+  confirmationText: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(16),
+    width: '60%',
+    textAlign: 'center',
+    color:colors.blackCommonColor,
+    paddingBottom:verticalScale(15)
+  },
+  dropdownContainer: {
+    paddingHorizontal: 20,
+    width: verticalScale(250),
+    paddingVertical: verticalScale(5)
+  },
 });
 
 export default styles;

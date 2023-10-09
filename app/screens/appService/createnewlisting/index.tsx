@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Alert, Dimensions, Image, Linking, PermissionsAndroid, Platform, Text, TouchableOpacity, View } from "react-native";
 import CreateNewListingScreenView from "./components/createnewlisting";
 import * as yup from 'yup';
@@ -16,13 +16,21 @@ import { ImageSourcePropType } from "react-native";
 import LinearGradient from "react-native-linear-gradient";
 import { ImageBackground } from "react-native";
 import DeviceInfo from "react-native-device-info";
+import { UserContext } from "../../../utils/UserContext";
+import { showCustomAlertMessage } from "../../../components/showAlertMessage";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { apiCall } from "../../../utils/httpClient";
 
 const CreateNewListingScreen = () => {
+  const { userData, setUserData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const [photosList, setPhotosList] = useState<any>([]);
   const [isImageGrid, setIsImageGrid] = useState(false);
   const [selectedImages, setSelectedImages] = useState<any>([]);
+  console.log("🚀 ~ file: index.tsx:30 ~ CreateNewListingScreen ~ selectedImages:", selectedImages)
   const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
+  console.log("🚀 ~ file: index.tsx:31 ~ CreateNewListingScreen ~ isSelectedImages:", isSelectedImages)
+  const [isLoading, setIsLoading] = useState(false);
 
   const [colorsData, setColorsData] = useState([
     { value: 1, name: 'Red' },
@@ -72,9 +80,7 @@ const CreateNewListingScreen = () => {
       .required(strings.buyNowPriceRequired),
   });
 
-  function handleCreateNewListing() {
-
-  };
+ 
   function handlePublish() {
     navigation.navigate("ListingPreview")
   };
@@ -83,7 +89,78 @@ const CreateNewListingScreen = () => {
   };
   useEffect(() =>{
     fetchPhotos();
+    // handleFetchFilterList();
   },[])
+
+  async function handleCreateNewListing(title:any,description:any,price:any) {
+    const newPictureArray = isSelectedImages?.map((item:any) => ({
+      uri: item.node?.image?.uri,
+      name: 'profile_image.jpg',
+      type: item.node?.type,
+    }));
+    setIsLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      let formdata = new FormData();
+      formdata.append("hat_type_id", "2")
+      formdata.append("hat_color_id", "2")
+      formdata.append("hat_size_id", "2")
+      formdata.append("hat_condition_id", "4")
+      formdata.append("hat_brand_id", "2")
+      formdata.append("price", price)
+      formdata.append("buy_now_price", price)
+      formdata.append("description", description)
+      formdata.append("title", title)
+      formdata.append("available_quantity", 5)
+      formdata.append('picture', newPictureArray) 
+
+      try {
+        const res = await apiCall('POST', apiEndPoints.GET_CREATE_SELLER_HATS, formdata, header);
+        console.log("GET_CREATE_SELLER_HATS ~ res:", res)
+        if (res.status == 200) {
+          setIsLoading(false);
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
+//  async function handleFetchFilterList() {
+//     const header = {
+//       'Content-Type': 'application/json',
+//       'access-token': userData.headers['access-token'],
+//       'client': userData.headers.client,
+//       'uid': userData.headers.uid
+//     }
+//     try {
+//       const header = {
+//         'Content-Type': 'application/json',
+//         'access-token': userData.headers['access-token'],
+//         'client': userData.headers.client,
+//         'uid': userData.headers.uid
+//       }
+//       try {
+//     const res = await apiCall('GET', apiEndPoints.FILTER_LIST, null, header);
+//         console.log("FILTER_LIST ~ res:", res)
+//         if (res.status == 200) {
+//         }
+//       } catch (error: any) {
+//         showCustomAlertMessage('Error', error.errors[0], 'danger');
+//       }
+//     } catch (error: any) {
+//       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+//     }
+//   }
+
   async function fetchPhotos() {
     if (Platform.OS === 'android') {
       request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then((result) => {
@@ -245,10 +322,13 @@ const CreateNewListingScreen = () => {
   function handleImageData() {
     setIsImageGrid(false);
   }
+  function handleChangeImage() {
+    setIsImageGrid(true);
+  }
 
   function handleSelectedImages({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleChangeImage()} style={styles.listContain}>
           <Image style={styles.mainHatImageStyle} source={{ uri: item?.node?.image?.uri }} />
         <ImageBackground imageStyle={{borderRadius: verticalScale(6),borderTopLeftRadius:0,borderTopRightRadius:0}} style={[styles.mainHatImageStyle,{position:'absolute',height:verticalScale(30),justifyContent:'center',alignItems:'center',bottom:0,borderRadius:0}]}  source={IMAGE_BG_BLACK} >
           <Text style={{fontFamily:fonts.light,fontSize:verticalScale(13),color:colors.commonWhiteColor}}>Change image</Text>
@@ -276,6 +356,7 @@ const CreateNewListingScreen = () => {
           setListingData={setListingData}
           colorsData={colorsData}
           conditionData={conditionData}
+          isLoading={isLoading}
           sizeData={sizeData}
           handleCreateNewListing={handleCreateNewListing}
           handlePublish={handlePublish}

@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(18),
     color: colors.commonWhiteColor,
     fontFamily: fonts.heavy,
+    textAlign:'center'
   },
   contentTxt2: {
     fontSize: verticalScale(15),
@@ -91,7 +92,7 @@ const Slider = (props: sliderInterface) => {
               }>
                 <View style={{ paddingHorizontal: verticalScale(20), paddingVertical: verticalScale(35) }}>
                   <Text numberOfLines={1} style={styles.contentTxt}>
-                    {'Hat of the week'}
+                    {'HAT OF THE WEEK'}
                   </Text>
                   <Text numberOfLines={1} style={styles.contentTxt2}>
                     {item?.attributes?.description}

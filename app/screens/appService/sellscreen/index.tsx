@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, TouchableOpacity, Text, View } from 'react-native';
 import SellScreenView from "./components/sellscreen";
 import styles from "./components/styles";
-import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { UserContext } from "../../../utils/UserContext";
 import { colors } from "../../../theme/colors";
@@ -14,6 +14,7 @@ import { verticalScale } from "../../../utils/scale";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import apiEndPoints from "../../../utils/apiEndPoints";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const SellScreen = () => {
   const navigation: any = useNavigation();
@@ -21,118 +22,16 @@ const SellScreen = () => {
   const [isTermsAndCondition, setIsTermsAndCondition] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [soldItemLabel, setSoldItemLabel] = useState('');
+  const [activeLisitingLabel, setActiveLisitingLabel] = useState('');
+  const [draftListingLabel, setDraftListingLabel] = useState('');
   const { userData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
   const isFocused = useIsFocused();
-  const [soldItems, setsoldItems] = useState([
-    {
-      id: 0,
-      image: HAT6_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-  const [draftListing, setdraftListing] = useState([
-    {
-      id: 0,
-      image: HAT6_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
-  const [activeListings, setactiveListings] = useState([
-    {
-      id: 0,
-      image: HAT_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 240',
-    },
-    {
-      id: 1,
-      image: HAT3_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 2,
-      image: HAT2_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 3,
-      image: HAT1_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 4,
-      image: HAT5_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-    {
-      id: 5,
-      image: HAT4_IMAGE,
-      title: 'Orange Trilby Hat',
-      price: '$ 260',
-    },
-  ]);
+  const [soldItems, setSoldItems] = useState([]);
+  const [draftListing, setDraftListing] = useState([]);
+  const [activeListings, setactiveListings] = useState([]);
 
   useEffect(() => {
     handleList();
@@ -148,10 +47,16 @@ const SellScreen = () => {
         'uid': userData.headers.uid
       }
       try {
-        const res = await apiCall('GET', apiEndPoints.GET_SELLER_HATS + '?publish_status=' + "drafted", null, header);
-        console.log("GET_SELLER_HATS ~ res:", res)
+        const res = await apiCall('GET', apiEndPoints.GET_CREATE_SELLER_HATS, null, header);
         if (res.status == 200) {
           setIsLoading(false);
+          setSoldItems(res?.data?.data?.sold_and_fullfilled);
+          setactiveListings(res?.data?.data?.active_listing);
+          setDraftListing(res?.data?.data?.drafted);
+
+          setSoldItemLabel(res?.data?.metadata?.section_names?.your_store_page_sold_hats);
+          setActiveLisitingLabel(res?.data?.metadata?.section_names?.your_store_page_active_listing)
+          setDraftListingLabel(res?.data?.metadata?.section_names?.your_store_page_draft_listing);
         }
       } catch (error: any) {
         setIsLoading(false);
@@ -176,42 +81,47 @@ const SellScreen = () => {
     setSelectedTab(params);
   };
 
+  function handleSelectSoldItems(item: any) {
+    navigation.navigate("ListingPreview", { data: item, navType: 'Listings' })
+  };
+
   function handlesoldItems({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
-        <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+      <TouchableOpacity onPress={() => handleSelectSoldItems(item)} style={styles.listContain}>
+        <View>
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+          <View style={{ position: 'absolute', bottom: 15, left: 0, right: 0, top: 0, justifyContent: 'flex-end', alignItems: 'center' }}>
+            {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
+              <Text style={styles.statusTextStyle}>Fullfilled</Text>
+            </View>}
+            {item?.attributes?.fullfillment_status == "unfullfilled" && <View style={[styles.statusTextViewStyle, { backgroundColor: '#FDA9A9' }]}>
+              <Text style={[styles.statusTextStyle, { color: colors.commonRedColor }]}>Unfulfilled</Text>
+            </View>}
+          </View>
         </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle}>{item.price}</Text>
-      </View>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   };
 
   function handledraftListing({ item, index }: any) {
     return (
       <View style={styles.listContain}>
-        <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-        </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle}>{item.price}</Text>
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </View>
     )
   };
 
   function handleactiveListings({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
-        <View style={styles.imageMainContain}>
-          <Image style={styles.mainHatImageStyle} source={item.image} />
-          <Image style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-        </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item.price}</Text>
-      </View>
+      <TouchableOpacity onPress={() => handleSelectSoldItems(item)} style={styles.listContain}>
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
     )
   }
 
@@ -295,7 +205,7 @@ const SellScreen = () => {
   function handleEarningSeeAll() {
     navigation.navigate("PaymentHistory")
   };
-  
+
   function handleChecked(params: any) {
     if (params == 1) {
       setIsTermsAndCondition(!isTermsAndCondition)
@@ -327,6 +237,9 @@ const SellScreen = () => {
         handleDefaultCard={handleDefaultCard}
         handleBankDetails={handleBankDetails}
         handleEarningSeeAll={handleEarningSeeAll}
+        soldItemLabel={soldItemLabel}
+        activeLisitingLabel={activeLisitingLabel}
+        draftListingLabel={draftListingLabel}
       />
       <Modal
         isVisible={termsAndConfitionModal}

@@ -33,5 +33,6 @@ export default {
     QUANTITY_UPDATE: '/api/v1/cart/update_quantity',
     SEND_PHONE_OTP: '/api/v1/users/send_phone_otp',
     PHONE_OTP_VERIFICATION: '/api/v1/users/phone_otp_verification',
-    GET_SELLER_HATS: '/api/v1/seller/hats',
+    GET_CREATE_SELLER_HATS: '/api/v1/seller/hats',
+    SELLER_HAT_SHOW: '/api/v1/seller/hats/',
 }

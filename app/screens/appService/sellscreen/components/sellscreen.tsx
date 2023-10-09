@@ -30,6 +30,9 @@ interface SellScreenViewInterface {
   activeListings: any;
   handleactiveListings: any;
   handleEarningSeeAll: any;
+  soldItemLabel: any;
+  activeLisitingLabel: any;
+  draftListingLabel: any;
 }
 
 const SellScreenView = (props: SellScreenViewInterface) => {
@@ -41,11 +44,11 @@ const SellScreenView = (props: SellScreenViewInterface) => {
           'rgba(0, 0, 0, 1)',
           'rgba(0, 0, 0, 1)']
         }> */}
-          {/* <ImageBackground style={styles.mainImageHeaderBack} source={HEADER_POSTER} > */}
-          <View style={styles.mainImageHeaderBack} >
+        {/* <ImageBackground style={styles.mainImageHeaderBack} source={HEADER_POSTER} > */}
+        <View style={styles.mainImageHeaderBack} >
           <Text style={styles.youtStoreText}>{strings.yourStoreLabel}</Text>
-          </View>
-          {/* </ImageBackground> */}
+        </View>
+        {/* </ImageBackground> */}
         {/* </LinearGradient> */}
       </View>
       <View style={styles.secondContainer}>
@@ -69,6 +72,9 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             handleNewListing={props.handleNewListing}
             isLoading={props.isLoading}
             draftListing={props.draftListing}
+            soldItemLabel={props.soldItemLabel}
+            activeLisitingLabel={props.activeLisitingLabel}
+            draftListingLabel={props.draftListingLabel}
           />
         }
         {props.selectedTab == 2 &&

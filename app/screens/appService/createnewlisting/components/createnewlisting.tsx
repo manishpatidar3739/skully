@@ -25,6 +25,7 @@ interface CreateNewListingInterface {
   newListingSchema: any;
   handleUpload: any;
   styleData: any;
+  isLoading: any;
 }
 
 const CreateNewListing = (props: CreateNewListingInterface) => {
@@ -75,12 +76,12 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                     </View>
                   )
                 }
-                <Button
+              {props?.isSelectedImages?.length > 0 ? null :  <Button
                   buttonType={'secondary'}
                   buttonText={strings.uploadLabel}
                   onPress={props.handleUpload}
                   style={styles.uploadStyle}
-                />
+                />}
                 <View style={styles.mainFormikContainer}>
                   <Formik
                     enableReinitialize
@@ -233,6 +234,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               buttonText={strings.saveLabel}
                               onPress={handleSubmit}
                               style={styles.buttonStyle}
+                              loading={props.isLoading}
                             />
                           </View>
                           <View style={styles.buttonContainer}>
@@ -240,7 +242,9 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               buttonText={strings.publishLabel}
                               buttonType={'tertiary'}
                               style={styles.buttonStyle}
-                              onPress={props.handlePublish}
+                              // onPress={props.handlePublish}
+                              onPress={handleSubmit}
+                              loading={props.isLoading}
                             />
                           </View>
                         </View>

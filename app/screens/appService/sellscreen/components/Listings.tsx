@@ -18,6 +18,9 @@ interface ListingsInterface {
   handlesoldItems: ListRenderItem<any> | null | undefined;
   activeListings: any;
   handleactiveListings: ListRenderItem<any> | null | undefined;
+  soldItemLabel: any;
+  activeLisitingLabel: any;
+  draftListingLabel: any;
 }
 
 const Listings = (props: ListingsInterface) => {
@@ -29,11 +32,11 @@ const Listings = (props: ListingsInterface) => {
           {props?.soldItems?.length > 0 &&
             <>
               <View style={styles.contentTextContainer}>
-                <Text style={styles.contentTitleStyle}>Sold Items</Text>
-                <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Sold Items')} style={styles.seeAllContainer}>
+                <Text style={styles.contentTitleStyle}>{props?.soldItemLabel}</Text>
+                {/* <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, props?.soldItemLabel)} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
               </View>
             </>
           }
@@ -67,18 +70,15 @@ const Listings = (props: ListingsInterface) => {
               contentContainerStyle={{ paddingBottom: verticalScale(10) }}
             />}
         </View>
-
-
-
         {props?.activeListings?.length > 0 &&
           <>
             <Image style={[styles.borderStyles,{width:'100%'}]} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
-              <Text style={styles.contentTitleStyle}>Active Listing</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Active Listing')} style={styles.seeAllContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.activeLisitingLabel}</Text>
+              {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.activeListings, props?.activeLisitingLabel)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
           </>
         }
@@ -105,22 +105,23 @@ const Listings = (props: ListingsInterface) => {
           </View>
           :
           <FlatList
-            data={props.activeListings}
+            data={props?.activeListings?.slice(0, 6)}
             showsHorizontalScrollIndicator={false}
             keyExtractor={(_item, index) => `_key${index.toString()}`}
             numColumns={3}
             contentContainerStyle={{ paddingBottom: verticalScale(10) }}
             renderItem={props.handleactiveListings}
           />}
+
         {props?.draftListing?.length > 0 &&
           <>
             <Image style={[styles.borderStyles,{width:'100%'}]} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
-              <Text style={styles.contentTitleStyle}>Draft Listing</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, 'Draft Listing')} style={styles.seeAllContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.draftListingLabel}</Text>
+              {/* <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, props?.draftListingLabel)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-              </TouchableOpacity>
+              </TouchableOpacity> */}
             </View>
           </>
         }

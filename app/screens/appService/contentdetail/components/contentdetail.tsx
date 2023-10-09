@@ -40,14 +40,14 @@ const ContentDetailView = (props: ContentDetailInterface) => {
             <Image style={styles.backIconStyle} source={BACK_ICON} />
           </TouchableOpacity>
         </View>
-        <View style={styles.middleContainer}>
-          <View>
+        <View style={[styles.middleContainer]}>
+          <TouchableOpacity onPress={props.handleSellerProfile} >
           <ImageLoader mainImageStyle={styles.userImageStyle}  source={props?.contentData?.attributes?.uploaded_by?.profile_picture_url ? { uri:  props?.contentData?.attributes?.uploaded_by?.profile_picture_url } : NO_IMAGE_PROFILE} />
-          </View>
-          <View style={styles.userViewStyle}>
+          </TouchableOpacity >
+          <TouchableOpacity onPress={props.handleSellerProfile} style={[styles.userViewStyle]}>
             <Text style={styles.userNameStyle}>{props?.contentData?.attributes?.uploaded_by?.name}</Text>
             <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.uploaded_by?.rating} onRate={(e: any) => { }} />
-          </View>
+          </TouchableOpacity >
         </View>
         <TouchableOpacity onPress={props.handleSellerInfo} style={styles.sellerInfoView}>
           <Image style={styles.backIconStyle} source={SELLER_INFO} />
@@ -121,7 +121,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                 )
               }}
             />
-            <View style={{ flexDirection: 'row' }}>
+            {/* <View style={{ flexDirection: 'row' }}>
               <Button
                 buttonText={strings.contactSellerLabel}
                 buttonLabelStyle={styles.contactSellerButtonText}
@@ -135,7 +135,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                 onPress={props.handleSellerProfile}
                 buttonType={'tertiary'}
               />
-            </View>
+            </View> */}
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
             <View style={styles.addToCartContainer}>
               {props?.isAddedToCart ?

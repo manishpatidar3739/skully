@@ -135,10 +135,18 @@ const styles = StyleSheet.create({
     height: verticalScale(16),
     tintColor: colors.primaryRedColor
   },
+  touchlikeIconStyle: {
+    width: verticalScale(30),
+    height: verticalScale(30),
+    position: 'absolute',
+    right: 0,
+    top: 0
+  },
   contentTitleStyle: {
     fontSize: verticalScale(16),
     fontFamily: fonts.heavy,
     color: colors.blackCommonColor,
+    textTransform: 'capitalize'
   },
   seeAllContainer: {
     flexDirection: 'row',
@@ -496,6 +504,19 @@ const styles = StyleSheet.create({
   lineStraightStyle: {
     width: verticalScale(20),
     height: verticalScale(60)
+  },
+  statusTextViewStyle: {
+    backgroundColor: '#A1E8A8', 
+    width:verticalScale(60),
+    height:verticalScale(18), 
+    borderRadius: verticalScale(20),
+    justifyContent:'center',
+    alignItems:'center' 
+  },
+  statusTextStyle: {
+    fontFamily: fonts.heavy, 
+    color: colors.greenLabelColor, 
+    fontSize: verticalScale(10)
   }
 });
 
