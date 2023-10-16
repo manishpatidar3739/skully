@@ -54,6 +54,7 @@ import SoldOrderDetailsScreenView from '../screens/appService/soldorderdetails';
 import { PERMISSIONS, request } from 'react-native-permissions';
 import PaymentHistoryListView from '../screens/appService/paymenthistory';
 import PurchaseOrderDetailsView from '../screens/appService/purchaseorderdetails';
+import ListPreviewUpdate from '../screens/appService/listpreviewupdate';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -188,6 +189,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={SoldOrderDetailsScreenView} name="SoldOrderDetails" />
       <AppStack.Screen component={PaymentHistoryListView} name="PaymentHistory" />
       <AppStack.Screen component={PurchaseOrderDetailsView} name="PurchaseOrderDetails" />
+      <AppStack.Screen component={ListPreviewUpdate} name="ListPreviewUpdate" />
     </AppStack.Navigator>
   );
 };

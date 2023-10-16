@@ -25,13 +25,28 @@ export default function QuantityDropdown(props: any) {
 
     return (
         <View >
-            <TouchableOpacity style={{ flexDirection: 'row' }} onPress={() => setModalVisible(true)}>
+            <TouchableOpacity style={{ flexDirection: 'row' }} onPress={() => setModalVisible(!modalVisible)}>
                 <View style={styles.dropdownMainStyle}>
                     <Text style={styles.qtyTextStyle}>Qty: {selectedQuantity}</Text>
                     <Image style={styles.dropDownArrow} source={QUANTITY_DROPDOWN_ICON} />
                 </View>
             </TouchableOpacity>
-            <Modal onBackdropPress={() => setModalVisible(false)} onBackButtonPress={() => Alert.alert("00")} style={{}} isVisible={modalVisible} >
+                        {modalVisible &&  
+                        <View style={{ height: 300, alignItems: 'center', justifyContent: 'center',backgroundColor:'green',position:'absolute',width:200,left:0,right:0,bottom:0,zIndex:99999 }}>
+                                <ScrollView contentContainerStyle={{ flexGrow: 1, alignItems: 'center', justifyContent: 'center' }}>
+                                    {quantityOptions?.map((quantity) => (
+                                        <TouchableOpacity
+                                            key={quantity}
+                                            style={styles.itemStyle}
+                                            onPress={() => handleQuantityChange(quantity)}
+                                        >
+                                            <Text style={styles.modalItem}>{quantity}</Text>
+                                        </TouchableOpacity>
+                                    ))}
+                                </ScrollView>
+                            </View>}
+         
+            {/* <Modal onBackdropPress={() => setModalVisible(false)} onBackButtonPress={() => Alert.alert("00")} style={{}} isVisible={modalVisible} >
                 <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
                     <View style={styles.modalContainer}>
                         <View style={styles.modalItemContain}>
@@ -48,24 +63,10 @@ export default function QuantityDropdown(props: any) {
                                     ))}
                                 </ScrollView>
                             </View>
-
-                            {/* <View style={styles.enterQuantityView}>
-                            <Text style={styles.enterQuantityText}>{strings.enterQtyLabel}</Text>
-                        <TextInput onChangeText={(e) => handleQuantityValue(e)} selectionColor={colors.blackCommonColor} keyboardType="number-pad" placeholder='Quantity' style={styles.textInputStyle} />
-                    </View> */}
-
-                            {/* <View style={styles.buttonContainer}>
-                        <TouchableOpacity onPress={() => setModalVisible(false)} style={styles.cancelButton}>
-                            <Text style={styles.cancelButtonText}>{strings.cancelLabel}</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={styles.cancelButton}>
-                        <Text style={[styles.cancelButtonText,{ color:  colors.darkGreyColor }]}>{strings.applyLabel}</Text>
-                        </TouchableOpacity>
-                    </View> */}
                         </View>
                     </View>
                 </TouchableWithoutFeedback>
-            </Modal >
+            </Modal > */}
         </View >
     );
 }
@@ -74,7 +75,13 @@ const styles = StyleSheet.create({
     modalContainer: {
         justifyContent: 'center',
         alignItems: 'center',
-        flex: 1
+        flex: 1,
+        position:'absolute',
+        zIndex:9999,
+        bottom:20,
+        backgroundColor:'red',
+        height:400,
+        width:50
     },
     cancelButtonText: {
         fontFamily: fonts.light,

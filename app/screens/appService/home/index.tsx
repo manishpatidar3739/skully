@@ -5,7 +5,7 @@ import styles from "./components/styles";
 import { UN_LIKE_IMAGE, RIGHT_ARROW, OTHER_HATS1, OTHER_HATS3, OTHER_HATS2, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
 import { verticalScale } from "../../../utils/scale";
 import apiEndPoints from "../../../utils/apiEndPoints";
-import { apiCall } from "../../../utils/httpClient";
+import { apiCall, isUploadedByCurrentUser } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -34,7 +34,7 @@ const Home = () => {
   useEffect(() => {
     handleList()
     handleLookingForData()
-  }, [userData,isFocused]);
+  }, [userData, isFocused]);
 
   async function handleList() {
     try {
@@ -141,7 +141,7 @@ const Home = () => {
       })
       setMostPopular(filterArr);
       !isLiked && data.splice(index, 1)
-      
+
     }
     setYourLikes(data);
     setMostPopular(mostpopulardata);
@@ -149,21 +149,26 @@ const Home = () => {
   };
 
   function handleDetail(item: any) {
-    navigation.navigate("ContentDetail", { data: item })
+    if (isUploadedByCurrentUser(item,userData)) {
+      navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
+    } else {
+      navigation.navigate("ContentDetail", { data: item })
+    }
   };
 
   const handleMostPopularHats = ({ item, index }: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
-          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
-          {item?.attributes?.is_liked ?
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+        {isUploadedByCurrentUser(item,userData) ? null :
+          item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
             </TouchableOpacity> :
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, true)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
-        <Text numberOfLines={1} style={[styles.contentMainTitle,{width:verticalScale(90)}]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -173,7 +178,7 @@ const Home = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleLikedFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -189,7 +194,7 @@ const Home = () => {
   function handleLookingForItem({ item, index }: any) {
     return (
       <TouchableOpacity style={styles.lookinForNewMainContain}>
-        <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.picture_url  }} />
+        <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.picture_url }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
           <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
@@ -205,7 +210,7 @@ const Home = () => {
     return (
       <TouchableOpacity style={styles.brandItemView}>
         <View style={styles.imageMainContain}>
-        <ImageLoader mainImageStyle={styles.otherOptionImage} source={{ uri: item?.attributes?.picture_url  }} />
+          <ImageLoader mainImageStyle={styles.otherOptionImage} source={{ uri: item?.attributes?.picture_url }} />
         </View>
         <View style={{ top: verticalScale(10) }}>
           <Text style={styles.otherOptionText} >{item?.attributes?.name}</Text>

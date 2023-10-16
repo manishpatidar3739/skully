@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, TouchableOpacity, View, ImageBackground, ListRenderItem, GestureResponderEvent } from "react-native";
+import { Text, TouchableOpacity, View, ListRenderItem, GestureResponderEvent } from "react-native";
 import { HEADER_POSTER } from "../../../../theme/constantImages";
 import { colors } from "../../../../theme/colors";
 import LisitngsView from "./Listings";
@@ -17,7 +17,7 @@ interface SellScreenViewInterface {
   handleVerifyAccount: any;
   handlePayouts: ListRenderItem<number> | null | undefined;
   handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
-  draftListing: readonly any[] | null | undefined;
+  draftListing: any;
   handledraftListing: ListRenderItem<any> | null | undefined;
   userData: any;
   handleLogout: any;
@@ -33,6 +33,7 @@ interface SellScreenViewInterface {
   soldItemLabel: any;
   activeLisitingLabel: any;
   draftListingLabel: any;
+  handlePuchaseData: any;
 }
 
 const SellScreenView = (props: SellScreenViewInterface) => {
@@ -87,6 +88,7 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             handleBankDetails={props.handleBankDetails}
             handleBankAddress={props.handleBankAddress}
             handleEarningSeeAll={props.handleEarningSeeAll}
+            handlePuchaseData={props.handlePuchaseData}
           />
         }
       </View>

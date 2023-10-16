@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   },
   mobileNumberTextInput: {
     fontSize: verticalScale(15),
-    color: colors.darkGreyColor,
+    color: colors.blackCommonColor,
     flexDirection: "row",
     alignItems: "center",
     fontFamily: fonts.light,
@@ -104,6 +104,8 @@ const styles = StyleSheet.create({
   boxContainer: {
     flexDirection: 'row',
     width: '100%',
+    alignItems:'center',
+    justifyContent:'center'
   },
   buttonContainer: {
     flex: 3,
@@ -112,6 +114,10 @@ const styles = StyleSheet.create({
   buttonStyle: {
     paddingHorizontal: 20,
     width: '95%'
+  },
+  buttonConfirmStyle: {
+    paddingHorizontal: 20,
+    width: '52%',
   },
   imageUploadView: {
     flex: 1.5,

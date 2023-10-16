@@ -193,6 +193,7 @@ const EditProfile = () => {
   function handleDeleteAccount() {
     setDeleteConfirmationModal(true);
   }
+  
   function handleBioData(e: string) {
     setBioData(e);
   }
@@ -282,7 +283,7 @@ const EditProfile = () => {
     // Check if the input is a valid 10-digit number
     if (/^\d{10}$/.test(phoneNumber)) {
       // Extract the first two digits as the country code
-      const countryCode = selectedCountryCode;
+      const countryCode = selectedCountryCode !== "null" && selectedCountryCode ? selectedCountryCode : '+91';
       // Extract the last two digits
       const lastDigits = phoneNumber.substring(5, 10);
       // Combine all parts to create the formatted number

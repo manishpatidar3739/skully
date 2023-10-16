@@ -3,7 +3,7 @@ import { Alert, Dimensions, Image, Linking, PermissionsAndroid, Platform, Text, 
 import CreateNewListingScreenView from "./components/createnewlisting";
 import * as yup from 'yup';
 import strings from "../../../components/locales";
-import { useNavigation } from "@react-navigation/native";
+import { StackActions, useNavigation } from "@react-navigation/native";
 import ImageGridView from "./components/imagegrid";
 import { HAT2_IMAGE, HAT3_IMAGE, HAT6_IMAGE, IMAGE_BG_BLACK, HAT1_IMAGE, HAT5_IMAGE, HAT4_IMAGE } from "../../../theme/constantImages";
 import styles from "./components/styles";
@@ -21,52 +21,44 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 
-const CreateNewListingScreen = () => {
+const CreateNewListingScreen = (props: any) => {
+  const params = props?.route?.params
   const { userData, setUserData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const [photosList, setPhotosList] = useState<any>([]);
   const [isImageGrid, setIsImageGrid] = useState(false);
   const [selectedImages, setSelectedImages] = useState<any>([]);
-  console.log("🚀 ~ file: index.tsx:30 ~ CreateNewListingScreen ~ selectedImages:", selectedImages)
   const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
-  console.log("🚀 ~ file: index.tsx:31 ~ CreateNewListingScreen ~ isSelectedImages:", isSelectedImages)
+  const [uploadImageList, setUploadImageList] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const [colorsData, setColorsData] = useState([
-    { value: 1, name: 'Red' },
-    { value: 2, name: 'Yellow' },
-    { value: 3, name: 'Green' },
-    { value: 4, name: 'Blue' },
-    { value: 5, name: 'Black' },
-    { value: 6, name: 'White' },
-  ]);
-  const [sizeData, setSizeData] = useState([
-    { value: 1, name: 'Small' },
-    { value: 2, name: 'Medium' },
-    { value: 3, name: 'Large' },
-    { value: 4, name: 'X-Large' },
-    { value: 5, name: 'XX-Large' },
-    { value: 6, name: 'XXX-Large' },
-  ]);
-  const [conditionData, setConditionData] = useState([
-    { value: 1, name: 'Option 1' },
-    { value: 2, name: 'Option 2' },
-    { value: 3, name: 'Option 3' },
-    { value: 4, name: 'Option 4' },
-    { value: 5, name: 'Option 5' },
-  ]);
-  const [styleData, setStyle] = useState([
-    { name: 'Option 1', checked: false },
-    { name: 'Option 2', checked: false },
-    { name: 'Option 3', checked: false },
-    { name: 'Option 4', checked: false },
-    { name: 'Option 5', checked: false },
-  ]);
-  
+  const [colorsData, setColorsData] = useState([]);
+  const [sizeData, setSizeData] = useState([]);
+  const [conditionData, setConditionData] = useState([]);
+  const [styleData, setStyle] = useState([]);
+  const [brand, setBrand] = useState([]);
+
+  const [selectedPlaceholder, setSelectedPlaceholder] = useState({
+    color: params?.data?.attributes?.hat_color_name ? params?.data?.attributes?.hat_color_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_color_name.slice(1) : "Color",
+    size: params?.data?.attributes?.hat_size_name ? params?.data?.attributes?.hat_size_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_size_name.slice(1) : "Size",
+    condition: params?.data?.attributes?.hat_condition_name ? params?.data?.attributes?.hat_condition_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_condition_name.slice(1) : "Condition",
+    style: params?.data?.attributes?.hat_type_name ? params?.data?.attributes?.hat_type_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_type_name.slice(1) : "Style",
+    brand: params?.data?.attributes?.hat_brand_name ? params?.data?.attributes?.hat_brand_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_brand_name.slice(1) : "Brand",
+  });
+
+  const [hatDetail, setHatDetail] = useState({
+    hat_brand_id: "",
+    hat_type_id: "",
+    hat_color_id: "",
+    hat_size_id: "",
+    hat_condition_id: "",
+  });
+  const stringWithoutDollar = params?.data?.attributes?.price.replace(/\$/g, '');
+
   const [listingData, setListingData] = useState({
-    titleName: "",
-    productDescription: "",
-    buyPrice: "",
+    titleName: params?.data?.attributes?.title ? params?.data?.attributes?.title : "",
+    productDescription: params?.data?.attributes?.description ? params?.data?.attributes?.description : "",
+    buyPrice: stringWithoutDollar ? stringWithoutDollar : "",
   });
 
   const newListingSchema = yup.object().shape({
@@ -80,52 +72,83 @@ const CreateNewListingScreen = () => {
       .required(strings.buyNowPriceRequired),
   });
 
- 
-  function handlePublish() {
-    navigation.navigate("ListingPreview")
+  function handlePublish(item: any, formdata: any) {
+    navigation.navigate("ListingPreview", { data: item, navType: 'NewListings', formdata: formdata })
   };
+
   function handleUpload() {
     setIsImageGrid(true);
   };
-  useEffect(() =>{
-    fetchPhotos();
-    // handleFetchFilterList();
-  },[])
 
-  async function handleCreateNewListing(title:any,description:any,price:any) {
-    const newPictureArray = isSelectedImages?.map((item:any) => ({
+  useEffect(() => {
+    fetchPhotos();
+    handleFetchFilterList();
+  }, [])
+
+  async function handleCreateNewListing(title: any, description: any, price: any, value: any) {
+    const newPictureArray = uploadImageList?.map((item: any) => ({
       uri: item.node?.image?.uri,
       name: 'profile_image.jpg',
       type: item.node?.type,
     }));
-    setIsLoading(true);
     try {
       const header = {
-        'Content-Type': 'application/json',
+        "Content-Type": "multipart/form-data",
         'access-token': userData.headers['access-token'],
         'client': userData.headers.client,
         'uid': userData.headers.uid
       }
+      value === 'save' && setIsLoading(true);
       let formdata = new FormData();
-      formdata.append("hat_type_id", "2")
-      formdata.append("hat_color_id", "2")
-      formdata.append("hat_size_id", "2")
-      formdata.append("hat_condition_id", "4")
-      formdata.append("hat_brand_id", "2")
-      formdata.append("price", price)
-      formdata.append("buy_now_price", price)
-      formdata.append("description", description)
-      formdata.append("title", title)
-      formdata.append("available_quantity", 5)
-      formdata.append('picture', newPictureArray) 
 
+      formdata.append("hat[hat_type_id]", hatDetail.hat_type_id)
+      formdata.append("hat[hat_color_id]", hatDetail.hat_color_id)
+      formdata.append("hat[hat_size_id]", hatDetail.hat_size_id)
+      formdata.append("hat[hat_brand_id]", hatDetail.hat_brand_id)
+      formdata.append("hat[hat_condition_id]", hatDetail.hat_condition_id)
+      formdata.append("hat[price]", price)
+      formdata.append("hat[buy_now_price]", price)
+      formdata.append("hat[description]", description)
+      formdata.append("hat[title]", title)
+      formdata.append("hat[available_quantity]", 5)
+      params?.navType == 'UpdateList' ? null : formdata.append("hat[publish_status]", 'drafted')
+      for(let i=0; i<uploadImageList.length; i++)
+      {
+        formdata.append("hat[pictures][]", {
+          uri: uploadImageList[i].node?.image?.uri,
+          name: 'profile_image.jpg',
+          type: 'image',
+        })
+      }
       try {
-        const res = await apiCall('POST', apiEndPoints.GET_CREATE_SELLER_HATS, formdata, header);
-        console.log("GET_CREATE_SELLER_HATS ~ res:", res)
-        if (res.status == 200) {
-          setIsLoading(false);
+        if (params?.navType == 'UpdateList') {
+          const res = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
+          if (res.data.success === true) {
+            setIsLoading(false);
+            if (value === 'save') {
+              showCustomAlertMessage('Success !!', 'Listing Updated Successfully', 'success')
+              navigation.navigate("ListPreviewUpdate", { data: res?.data?.data })
+            } 
+          } else {
+            showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
+            setIsLoading(false)
+          }
+        } else {
+          const res = await apiCall('POST', apiEndPoints.GET_CREATE_SELLER_HATS, formdata, header);
+          if (res.data.success === true) {
+            setIsLoading(false);
+            if (value === 'save') {
+              showCustomAlertMessage('Success !!', 'Saved to your draft', 'success')
+              navigation.goBack(null);
+            } else {
+              handlePublish(res?.data?.data, formdata)
+            }
+        } else {
+          showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
+          setIsLoading(false)
         }
-      } catch (error: any) {
+      } 
+    } catch (error: any) {
         setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
@@ -134,80 +157,63 @@ const CreateNewListingScreen = () => {
     }
   };
 
-//  async function handleFetchFilterList() {
-//     const header = {
-//       'Content-Type': 'application/json',
-//       'access-token': userData.headers['access-token'],
-//       'client': userData.headers.client,
-//       'uid': userData.headers.uid
-//     }
-//     try {
-//       const header = {
-//         'Content-Type': 'application/json',
-//         'access-token': userData.headers['access-token'],
-//         'client': userData.headers.client,
-//         'uid': userData.headers.uid
-//       }
-//       try {
-//     const res = await apiCall('GET', apiEndPoints.FILTER_LIST, null, header);
-//         console.log("FILTER_LIST ~ res:", res)
-//         if (res.status == 200) {
-//         }
-//       } catch (error: any) {
-//         showCustomAlertMessage('Error', error.errors[0], 'danger');
-//       }
-//     } catch (error: any) {
-//       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-//     }
-//   }
+  async function handleFetchFilterList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.CREATE_HAT_DATASOURCE, null, header);
+        if (res.status == 200) {
+          const Colors = res?.data?.filter((val: any) => val.title == 'colors')
+          const Sizes = res?.data?.filter((val: any) => val.title == 'sizes')
+          const Conditions = res?.data?.filter((val: any) => val.title == 'conditions')
+          const Styles = res?.data?.filter((val: any) => val.title == 'types')
+          const Brands = res?.data?.filter((val: any) => val.title == 'brands')
+          const modifiedColorArray = Colors[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
+          const modifiedSizesArray = Sizes[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
+          const modifiedConditionArray = Conditions[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
+          const modifiedStyleArray = Styles[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
+          const modifiedBrandArray = Brands[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
+          setColorsData(modifiedColorArray);
+          const matchedColorItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          setSizeData(modifiedSizesArray)
+          const matchedSizeItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          setConditionData(modifiedConditionArray)
+          const matchedConditionItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          setStyle(modifiedStyleArray)
+          const matchedStyleItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          setBrand(modifiedBrandArray)
+          const matchedBrandItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          setHatDetail({
+            hat_brand_id: matchedColorItem?.value,
+            hat_type_id: matchedSizeItem?.value,
+            hat_color_id: matchedConditionItem?.value,
+            hat_size_id: matchedStyleItem?.value,
+            hat_condition_id: matchedBrandItem?.value,
+          })
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
   async function fetchPhotos() {
     if (Platform.OS === 'android') {
       request(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE).then((result) => {
-      check(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
-        .then((result) => {
-          switch (result) {
-            case RESULTS.UNAVAILABLE:
-              console.log('This feature is not available (on this device / in this context)');
-              break;
-            case RESULTS.DENIED:
-                  Alert.alert(
-                    strings.photoLibraryLabel || "",
-                    strings.photoLibraryDescriptionLabel || "",
-                    [
-                      { text: strings.cancelLabel, style: 'cancel' },
-                      { text: strings.openSettings, onPress: openSettings },
-                    ]
-                  );
-              break;
-            case RESULTS.LIMITED:
-              console.log('The permission is limited: some actions are possible');
-              break;
-            case RESULTS.GRANTED:
-              handleFetchPhotos();
-              break;
-            case RESULTS.BLOCKED:
-                  Alert.alert(
-                    strings.cameraLibraryLabel || "",
-                    strings.cameraLibraryDescriptionLabel || "",
-                    [
-                      { text: strings.cancelLabel, style: 'cancel' },
-                      { text: strings.openSettings, onPress: openSettings },
-                    ]
-                  );
-              break;
-          }
-        })
-        .catch((error) => {
-          console.log("error", error);
-        });
-        });
-    } else if (Platform.OS === 'ios') {
-      request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
-      check(PERMISSIONS.IOS.PHOTO_LIBRARY)
-        .then((result) => {
-          switch (result) {
-            case RESULTS.UNAVAILABLE:
+        check(version > 12 ? PERMISSIONS.ANDROID.READ_MEDIA_IMAGES : PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE)
+          .then((result) => {
+            switch (result) {
+              case RESULTS.UNAVAILABLE:
+                console.log('This feature is not available (on this device / in this context)');
+                break;
+              case RESULTS.DENIED:
                 Alert.alert(
                   strings.photoLibraryLabel || "",
                   strings.photoLibraryDescriptionLabel || "",
@@ -216,43 +222,80 @@ const CreateNewListingScreen = () => {
                     { text: strings.openSettings, onPress: openSettings },
                   ]
                 );
-              break;
-            case RESULTS.DENIED:
-                  Alert.alert(
-                    strings.photoLibraryLabel || "",
-                    strings.photoLibraryDescriptionLabel || "",
-                    [
-                      { text: strings.cancelLabel, style: 'cancel' },
-                      { text: strings.openSettings, onPress: openSettings },
-                    ]
-                  );
-              break;
-            case RESULTS.LIMITED:
-              request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
-                if (result == 'limited') {
-                  handleFetchPhotos();
-                }
-              });
-              break;
-            case RESULTS.GRANTED:
-              handleFetchPhotos();
-              console.log('The permission is granted');
-              break;
-            case RESULTS.BLOCKED:
-                  Alert.alert(
-                    strings.photoLibraryLabel || "",
-                    strings.photoLibraryDescriptionLabel || "",
-                    [
-                      { text: strings.cancelLabel, style: 'cancel' },
-                      { text: strings.openSettings, onPress: openSettings },
-                    ]
-                  );
-              break;
-          }
-        })
-        .catch((error) => {
-          console.log("error", error);
-        });
+                break;
+              case RESULTS.LIMITED:
+                console.log('The permission is limited: some actions are possible');
+                break;
+              case RESULTS.GRANTED:
+                handleFetchPhotos();
+                break;
+              case RESULTS.BLOCKED:
+                Alert.alert(
+                  strings.cameraLibraryLabel || "",
+                  strings.cameraLibraryDescriptionLabel || "",
+                  [
+                    { text: strings.cancelLabel, style: 'cancel' },
+                    { text: strings.openSettings, onPress: openSettings },
+                  ]
+                );
+                break;
+            }
+          })
+          .catch((error) => {
+            console.log("error", error);
+          });
+      });
+    } else if (Platform.OS === 'ios') {
+      request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
+        check(PERMISSIONS.IOS.PHOTO_LIBRARY)
+          .then((result) => {
+            switch (result) {
+              case RESULTS.UNAVAILABLE:
+                Alert.alert(
+                  strings.photoLibraryLabel || "",
+                  strings.photoLibraryDescriptionLabel || "",
+                  [
+                    { text: strings.cancelLabel, style: 'cancel' },
+                    { text: strings.openSettings, onPress: openSettings },
+                  ]
+                );
+                break;
+              case RESULTS.DENIED:
+                Alert.alert(
+                  strings.photoLibraryLabel || "",
+                  strings.photoLibraryDescriptionLabel || "",
+                  [
+                    { text: strings.cancelLabel, style: 'cancel' },
+                    { text: strings.openSettings, onPress: openSettings },
+                  ]
+                );
+                break;
+              case RESULTS.LIMITED:
+                request(PERMISSIONS.IOS.PHOTO_LIBRARY).then((result) => {
+                  if (result == 'limited') {
+                    handleFetchPhotos();
+                  }
+                });
+                break;
+              case RESULTS.GRANTED:
+                handleFetchPhotos();
+                console.log('The permission is granted');
+                break;
+              case RESULTS.BLOCKED:
+                Alert.alert(
+                  strings.photoLibraryLabel || "",
+                  strings.photoLibraryDescriptionLabel || "",
+                  [
+                    { text: strings.cancelLabel, style: 'cancel' },
+                    { text: strings.openSettings, onPress: openSettings },
+                  ]
+                );
+                break;
+            }
+          })
+          .catch((error) => {
+            console.log("error", error);
+          });
       });
     }
   }
@@ -278,7 +321,6 @@ const CreateNewListingScreen = () => {
     setPhotosList(itemsArray);
     const data = itemsArray?.filter((val: any) => val.isSelected == true)
     setIsSelectedImages(data);
-
     if (selectedImages.includes(index)) {
       setSelectedImages(selectedImages.filter((item: any) => item !== index));
     } else {
@@ -289,7 +331,6 @@ const CreateNewListingScreen = () => {
   const renderImageGridItem = ({ item, index }: any) => {
     return (
       <TouchableOpacity onPress={() => handleImageSelector(item, index)} style={[styles.itemGrid]} >
-        {/* <Image source={item.image} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} /> */}
         <Image source={{ uri: item?.node?.image?.uri }} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} />
         {item.isSelected && (
           <View style={[styles.innerItem, { height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9, left: verticalScale(2) }]} />
@@ -300,7 +341,7 @@ const CreateNewListingScreen = () => {
       </TouchableOpacity>
     );
   };
-  const version:any= DeviceInfo.getSystemVersion();
+  const version: any = DeviceInfo.getSystemVersion();
 
   async function handleFetchPhotos() {
     const response = await CameraRoll.getPhotos({
@@ -320,19 +361,55 @@ const CreateNewListingScreen = () => {
   };
 
   function handleImageData() {
-    setIsImageGrid(false);
-  }
+    if (isSelectedImages.length > 4) {
+      showCustomAlertMessage('Warning', 'Please select up to 4 images ', 'warning', '', 'top', '', 2500, { height: 110 });
+    } else {
+      if(params?.data?.attributes?.pictures){
+        const transformedArray = params?.data?.attributes?.pictures.map((item:any) => ({
+          isSelected: true,
+          node: {
+            image: {
+              uri: item.url,
+            },
+          },
+        }));
+        const combinedArray = isSelectedImages.concat(transformedArray);
+        setUploadImageList(combinedArray);
+        setIsImageGrid(false);
+      } else {
+        setUploadImageList(isSelectedImages);
+        setIsImageGrid(false);
+      }
+    
+    }
+  };
+
   function handleChangeImage() {
     setIsImageGrid(true);
   }
 
+  useEffect(() => {
+    if(params?.data?.attributes?.pictures){
+      const transformedArray = params?.data?.attributes?.pictures.map((item:any) => ({
+        isSelected: true,
+        node: {
+          image: {
+            uri: item.url,
+          },
+        },
+      }));
+      const combinedArray = uploadImageList.concat(transformedArray);
+      setUploadImageList(combinedArray);
+    }
+  }, [])
+
   function handleSelectedImages({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleChangeImage()} style={styles.listContain}>
-          <Image style={styles.mainHatImageStyle} source={{ uri: item?.node?.image?.uri }} />
-        <ImageBackground imageStyle={{borderRadius: verticalScale(6),borderTopLeftRadius:0,borderTopRightRadius:0}} style={[styles.mainHatImageStyle,{position:'absolute',height:verticalScale(30),justifyContent:'center',alignItems:'center',bottom:0,borderRadius:0}]}  source={IMAGE_BG_BLACK} >
-          <Text style={{fontFamily:fonts.light,fontSize:verticalScale(13),color:colors.commonWhiteColor}}>Change image</Text>
-          </ImageBackground> 
+        <Image style={styles.mainHatImageStyle} source={{ uri: item?.node?.image?.uri }} />
+        <ImageBackground imageStyle={{ borderRadius: verticalScale(6), borderTopLeftRadius: 0, borderTopRightRadius: 0 }} style={[styles.mainHatImageStyle, { position: 'absolute', height: verticalScale(30), justifyContent: 'center', alignItems: 'center', bottom: 0, borderRadius: 0 }]} source={IMAGE_BG_BLACK} >
+          <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(13), color: colors.commonWhiteColor }}>Change image</Text>
+        </ImageBackground>
       </TouchableOpacity>
     )
 
@@ -351,7 +428,7 @@ const CreateNewListingScreen = () => {
         <CreateNewListingScreenView
           newListingSchema={newListingSchema}
           listingData={listingData}
-          isSelectedImages={isSelectedImages}
+          uploadImageList={uploadImageList}
           handleSelectedImages={handleSelectedImages}
           setListingData={setListingData}
           colorsData={colorsData}
@@ -359,9 +436,13 @@ const CreateNewListingScreen = () => {
           isLoading={isLoading}
           sizeData={sizeData}
           handleCreateNewListing={handleCreateNewListing}
-          handlePublish={handlePublish}
           handleUpload={handleUpload}
           styleData={styleData}
+          brand={brand}
+          setHatDetail={setHatDetail}
+          hatDetail={hatDetail}
+          selectedPlaceholder={selectedPlaceholder}
+          params={params}
         />
       }
     </View>

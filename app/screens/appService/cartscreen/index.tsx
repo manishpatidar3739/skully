@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Image, Text, View } from "react-native";
 import CartScreen from "./component/cartscreen";
-import { ADD_ICON, LINE_IMAGE, REMOVE_CART_ICON } from "../../../theme/constantImages";
+import { ADD_ICON, LINE_IMAGE, QUANTITY_DROPDOWN_ICON, REMOVE_CART_ICON } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import { TouchableOpacity } from "react-native";
 import StarRating from "../../../components/RatingComponent/Rating";
@@ -17,6 +17,7 @@ import { BASEURL } from "../../../services/config";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import QuantityDropdown from "../../../components/QuantityDropDown";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import Dropdownquantity from "../../../components/dropdownquantity";
 
 const CartScreenView = (props: any) => {
   const navigation: any = useNavigation();
@@ -25,6 +26,8 @@ const CartScreenView = (props: any) => {
   const [cartData, setCartData] = useState([])
   const [cartItems, setCartItems] = useState<any>([]);
   const [isLoading, setIsLoading] = useState<any>(true);
+  const [modalVisible, setModalVisible] = useState(false);
+
 
   useEffect(() => {
     handleCartListing();
@@ -115,11 +118,14 @@ const CartScreenView = (props: any) => {
   };
 
   function handleCartItem({ item, index }: any) {
+    const array = Array.from({ length: item?.attributes?.available_quantity }, (_, i) => i + 1);
+    const quantityOptions = array; // You can customize the options
+    const transformedArray = quantityOptions.map((number) => ({ name: String(number) }));
     return (
       <>
         <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
           <View style={styles.imageMainContain}>
-            <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+            <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
             <TouchableOpacity onPress={() => handleRemoveCartItem(item, false)} style={styles.touchlikeIconStyle}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={REMOVE_CART_ICON} />
             </TouchableOpacity>
@@ -127,35 +133,22 @@ const CartScreenView = (props: any) => {
           <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(80) }]}>{item?.attributes?.title}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
-            {/* <Dropdown
-              dropDownMainStyle={styles?.dropdownContainer}
+
+            <Dropdownquantity
               dropDownLabelText={''}
-              placeholder={'Qty:'}
-              renderSelectedItem={(value: any) => console.log("value", value)}
+              currentValued={item?.attributes?.item_quantity_in_cart}
               labelField={"name"}
               isDropDownText={true}
-              placeHolderMainStyle={{ fontSize: verticalScale(12) }}
-              data_list={quantityData}
+              placeHolderMainStyle={{ fontSize: verticalScale(9) }}
+              data_list={transformedArray}
               isMultiple={false}
+              item={item}
+              handleCartListing={handleCartListing}
               dropDownImageStyle={{ width: verticalScale(12), height: verticalScale(12) }}
-            /> */}
-            {/* <Dropdown
-              dropDownMainStyle={styles.dropdownContainer}
-              dropDownLabelText={''}
-              placeholder={''}
-              renderSelectedItem={(value: any) => console.log("value", value)}
-              labelField={"quantity"}
-              isDropDownText={true}
-              data_list={quantityData}
-              isMultiple={false}
-              placeHolderMainStyle={{ fontSize: verticalScale(15) }}
-              dropDownImageStyle={{ width: verticalScale(12), height: verticalScale(12) }}
-            /> */}
-            <QuantityDropdown
-              availableQty={item?.attributes?.available_quantity}
-              quantityCount={item?.attributes?.item_quantity_in_cart}
-              handleQuantityCount={(val: any) => handleQuantityUpdate(val, item)}
             />
+            <View>
+
+            </View>
           </View>
         </TouchableOpacity>
       </>
@@ -172,7 +165,7 @@ const CartScreenView = (props: any) => {
         <View style={styles.mainCartItemContainer}>
           <View style={styles.userProfileContainer}>
             <View>
-            <ImageLoader resizeMode="contain"  mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.profile_picture_url  }} />
+              <ImageLoader resizeMode="contain" mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
             </View>
             <View style={styles.mainProfileFirstContain}>
               <View style={styles.userNameContainer}>
@@ -221,7 +214,7 @@ const CartScreenView = (props: any) => {
             </View>
           </View>
         </View>
-        <Image style={[styles.borderStyles,{ width:'90%' }]} source={LINE_IMAGE} />
+        <Image style={[styles.borderStyles, { width: '90%' }]} source={LINE_IMAGE} />
       </>
     )
   };

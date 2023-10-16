@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
   currentIndexLabel: {
     fontFamily: fonts.light,
     fontSize: verticalScale(14),
-    color:colors.blackCommonColor
+    color: colors.blackCommonColor
   },
   mainContentContainer: {
     paddingHorizontal: verticalScale(20)
@@ -102,20 +102,20 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     fontSize: verticalScale(20),
     color: colors.blackCommonColor,
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
   },
   sizeTextStyle: {
     fontFamily: fonts.light,
     fontSize: verticalScale(13),
     color: colors.blackCommonColor,
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
 
   },
   largeTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
     color: colors.blackCommonColor,
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
   },
   descrptionStyles: {
     fontFamily: fonts.light,
@@ -162,13 +162,49 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(16),
     width: '60%',
     textAlign: 'center',
-    color:colors.blackCommonColor,
-    paddingBottom:verticalScale(15)
+    color: colors.blackCommonColor,
+    paddingBottom: verticalScale(15)
   },
   dropdownContainer: {
     paddingHorizontal: 20,
     width: verticalScale(250),
     paddingVertical: verticalScale(5)
+  },
+  rocketImageStyle: {
+    width: verticalScale(45),
+    height: verticalScale(45)
+  },
+  bestShippingText: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(16),
+    color: colors.blackCommonColor,
+    paddingTop: 10
+  },
+  shppingDecription: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(14),
+    color: colors.blackCommonColor,
+    textAlign: 'center', paddingVertical: 10
+  },
+  dontShowAgainText: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(14),
+    color: colors.primaryRedColor,
+    textDecorationLine: 'underline', marginTop: 20
+  },
+  statusTextViewStyle: {
+    backgroundColor: '#FDA9A9', 
+    width:verticalScale(108),
+    height:verticalScale(40), 
+    borderRadius: verticalScale(20),
+    justifyContent:'center',
+    alignItems:'center' 
+  },
+  statusTextStyle: {
+    fontFamily: fonts.heavy, 
+    color: '#D92D2D', 
+    fontSize: verticalScale(15),
+    textTransform:'capitalize'
   },
 });
 

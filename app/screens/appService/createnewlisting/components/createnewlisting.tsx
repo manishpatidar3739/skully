@@ -1,5 +1,5 @@
-import React from "react";
-import { Image, ListRenderItem, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, Keyboard, Platform, TextInput, GestureResponderEvent, FlatList } from "react-native";
+import React, { useState } from "react";
+import { Image, ListRenderItem, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, Keyboard, Platform, TextInput, GestureResponderEvent, FlatList, Alert } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { BACK_ICON, NO_IMAGE_SELECTED } from "../../../../theme/constantImages";
@@ -13,22 +13,27 @@ import { Formik } from "formik";
 import Dropdown from "../../../../components/dropdown";
 
 interface CreateNewListingInterface {
-  isSelectedImages: any;
+  selectedPlaceholder: any;
+  setHatDetail(arg0: any): unknown;
+  uploadImageList: any;
   handleSelectedImages: ListRenderItem<any> | null | undefined;
-  handlePublish: ((event: GestureResponderEvent) => void) | undefined;
   colorsData: any;
   conditionData: any;
   sizeData: any;
   listingData: any;
   setListingData(arg0: any): unknown;
-  handleCreateNewListing(titleName: any, productDescription: any, buyPrice: any): unknown;
+  handleCreateNewListing(titleName: any, productDescription: any, buyPrice: any, value: any): unknown;
   newListingSchema: any;
   handleUpload: any;
   styleData: any;
   isLoading: any;
+  brand: any;
+  hatDetail: any;
+  params: any;
 }
 
 const CreateNewListing = (props: CreateNewListingInterface) => {
+  const [showImageRequiredError,setShowImageRequiredError]=useState(false);
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -43,7 +48,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
 
           <View style={styles.headerContainer}>
             <Header
-              HeaderText={strings.newlistingLabel}
+              HeaderText={props?.params?.navType == "UpdateList" ? strings.editListingLabel : strings.newlistingLabel}
               leftImg={BACK_ICON}
               isGoBack={true}
             />
@@ -52,36 +57,6 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
           <View style={styles.secondContainer}>
             <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
               <View style={styles.secondContainer} onStartShouldSetResponder={() => true}>
-
-                {props.isSelectedImages.length > 0 ?
-                  (
-                    <View style={[styles.imageUploadView, { paddingHorizontal: verticalScale(20), paddingRight: 0 }]}>
-                      <FlatList
-                        data={props.isSelectedImages}
-                        horizontal={true}
-                        showsHorizontalScrollIndicator={false}
-                        keyExtractor={(_item, index) => `_key${index.toString()}`}
-                        contentContainerStyle={styles.flatListContentStyle}
-                        renderItem={props.handleSelectedImages}
-                      />
-                    </View>
-                  )
-                  :
-                  (
-                    <View style={styles.imageUploadView}>
-                      <View style={styles.uploadSquareContainer}>
-                        <Image resizeMode="contain" style={styles.imageUploadStyle} source={NO_IMAGE_SELECTED} />
-                        <Text style={styles.imageUploadDescripton}>Hint: Please upload your Image in size 360x240</Text>
-                      </View>
-                    </View>
-                  )
-                }
-              {props?.isSelectedImages?.length > 0 ? null :  <Button
-                  buttonType={'secondary'}
-                  buttonText={strings.uploadLabel}
-                  onPress={props.handleUpload}
-                  style={styles.uploadStyle}
-                />}
                 <View style={styles.mainFormikContainer}>
                   <Formik
                     enableReinitialize
@@ -89,15 +64,20 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                       titleName: props.listingData.titleName,
                       productDescription: props.listingData.productDescription,
                       buyPrice: props.listingData.buyPrice,
+                      value: '',
                     }}
                     onSubmit={(values, action) => {
-                      props.setListingData({
-                        ...props.listingData,
-                        titleName: values.titleName,
-                        productDescription: values.productDescription,
-                        buyPrice: values.buyPrice,
-                      });
-                      props.handleCreateNewListing(values.titleName, values.productDescription, values.buyPrice);
+                      if (props.uploadImageList.length > 0) {
+                        props.setListingData({
+                          ...props.listingData,
+                          titleName: values.titleName,
+                          productDescription: values.productDescription,
+                          buyPrice: values.buyPrice,
+                        });
+                        props.handleCreateNewListing(values.titleName, values.productDescription, values.buyPrice, values.value);
+                      } else {
+                       setShowImageRequiredError(true)
+                      }
                     }}
                     validationSchema={props.newListingSchema}
                   >
@@ -108,8 +88,43 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                       values,
                       errors,
                       touched,
+                      setFieldValue,
+                      setFieldError,
                     }) => (
                       <>
+                        {props.uploadImageList.length > 0 ?
+                          (
+                            <View style={[styles.imageUploadView, { paddingHorizontal: verticalScale(20), paddingRight: 0 }]}>
+                              <FlatList
+                                data={props.uploadImageList}
+                                horizontal={true}
+                                showsHorizontalScrollIndicator={false}
+                                keyExtractor={(_item, index) => `_key${index.toString()}`}
+                                contentContainerStyle={styles.flatListContentStyle}
+                                renderItem={props.handleSelectedImages}
+                              />
+                            </View>
+                          )
+                          :
+                          (
+                            <View style={styles.imageUploadView}>
+                              <View style={styles.uploadSquareContainer}>
+                                <Image resizeMode="contain" style={styles.imageUploadStyle} source={NO_IMAGE_SELECTED} />
+                                <Text style={styles.imageUploadDescripton}>Hint: Please upload your Image in size 360x240</Text>
+                              </View>
+                            </View>
+                          )
+                        }
+                        {props?.uploadImageList?.length > 0 ? null : <Button
+                          buttonType={'secondary'}
+                          buttonText={strings.uploadLabel}
+                          onPress={props.handleUpload}
+                          style={styles.uploadStyle}
+                        />}
+                        {showImageRequiredError  &&
+                            <Text style={[styles.error,{textAlign:'center'}]}>{'Photo required'}</Text>
+                          }
+
                         <RNTextInput
                           textName={strings.titleLabel}
                           editable={true}
@@ -181,8 +196,13 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             <Dropdown
                               dropDownMainStyle={styles.dropdownContainer}
                               dropDownLabelText={'Size'}
-                              placeholder={'Size'}
-                              renderSelectedItem={(value: any) => console.log("value", value)}
+                              placeholder={props?.selectedPlaceholder?.size}
+                              renderSelectedItem={(value: any) => {
+                                props.setHatDetail({
+                                  ...props.hatDetail,
+                                  hat_size_id: value?.value,
+                                })
+                              }}
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.sizeData}
@@ -193,8 +213,13 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             <Dropdown
                               dropDownMainStyle={styles.dropdownContainer}
                               dropDownLabelText={'Color'}
-                              placeholder={'Color'}
-                              renderSelectedItem={(value: any) => console.log("value", value)}
+                              placeholder={props?.selectedPlaceholder?.color}
+                              renderSelectedItem={(value: any) => {
+                                props.setHatDetail({
+                                  ...props.hatDetail,
+                                  hat_color_id: value?.value,
+                                })
+                              }}
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.colorsData}
@@ -207,8 +232,13 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             <Dropdown
                               dropDownMainStyle={styles.dropdownContainer}
                               dropDownLabelText={'Style'}
-                              placeholder={'Style'}
-                              renderSelectedItem={(value: any) => console.log("value", value)}
+                              placeholder={props?.selectedPlaceholder?.style}
+                              renderSelectedItem={(value: any) => {
+                                props.setHatDetail({
+                                  ...props.hatDetail,
+                                  hat_type_id: value?.value,
+                                })
+                              }}
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.styleData}
@@ -219,8 +249,13 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             <Dropdown
                               dropDownMainStyle={styles.dropdownContainer}
                               dropDownLabelText={'Condition'}
-                              placeholder={'Condition'}
-                              renderSelectedItem={(value: any) => console.log("value", value)}
+                              placeholder={props?.selectedPlaceholder?.condition}
+                              renderSelectedItem={(value: any) => {
+                                props.setHatDetail({
+                                  ...props.hatDetail,
+                                  hat_condition_id: value?.value,
+                                })
+                              }}
                               labelField={"name"}
                               isDropDownText={false}
                               data_list={props.conditionData}
@@ -228,25 +263,50 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             />
                           </View>
                         </View>
+                        <View style={{ flex: 3 }}>
+                          <Dropdown
+                            dropDownMainStyle={styles.dropdownContainer}
+                            dropDownLabelText={'Brand'}
+                            placeholder={props?.selectedPlaceholder?.brand}
+                            renderSelectedItem={(value: any) => {
+                              props.setHatDetail({
+                                ...props.hatDetail,
+                                hat_brand_id: value?.value,
+                              })
+                            }}
+                            labelField={"name"}
+                            isDropDownText={false}
+                            data_list={props.brand}
+                            isMultiple={false}
+                          />
+                        </View>
                         <View style={styles.boxContainer}>
-                          <View style={styles.buttonContainer}>
+                          {props?.params?.navType == "UpdateList" ?
                             <Button
-                              buttonText={strings.saveLabel}
-                              onPress={handleSubmit}
-                              style={styles.buttonStyle}
+                              buttonText={strings.savePublishLabel}
+                              onPress={() => { handleSubmit(), setFieldValue('value', 'save') }}
+                              style={styles.buttonConfirmStyle}
                               loading={props.isLoading}
-                            />
-                          </View>
-                          <View style={styles.buttonContainer}>
-                            <Button
-                              buttonText={strings.publishLabel}
-                              buttonType={'tertiary'}
-                              style={styles.buttonStyle}
-                              // onPress={props.handlePublish}
-                              onPress={handleSubmit}
-                              loading={props.isLoading}
-                            />
-                          </View>
+                            /> :
+                            <>
+                              <View style={styles.buttonContainer}>
+                                <Button
+                                  buttonText={strings.saveLabel}
+                                  onPress={() => { handleSubmit(), setFieldValue('value', 'save') }}
+                                  style={styles.buttonStyle}
+                                  loading={props.isLoading}
+                                />
+                              </View>
+                              <View style={styles.buttonContainer}>
+                                <Button
+                                  buttonText={strings.publishLabel}
+                                  buttonType={'tertiary'}
+                                  style={styles.buttonStyle}
+                                  onPress={() => { handleSubmit(), setFieldValue('value', 'publish') }}
+                                />
+                              </View>
+                            </>
+                          }
                         </View>
                       </>
                     )}

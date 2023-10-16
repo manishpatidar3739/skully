@@ -11,6 +11,7 @@ import { VictoryAxis, VictoryBar, VictoryChart, VictoryGroup, VictoryStack } fro
 import { DimensionsScale } from "../../../../theme/Dimensions";
 
 interface PaymentInterface {
+  handlePuchaseData: ListRenderItem<number> | null | undefined;
   handleEarningSeeAll: ((event: GestureResponderEvent) => void) | undefined;
   handleVerifyAccount: ((event: GestureResponderEvent) => void) | undefined;
   handleBankDetails: ((event: GestureResponderEvent) => void) | undefined;
@@ -166,7 +167,19 @@ const PaymentView = (props: PaymentInterface) => {
               </View>
             </View>
 
-
+            <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
+            <View style={styles.payoutesContainer}>
+              <Text style={styles.payoutsTextStyle}>Recent Purchase</Text>
+              <View style={styles.seeAllTextView}>
+                <Text style={styles.seeAllMainTextStyle} >See All</Text>
+                <Image style={styles.mainSeeAllImage} source={SEE_ALL_ARROW} />
+              </View>
+            </View>
+            <FlatList
+              data={[1, 2]}
+              renderItem={props.handlePuchaseData}
+              contentContainerStyle={{ marginTop: verticalScale(10), width: '100%', paddingHorizontal: verticalScale(20) }}
+            />
             <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
             <View style={styles.payoutesContainer}>
               <Text style={styles.payoutsTextStyle}>Recent Sales</Text>

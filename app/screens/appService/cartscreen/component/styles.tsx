@@ -176,20 +176,14 @@ const styles = StyleSheet.create({
     marginLeft: verticalScale(5),
   },
   dropdownContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 0.8,
-    borderColor: colors.darkGreyColor,
-    borderRadius: verticalScale(4),
-    height: verticalScale(20),
-    paddingLeft: 0,
+    paddingHorizontal: 20,
+    paddingVertical: verticalScale(5)
   },
   mainMenuModalView: {
-    width: verticalScale(150),
+    width: verticalScale(90),
     backgroundColor: '#F6F7F8',
     position: 'absolute',
-    left: 20,
-    zIndex: 99999
+    bottom: 30,
   },
   menuOptionItem: {
     paddingVertical: verticalScale(15),
@@ -197,12 +191,33 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: 0.3,
     height: verticalScale(40),
+    zIndex: 9999
   },
   menuOptionText: {
     fontFamily: fonts.light,
     color: colors.blackCommonColor,
     fontSize: verticalScale(10)
-  }
+  },
+  dropdownMainStyle: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.2,
+    borderColor: '#CDCDCD',
+    borderRadius: verticalScale(4),
+    paddingHorizontal: verticalScale(5),
+    height: verticalScale(20),
+    flexDirection: 'row'
+  },
+  qtyTextStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(11),
+    color: colors.blackCommonColor,
+  },
+  dropDownArrow: {
+    width: verticalScale(7),
+    height: verticalScale(7),
+    left: 3
+  },
 });
 
 export default styles;

@@ -8,6 +8,7 @@ import moment from 'moment';
 import { verticalScale } from '../../utils/scale';
 import { fonts } from '../../theme/Fonts';
 import Button from '../Button';
+import { Appearance } from 'react-native';
 
 interface RNDatePickerProps {
   pickerContainer?: any,
@@ -28,7 +29,7 @@ interface RNDatePickerProps {
 }
 
 export default function DateTimePicker(props: RNDatePickerProps) {
-  const { pickerContainer, renderDate,selectedDateStyle, selecteddate, MainCalenderIcon, notValidWithFormik, renderTime, isDatePicker, isTimePicker, textDatePicker, textlabelStyle, error, maximumDate } = props;
+  const { pickerContainer, renderDate, selectedDateStyle, selecteddate, MainCalenderIcon, notValidWithFormik, renderTime, isDatePicker, isTimePicker, textDatePicker, textlabelStyle, error, maximumDate } = props;
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isTimePickerVisible, setTimePickerVisibility] = useState(false);
   const [date, setDate] = useState('');
@@ -59,6 +60,8 @@ export default function DateTimePicker(props: RNDatePickerProps) {
     renderTime(date);
     hideTimePicker();
   };
+  const colorScheme = Appearance.getColorScheme();
+
   return (
     <>
       <View style={{
@@ -71,7 +74,7 @@ export default function DateTimePicker(props: RNDatePickerProps) {
           onCancel={hideDatePicker}
           maximumDate={maximumDate}
           date={selecteddate}
-          textColor={colors.blackCommonColor}
+          isDarkModeEnabled={colorScheme == 'dark' ? true : false}
           {...props}
         />
         <DateTimePickerModal
@@ -81,6 +84,7 @@ export default function DateTimePicker(props: RNDatePickerProps) {
           maximumDate={maximumDate}
           onConfirm={handleTimeConfirm}
           onCancel={hideTimePicker}
+          isDarkModeEnabled={colorScheme == 'dark' ? true : false}
           {...props}
         />
         {isDatePicker &&
@@ -90,7 +94,7 @@ export default function DateTimePicker(props: RNDatePickerProps) {
             </Text>
             <View style={[styles.pickerMainContain]}>
               <TouchableOpacity onPress={showDatePicker} style={[styles.pickerContainer, pickerContainer, { borderColor: notValidWithFormik ? colors.darkGreyColor : props.error.length > 0 ? colors.commonRedColor : colors.commonWhiteColor }]}>
-                <Text style={[styles.selectedDateTimeStyle,selectedDateStyle]}>{date ? moment(date).format('MM/DD/YYYY') : props.value}</Text>
+                <Text style={[styles.selectedDateTimeStyle, selectedDateStyle]}>{date ? moment(date).format('MM/DD/YYYY') : props.value}</Text>
                 <Image style={[styles.pickerIconStyle, MainCalenderIcon]} source={CALENDER_ICON} />
               </TouchableOpacity>
             </View>
@@ -103,7 +107,7 @@ export default function DateTimePicker(props: RNDatePickerProps) {
             </Text>
             <View style={[styles.pickerMainContain]}>
               <TouchableOpacity onPress={showTimePicker} style={[styles.pickerContainer, pickerContainer, { borderColor: props.error.length > 0 ? 'red' : colors.commonWhiteColor }]}>
-                <Text style={[styles.selectedDateTimeStyle,selectedDateStyle]}>{time ? moment(time).format("hh:mm A") : 'Select time'}</Text>
+                <Text style={[styles.selectedDateTimeStyle, selectedDateStyle]}>{time ? moment(time).format("hh:mm A") : 'Select time'}</Text>
                 <Image style={[styles.pickerIconStyle, , MainCalenderIcon]} source={CLOCK_ICON} />
               </TouchableOpacity>
             </View>

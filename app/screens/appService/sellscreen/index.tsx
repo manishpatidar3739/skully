@@ -11,7 +11,7 @@ import Modal from "react-native-modal";
 import strings from "../../../components/locales";
 import Button from "../../../components/Button";
 import { verticalScale } from "../../../utils/scale";
-import { apiCall } from "../../../utils/httpClient";
+import { apiCall, isUploadedByCurrentUser } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
@@ -107,26 +107,51 @@ const SellScreen = () => {
 
   function handledraftListing({ item, index }: any) {
     return (
-      <View style={styles.listContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
-      </View>
-    )
-  };
-
-  function handleactiveListings({ item, index }: any) {
-    return (
-      <TouchableOpacity onPress={() => handleSelectSoldItems(item)} style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
         <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
+  };
+
+
+  function handleActiveListing(params: any) {
+    navigation.navigate("ListPreviewUpdate", { data: params, navType: 'Listings' })
   }
 
+  function handleactiveListings({ item, index }: any) {
+    return (
+      <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
+    )
+  };
+
   function handleSeeAll(data: any, title: any) {
-    navigation.navigate("SeeAllScreen", { data: data, title: title })
+    if (data[0]?.attributes?.uploaded_by_id == userData?.data?.data?.id) {
+        const transformedArray = data.map((item: any) => {
+          if (item.attributes.uploaded_by_id !== undefined) {
+            const { uploaded_by_id, ...restOfAttributes } = item.attributes;
+            return {
+              attributes: {
+                uploaded_by: {
+                  id: uploaded_by_id,
+                },
+                ...restOfAttributes, // Merge the remaining attributes
+              },
+              id: item.id,
+              type: item.type,
+            };
+          }
+          return item;
+        });
+      navigation.navigate("SeeAllScreen", { data: transformedArray, title: title })
+    } else {
+      navigation.navigate("SeeAllScreen", { data: data, title: title })
+    }
   };
 
   function handleNewListing() {
@@ -168,14 +193,49 @@ const SellScreen = () => {
         </View>
         <View style={styles.recentSaleTextContainer}>
           <View style={styles.recentSalesUserView}>
-            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Sale to</Text> Mohit@10</Text>
+            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Buyer - </Text> Mohit@10</Text>
             <View style={styles.seeAllTextView}>
               <Text style={styles.paymentSuccessText}>$200.00</Text>
               <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
             </View>
           </View>
-          <Text style={styles.dateGreyTextStyle}>Playboy x UM - baseball</Text>
-          <Text style={styles.cardLastDigitNumberStyle}>22/08/2023</Text>
+          <View style={styles.statusContainer}>
+            <View>
+              <Text style={styles.dateGreyTextStyle}>Playboy x UM - baseball</Text>
+              <Text style={styles.cardLastDigitNumberStyle}>22/08/2023</Text>
+            </View>
+            <View style={styles.statusTextViewStyle}>
+              <Text style={styles.statusTextStyle}>Fullfilled</Text>
+            </View>
+          </View>
+        </View>
+      </TouchableOpacity>
+    )
+  };
+
+  function handlePuchaseData() {
+    return (
+      <TouchableOpacity onPress={() => handlePurchaseItem()} style={styles.recentItemView}>
+        <View style={styles.hatRecentSaleView}>
+          <Image style={styles.hatImageStyles} source={HAT1_IMAGE} />
+        </View>
+        <View style={styles.recentSaleTextContainer}>
+          <View style={styles.recentSalesUserView}>
+            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Saler - </Text> Mohit@10</Text>
+            <View style={styles.seeAllTextView}>
+              <Text style={styles.paymentSuccessText}>$200.00</Text>
+              <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
+            </View>
+          </View>
+          <View style={styles.statusContainer}>
+            <View>
+              <Text style={styles.dateGreyTextStyle}>Playboy x UM - baseball</Text>
+              <Text style={styles.cardLastDigitNumberStyle}>22/08/2023</Text>
+            </View>
+            <View style={styles.statusTextViewStyle}>
+              <Text style={styles.statusTextStyle}>Fullfilled</Text>
+            </View>
+          </View>
         </View>
       </TouchableOpacity>
     )
@@ -197,6 +257,9 @@ const SellScreen = () => {
   function handleRecentItem() {
     // navigation.navigate("PurchaseOrderDetails")
     navigation.navigate("SoldOrderDetails")
+  };
+  function handlePurchaseItem() {
+    navigation.navigate("PurchaseOrderDetails")
   };
 
   function handleVerifyAccount() {
@@ -240,6 +303,7 @@ const SellScreen = () => {
         soldItemLabel={soldItemLabel}
         activeLisitingLabel={activeLisitingLabel}
         draftListingLabel={draftListingLabel}
+        handlePuchaseData={handlePuchaseData}
       />
       <Modal
         isVisible={termsAndConfitionModal}

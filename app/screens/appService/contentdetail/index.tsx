@@ -37,20 +37,7 @@ const ContentDetail = (props: any) => {
   const [contentData, setContentData] = useState<any>({});
   const [hatDetail, setHatDetail] = useState<any>([]);
   const [favourite, setFavourite] = useState(false);
-  const [imageArray, setImageArray] = useState([
-    {
-      id: 0,
-      image: LISTING_PREVIEW
-    },
-    {
-      id: 1,
-      image: LISTING_PREVIEW
-    },
-    {
-      id: 2,
-      image: LISTING_PREVIEW
-    }
-  ]);
+  const [imageArray, setImageArray] = useState([]);
   const scrollX = new Animated.Value(0);
   const flatListRef: any = useRef();
   const onViewRef = React.useRef((viewableItems: any, changed: any) => {
@@ -76,7 +63,7 @@ const ContentDetail = (props: any) => {
         :
         <TouchableOpacity>
           <View key={index} style={styles.imageSliderContainer}>
-          <ImageLoader mainImageStyle={styles.imageSliderContainer}  source={{ uri: contentData?.attributes?.picture_url }} />
+          <ImageLoader mainImageStyle={styles.imageSliderContainer}  source={{ uri: item?.url }} />
           </View>
         </TouchableOpacity>
     );
@@ -109,6 +96,7 @@ const ContentDetail = (props: any) => {
       try {
         const res: any = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
         if (res.status == 200) {
+          setImageArray(res?.data?.data?.attributes?.pictures)
           setContentData(res?.data?.data)
           const outputArray = [
             res?.data?.data?.attributes?.hat_color_name && { keyname: "Color", detail: res?.data?.data?.attributes?.hat_color_name },

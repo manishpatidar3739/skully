@@ -38,6 +38,7 @@ export const PAYMENT_SUCCESS = require('../assets/ListingPreview/payment-success
 export const RIGHT_ARROW_PAYMENTS = require('../assets/ListingPreview/right-arrow.png');
 export const DEFAULT_CARD_ICON = require('../assets/ListingPreview/default-card.png');
 export const BILLING_ADDRESS_ICON = require('../assets/ListingPreview/billingaddress.png');
+export const EDIT_ICON_PREVIEW = require('../assets/ListingPreview/edit.png');
 
 // Header
 export const APP_ICON_HEADER = require('../assets/Header/main.png');
@@ -157,6 +158,7 @@ export const CAMERA_PICKER_ICON = require('../assets/ImagePicker/photo-camera-in
 // create new listing
 export const NO_IMAGE_SELECTED = require('../assets/CreateNewListing/noimage.png');
 export const IMAGE_BG_BLACK = require('../assets/CreateNewListing/imagelistfooter.png');
+export const ROCKET_IMAGE = require('../assets/CreateNewListing/rocket.png');
 
 // see all 
 export const ICON_GRID_ICON = require('../assets/SeeAll/Icon-grid.png');

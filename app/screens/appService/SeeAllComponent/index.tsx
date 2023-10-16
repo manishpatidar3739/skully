@@ -10,7 +10,7 @@ import { fonts } from "../../../theme/Fonts";
 import Modal from "react-native-modal";
 import { BASEURL } from "../../../services/config";
 import { UserContext } from "../../../utils/UserContext";
-import { apiCall } from "../../../utils/httpClient";
+import { apiCall, isUploadedByCurrentUser } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -88,7 +88,8 @@ const SeeAllView = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
           <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
-          {item?.attributes?.is_liked ?
+          {isUploadedByCurrentUser(item,userData) ? null : 
+          item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
             </TouchableOpacity> :
@@ -102,7 +103,11 @@ const SeeAllView = (props: any) => {
   };
 
   function handleDetail(item: any) {
-    navigation.navigate("ContentDetail", { data: item })
+    if (isUploadedByCurrentUser(item,userData)) {
+      navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
+    } else {
+      navigation.navigate("ContentDetail", { data: item })
+    }
   };
 
   async function handleAddToCart(params:any,index:number) {
@@ -145,7 +150,6 @@ const SeeAllView = (props: any) => {
           data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
           setRenderdata(data);
           navigation.navigate('Checkout', { data: params?.attributes?.uploaded_by })
-
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -164,7 +168,8 @@ const SeeAllView = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listDataView}>
         <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri:  item?.attributes?.picture_url }} >
-          {item?.attributes?.is_liked ?
+          {isUploadedByCurrentUser(item,userData) ? null :
+          item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
             </TouchableOpacity> :
@@ -176,14 +181,14 @@ const SeeAllView = (props: any) => {
         <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
         <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
         <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
-        <View style={styles.addToCarytMainView}>
+      {isUploadedByCurrentUser(item,userData) ? null :  <View style={styles.addToCarytMainView}>
             <TouchableOpacity   onPress={() => handleBuyNow(item,index)} disabled={item?.attributes?.in_cart ? true: false} style={[styles.buyNowView,{ opacity: item?.attributes?.in_cart ? 0.7 : 1 }]}>
               <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item,index)} style={styles.addToCartView}>
               <Text style={styles.addToCartText}>{item?.attributes?.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
             </TouchableOpacity>
-          </View>
+          </View>}
          {/* <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
           <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
           <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>

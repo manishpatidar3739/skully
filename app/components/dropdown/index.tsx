@@ -74,9 +74,8 @@ const DropDownView = (props: RNDropDownProps) => {
             value={selected}
             isQTY={true}
             onChange={(item: any) => {
-              console.log("item", item)
-              // setSelected(item)
-              // renderSelectedItem(item)
+              setSelected(item)
+              props.renderSelectedItem(item)
             }}
           />
         </>

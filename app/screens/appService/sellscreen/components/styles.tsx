@@ -517,6 +517,12 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy, 
     color: colors.greenLabelColor, 
     fontSize: verticalScale(10)
+  },
+  statusContainer: {
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    alignItems: 'center', 
+    paddingRight: verticalScale(20)
   }
 });
 

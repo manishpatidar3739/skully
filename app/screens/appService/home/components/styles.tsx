@@ -65,7 +65,6 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(16),
     fontFamily: fonts.heavy,
     color: colors.blackCommonColor,
-    textTransform: 'uppercase'
   },
   seeAllContainer: {
     flexDirection: 'row',

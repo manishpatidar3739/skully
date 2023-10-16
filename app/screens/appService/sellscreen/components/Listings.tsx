@@ -6,6 +6,9 @@ import styles from "./styles";
 import strings from "../../../../components/locales";
 import Button from "../../../../components/Button";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import { DimensionsScale } from "../../../../theme/Dimensions";
+import { fonts } from "../../../../theme/Fonts";
+import { colors } from "../../../../theme/colors";
 
 interface ListingsInterface {
   handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
@@ -67,18 +70,25 @@ const Listings = (props: ListingsInterface) => {
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               renderItem={props.handlesoldItems}
               horizontal={true}
+              ListEmptyComponent={() => {
+                return (
+                   <View style={{height:verticalScale(110),width:DimensionsScale.width,alignItems:'center',justifyContent:'center'}}>
+                   <Text style={{fontFamily:fonts.heavy,fontSize:verticalScale(16),color:colors.blackCommonColor}}>Sold item not available</Text>
+                 </View>
+                )
+              }}
               contentContainerStyle={{ paddingBottom: verticalScale(10) }}
             />}
         </View>
         {props?.activeListings?.length > 0 &&
           <>
-            <Image style={[styles.borderStyles,{width:'100%'}]} source={LINE_IMAGE} />
+            <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>{props?.activeLisitingLabel}</Text>
-              {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.activeListings, props?.activeLisitingLabel)} style={styles.seeAllContainer}>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props?.activeListings, props?.activeLisitingLabel)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-              </TouchableOpacity> */}
+              </TouchableOpacity>
             </View>
           </>
         }
@@ -101,7 +111,6 @@ const Listings = (props: ListingsInterface) => {
                 )
               }}
             />
-
           </View>
           :
           <FlatList
@@ -109,19 +118,26 @@ const Listings = (props: ListingsInterface) => {
             showsHorizontalScrollIndicator={false}
             keyExtractor={(_item, index) => `_key${index.toString()}`}
             numColumns={3}
+            ListEmptyComponent={() => {
+              return (
+                 <View style={{height:verticalScale(110),width:DimensionsScale.width,alignItems:'center',justifyContent:'center'}}>
+                 <Text style={{fontFamily:fonts.heavy,fontSize:verticalScale(16),color:colors.blackCommonColor}}>Active listing not available</Text>
+               </View>
+              )
+            }}
             contentContainerStyle={{ paddingBottom: verticalScale(10) }}
             renderItem={props.handleactiveListings}
           />}
 
         {props?.draftListing?.length > 0 &&
           <>
-            <Image style={[styles.borderStyles,{width:'100%'}]} source={LINE_IMAGE} />
+            <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>{props?.draftListingLabel}</Text>
-              {/* <TouchableOpacity onPress={() => props.handleSeeAll(props.soldItems, props?.draftListingLabel)} style={styles.seeAllContainer}>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.draftListing, props?.draftListingLabel)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-              </TouchableOpacity> */}
+              </TouchableOpacity>
             </View>
           </>
         }
@@ -152,6 +168,13 @@ const Listings = (props: ListingsInterface) => {
             showsHorizontalScrollIndicator={false}
             keyExtractor={(_item, index) => `_key${index.toString()}`}
             renderItem={props.handledraftListing}
+            ListEmptyComponent={() => {
+              return (
+                <View style={{height:verticalScale(110),width:DimensionsScale.width,alignItems:'center',justifyContent:'center'}}>
+                  <Text style={{fontFamily:fonts.heavy,fontSize:verticalScale(16),color:colors.blackCommonColor}}>Draft listing not available</Text>
+                </View>
+              )
+            }}
           />}
         <View style={{ marginVertical: verticalScale(15) }}>
           <Button

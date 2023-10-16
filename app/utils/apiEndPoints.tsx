@@ -35,4 +35,8 @@ export default {
     PHONE_OTP_VERIFICATION: '/api/v1/users/phone_otp_verification',
     GET_CREATE_SELLER_HATS: '/api/v1/seller/hats',
     SELLER_HAT_SHOW: '/api/v1/seller/hats/',
+    UPDATE_PUBLISH_HAT: '/api/v1/seller/hats/',
+    CREATE_HAT_DATASOURCE: '/api/v1/seller/hats/create_hat_datasource',
+    UPDATE_PROVIDER_TRACKING_ID: '/api/v1/seller/hats/',
+    UPDATE_HAT: '/api/v1/seller/hats/',
 }

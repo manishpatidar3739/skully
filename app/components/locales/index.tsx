@@ -211,6 +211,8 @@ const strings = new LocalizedStrings({
         fullfillItemLabel: "Fullfill Item",
         itemfulfilledLabel: "Item fulfilled",
         downloadInvoiceLabel: "Download Invoice",
+        editListingLabel: "Edit Listing",
+        savePublishLabel: "Save & Publish",
     },
     fr: {
         continue: "test"

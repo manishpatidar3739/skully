@@ -23,6 +23,7 @@ interface ListingPreviewInterface {
   imageArray: any;
   params: any;
   handleFullFillItem: any;
+  handleConfirmPublish: any;
 }
 const ListingPreviewView = (props: ListingPreviewInterface) => {
 
@@ -41,6 +42,11 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
             {props?.params?.navType == 'Listings' ?
               <View>
                 <View style={styles.imageSliderContainer}>
+                {props?.sellerHatDetail?.attributes?.publish_status == 'sold' || props?.sellerHatDetail?.attributes?.publish_status == 'fullfilled' &&  <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: 0, bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
+                   <View style={styles.statusTextViewStyle}>
+                      <Text style={styles.statusTextStyle}>{'Sold'}</Text>
+                    </View>
+                  </View>}
                   <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: props?.sellerHatDetail?.attributes?.picture_url }} />
                 </View>
               </View>
@@ -118,6 +124,7 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
                 <Button
                   buttonText={strings.confirmPublishLabel}
                   style={styles.buttonStyle}
+                  onPress={props.handleConfirmPublish}
                 />
               </>
             }
