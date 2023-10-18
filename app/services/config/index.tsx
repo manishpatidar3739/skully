@@ -1,5 +1,5 @@
 //BASE_URL
-// export const BASEURL = 'https://856f-122-177-233-146.ngrok-free.app';
+// export const BASEURL = 'https://4997-103-9-12-74.ngrok-free.app';
 
 // s3 server
 export const BASEURL = 'http://3.101.150.250';

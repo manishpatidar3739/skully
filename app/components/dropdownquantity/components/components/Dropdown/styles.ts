@@ -2,6 +2,7 @@ import { I18nManager, StyleSheet } from 'react-native';
 import { verticalScale } from '../../../../../utils/scale';
 import { fonts } from '../../../../../theme/Fonts';
 import { DimensionsScale } from '../../../../../theme/Dimensions';
+import { colors } from '../../../../../theme/colors';
 
 export const styles = StyleSheet.create({
   mainWrap: {
@@ -42,18 +43,21 @@ export const styles = StyleSheet.create({
     
   },
   title: {
-    marginVertical: 5,
     fontSize: 16,
-    writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
   },
   item: {
-    padding: 15,
+    alignItems:'center',
+    justifyContent:'center',
+    paddingVertical:8,
+    borderBottomWidth:0.2,
+    borderBottomColor: colors.secondaryGreyColor
   },
   textItem: {
     flex: 1,
     fontSize: verticalScale(13),
-    writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
     fontFamily: fonts.medium,
+    color:colors.blackCommonColor
+
   },
   icon: {
     width: 20,

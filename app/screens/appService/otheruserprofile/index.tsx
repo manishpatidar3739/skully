@@ -287,6 +287,11 @@ const OtherUserProfile = (props: any) => {
     navigation.navigate("ContentDetail", { data: item })
   }
 
+
+  function handleMesssage() {
+    // navigation.navigate("UserChatScreen",{data:otherUserProfile})
+  }
+
   function handleactiveListing({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
@@ -435,6 +440,7 @@ const OtherUserProfile = (props: any) => {
         handleSeeAll={handleSeeAll}
         otherUserProfile={otherUserProfile}
         activeLisitngLabel={activeLisitngLabel}
+        handleMesssage={handleMesssage}
         soldHatsLabel={soldHatsLabel}
         publishedHatsLabel={publishedHatsLabel}
       />

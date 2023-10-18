@@ -167,7 +167,7 @@ const AccountView = (props: AccountViewInterface) => {
             />
             :
             <FlatList
-              data={props.suggestedList}
+              data={props.suggestedList?.slice(0, 6)}
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               numColumns={3}

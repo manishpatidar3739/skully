@@ -18,7 +18,7 @@ import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 
-const SearchScreen = () => {
+const SearchScreen = (props:any) => {
   const { userData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const [isLoading, setIsLoading] = useState(true);
@@ -229,9 +229,12 @@ const SearchScreen = () => {
     )
   };
 
+  function handleHatTypesItem(item:any,title:any) {
+    navigation.navigate("SeeAllScreen", { data: item, title: title, isFilter: true })
+  }
   function handleHatTypes({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.lookinForNewMainContain}>
+      <TouchableOpacity onPress={() => handleHatTypesItem(item,item?.attributes?.name)} style={styles.lookinForNewMainContain}>
         <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.attributes?.picture_url  }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>

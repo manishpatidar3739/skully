@@ -24,13 +24,48 @@ const SeeAllView = (props: any) => {
   const navigation: any = useNavigation();
   const [isGridView, setIsGridView] = useState(false);
   const [filterModal, setFilterModal] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [renderdata, setRenderdata] = useState(data?.data);
   const { userData }: any = useContext(UserContext);
   const [sections, setSections] = useState<any>([]);
 
   useEffect(() => {
     handleFilterList()
-  }, [userData,isFocused])
+    data?.isFilter && handleList()
+  }, [userData, isFocused])
+
+  async function handleList() {
+    setIsLoading(true)
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const params = {
+          "q": data.title,
+        };
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        if (res.status == 200) {
+          // setSearchInput('')
+          setIsLoading(false)
+          if (res.data.data.length > 0) {
+            setRenderdata(res.data.data)
+          } else {
+            setIsLoading(false)
+            setRenderdata(res.data.data)
+          }
+        }
+      } catch (error: any) {
+        setIsLoading(false)
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
   async function handleFilterList() {
     try {
@@ -87,8 +122,8 @@ const SeeAllView = (props: any) => {
   function handleRenderData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri:  item?.attributes?.picture_url }} />
-          {isUploadedByCurrentUser(item,userData) ? null : 
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+        {isUploadedByCurrentUser(item, userData) ? null :
           item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
@@ -103,14 +138,14 @@ const SeeAllView = (props: any) => {
   };
 
   function handleDetail(item: any) {
-    if (isUploadedByCurrentUser(item,userData)) {
+    if (isUploadedByCurrentUser(item, userData)) {
       navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
     } else {
       navigation.navigate("ContentDetail", { data: item })
     }
   };
 
-  async function handleAddToCart(params:any,index:number) {
+  async function handleAddToCart(params: any, index: number) {
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -134,7 +169,7 @@ const SeeAllView = (props: any) => {
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
-  async function handleBuyNow(params:any,index:number) {
+  async function handleBuyNow(params: any, index: number) {
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -160,36 +195,36 @@ const SeeAllView = (props: any) => {
 
 
   }
- 
+
   function handleGoToCart() {
     navigation.navigate("CartScreen")
   };
   function handleListData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listDataView}>
-        <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri:  item?.attributes?.picture_url }} >
-          {isUploadedByCurrentUser(item,userData) ? null :
-          item?.attributes?.is_liked ?
-            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
-              <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
-            </TouchableOpacity> :
-            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, true)}>
-              <Image resizeMode="contain" style={styles.likeUnLikeImage} source={UN_LIKE_IMAGE} />
-            </TouchableOpacity>}
+        <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: item?.attributes?.picture_url }} >
+          {isUploadedByCurrentUser(item, userData) ? null :
+            item?.attributes?.is_liked ?
+              <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, false)}>
+                <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
+              </TouchableOpacity> :
+              <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRenderFvrt(index, item.id, true)}>
+                <Image resizeMode="contain" style={styles.likeUnLikeImage} source={UN_LIKE_IMAGE} />
+              </TouchableOpacity>}
         </ImageBackground>
         <View style={styles.contentSecondData}>
-        <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
-        <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
-        <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
-      {isUploadedByCurrentUser(item,userData) ? null :  <View style={styles.addToCarytMainView}>
-            <TouchableOpacity   onPress={() => handleBuyNow(item,index)} disabled={item?.attributes?.in_cart ? true: false} style={[styles.buyNowView,{ opacity: item?.attributes?.in_cart ? 0.7 : 1 }]}>
+          <Text numberOfLines={1} style={[styles.contentTitle, { width: '60%' }]}>{item?.attributes?.title}</Text>
+          <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+          <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
+          {isUploadedByCurrentUser(item, userData) ? null : <View style={styles.addToCarytMainView}>
+            <TouchableOpacity onPress={() => handleBuyNow(item, index)} disabled={item?.attributes?.in_cart ? true : false} style={[styles.buyNowView, { opacity: item?.attributes?.in_cart ? 0.7 : 1 }]}>
               <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item,index)} style={styles.addToCartView}>
+            <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item, index)} style={styles.addToCartView}>
               <Text style={styles.addToCartText}>{item?.attributes?.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
             </TouchableOpacity>
           </View>}
-         {/* <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
+          {/* <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
           <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
           <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
           <View style={styles.addToCarytMainView}>
@@ -285,6 +320,7 @@ const SeeAllView = (props: any) => {
       <SeeAllComponent
         isGridView={isGridView}
         data={data}
+        isLoading={isLoading}
         handleListGridView={handleListGridView}
         handleIsListGridView={handleIsListGridView}
         handleRenderData={handleRenderData}

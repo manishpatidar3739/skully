@@ -24,6 +24,7 @@ interface OtherUserProfileInterface {
   isExpanded: any;
   maxLength: any;
   longText: any;
+  handleMesssage: any;
   displayedContent: any;
   toggleExpand: any;
   handleFollowFollowing(e: number): void;
@@ -97,6 +98,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
                 buttonText={strings.messageText}
                 buttonType={'tertiary'}
                 style={styles.followButtonView}
+                onPress={props.handleMesssage}
               />
             </View>
             <View style={styles.followingViewContainer}>

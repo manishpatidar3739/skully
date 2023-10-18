@@ -1,13 +1,18 @@
 import React from "react";
-import { Alert, Image, ListRenderItem, View } from "react-native";
+import { Alert, Image, ListRenderItem, TouchableOpacity, View } from "react-native";
 import { FlatList } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import Header from "../../../../components/Header";
 import { BACK_ICON, ICON_FILTER_ICON, ICON_GRID_ICON, ICON_LIST_ICON } from "../../../../theme/constantImages";
 import styles from "./styles";
 import { colors } from "../../../../theme/colors";
+import { Text } from "react-native";
+import { DimensionsScale } from "../../../../theme/Dimensions";
+import { fonts } from "../../../../theme/Fonts";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface SeeAllComponentInterface {
+  isLoading: any;
   renderdata: any;
   handleFilterModal: any;
   handleListData: ListRenderItem<any> | null | undefined;
@@ -27,7 +32,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           leftImg={BACK_ICON}
           isRightHeaderText={true}
           isGoBack={true}
-          RightImage={ICON_FILTER_ICON}
+          RightImage={props.data.isFilter ? null : ICON_FILTER_ICON}
           RightImage2={ICON_LIST_ICON}
           RightImage3={ICON_GRID_ICON}
           // onPressRightImage={props.handleFilterModal}
@@ -47,27 +52,60 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
             marginRight: verticalScale(0),
             tintColor: props.isGridView ? colors.primaryRedColor : colors.blackCommonColor
           }}
-          rightHeaderContainer={{ flex: 2.5 }}
+          rightHeaderContainer={{ flex: props.data.isFilter ? 1.5: 2.5 }}
           HeaderMiddleTxt={{ flex: 3.5 }}
           leftHeaderContainer={{ flex: 1.5 }}
         />
       </View>
       <View style={styles.secondContainer}>
-        {props?.isGridView ?
+
+
+        {props?.isLoading ?
           <FlatList
-            data={props.renderdata}
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={(_item, index) => `_key${index.toString()}`}
-            renderItem={props.handleRenderData}
-            contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', alignSelf: props.renderdata.length > 2 ? 'center' : 'flex-start' }}
+          data={[{}, {}]}
+          showsHorizontalScrollIndicator={false}
+          keyExtractor={(_item, index) => `_key${index.toString()}`}
+          showsVerticalScrollIndicator={false}
+            renderItem={() => {
+              return (
+                <SkeletonPlaceholder borderRadius={4}>
+                  <View style={{ width: DimensionsScale.width / 1.1, height: verticalScale(90), marginVertical: 20, marginHorizontal: 30, alignSelf: 'center' }} />
+                </SkeletonPlaceholder>
+              )
+            }}
           />
           :
-          <FlatList
-            data={props.renderdata}
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(_item, index) => `_key${index.toString()}`}
-            renderItem={props.handleListData}
-          />}
+          props?.isGridView ?
+
+
+            <FlatList
+              data={props.renderdata}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={props.handleRenderData}
+              ListEmptyComponent={() => {
+                return (
+                  <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{props?.data?.title} not available</Text>
+                  </View>
+                )
+              }}
+              contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', alignSelf: props.renderdata.length > 2 ? 'center' : 'flex-start' }}
+            />
+            :
+            <FlatList
+              data={props.renderdata}
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={props.handleListData}
+              ListEmptyComponent={() => {
+                return (
+                  <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{props?.data?.title} not available</Text>
+                  </View>
+                )
+              }}
+            />}
       </View>
 
     </View>

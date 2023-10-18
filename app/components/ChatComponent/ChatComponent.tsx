@@ -6,17 +6,31 @@ import { useEffect, useState } from 'react';
 // import { getStorageData, heightFromPercentage, setStorageData } from '../../framework/src/Utilities';
 import { colors } from '../../theme/colors';
 import { verticalScale } from '../../utils/scale';
-import { ATTACHMENT_ICON, EMOJI_ICON, SEND_ICON, USER_ICON, USER_ICON_TAB_BAR } from '../../theme/constantImages';
+import { ATTACHMENT_ICON, EMOJI_ICON, NO_IMAGE_PROFILE, SEND_ICON, USER_ICON } from '../../theme/constantImages';
 import { fonts } from '../../theme/Fonts';
+import { UserContext } from '../../utils/UserContext';
+import {
+    ActionCable,
+    Cable,
+  } from '@kesha-antonov/react-native-action-cable'
+import ChatService from '../../screens/appService/userchatscreen/components/chatService';
+import { useIsFocused } from '@react-navigation/native';
+  
 interface GroupChatProps {
+    params: any;
+    updateUser: any;
     route?: any;
     groupName?: any;
     groupID?: any;
     userImage?: any;
     navigation?: any;
     groupImage?: any;
+    chattingData?: any;
+    handleSendMessage?: any;
 }
-export default function ChatComponent(props: GroupChatProps) {
+function ChatComponent(props: GroupChatProps) {
+  const { userData }: any = React.useContext(UserContext);
+
     // const [messages, updateMessages] = useState([]);
     const [messages, setMessages]: any = useState([]);
     const [keyboardVisible, setKeyboardVisible] = useState(false);
@@ -24,86 +38,101 @@ export default function ChatComponent(props: GroupChatProps) {
         email: '',
         _id: '',
         name: '',
-        avatar: '',
+        // avatar: '',
     })
     const [userDetails, setUserDetails] = useState('')
     const [sendMsg, setSendMsg] = useState('');
     const [isEmoji, setIsEmoji] = useState<boolean>(false);
+    const [newChannel, setNewChannel] = useState<any>(null);
+    const [chattingData, setChattingData] = useState<any>([]);
+  const isFocused = useIsFocused();
+    useEffect(() => {
+      const actionCable = ActionCable.createConsumer('wss://33e3-103-9-12-74.ngrok-free.app/cable')
+      const cable = new Cable({})
+      const receiver_id = props.params?.data?.id;
+      const current_user_id = userData?.data?.data?.id;
+      setNewChannel(new ChatService({ actionCable, cable, receiver_id, current_user_id  }))
+    }, [])
+  
+    React.useEffect(() => {
 
-    const [groupMembers, setGroupMembers] = useState([])
-    useEffect(() => {
-        // setStorageData('groupID', props?.groupID)
-        // fetchGroupMembers(props?.groupID)
-    }, [props?.groupID])
-    // const fetchGroupMembers = async (groupId: any) => {
-    //     const groupsRef = firebase.database().ref('groups');
-    //     const snapshot = await groupsRef.child(groupId).once('value');
-    //     let userDetails1 = await getStorageData('fullDetails', true);
-    //     setUserDetails(userDetails1.data.attributes.membership_id)
-    //     if (snapshot.exists()) {
-    //         const groupData = snapshot.val();
-    //         if (groupData.members && Array.isArray(groupData.members)) {
-    //             const members = groupData.members.map((member: {
-    //                 attributes: any;
-    //                 memberDetails: any; memberId: any; displayName: any;
-    //             }) => {
-    //                 return {
-    //                     memberId: member.memberId,
-    //                     displayName: member?.attributes?.full_name || '',
-    //                     memberDetails: member?.attributes
-    //                 };
-    //             });
-    //             setGroupMembers(members)
-    //             return members;
-    //         } else {
-    //             console.log('Members array not found in the group:', groupId);
-    //         }
-    //     } else {
-    //         console.log('Group with groupId:', groupId, 'does not exist.');
-    //     }
-    // };
-    const parse = (message: any) => {
-        const { user, text, timestamp } = message.val();
-        const { key: _id } = message;
-        const createdAt = new Date(timestamp)
-        return { _id, createdAt, text, user };
-    }
-    useEffect(() => {
-        let newUser = props?.route;
+      if (newChannel) {
+        newChannel.channel.on('received', async (data:any) => {
+         setChattingData(data?.history)
+            console.log("data?.history:", data?.history)
+            const messages: { _id: string | null; createdAt: Date; text: any; user: any; }[] = [];
+            data?.history.forEach((childSnapshot: any) => {
+                const transformedObject = {
+                    _id: childSnapshot._id ? childSnapshot._id : null, // Convert _id to a string or set it to null
+                    createdAt: new Date(), // You can set the createdAt value as needed
+                    text: childSnapshot.message, // Use the 'message' property for 'text'
+                    user: {
+                        email: childSnapshot.email,
+                        _id: childSnapshot._id ? childSnapshot._id : null,
+                        name: childSnapshot.sender_username,
+                        avatar: null,
+                    },
+                };
+                messages.push(
+                    transformedObject
+                );
+            });
+            console.log(" messages:", messages)
+
+            setMessages(messages)
+        });
+      }
+
+    }, []);
+  
+  
+    const handleMessage = (message:any) => {
+      newChannel.sendMessage({
+        message: message,
+        receiver_id: props.params?.data?.id,
+        current_user_id: userData?.data?.data?.id
+      });
+    };
+
+
+    useEffect(() =>{
+        let newUser = userData?.data?.data;
+        let chatData = chattingData;
         let newUserObj = {
-            _id: newUser?.uid,
-            name: newUser?.displayName,
-            avatar: props?.userImage || USER_ICON,
-            email: newUser?.email
+            _id: newUser?.id,
+            name: newUser?.attributes?.name,
+            avatar: null,
+            // avatar: newUser?.attributes?.profile_picture_url || NO_IMAGE_PROFILE,
+            email: newUser?.attributes?.email
         }
         updateUser(newUserObj)
         // firebase.database().ref(`groups/${props?.groupID}/messages`).on('value', snapshot => {
-        //     const messages: { _id: string | null; createdAt: Date; text: any; user: any; }[] = [];
-        //     snapshot.forEach(childSnapshot => {
-        //         messages.push(
-        //             parse(childSnapshot)
-        //         );
-        //     });
-        //     getData(messages)
-        // });
-        return () => {
-            // FirebaseGroupChat.off();
-        }
-    }, []);
-    // const getData = (messagesNew: any) => {
-    //     updateMessages(messagesNew)
-    // }
+        const messages: { _id: string | null; createdAt: Date; text: any; user: any; }[] = [];
+        chatData.forEach((childSnapshot: any) => {
+            const transformedObject = {
+                _id: childSnapshot._id ? childSnapshot._id : null, // Convert _id to a string or set it to null
+                createdAt: new Date(), // You can set the createdAt value as needed
+                text: childSnapshot.message, // Use the 'message' property for 'text'
+                user: {
+                    email: childSnapshot.email,
+                    _id: childSnapshot._id ? childSnapshot._id : null,
+                    name: childSnapshot.sender_username,
+                    avatar: null,
+                },
+            };
+            messages.push(
+                transformedObject
+            );
+        });
+        setMessages(messages)
+console.log("calledddd============================")
+    },[])
+
     const sendMessages = (messages: any) => {
         setMessages((preMsg: any) => GiftedChat.append(preMsg, messages))
-        // messages.forEach((item: { text: any; user: any; }) => {
-        //     // const message = {
-        //     //     text: item.text,
-        //     //     timestamp: firebase.database.ServerValue.TIMESTAMP,
-        //     //     user: item.user
-        //     // }
-        //     // firebase.database().ref(`groups/${props.groupID}/messages`).push(message)
-        // })
-    }
+        handleMessage(messages[0].text);
+    };
+
     const renderInputToolbar = (itemProps: any) => {
         return (
             <>
@@ -219,7 +248,7 @@ export default function ChatComponent(props: GroupChatProps) {
                             user={user}
                             renderUsernameOnMessage={true}
                             placeholder=""
-                            showUserAvatar={true}
+                            showUserAvatar={false}
                             alwaysShowSend={true}
                             scrollToBottom={true}
                             quickReplyStyle={{ borderRadius: 2 }}
@@ -273,12 +302,12 @@ export default function ChatComponent(props: GroupChatProps) {
                                         right: {
                                             color: colors.commonWhiteColor,
                                             fontSize: verticalScale(14),
-                                            fontFamily:fonts.light
+                                            fontFamily: fonts.light
                                         },
                                         left: {
                                             color: colors.blackColorCode,
                                             fontSize: verticalScale(14),
-                                            fontFamily:fonts.light
+                                            fontFamily: fonts.light
                                         },
                                     }}
                                     wrapperStyle={{
@@ -322,6 +351,9 @@ export default function ChatComponent(props: GroupChatProps) {
         </View>
     );
 }
+
+export default React.memo(ChatComponent);
+
 const styles = StyleSheet.create({
     headerView: {
         flexDirection: "row",

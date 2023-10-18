@@ -106,15 +106,15 @@ const styles = StyleSheet.create({
   },
   selectedTextStyle: {
     fontSize: verticalScale(14),
-    color: colors.blackColorCode
+    color: colors.commonRedColor
   },
   iconStyle: {
     width: verticalScale(6),
     height: verticalScale(6),
-    tintColor: colors.blackColorCode
+    tintColor: colors.commonRedColor
   },
   placeholderStyle: {
-    color: colors.blackColorCode,
+    color: colors.commonRedColor,
     fontSize: verticalScale(2),
   },
   textStyle: {

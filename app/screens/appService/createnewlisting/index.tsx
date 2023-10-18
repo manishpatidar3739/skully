@@ -93,6 +93,7 @@ const CreateNewListingScreen = (props: any) => {
     }));
     try {
       const header = {
+        accept: 'application/json',
         "Content-Type": "multipart/form-data",
         'access-token': userData.headers['access-token'],
         'client': userData.headers.client,
@@ -101,6 +102,7 @@ const CreateNewListingScreen = (props: any) => {
       value === 'save' && setIsLoading(true);
       let formdata = new FormData();
 
+      
       formdata.append("hat[hat_type_id]", hatDetail.hat_type_id)
       formdata.append("hat[hat_color_id]", hatDetail.hat_color_id)
       formdata.append("hat[hat_size_id]", hatDetail.hat_size_id)
@@ -117,9 +119,10 @@ const CreateNewListingScreen = (props: any) => {
         formdata.append("hat[pictures][]", {
           uri: uploadImageList[i].node?.image?.uri,
           name: 'profile_image.jpg',
-          type: 'image',
+          type: Platform.OS == 'android' ? 'image/jpeg' : 'image',
         })
       }
+      console.log(" formdata:", formdata)
       try {
         if (params?.navType == 'UpdateList') {
           const res = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);

@@ -42,7 +42,7 @@ const ListPreviewUpdate = (props: any) => {
   const isFocused = useIsFocused();
   const [hatDetail, setHatDetail] = useState<any>([]);
   const [imageArray, setImageArray] = useState([]);
-  
+
   const scrollX = new Animated.Value(0);
   const flatListRef: any = useRef();
   const onViewRef = React.useRef((viewableItems: any, changed: any) => {
@@ -182,18 +182,18 @@ const ListPreviewUpdate = (props: any) => {
     name: item?.attributes?.name,
   }));
 
-  function handleShippingProvider(value:any){
-    const result = sellerHatDetail?.attributes?.shipping_providers.filter((item:any) => {
+  function handleShippingProvider(value: any) {
+    const result = sellerHatDetail?.attributes?.shipping_providers.filter((item: any) => {
       return item.attributes.name === value?.name && item.id === value?.value;
     });
     setShippingID(result[0])
   }
 
-  function handleTrackingID(params:any) {
+  function handleTrackingID(params: any) {
     setTrackingID(params)
   }
   function handleEditButton() {
-    navigation.navigate("CreateNewListing",{data:sellerHatDetail,navType:'UpdateList'})
+    navigation.navigate("CreateNewListing", { data: sellerHatDetail, navType: 'UpdateList' })
   }
 
   return (
@@ -220,7 +220,7 @@ const ListPreviewUpdate = (props: any) => {
         <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
           <View style={styles.modalMainContainer}>
             <View style={styles.firstModalContainer}>
-              <TouchableOpacity onPress={() => {setModalItemFullFilled(false), setShippingID({}),setTrackingID('')}}>
+              <TouchableOpacity onPress={() => { setModalItemFullFilled(false), setShippingID({}), setTrackingID('') }}>
                 <Image style={styles.crossImageStyle} source={CLOSE_ICON} />
               </TouchableOpacity>
             </View>
@@ -256,8 +256,8 @@ const ListPreviewUpdate = (props: any) => {
                 <Button
                   buttonText={strings.confirmLabel}
                   buttonType={'primary'}
-                  loading={shippingID && trackingID ? false: true}
-                  isButtonDisabled={shippingID && trackingID ? false: true}
+                  loading={shippingID && trackingID ? false : true}
+                  isButtonDisabled={shippingID && trackingID ? false : true}
                   onPress={() => handleConfirmFullFillment()}
                   style={{ width: verticalScale(250) }}
                 />

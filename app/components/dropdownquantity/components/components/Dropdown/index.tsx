@@ -31,6 +31,7 @@ import { DropdownProps } from './model';
 import { styles } from './styles';
 import { CROSS_ICON, DROPDOWN_ICON, QUANTITY_DROPDOWN_ICON } from '../../../../../theme/constantImages';
 import { fonts } from '../../../../../theme/Fonts';
+import { colors } from '../../../../../theme/colors';
 
 const { isTablet } = useDetectDevice;
 
@@ -365,9 +366,9 @@ const DropdownComponent: <T>(
         >
           <View style={styles.dropdown}>
             <Text
-              style={{fontFamily:fonts.heavy,fontSize:12}}
+              style={{fontFamily:fonts.heavy,fontSize:12,color:colors.blackCommonColor}}
             >
-            <Text style={{fontFamily:fonts.light,fontSize:10}}>Qty:</Text> 
+            <Text style={{fontFamily:fonts.light,fontSize:10,color:colors.blackCommonColor}}>Qty:</Text> 
             {isSelected !== null
                 ? _.get(currentValue, labelField)
                 : placeholder}

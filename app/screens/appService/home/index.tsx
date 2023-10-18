@@ -191,9 +191,13 @@ const Home = () => {
       </TouchableOpacity>
     )
   };
+
+  function handleWhatAreYouLooking(item:any,title:any) {
+    navigation.navigate("SeeAllScreen", { data: item, title: title, isFilter: true })
+  }
   function handleLookingForItem({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.lookinForNewMainContain}>
+      <TouchableOpacity onPress={() => handleWhatAreYouLooking(item,item?.name)} style={styles.lookinForNewMainContain}>
         <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.picture_url }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
@@ -208,7 +212,7 @@ const Home = () => {
   };
   function handleOtherOption({ item, index }: any) {
     return (
-      <TouchableOpacity style={styles.brandItemView}>
+      <TouchableOpacity  onPress={() => handleWhatAreYouLooking(item,item?.attributes?.name)} style={styles.brandItemView}>
         <View style={styles.imageMainContain}>
           <ImageLoader mainImageStyle={styles.otherOptionImage} source={{ uri: item?.attributes?.picture_url }} />
         </View>

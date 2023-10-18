@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, TouchableOpacity, Text, View } from 'react-native';
 import SellScreenView from "./components/sellscreen";
 import styles from "./components/styles";
-import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON } from "../../../theme/constantImages";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { UserContext } from "../../../utils/UserContext";
 import { colors } from "../../../theme/colors";
@@ -31,6 +31,7 @@ const SellScreen = () => {
   const isFocused = useIsFocused();
   const [soldItems, setSoldItems] = useState([]);
   const [draftListing, setDraftListing] = useState([]);
+  console.log("🚀 ~ file: index.tsx:34 ~ SellScreen ~ draftListing:", draftListing)
   const [activeListings, setactiveListings] = useState([]);
 
   useEffect(() => {
