@@ -56,7 +56,7 @@ const AccountView = (props: AccountViewInterface) => {
             </>
             : <>
               <Text style={styles.userNameTextStyle}>{props?.userData?.data?.data?.attributes?.username}</Text>
-              <Text style={styles.dateOfBirthText}>{props?.userData?.data?.data?.attributes?.birthday ? moment(props?.userData?.data?.data?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>
+              <Text style={styles.dateOfBirthText}>{props?.userData?.data?.data?.attributes?.created_at ? moment(props?.userData?.data?.data?.attributes?.created_at).format('D MMMM YYYY') : ''}</Text>
             </>
           }
           <View>

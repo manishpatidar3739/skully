@@ -73,7 +73,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
               <ImageLoader mainImageStyle={styles.userProfileStyle} source={{ uri: props?.otherUserProfile?.attributes?.profile_picture_url }} />
             </View>
             <Text style={styles.userNameTextStyle}>{props?.otherUserProfile?.attributes?.username}</Text>
-            <Text style={styles.dateOfBirthText}>{props?.otherUserProfile?.attributes?.birthday ? moment(props?.otherUserProfile?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>
+            <Text style={styles.dateOfBirthText}>{props?.otherUserProfile?.attributes?.created_at ? moment(props?.otherUserProfile?.attributes?.created_at).format('D MMMM YYYY') : ''}</Text>
             <View>
               <StarRating disable={true} totalStars={5} selectedStars={props?.otherUserProfile?.attributes?.rating} onRate={(e: any) => { }} />
             </View>
