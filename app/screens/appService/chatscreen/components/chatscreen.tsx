@@ -1,13 +1,18 @@
 import React from "react";
-import { View, FlatList } from "react-native";
+import { View, FlatList, Text } from "react-native";
 import { CART_IMAGE, SEARCH_ICON_HEADER } from "../../../../theme/constantImages";
 import styles from "./styles";
 import Header from "../../../../components/Header";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { fonts } from "../../../../theme/Fonts";
 import { verticalScale } from "../../../../utils/scale";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import { DimensionsScale } from "../../../../theme/Dimensions";
+import { colors } from "../../../../theme/colors";
 
 interface ChatScreenViewInterface {
+  handleSearching(e: string): void;
+  isLoading: any;
   chattingList: any;
   handleChattingList: any;
   handleCart: any;
@@ -37,6 +42,7 @@ const ChatScreenView = (props: ChatScreenViewInterface) => {
           editable={true}
           rightImage={SEARCH_ICON_HEADER}
           placeholder="Search by name"
+          onChangeText={(e) => props.handleSearching(e)}
           keyboardType="default"
           showRightImage={true}
           style={{
@@ -46,12 +52,33 @@ const ChatScreenView = (props: ChatScreenViewInterface) => {
           notValidWithFormik={true}
           rightIconStyle={styles.rightIconStylesInput}
         />
-        <FlatList
-          contentContainerStyle={{ paddingTop: verticalScale(20) }}
-          data={props.chattingList}
-          renderItem={props.handleChattingList}
-          showsVerticalScrollIndicator={false}
-        />
+        {props?.isLoading ?
+          <FlatList
+            data={[{}, {}, {}, {}, {}]}
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(_item, index) => `_key${index.toString()}`}
+            renderItem={() => {
+              return (
+                <SkeletonPlaceholder borderRadius={4}>
+                  <View style={styles.skeletonStyle} />
+                </SkeletonPlaceholder>
+              )
+            }}
+          />
+          :
+          <FlatList
+            contentContainerStyle={{ paddingTop: verticalScale(20) }}
+            data={props.chattingList}
+            renderItem={props.handleChattingList}
+            showsVerticalScrollIndicator={false}
+            ListEmptyComponent={() => {
+              return (
+                <View style={{ height: verticalScale(110)}}>
+                  <Text style={{ fontFamily: fonts.heavy,textAlign:'center', fontSize: verticalScale(16), color: colors.blackCommonColor }}>Chat listing not available</Text>
+                </View>
+              )
+            }}
+          />}
       </View>
     </View>
   );

@@ -15,18 +15,15 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     paddingHorizontal: verticalScale(20),
     flexDirection: 'row',
-    height:DimensionsScale.height * 0.2,
+    height:DimensionsScale.height/ 8,
     backgroundColor: colors.primaryThemeGradient,
+    paddingTop:'10%'
   },
   secondContainer: {
     flex: 6,
     paddingHorizontal: verticalScale(20),
     backgroundColor: colors.primaryThemeGradient,
   },
-
-
-
-
     headerView: {
         flexDirection: "row",
         paddingHorizontal: 20,

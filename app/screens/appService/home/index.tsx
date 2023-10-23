@@ -13,6 +13,7 @@ import { BASEURL } from "../../../services/config";
 import { Platform } from "react-native";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Home = () => {
   const { userData }: any = useContext(UserContext);
@@ -65,6 +66,7 @@ const Home = () => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
+  
   async function handleLookingForData() {
     try {
       const header = {
@@ -149,7 +151,7 @@ const Home = () => {
   };
 
   function handleDetail(item: any) {
-    if (isUploadedByCurrentUser(item,userData)) {
+    if (isUploadedByCurrentUser(item, userData)) {
       navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
     } else {
       navigation.navigate("ContentDetail", { data: item })
@@ -160,7 +162,7 @@ const Home = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        {isUploadedByCurrentUser(item,userData) ? null :
+        {isUploadedByCurrentUser(item, userData) ? null :
           item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, false)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
@@ -192,12 +194,12 @@ const Home = () => {
     )
   };
 
-  function handleWhatAreYouLooking(item:any,title:any) {
+  function handleWhatAreYouLooking(item: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: item, title: title, isFilter: true })
   }
   function handleLookingForItem({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleWhatAreYouLooking(item,item?.name)} style={styles.lookinForNewMainContain}>
+      <TouchableOpacity onPress={() => handleWhatAreYouLooking(item, item?.name)} style={styles.lookinForNewMainContain}>
         <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.picture_url }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
@@ -212,7 +214,7 @@ const Home = () => {
   };
   function handleOtherOption({ item, index }: any) {
     return (
-      <TouchableOpacity  onPress={() => handleWhatAreYouLooking(item,item?.attributes?.name)} style={styles.brandItemView}>
+      <TouchableOpacity onPress={() => handleWhatAreYouLooking(item, item?.attributes?.name)} style={styles.brandItemView}>
         <View style={styles.imageMainContain}>
           <ImageLoader mainImageStyle={styles.otherOptionImage} source={{ uri: item?.attributes?.picture_url }} />
         </View>

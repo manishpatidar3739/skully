@@ -160,7 +160,7 @@ const SeeAllView = (props: any) => {
           let data: any = [...renderData];
           data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
           setRenderdata(data);
-          showCustomAlertMessage('Success !!', 'Item has been added to your cart', 'success')
+          showCustomAlertMessage('Success', 'Item has been added to your cart', 'success')
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');

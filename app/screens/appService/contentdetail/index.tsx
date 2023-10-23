@@ -163,7 +163,7 @@ const ContentDetail = (props: any) => {
       try {
         const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
         if (res.status == 200) {
-          // showCustomAlertMessage('Success !!', 'Item has been added to your cart', 'success')
+          // showCustomAlertMessage('Success', 'Item has been added to your cart', 'success')
           setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
           setIsLoading(false);
         }

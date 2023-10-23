@@ -129,7 +129,7 @@ const CreateNewListingScreen = (props: any) => {
           if (res.data.success === true) {
             setIsLoading(false);
             if (value === 'save') {
-              showCustomAlertMessage('Success !!', 'Listing Updated Successfully', 'success')
+              showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
               navigation.navigate("ListPreviewUpdate", { data: res?.data?.data })
             } 
           } else {
@@ -141,7 +141,7 @@ const CreateNewListingScreen = (props: any) => {
           if (res.data.success === true) {
             setIsLoading(false);
             if (value === 'save') {
-              showCustomAlertMessage('Success !!', 'Saved to your draft', 'success')
+              showCustomAlertMessage('Success', 'Saved to your draft', 'success')
               navigation.goBack(null);
             } else {
               handlePublish(res?.data?.data, formdata)

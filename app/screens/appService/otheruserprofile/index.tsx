@@ -33,6 +33,7 @@ const OtherUserProfile = (props: any) => {
   const { userData }: any = useContext(UserContext);
   const [activeListing, setActiveListing] = useState([]);
   const [publishedHat, setPublishedHat] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [soldHat, setSoldHat] = useState([]);
 
   const [activeLisitngLabel, setActiveLisitngLabel] = useState('');
@@ -64,6 +65,7 @@ const OtherUserProfile = (props: any) => {
       try {
         const res = await apiCall('GET', apiEndPoints.OTHER_USER_PROFILE + ID, null, header);
         if (res.status == 200) {
+          setIsLoading(false);
           setIsFollowing(res?.data?.data?.attributes.is_followed_by_me)
           setOtherUserProfile(res?.data?.data)
           setActiveListing(res?.data?.data?.attributes?.active_listing)
@@ -289,7 +291,7 @@ const OtherUserProfile = (props: any) => {
 
 
   function handleMesssage() {
-    // navigation.navigate("UserChatScreen",{data:otherUserProfile})
+    navigation.navigate("UserChatScreen",{data:otherUserProfile})
   }
 
   function handleactiveListing({ item, index }: any) {
@@ -441,6 +443,7 @@ const OtherUserProfile = (props: any) => {
         otherUserProfile={otherUserProfile}
         activeLisitngLabel={activeLisitngLabel}
         handleMesssage={handleMesssage}
+        isLoading={isLoading}
         soldHatsLabel={soldHatsLabel}
         publishedHatsLabel={publishedHatsLabel}
       />

@@ -25,9 +25,9 @@ class ChatService {
       .on("disconnected", () => {
         this.handleDisconnected("ChatMessagesChannel");
       });
-    // this.getChatrooms = () => {
-    //   cable.channel(channelName).perform('get_chatrooms', {});
-    // };
+    this.getChatrooms = () => {
+      cable.channel(channelName).perform('get_chatrooms', {});
+    };
     this.get_messages = (chatroomId, from_start) => {
       console.log("Cable:d ", cable);
       cable
@@ -35,7 +35,6 @@ class ChatService {
         .perform("get_messages", { chatroom_id: chatroomId, from_start: true });
     };
     this.sendMessage = (data) => {
-      console.log("sendmessage", data);
       cable.channel(channelName).perform("speak", data);
     };
     this.unsubscribe = () => {

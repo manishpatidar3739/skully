@@ -49,7 +49,7 @@ const ResetPassword = (props: ResetPasswordInterface) => {
           const res = await apiCall('PUT', apiEndPoints.FORGOT_PASSWORD, data, header);
           if (res.status == 200) {
             setLoading(false);
-            showCustomAlertMessage('Success !!', res.data.message, 'success');
+            showCustomAlertMessage('Success', res.data.message, 'success');
             navigation.navigate("SignIn");
           }
           setLoading(false);

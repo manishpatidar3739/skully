@@ -8,6 +8,8 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { useAuth } from "../../../contexts/Auth";
 import { useNavigation } from "@react-navigation/native";
 import PickerModal from "../../../components/ImagePickerModal/PickerModal";
+import apiEndPoints from "../../../utils/apiEndPoints";
+import { apiCall } from "../../../utils/httpClient";
 
 const Setting = () => {
   const auth = useAuth();
@@ -19,17 +21,41 @@ const Setting = () => {
   async function handleLogout() {
     setLogutModal(true)
   };
+
+
   async function handleLogoutConfirmation() {
     setLogutModal(false)
     setLoading(true);
     setTimeout(async() => {
-      setLoading(false)
-      auth.signOut()
-      await setUserData([]);
-      await setProductData([]);
-      await AsyncStorage.removeItem('userData');
-      await AsyncStorage.removeItem('userToken');
-      showCustomAlertMessage('Success !!', 'Logout successfully', 'success')
+
+      try {
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData.headers['access-token'],
+          'client': userData.headers.client,
+          'uid': userData.headers.uid
+        }
+        try {
+          const deviceToken: any = await AsyncStorage.getItem('DeviceToken');
+          const res = await apiCall('DELETE', apiEndPoints.SIGN_OUT + '?device_id=' + JSON.parse(deviceToken) , null, header);
+          if (res.status == 200) {
+            setLoading(false)
+            auth.signOut()
+            await setUserData([]);
+            await setProductData([]);
+            await AsyncStorage.removeItem('userData');
+            await AsyncStorage.removeItem('userToken');
+            // await AsyncStorage.removeItem('DeviceToken');
+            showCustomAlertMessage('Success', 'Logout successfully', 'success')
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+      } catch (error: any) {
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
+
+     
     }, 3000);
   };
 

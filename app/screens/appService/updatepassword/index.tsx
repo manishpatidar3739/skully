@@ -56,7 +56,7 @@ const UpdatePassword = () => {
             confirmPassword: "",
             currentPassword: "",
           })
-          showCustomAlertMessage('Success !!', 'Password successfully updated', 'success');
+          showCustomAlertMessage('Success', 'Password successfully updated', 'success');
         }
         setLoading(false);
       } catch (error: any) {

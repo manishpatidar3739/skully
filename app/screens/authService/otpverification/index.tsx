@@ -36,14 +36,16 @@ const Otpverification = (props: OtpverificationInterface) => {
   });
 
   async function handleotpverification(otp: string) {
+    const deviceToken: any = await AsyncStorage.getItem('DeviceToken');
     setLoading(true);
     try {
       let data = {
         "otp": otp,
         "confirmation_token": params?.confirmation_token,
+        "device_id": JSON.parse(deviceToken)
       }
       const header = {
-        'Content-Type': 'application/json'
+        'Content-Type': 'application/json',
       }
       try {
         const EndPoints = params?.otpNavigationType === 'forgot-password' ? apiEndPoints.FORGOT_PASSWORD_OTP_VERIFICATION : apiEndPoints.VERIFY_OTP
@@ -121,7 +123,7 @@ const Otpverification = (props: OtpverificationInterface) => {
       try {
         const res = await apiCall('POST', apiEndPoints.FORGOT_PASSWORD, data, header);
         if (res.status == 200 || res.status == 204) {
-          showCustomAlertMessage('Success !!', "OTP Successfully Resend", 'success');
+          showCustomAlertMessage('Success', "OTP Successfully Resend", 'success');
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -142,7 +144,7 @@ const Otpverification = (props: OtpverificationInterface) => {
       try {
         const res = await apiCall('POST', apiEndPoints.RESEND_OTP_REGISTRATION, data, header);
         if (res.status == 200 || res.status == 204) {
-          showCustomAlertMessage('Success !!', "OTP Successfully Resend", 'success');
+          showCustomAlertMessage('Success', "OTP Successfully Resend", 'success');
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');

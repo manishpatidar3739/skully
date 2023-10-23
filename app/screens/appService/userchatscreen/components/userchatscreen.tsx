@@ -1,5 +1,5 @@
 import React, { ReactNode } from "react";
-import { Image, Keyboard,GestureResponderEvent, KeyboardAvoidingView,Text, Platform, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
+import { Image, Keyboard, GestureResponderEvent, KeyboardAvoidingView, Text, Platform, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 
 import styles from "./styles";
 import { verticalScale } from "../../../../utils/scale";
@@ -17,7 +17,9 @@ interface UserChatScreenViewInterface {
   user: User | undefined;
   renderInputToolbar: ((props: InputToolbarProps<IMessage>) => ReactNode) | undefined;
   params: any;
+  userData: any;
   otherUserProfile: any;
+  seenLastTime: any;
   handleBack: ((event: GestureResponderEvent) => void) | undefined;
 }
 
@@ -48,13 +50,12 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
                 <ImageLoader mainImageStyle={{
                   width: verticalScale(40),
                   height: verticalScale(40),
-                  // marginLeft: verticalScale(20),
                   borderRadius: verticalScale(30)
                 }} source={{ uri: props?.otherUserProfile?.attributes?.profile_picture_url }} />
 
                 <View style={{ paddingLeft: verticalScale(10) }}>
-                  <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16),color:colors.blackCommonColor, textTransform:'capitalize' }}>{props?.otherUserProfile?.attributes?.name}</Text>
-                  <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12),color:colors.blackCommonColor }}>Last active time</Text>
+                  <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{props?.otherUserProfile?.attributes?.name}</Text>
+                  <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12), color: colors.blackCommonColor }}>{props?.seenLastTime}</Text>
                 </View>
               </View>
             </View>
@@ -75,66 +76,71 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
         {/* <ChatComponent 
       params={props.params}
       updateUser={props.otherUserProfile} /> */}
-          <KeyboardAvoidingView
-                enabled={true}
-                style={{ flex: 1 }}
-            >
-                <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
-                    <View style={{ flex: 5.2, paddingBottom: verticalScale(30), backgroundColor: colors.primaryThemeGradient }}>
-                             <GiftedChat
-                            messages={props.messages}
-                            onSend={props.sendMessages}
-                            user={props.user}
-                            renderUsernameOnMessage={true}
-                            placeholder=""
-                            extraData={props.messages}
-                            showUserAvatar={false}
-                            alwaysShowSend={true}
-                            scrollToBottom={true}
-                            quickReplyStyle={{ borderRadius: 2 }}
-                            quickReplyTextStyle={{
-                                fontFamily: fonts.heavy
-                            }}
-                            messagesContainerStyle={{
-                                width: '100%',
-                                marginHorizontal: 0
-                            }}
-                            inverted={true}
-                            timeTextStyle={{ left: { color: colors.secondaryGreyColor }, right: { color: colors.commonWhiteColor } }}
-                            renderInputToolbar={props.renderInputToolbar}
-                            renderBubble={(props) => {
-                                return <Bubble
-                                    {...props}
-                                    textStyle={{
-                                        right: {
-                                            color: colors.commonWhiteColor,
-                                            fontSize: verticalScale(14),
-                                            fontFamily: fonts.light
-                                        },
-                                        left: {
-                                            color: colors.blackColorCode,
-                                            fontSize: verticalScale(14),
-                                            fontFamily: fonts.light
-                                        },
-                                    }}
-                                    wrapperStyle={{
-                                        left: {
-                                            backgroundColor: "#F0F0F0",
-                                            marginBottom: 10,
-                                        },
-                                        right: {
-                                            backgroundColor: colors.secondaryTabColor,
-                                        },
-                                    }}
-                                />
-                            }}
+        <KeyboardAvoidingView
+          enabled={true}
+          style={{ flex: 1 }}
+        >
+          <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+            <View style={{ flex: 5.2, paddingBottom: verticalScale(30), backgroundColor: colors.primaryThemeGradient }}>
+              <GiftedChat
+                messages={props.messages}
+                onSend={props.sendMessages}
+                user={props.user}
+                renderUsernameOnMessage={false}
+                placeholder=""
+                extraData={props.messages}
+                showUserAvatar={false}
+                alwaysShowSend={true}
+                scrollToBottom={true}
+                quickReplyStyle={{ borderRadius: 2 }}
+                quickReplyTextStyle={{
+                  fontFamily: fonts.heavy,
+                }}
+                messagesContainerStyle={{
+                  width: '100%',
+                  marginHorizontal: 0
+                }}
+                inverted={true}
+                timeTextStyle={{ left: { color: colors.secondaryGreyColor }, right: { color: colors.commonWhiteColor } }}
+                renderInputToolbar={props.renderInputToolbar}
+                renderBubble={(bubbleProps: any) => {
+                  return (
+                    <>
+                      <View>
+                        <Bubble
+                          {...bubbleProps}
+                          // tickStyle={{ color: bubbleProps.currentMessage.status ? 'red' : 'blue' }}
+                          textStyle={{
+                            right: {
+                              color: colors.commonWhiteColor,
+                              fontSize: verticalScale(14),
+                              fontFamily: fonts.light
+                            },
+                            left: {
+                              color: colors.blackColorCode,
+                              fontSize: verticalScale(14),
+                              fontFamily: fonts.light
+                            },
+                          }}
+                          wrapperStyle={{
+                            left: {
+                              backgroundColor: "#F0F0F0",
+                              marginBottom: 10,
+                            },
+                            right: {
+                              backgroundColor: colors.secondaryTabColor,
+                            },
+                          }}
                         />
-                 
-                       
-                    </View>
-                </TouchableWithoutFeedback>
+                      </View>
+                    </>
+                  )
+                }}
+              />
+            </View>
+          </TouchableWithoutFeedback>
 
-            </KeyboardAvoidingView>
+        </KeyboardAvoidingView>
       </View>
     </View>
   );

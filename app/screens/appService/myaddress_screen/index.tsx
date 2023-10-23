@@ -114,7 +114,7 @@ const MyAddressScreen = (props: any) => {
         if (res.status == 200) {
           setMenuModal(false)
           handleList()
-          showCustomAlertMessage('Success !!', 'Address Deleted Successfully', 'success');
+          showCustomAlertMessage('Success', 'Address Deleted Successfully', 'success');
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');

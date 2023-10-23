@@ -77,8 +77,6 @@ const SignUp = ({ props }: any) => {
             .required(strings.dobError),
     });
 
-    // const phoneRegex = /^\+[1-9]\d{1,14}$/;
-
     useEffect(() => {
         handleHatTypes()
     }, [])
@@ -130,7 +128,7 @@ const SignUp = ({ props }: any) => {
                 const res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
                 if (res.status == 200) {
                     setLoading(false);
-                    showCustomAlertMessage('Success !!', 'Email successfully send to your email address', 'success');
+                    showCustomAlertMessage('Success', 'Email successfully send to your email address', 'success');
                     navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
                 }
                 setLoading(false);
@@ -233,7 +231,7 @@ const SignUp = ({ props }: any) => {
                     handleCountryCode={onOpen}
                 />
             }
-            
+
             <Modal
                 isVisible={countryModal}
                 animationInTiming={500}
@@ -250,7 +248,7 @@ const SignUp = ({ props }: any) => {
                 avoidKeyboard={false}
             >
                 <View style={[styles.modalContainer, { paddingTop: Platform.OS == 'ios' ? verticalScale(20) : 0 }]}>
-                    <TouchableOpacity onPress={() => setCountryModal(false)} style={{ width: verticalScale(30), height: verticalScale(30), alignItems: 'center', justifyContent: 'center', position: 'absolute', right: verticalScale(20), top: Platform.OS == 'ios' ? verticalScale(40) : verticalScale(20),zIndex:99999 }}>
+                    <TouchableOpacity onPress={() => setCountryModal(false)} style={{ width: verticalScale(30), height: verticalScale(30), alignItems: 'center', justifyContent: 'center', position: 'absolute', right: verticalScale(20), top: Platform.OS == 'ios' ? verticalScale(40) : verticalScale(20), zIndex: 99999 }}>
                         <Image style={{ width: verticalScale(20), height: verticalScale(20) }} source={CROSS_MODAL_ICON} />
                     </TouchableOpacity>
                     <View style={styles.searchMainContainer}>

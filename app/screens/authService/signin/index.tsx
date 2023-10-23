@@ -44,16 +44,19 @@ const SignInLogin = ({ navigation }: any) => {
   });
 
   async function handleLogin(username: string, password: string) {
+    const deviceToken: any = await AsyncStorage.getItem('DeviceToken');
     setLoading(true);
     try {
       try {
         let data = {
           "email": username,
-          "password": password
+          "password": password,
+          "device_id": JSON.parse(deviceToken)
         }
         const header = {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
         }
+          console.log("🚀 ~ file: index.tsx:56 ~ handleLogin ~ header:", header)
         try {
           const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
           if (res.status == 200) {
@@ -64,7 +67,7 @@ const SignInLogin = ({ navigation }: any) => {
               await AsyncStorage.setItem('userData', JSON.stringify(res));
               await setUserData(res);
             } else if (res.data.data.attributes.confirmed == null || res.data.data.attributes.confirmed == undefined || res.data.data.attributes.confirmed == "") {
-              showCustomAlertMessage('Success !!', "Please verify your account", 'success');
+              showCustomAlertMessage('Success', "Please verify your account", 'success');
               navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
             }
           };

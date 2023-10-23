@@ -29,7 +29,11 @@ interface signUpInterface {
   showConfirmPassword: any;
 }
 const SignUpView = (props: signUpInterface) => {
+  // const formatted_date = moment(props?.registrationData?.date ? props?.registrationData?.date : new Date()).format('MM/DD/YYYY');
+
   const formatted_date = moment(props?.registrationData?.date ? props?.registrationData?.date : new Date()).format('MM/DD/YYYY');
+  const momentDate = moment(formatted_date, 'MM/DD/YYYY');
+  const javascriptDate = momentDate.toDate();
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -126,28 +130,28 @@ const SignUpView = (props: signUpInterface) => {
                         error={String(errors.username || undefined)}
                         isError={touched.username && errors.username}
                       />
-                      <DateTimePicker
-                        error={touched.date ? String(errors.date || '') : ""}
-                        renderDate={(date: any) => {
-                          setFieldValue('date', date);
-                          setFieldTouched('date', false, true);
-                          setFieldError('date', '');
-                        }}
-                        handleCancel={() => {
-                          setFieldError('date', '');
-                          setFieldTouched('date', true, true)
-                        }}
-                        selecteddate={props?.registrationData?.date ? formatted_date? new Date(formatted_date) : new Date() : new Date()}
-                        maximumDate={new Date()}
-                        value={props?.registrationData?.date ? moment(props?.registrationData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
-                        isDatePicker={true}
-                        renderTime={(time: any) => { }}
-                        textDatePicker={'Date of birth'}
-                        // isTimePicker={true}
-                        pickerContainer={{
-                          width: '100%',
-                        }}
-                      />
+                       <DateTimePicker
+                          error={touched.date ? String(errors.date || '') : ""}
+                          renderDate={(date: any) => {
+                            setFieldValue('date', date);
+                            setFieldTouched('date', false, true);
+                            setFieldError('date', undefined);
+                          }}
+                          handleCancel={() => {
+                            setFieldError('date', '');
+                            setFieldTouched('date', true, true)
+                          }}
+                          notValidWithFormik={true}
+                          maximumDate={new Date()}
+                          value={props?.registrationData?.date ? moment(props?.registrationData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
+                          isDatePicker={true}
+                          selecteddate={formatted_date ? javascriptDate : new Date()}
+                          renderTime={(time: any) => { }}
+                          textDatePicker={'Date of birth'}
+                          pickerContainer={{
+                            width: '100%',
+                          }}
+                        />
                       <RNTextInput
                         textName={strings.Email}
                         editable={true}

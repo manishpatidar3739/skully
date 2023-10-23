@@ -153,7 +153,7 @@ const EditProfile = () => {
             has_phone_verified: res?.data?.data?.attributes?.has_phone_verified,
           });
           setSelectedCountryCode(res?.data?.data?.attributes?.isd)
-          showCustomAlertMessage('Success !!', 'Profile update successfully updated', 'success');
+          showCustomAlertMessage('Success', 'Profile update successfully updated', 'success');
           navigation.navigate("Profile");
         }
         setLoading(false);
@@ -222,7 +222,7 @@ const EditProfile = () => {
       try {
         const res = await apiCall('GET', apiEndPoints.SEND_PHONE_OTP, null, header);
         if (res.status == 200) {
-          showCustomAlertMessage('Success !!', 'OTP Successfully Sent', 'success', '', 'top', '', 2500, { height: 110 })
+          showCustomAlertMessage('Success', 'OTP Successfully Sent', 'success', '', 'top', '', 2500, { height: 110 })
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger', '', 'top', '', 2500, { height: 110 });
@@ -261,7 +261,7 @@ const EditProfile = () => {
             });
             setOtp("")
             setVisibleOTPModal(false)
-            showCustomAlertMessage('Success !!', 'Mobile Number Successfully Verified', 'success', '', 'top', '', 2500, { height: 110 })
+            showCustomAlertMessage('Success', 'Mobile Number Successfully Verified', 'success', '', 'top', '', 2500, { height: 110 })
           } else {
             showCustomAlertMessage('Error', res?.data.errors[0], 'danger', '', 'top', '', 2500, { height: 110 });
             setIsLoading(false)

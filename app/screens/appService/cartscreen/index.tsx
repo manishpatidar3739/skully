@@ -79,7 +79,7 @@ const CartScreenView = (props: any) => {
         const res = await apiCall('DELETE', apiEndPoints.DELETE_ITEM_FROM_CART, data, header);
         if (res.status == 200) {
           handleCartListing();
-          showCustomAlertMessage('Success !!', 'Removed item successfully', 'success')
+          showCustomAlertMessage('Success', 'Removed item successfully', 'success')
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');

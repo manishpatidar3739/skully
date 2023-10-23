@@ -15,6 +15,7 @@ import Button from "../../../../components/Button";
 import { BASEURL } from "../../../../services/config";
 import moment from "moment";
 import ImageLoader from "../../../../components/ImageLoader/imageloader";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface OtherUserProfileInterface {
   isFollowing: any;
@@ -22,6 +23,7 @@ interface OtherUserProfileInterface {
   otherUserProfile: any;
   userData: any;
   isExpanded: any;
+  isLoading: any;
   maxLength: any;
   longText: any;
   handleMesssage: any;
@@ -66,9 +68,9 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
       <View style={styles.secondContainer}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
 
-          <ImageBackground source={{ uri:  props?.otherUserProfile?.attributes?.banner_picture_url }} style={styles.profileDetialView}>
+          <ImageBackground source={{ uri: props?.otherUserProfile?.attributes?.banner_picture_url }} style={styles.profileDetialView}>
             <View style={styles.profileViewContainer}>
-            <ImageLoader mainImageStyle={styles.userProfileStyle}  source={{ uri:  props?.otherUserProfile?.attributes?.profile_picture_url }} />
+              <ImageLoader mainImageStyle={styles.userProfileStyle} source={{ uri: props?.otherUserProfile?.attributes?.profile_picture_url }} />
             </View>
             <Text style={styles.userNameTextStyle}>{props?.otherUserProfile?.attributes?.name}</Text>
             <Text style={styles.dateOfBirthText}>{props?.otherUserProfile?.attributes?.birthday ? moment(props?.otherUserProfile?.attributes?.birthday).format('D MMMM YYYY') : ''}</Text>
@@ -87,22 +89,32 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
                 )}
               </Text>
             </View>
-            <View style={styles.unfollowMessageContainer}>
-              <Button
-                buttonText={props.isFollowing ? strings.unfollowText : strings.followLabel}
-                buttonType={'primary'}
-                onPress={() => props.handleFollowUnfollow()}
-                style={[styles.followButtonView, { backgroundColor: colors.secondaryThemeColor }]}
-              />
-              <Button
-                buttonText={strings.messageText}
-                buttonType={'tertiary'}
-                style={styles.followButtonView}
-                onPress={props.handleMesssage}
-              />
-            </View>
+            {props.isLoading ?
+              <SkeletonPlaceholder>
+                <View>
+                <View style={[styles.followButtonView]} />
+                <View style={[styles.followButtonView]} />
+                </View>
+              </SkeletonPlaceholder>
+              :
+              <View style={styles.unfollowMessageContainer}>
+                <>
+                  <Button
+                    buttonText={props.isFollowing ? strings.unfollowText : strings.followLabel}
+                    buttonType={'primary'}
+                    onPress={() => props.handleFollowUnfollow()}
+                    style={[styles.followButtonView, { backgroundColor: colors.secondaryThemeColor }]}
+                  />
+                  <Button
+                    buttonText={strings.messageText}
+                    buttonType={'tertiary'}
+                    style={styles.followButtonView}
+                    onPress={props.handleMesssage}
+                  />
+                </>
+              </View>}
             <View style={styles.followingViewContainer}>
-            <TouchableOpacity onPress={() => props.handleFollowFollowing(1)}>
+              <TouchableOpacity onPress={() => props.handleFollowFollowing(1)}>
                 <Text style={styles.followersText}>{props?.otherUserProfile?.attributes?.followers_count} <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy }}>{strings.followersText}</Text></Text>
               </TouchableOpacity>
               <Text style={{ color: colors.darkGreyColor, fontSize: verticalScale(16) }}>    |    </Text>
@@ -122,6 +134,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
           {props.selectedTab == 1 &&
             <AccountView
               activeListing={props.activeListing}
+              isLoading={props.isLoading}
               publishedHat={props.publishedHat}
               handleactiveListing={props.handleactiveListing}
               handlePublishedHat={props.handlePublishedHat}

@@ -11,48 +11,21 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { UserContext } from "../../../utils/UserContext";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const ChatScreen = () => {
   const { userData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const isFocused: any = useIsFocused();
   const [cartItemCount, setCartItemCount] = useState(0);
-
-  const [chattingList, setChattingList] = useState([
-    {
-      name: 'Mohit Soni'
-    },
-    {
-      name: 'Rahul Soni'
-    },
-    {
-      name: 'Yash'
-    },
-    {
-      name: 'Virat'
-    },
-    {
-      name: 'Rahul Soni'
-    },
-    {
-      name: 'Yash'
-    },
-    {
-      name: 'Virat'
-    },
-    {
-      name: 'Rahul Soni'
-    },
-    {
-      name: 'Yash'
-    },
-    {
-      name: 'Virat'
-    },
-  ]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [chatSearch, setChatSearch] = useState('');
+  const [chattingList, setChattingList] = useState([]);
+  const [chattingListData, setChattingListData] = useState([]);
 
   useEffect(() => {
     handleList()
+    handleChatListing()
   }, [isFocused]);
 
   async function handleList() {
@@ -74,43 +47,136 @@ const ChatScreen = () => {
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
-  }
+  };
 
-  function handleUser(){
-    // navigation.navigate("UserChatScreen");
-  }
+  async function handleChatListing() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res: any = await apiCall('GET', apiEndPoints.CHAT_LISTING, null, header);
+        console.log("🚀 ~ file: index.tsx:62 ~ handleChatListing ~ res:", res)
+        if (res.status == 200) {
+          setIsLoading(false)
+          // Convert the 'last_chat_message_at' values to JavaScript Date objects
+          const formattedList = res?.data?.data.map((item: any) => ({
+            ...item,
+            attributes: {
+              ...item.attributes,
+              last_chat_message_at: new Date(item.attributes.last_chat_message_at),
+            },
+          }));
+          const sortedList: any = formattedList.slice().sort((a: any, b: any) => new Date(b.attributes.last_chat_message_at) - new Date(a.attributes.last_chat_message_at));
+          setChattingList(sortedList)
+          setChattingListData(sortedList);
+
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
+  function handleUser(item: any, index: any) {
+    navigation.navigate("UserChatScreen", { data: item });
+  };
+
+
+  function formatDateForChatList(dateString: any) {
+    // Parse the input date string into a Date object
+    const date = new Date(dateString);
+
+    // Get the current date
+    const currentDate: any = new Date();
+
+    // Compare the dates to determine the format
+    if (date.toDateString() === currentDate.toDateString()) {
+      // Today: Format as 'hh:mmA' (e.g., 11:00AM)
+      const timeString = date.toLocaleString('en-US', {
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: true,
+      });
+      return timeString.replace(/\s/, ''); // Remove the space between time and AM/PM
+    } else if (date.toDateString() === new Date(currentDate - 86400000).toDateString()) {
+      // Yesterday: Format as 'Yesterday'
+      return 'Yesterday';
+    } else {
+      // Other days: Format as 'DD/MM/YYYY' (e.g., 18/10/2023)
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      });
+    }
+  };
+
+
   function handleChattingList({ item, index }: any) {
+    // Example usage:
+    const dateString = item?.attributes?.last_chat_message_at;
+    const formattedDate = formatDateForChatList(dateString);
     return (
-      <TouchableOpacity onPress={handleUser}>
-        <View style={styles.followerItemContainer}>
+      <TouchableOpacity onPress={() => handleUser(item, index)}>
+        <View style={[styles.followerItemContainer,{backgroundColor: item?.attributes?.last_message_read?  '#FBF9F1' : '#F5F3E7'}]}>
           <View style={styles.firstContainer}>
             <View style={styles.imageContainer}>
-              <Image resizeMode="contain" style={styles.userImageStyle} source={USER_ICON} />
+              <ImageLoader mainImageStyle={styles.userImageStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
               <View style={styles.userDetailContain}>
-                <Text style={styles.userNameText}>{item.name}</Text>
-                <Text style={styles.followTextStyle}>{'hi rahul'}</Text>
+                <Text style={styles.userNameText}>{item?.attributes?.name}</Text>
+                <Text numberOfLines={1} style={[styles.followTextStyle, { width: verticalScale(220) }]}>{item?.attributes?.last_chat_message}</Text>
               </View>
             </View>
           </View>
           <View style={{ flex: 1, alignItems: 'flex-end' }}>
-            <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12),color:colors.blackCommonColor }}>12:00</Text>
+            <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12), color: colors.blackCommonColor }}>{formattedDate}</Text>
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
       </TouchableOpacity>
     )
   };
+
+  function searchByName(array: any[], searchTerm: string) {
+    // Convert the search term to lowercase for case-insensitive search
+    const lowerCaseSearchTerm = searchTerm.toLowerCase();
+    // If the search term is blank or empty, return the original array
+    if (searchTerm.length > 0) {
+      // Perform the search and return matching items
+      return array.filter((item: { attributes: { name: string; }; }) =>
+        item.attributes.name.toLowerCase().includes(lowerCaseSearchTerm)
+      );
+    } else {
+      return chattingListData;
+    }
+  }
+
+  function handleSearching(params: any) {
+    setChatSearch(params);
+    const searchResult: any = searchByName(chattingList, params);
+    setChattingList(searchResult);
+  };
+
   function handleCart() {
     navigation.navigate("CartScreen")
-  }
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       <ChatScreenView
         handleCart={handleCart}
         chattingList={chattingList}
+        isLoading={isLoading}
         cartItemCount={cartItemCount}
-        handleChattingList={handleChattingList} />
+        handleSearching={handleSearching}
+        handleChattingList={handleChattingList}
+      />
     </View>
   );
 };

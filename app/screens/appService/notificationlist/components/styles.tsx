@@ -49,7 +49,14 @@ const styles = StyleSheet.create({
   menuIconStyle: {
     width: verticalScale(24),
     height: verticalScale(24)
-  }
+  },
+  skeletonStyle: {
+    width: '100%',
+    height: verticalScale(40),
+    margin: verticalScale(20),
+    marginVertical: verticalScale(20),
+    alignSelf: 'center'
+  },
 });
 
 export default styles;

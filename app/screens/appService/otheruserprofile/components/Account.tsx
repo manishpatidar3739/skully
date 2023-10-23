@@ -4,6 +4,7 @@ import { verticalScale } from "../../../../utils/scale";
 import { LINE_IMAGE, SEE_ALL_ARROW, USER_ICON } from "../../../../theme/constantImages";
 import styles from "./styles";
 import strings from "../../../../components/locales";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface AccountViewInterface {
   publishedHat: any;
@@ -21,6 +22,7 @@ interface AccountViewInterface {
   publishedHatsLabel: any;
   activeLisitngLabel: any;
   soldHatsLabel: any;
+  isLoading: any;
   handlesoldHat: ListRenderItem<any> | null | undefined;
 }
 
@@ -38,16 +40,38 @@ const AccountView = (props: AccountViewInterface) => {
               </TouchableOpacity>
             </View>
           </>}
-        <View style={{ alignItems: props?.publishedHat?.length > 2 ? 'center' : 'flex-start' }}>
-          <FlatList
-            data={props?.publishedHat?.slice(0, 6)}
-            extraData={props?.publishedHat}
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(_item, index) => `_key${index.toString()}`}
-            renderItem={props.handlePublishedHat}
-            numColumns={3}
-          />
-        </View>
+        {props?.isLoading ?
+          <View style={{ alignItems: 'center' }}>
+            <FlatList
+              data={[{}, {}, {}]}
+              numColumns={3}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+
+          </View>
+          :
+          <View style={{ alignItems: props?.publishedHat?.length > 2 ? 'center' : 'flex-start' }}>
+            <FlatList
+              data={props?.publishedHat?.slice(0, 6)}
+              extraData={props?.publishedHat}
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={props.handlePublishedHat}
+              numColumns={3}
+            />
+          </View>}
         {props?.activeListing?.length > 0 &&
           <>
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -60,6 +84,27 @@ const AccountView = (props: AccountViewInterface) => {
             </View>
           </>
         }
+          {props?.isLoading ?
+          <View style={{ alignItems: 'center' }}>
+            <FlatList
+              data={[{}, {}, {}]}
+              numColumns={3}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+          </View>
+          :
         <View style={{ alignItems: props?.activeListing?.length > 2 ? 'center' : 'flex-start' }}>
           <FlatList
             data={props?.activeListing?.slice(0, 6)}
@@ -69,7 +114,7 @@ const AccountView = (props: AccountViewInterface) => {
             renderItem={props.handleactiveListing}
             numColumns={3}
           />
-        </View>
+        </View>}
         {props?.soldHat?.length > 0 &&
           <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
             <Text style={styles.contentTitleStyle}>{props?.soldHatsLabel}</Text>

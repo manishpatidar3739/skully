@@ -19,16 +19,16 @@ const styles = StyleSheet.create({
   },
   secondContainer: {
     flex: 5.4,
-    paddingHorizontal: verticalScale(20),
     backgroundColor: colors.primaryThemeGradient,
   },
   mainInputContainer: {
     borderColor: colors.darkGreyColor,
-    width: '100%',
+    width: '90%',
     borderWidth: 1.3,
     bottom: verticalScale(10),
     height: verticalScale(42),
-    paddingVertical: Platform.OS == 'ios' ? 13 : 0
+    paddingVertical: Platform.OS == 'ios' ? 13 : 0,
+    alignSelf:'center'
   },
   rightIconStylesInput: {
     height: verticalScale(20),
@@ -37,7 +37,8 @@ const styles = StyleSheet.create({
   followerItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: verticalScale(5)
+    paddingVertical: verticalScale(10),
+    paddingHorizontal: verticalScale(20)
   },
   firstContainer: {
     flex: 5
@@ -57,7 +58,8 @@ const styles = StyleSheet.create({
   userNameText: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
-    color:colors.blackCommonColor
+    color:colors.blackCommonColor,
+    textTransform:'capitalize'
   },
   nameTextStyle: {
     fontFamily: fonts.light,
@@ -70,9 +72,16 @@ const styles = StyleSheet.create({
   },
   borderStyles: {
     height: 1,
-    marginHorizontal: verticalScale(15),
     alignSelf: 'center',
+    width:'90%',
     marginVertical: verticalScale(10)
+  },
+  skeletonStyle: {
+    width: '100%',
+    height: verticalScale(40),
+    margin: verticalScale(20),
+    marginVertical: verticalScale(20),
+    alignSelf: 'center'
   },
 });
 

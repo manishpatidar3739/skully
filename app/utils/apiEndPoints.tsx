@@ -39,4 +39,7 @@ export default {
     CREATE_HAT_DATASOURCE: '/api/v1/seller/hats/create_hat_datasource',
     UPDATE_PROVIDER_TRACKING_ID: '/api/v1/seller/hats/',
     UPDATE_HAT: '/api/v1/seller/hats/',
+    CHAT_LISTING: '/api/v1/chat_messages/my_chat_users',
+    SEND_NOTIFICATION: '/api/v1/notifications',
+    SIGN_OUT: '/auth/sign_out',
 }
