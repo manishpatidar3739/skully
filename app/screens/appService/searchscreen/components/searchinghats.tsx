@@ -116,7 +116,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
                         <ActivityIndicator size="large" color={colors.primaryRedColor} />
                       </View>
                     ) : <View style={{ width: DimensionsScale.width / 1, height: 300 }}>
-                      <Text style={styles.nofilterData}>No data found !!</Text>
+                      <Text style={styles.nofilterData}>No data found</Text>
                     </View>
                   )
                 }}

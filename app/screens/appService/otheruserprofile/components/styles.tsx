@@ -70,7 +70,6 @@ const styles = StyleSheet.create({
   userNameTextStyle: {
     fontSize: verticalScale(20),
     fontFamily: fonts.heavy,
-    textTransform: 'capitalize',
     color: colors.commonWhiteColor
   },
   userNameReviewTextStyle: {

@@ -164,9 +164,9 @@ const CartScreenView = (props: any) => {
       <>
         <View style={styles.mainCartItemContainer}>
           <View style={styles.userProfileContainer}>
-            <View>
+            <TouchableOpacity onPress={()=> handleEditItems(item)}>
               <ImageLoader resizeMode="contain" mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
-            </View>
+            </TouchableOpacity>
             <View style={styles.mainProfileFirstContain}>
               <View style={styles.userNameContainer}>
                 <Text style={styles.userNameTextStyle}>{item?.attributes?.name}</Text>

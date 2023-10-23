@@ -197,7 +197,8 @@ const CheckoutScreenView = (props: any) => {
     navigation.navigate("MyAddressScreen")
   }
   function handleCheckoutEdit() {
-    navigation.navigate("OtherUserProfile", { data: params?.data })
+    navigation.navigate("CartScreen")
+    // navigation.navigate("OtherUserProfile", { data: params?.data })
   };
   function handleDefaultCard() {
     navigation.navigate("CardDetails")

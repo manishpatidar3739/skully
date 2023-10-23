@@ -30,51 +30,8 @@ const AccountView = (props: AccountViewInterface) => {
   return (
     <View style={{ flex: 1, paddingHorizontal: verticalScale(15), paddingTop: verticalScale(10) }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
-        {props?.publishedHat?.length > 0 &&
+      {props?.activeListing?.length > 0 &&
           <>
-            <View style={styles.contentTextContainer}>
-              <Text style={styles.contentTitleStyle}>{props?.publishedHatsLabel}</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.publishedHat, props?.publishedHatsLabel)} style={styles.seeAllContainer}>
-                <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-                <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-              </TouchableOpacity>
-            </View>
-          </>}
-        {props?.isLoading ?
-          <View style={{ alignItems: 'center' }}>
-            <FlatList
-              data={[{}, {}, {}]}
-              numColumns={3}
-              showsHorizontalScrollIndicator={false}
-              keyExtractor={(_item, index) => `_key${index.toString()}`}
-              renderItem={() => {
-                return (
-                  <SkeletonPlaceholder borderRadius={4}>
-                    <TouchableOpacity style={styles.listContain}>
-                      <View style={styles.imageMainContain}>
-                        <View style={styles.mainHatImageStyle} />
-                      </View>
-                    </TouchableOpacity>
-                  </SkeletonPlaceholder>
-                )
-              }}
-            />
-
-          </View>
-          :
-          <View style={{ alignItems: props?.publishedHat?.length > 2 ? 'center' : 'flex-start' }}>
-            <FlatList
-              data={props?.publishedHat?.slice(0, 6)}
-              extraData={props?.publishedHat}
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(_item, index) => `_key${index.toString()}`}
-              renderItem={props.handlePublishedHat}
-              numColumns={3}
-            />
-          </View>}
-        {props?.activeListing?.length > 0 &&
-          <>
-            <Image style={styles.borderStyles} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>{props?.activeLisitngLabel}</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.activeListing, props?.activeLisitngLabel)} style={styles.seeAllContainer}>
@@ -115,6 +72,50 @@ const AccountView = (props: AccountViewInterface) => {
             numColumns={3}
           />
         </View>}
+        {/* {props?.publishedHat?.length > 0 &&
+          <>
+            <Image style={styles.borderStyles} source={LINE_IMAGE} />
+            <View style={styles.contentTextContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.publishedHatsLabel}</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.publishedHat, props?.publishedHatsLabel)} style={styles.seeAllContainer}>
+                <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+              </TouchableOpacity>
+            </View>
+          </>}
+        {props?.isLoading ?
+          <View style={{ alignItems: 'center' }}>
+            <FlatList
+              data={[{}, {}, {}]}
+              numColumns={3}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+
+          </View>
+          :
+          <View style={{ alignItems: props?.publishedHat?.length > 2 ? 'center' : 'flex-start' }}>
+            <FlatList
+              data={props?.publishedHat?.slice(0, 6)}
+              extraData={props?.publishedHat}
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={props.handlePublishedHat}
+              numColumns={3}
+            />
+          </View>} */}
+     
         {props?.soldHat?.length > 0 &&
           <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>
             <Text style={styles.contentTitleStyle}>{props?.soldHatsLabel}</Text>

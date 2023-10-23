@@ -38,7 +38,7 @@ interface HeaderInterface {
 
 }
 const Header = (props: HeaderInterface) => {
-    const navigation = useNavigation();
+    const navigation:any = useNavigation();
     const {
         HeaderView, HeaderMiddleView, container, MainHeadTxt, leftRightImage, MainHeaderLogo
     } = styles;
@@ -70,7 +70,9 @@ const Header = (props: HeaderInterface) => {
                     {!props.noMiddleLabel ? <Text style={[MainHeadTxt, props.MainHeadStyle]}>
                         {props.HeaderText}
                     </Text> :
+                    <TouchableOpacity onPress={() => navigation.navigate("Home")}>
                         <Image resizeMode='contain' style={MainHeaderLogo} source={APP_ICON_HEADER} />
+                    </TouchableOpacity>
                     }
                 </View>
                 <View style={[HeaderView, props.rightHeaderContainer]}>

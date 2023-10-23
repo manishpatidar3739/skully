@@ -82,7 +82,7 @@ const MyAddressScreen = (props: MyAddressScreenInterface) => {
                     ListEmptyComponent={() => {
                       return (
                         <View style={{ height: 20, alignItems: 'center' }}>
-                          <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: 18 }}>No address found !!</Text>
+                          <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: 18 }}>No address found</Text>
                         </View>
                       )
                     }}

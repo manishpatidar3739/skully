@@ -44,7 +44,6 @@ const NotificationList = () => {
   }
 
   function handleNotification({item,index}:any) {
-    console.log("🚀 ~ file: index.tsx:48 ~ handleNotification ~ item:", item)
     return (
       <View style={styles.mainNotificationContain}>
         <View style={styles.notificationContainer}>
