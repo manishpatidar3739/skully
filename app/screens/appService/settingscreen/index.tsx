@@ -27,7 +27,11 @@ const Setting = () => {
     setLogutModal(false)
     setLoading(true);
     setTimeout(async() => {
-
+      auth.signOut()
+      await setUserData([]);
+      await setProductData([]);
+      await AsyncStorage.removeItem('userData');
+      await AsyncStorage.removeItem('userToken');
       try {
         const header = {
           'Content-Type': 'application/json',
@@ -38,6 +42,7 @@ const Setting = () => {
         try {
           const deviceToken: any = await AsyncStorage.getItem('DeviceToken');
           const res = await apiCall('DELETE', apiEndPoints.SIGN_OUT + '?device_id=' + JSON.parse(deviceToken) , null, header);
+          console.log("SIGN_OUT setTimeout ~ res:", res)
           if (res.status == 200) {
             setLoading(false)
             auth.signOut()

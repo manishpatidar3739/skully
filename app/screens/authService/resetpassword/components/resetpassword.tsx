@@ -81,6 +81,7 @@ const ResetPasswordView = (props: ResetPassword) => {
                 onBlur={handleBlur('newPassword')}
                 error={String(errors.newPassword || undefined)}
                 isError={touched.newPassword && errors.newPassword}
+                textInputContainer={{ color: colors.commonWhiteColor }}
               />
               <RNTextInput
                 textName={strings.confirmNewPasswordLabel}
@@ -94,6 +95,7 @@ const ResetPasswordView = (props: ResetPassword) => {
                 onBlur={handleBlur('confirmPassword')}
                 error={String(errors.confirmPassword || undefined)}
                 isError={touched.confirmPassword && errors.confirmPassword}
+                textInputContainer={{ color: colors.commonWhiteColor }}
               />
               <Button
                 buttonText={strings.continue}

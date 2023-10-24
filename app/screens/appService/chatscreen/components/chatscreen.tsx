@@ -9,6 +9,7 @@ import { verticalScale } from "../../../../utils/scale";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import { DimensionsScale } from "../../../../theme/Dimensions";
 import { colors } from "../../../../theme/colors";
+import { RefreshControl } from "react-native";
 
 interface ChatScreenViewInterface {
   handleSearching(e: string): void;
@@ -17,6 +18,8 @@ interface ChatScreenViewInterface {
   handleChattingList: any;
   handleCart: any;
   cartItemCount: any;
+  onRefresh: any;
+  refreshing: any;
 }
 
 const ChatScreenView = (props: ChatScreenViewInterface) => {
@@ -70,6 +73,10 @@ const ChatScreenView = (props: ChatScreenViewInterface) => {
             contentContainerStyle={{ paddingTop: verticalScale(20) }}
             data={props.chattingList}
             renderItem={props.handleChattingList}
+            refreshControl={<RefreshControl
+              colors={["#9Bd35A", "#689F38"]}
+              refreshing={props.refreshing}
+              onRefresh={props.onRefresh} />}
             showsVerticalScrollIndicator={false}
             ListEmptyComponent={() => {
               return (

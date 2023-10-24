@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { BASEURL } from '../services/config';
 import { showCustomAlertMessage } from '../components/showAlertMessage';
+import { navigate } from '../../rootNavigation';
 
 // const httpClient = axios.create({
 //     baseURL: `${BASEURL}`,
@@ -31,17 +32,17 @@ export async function apiCall(method: string, url: string, data: any = null, hea
                     resolve(response);
                 })
                 .catch(async (error) => {
-                    console.log("🚀 ~ file: httpClient.tsx:34 ~ returnnewPromise ~ error:", error)
+                    console.log("🚀 ~ file: httpClient.tsx:34 ~ returnnewPromise ~ error:", error.response.status)
                     if (error.response) {
-                    reject(error.response.data);
+                        reject(error.response.data);
                         // // Handle errors based on status codes here
-                        // if (error.response.status === 404) {
-                        //     // Handle 404 error
-                        //     reject(error.response.data);
-                        // } else if (error.response.status === 500) {
-                        //     // Handle 500 error
-                        //     reject(error.response.data);
-                        // }
+                        if (error.response.status === 401) {
+                            // Handle 404 error
+                            reject(error.response.data);
+                        } else if (error.response.status === 500) {
+                            // Handle 500 error
+                            reject(error.response.data);
+                        }
                     } else if (error.request) {
                         showCustomAlertMessage('Error', 'No response received or Network error', 'danger');
                         // Handle other errors (no response received, network error, etc.)

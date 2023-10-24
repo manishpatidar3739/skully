@@ -102,6 +102,7 @@ const ForgotPasswordView = (props: ForgotPasswordInerface) => {
                   onBlur={handleBlur('email')}
                   error={String(errors.email || undefined)}
                   isError={touched.email && errors.email}
+                  textInputContainer={{ color: colors.commonWhiteColor }}
                 />
                 <Button
                   buttonText={strings.sendEmailLabel}

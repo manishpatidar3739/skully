@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
-import { Animated, FlatList, Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
+import { Alert, Animated, FlatList, Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import { LIKE_IMAGE, QUANTITY_DROPDOWN_ICON, UN_LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import { verticalScale } from "../../../utils/scale";
@@ -12,6 +12,7 @@ import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { BASEURL } from "../../../services/config";
 import QuantityDropdown from "../../../components/QuantityDropDown";
+import { useStripe } from "@stripe/stripe-react-native";
 
 const CheckoutScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
@@ -206,10 +207,78 @@ const CheckoutScreenView = (props: any) => {
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
   };
+
+
+
+  const { initPaymentSheet, presentPaymentSheet } = useStripe();
+  const [loading, setLoading] = useState(false);
+
+  const fetchPaymentSheetParams = async () => {
+    const response = await fetch(`${API_URL}/payment-sheet`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    const { paymentIntent, ephemeralKey, customer} = await response.json();
+
+    return {
+      paymentIntent,
+      ephemeralKey,
+      customer,
+    };
+  };
+
+  const initializePaymentSheet = async () => {
+    const {
+      paymentIntent,
+      ephemeralKey,
+      customer,
+    } = await fetchPaymentSheetParams();
+
+    const { error } = await initPaymentSheet({
+      merchantDisplayName: "Example, Inc.",
+      customerId: customer,
+      customerEphemeralKeySecret: ephemeralKey,
+      paymentIntentClientSecret: paymentIntent,
+      // Set `allowsDelayedPaymentMethods` to true if your business can handle payment
+      //methods that complete payment after a delay, like SEPA Debit and Sofort.
+      allowsDelayedPaymentMethods: true,
+      defaultBillingDetails: {
+        name: 'Jane Doe',
+      }
+    });
+    if (!error) {
+      setLoading(true);
+    }
+  };
+
+  const openPaymentSheet = async () => {
+    const { error } = await presentPaymentSheet();
+    if (error) {
+      Alert.alert(`Error code: ${error.code}`, error.message);
+    } else {
+      Alert.alert('Success', 'Your order is confirmed!');
+    }
+  };
+
+  useEffect(() => {
+    initializePaymentSheet();
+  }, []);
+
+
+  function handlePurchase() {
+   if (checkoutDetail.attributes.default_address) {
+      openPaymentSheet()
+   } else{
+    showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
+   }
+  }
   return (
     <View style={{ flex: 1 }}>
       <CheckoutScreen
         flatListRef={flatListRef}
+        handlePurchase={handlePurchase}
         onViewRef={onViewRef}
         handleBankDetails={handleBankDetails}
         handleDefaultCard={handleDefaultCard}

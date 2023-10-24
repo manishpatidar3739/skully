@@ -14,6 +14,7 @@ import AnimatedLottieView from "lottie-react-native";
 import { NO_SHIPPING } from "../../../../theme/lottiejson";
 
 interface CheckoutScreenInterface {
+  handlePurchase: ((event: GestureResponderEvent) => void) | undefined;
   handleCheckoutEdit: any;
   handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
   flatListRef: LegacyRef<FlatList<any>> | undefined;
@@ -161,7 +162,7 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
               </View>
             </TouchableOpacity>
             <Image style={[styles.borderStyles, { marginTop: 0 }]} source={LINE_IMAGE} />
-            <TouchableOpacity style={styles.bankAccountContainer}>
+            {/* <TouchableOpacity style={styles.bankAccountContainer}>
               <View style={styles.bankAccountImageContain}>
                 <Image style={[styles.bankAccountimageStyle, { tintColor: colors.blackCommonColor }]} source={ADD_ICON} />
                 <Text style={styles.bankAccountTextStyle}>{strings.addNewLabel}</Text>
@@ -169,10 +170,11 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
               <View style={styles.rightArrowContainer}>
                 <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
               </View>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
           <Button
             buttonText={strings.purchaseLabel}
+            onPress={props.handlePurchase}
             style={{ width: '90%', alignSelf: 'center', marginVertical: verticalScale(20) }}
           />
         </ScrollView>

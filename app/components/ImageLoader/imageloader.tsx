@@ -3,6 +3,7 @@ import { View, Image, StyleSheet, ImageSourcePropType } from 'react-native';
 import { DimensionsScale } from '../../theme/Dimensions';
 import { verticalScale } from '../../utils/scale';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
+import FastImage from 'react-native-fast-image'
 
 interface ImageLoaderInterface {
     mainImageStyle?: any;
@@ -24,16 +25,23 @@ const ImageLoader = (props: ImageLoaderInterface) => {
     return (
         <>
             {loading &&
-                <View style={[{ position: 'absolute', zIndex: 999 },props.mainImageStyle]}>
+                <View style={[{ position: 'absolute', zIndex: 999 }, props.mainImageStyle]}>
                     <SkeletonPlaceholder>
                         <View style={props.mainImageStyle} />
                     </SkeletonPlaceholder>
                 </View>
             }
-            <Image
+            {/* <Image
                 resizeMode={props.resizeMode}
                 source={props.source}
                 style={props.mainImageStyle}
+                onLoadStart={handleLoadStart}
+                onLoadEnd={handleLoadEnd}
+            /> */}
+            <FastImage
+                resizeMode={props.resizeMode}
+                style={props.mainImageStyle}
+                source={props.source}
                 onLoadStart={handleLoadStart}
                 onLoadEnd={handleLoadEnd}
             />

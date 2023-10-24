@@ -89,6 +89,7 @@ const SignInView = (props: SignInInterface) => {
                       onBlur={handleBlur('username')}
                       error={String(errors.username || undefined)}
                       isError={touched.username && errors.username}
+                      textInputContainer={{ color: colors.commonWhiteColor }}
                     />
                     <RNTextInput
                       textName={strings.Password}
@@ -103,7 +104,7 @@ const SignInView = (props: SignInInterface) => {
                       showRightImage={true}
                       handleRightImage={() => props.setShowPassword(!props.showPassword)}
                       secureTextEntry={!props.showPassword}
-                      textInputContainer={{ paddingRight: verticalScale(50) }}
+                      textInputContainer={{ paddingRight: verticalScale(50),color: colors.commonWhiteColor }}
                       rightIconStyle={{ tintColor: colors.commonWhiteColor }}
                       rightImage={!props.showPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
                     />

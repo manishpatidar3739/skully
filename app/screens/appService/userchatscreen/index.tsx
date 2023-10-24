@@ -94,6 +94,7 @@ const UserChatScreen = (props: any) => {
   useEffect(() => {
     if (newChannel) {
       newChannel.channel.on('received', async (data: any) => {
+        console.log("🚀 ~ file: index.tsx:97 ~ newChannel.channel.on ~ data:", data)
         if (data?.history) {
             // Example usage:
           const dateString = data?.receiver_last_online_at;
@@ -276,7 +277,7 @@ const UserChatScreen = (props: any) => {
               sendMsg.trim() == "" && !isEmoji
                 ?
                 <>
-                  <TouchableOpacity onPress={() => handleEmoji()} style={[{ position: "absolute", right: 50, zIndex: 9999, backgroundColor: 'reds' }]}>
+                  {/* <TouchableOpacity onPress={() => handleEmoji()} style={[{ position: "absolute", right: 50, zIndex: 9999, backgroundColor: 'reds' }]}>
                     <Image
                       resizeMode='contain'
                       style={[styles.iconStyle]}
@@ -287,7 +288,7 @@ const UserChatScreen = (props: any) => {
                       resizeMode='contain'
                       style={[styles.iconStyle]}
                       source={ATTACHMENT_ICON} />
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                 </>
                 :
                 null

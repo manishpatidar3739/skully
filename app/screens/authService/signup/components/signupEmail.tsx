@@ -116,7 +116,11 @@ const SignUpView = (props: signUpInterface) => {
                         onBlur={handleBlur('name')}
                         error={String(errors.name || undefined)}
                         isError={touched.name && errors.name}
+                        textInputContainer={{ color: colors.commonWhiteColor }}
                       />
+                      {
+                        console.log("values",values.date)
+                      }
                       <RNTextInput
                         textName={strings.userNameLabel}
                         editable={true}
@@ -129,9 +133,11 @@ const SignUpView = (props: signUpInterface) => {
                         onBlur={handleBlur('username')}
                         error={String(errors.username || undefined)}
                         isError={touched.username && errors.username}
+                        textInputContainer={{ color: colors.commonWhiteColor }}
                       />
                        <DateTimePicker
                           error={touched.date ? String(errors.date || '') : ""}
+                          selectedDateStyle={{ color: values?.date ? colors.commonWhiteColor : colors.darkGreyColor }}
                           renderDate={(date: any) => {
                             setFieldValue('date', date);
                             setFieldTouched('date', false, true);
@@ -141,7 +147,7 @@ const SignUpView = (props: signUpInterface) => {
                             setFieldError('date', '');
                             setFieldTouched('date', true, true)
                           }}
-                          notValidWithFormik={true}
+                          notValidWithFormik={false}
                           maximumDate={new Date()}
                           value={props?.registrationData?.date ? moment(props?.registrationData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
                           isDatePicker={true}
@@ -159,6 +165,7 @@ const SignUpView = (props: signUpInterface) => {
                         keyboardType="default"
                         showLeftImage={true}
                         autoCapitalize="none"
+                        textInputContainer={{ color: colors.commonWhiteColor }}
                         value={values.email}
                         onChangeText={handleChange('email')}
                         onBlur={handleBlur('email')}
@@ -182,7 +189,7 @@ const SignUpView = (props: signUpInterface) => {
                               value={values.mobileNumber}
                               onChangeText={handleChange('mobileNumber')}
                               onBlur={handleBlur('mobileNumber')}
-                              style={styles.mobileNumberTextInput}
+                              style={[styles.mobileNumberTextInput,{color: colors.commonWhiteColor}]}
                               placeholderTextColor={colors.darkGreyColor}
                               selectionColor={colors.darkGreyColor}
                             />
@@ -206,7 +213,7 @@ const SignUpView = (props: signUpInterface) => {
                         handleRightImage={() => props.setShowPassword(!props.showPassword)}
                         secureTextEntry={!props.showPassword}
                         rightIconStyle={{ tintColor: colors.commonWhiteColor }}
-                        textInputContainer={{ paddingRight: verticalScale(50) }}
+                        textInputContainer={{ paddingRight: verticalScale(50),color: colors.commonWhiteColor  }}
                         rightImage={!props.showPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
                       />
                       <RNTextInput
@@ -223,7 +230,7 @@ const SignUpView = (props: signUpInterface) => {
                         handleRightImage={() => props.setShowConfirmPassword(!props.showConfirmPassword)}
                         secureTextEntry={!props.showConfirmPassword}
                         rightIconStyle={{ tintColor: colors.commonWhiteColor }}
-                        textInputContainer={{ paddingRight: verticalScale(50) }}
+                        textInputContainer={{ paddingRight: verticalScale(50),color: colors.commonWhiteColor }}
                         rightImage={!props.showConfirmPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
                       />
                       <Button

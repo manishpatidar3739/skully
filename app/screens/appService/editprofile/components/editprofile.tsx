@@ -325,13 +325,13 @@ const EditProfileView = (props: editProfileInterface) => {
                     onPress={props?.handleUpdatePassword}
                     buttonType={'tertiary'}
                   />
-                  <Button
+                  {/* <Button
                     buttonText={strings.verifyAccountLabel}
                     onPress={props?.handleVerifyAccount}
                     buttonType={'tertiary'}
                     leftBtnImage={true}
                     leftIconImage={ICON_WARNING}
-                  />
+                  /> */}
                 </View>
 
               </View>

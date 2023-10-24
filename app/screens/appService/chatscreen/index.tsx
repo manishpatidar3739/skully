@@ -19,6 +19,7 @@ const ChatScreen = () => {
   const isFocused: any = useIsFocused();
   const [cartItemCount, setCartItemCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [chatSearch, setChatSearch] = useState('');
   const [chattingList, setChattingList] = useState([]);
   const [chattingListData, setChattingListData] = useState([]);
@@ -62,6 +63,7 @@ const ChatScreen = () => {
         console.log("🚀 ~ file: index.tsx:62 ~ handleChatListing ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false)
+          setRefreshing(false);
           // Convert the 'last_chat_message_at' values to JavaScript Date objects
           const formattedList = res?.data?.data.map((item: any) => ({
             ...item,
@@ -86,6 +88,12 @@ const ChatScreen = () => {
   function handleUser(item: any, index: any) {
     navigation.navigate("UserChatScreen", { data: item });
   };
+
+  
+  const onRefresh = React.useCallback(() => {
+    setRefreshing(true);
+    handleChatListing();
+  }, []);
 
 
   function formatDateForChatList(dateString: any) {
@@ -130,12 +138,12 @@ const ChatScreen = () => {
               <ImageLoader mainImageStyle={styles.userImageStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
               <View style={styles.userDetailContain}>
                 <Text style={styles.userNameText}>{item?.attributes?.name}</Text>
-                <Text numberOfLines={1} style={[styles.followTextStyle, { width: verticalScale(220) }]}>{item?.attributes?.last_chat_message}</Text>
+                <Text numberOfLines={1} style={[styles.followTextStyle, { width: verticalScale(220),fontFamily: item?.attributes?.last_message_read ? fonts.light :  fonts.heavy }]}>{item?.attributes?.last_chat_message}</Text>
               </View>
             </View>
           </View>
           <View style={{ flex: 1, alignItems: 'flex-end' }}>
-            <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12), color: colors.blackCommonColor }}>{formattedDate}</Text>
+            <Text style={{ fontFamily: item?.attributes?.last_message_read ? fonts.light :  fonts.heavy , fontSize: verticalScale(12), color: colors.blackCommonColor }}>{formattedDate}</Text>
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -174,6 +182,8 @@ const ChatScreen = () => {
         chattingList={chattingList}
         isLoading={isLoading}
         cartItemCount={cartItemCount}
+        onRefresh={onRefresh}
+        refreshing={refreshing}
         handleSearching={handleSearching}
         handleChattingList={handleChattingList}
       />

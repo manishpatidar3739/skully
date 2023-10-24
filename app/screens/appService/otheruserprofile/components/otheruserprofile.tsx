@@ -62,7 +62,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
           leftHeaderContainer={{ flex: 1 }}
           HeaderMiddleTxt={{ flex: 4 }}
           rightHeaderContainer={{ flex: 1 }}
-          onPressRightImage={props.handleMenuIcon}
+          // onPressRightImage={props.handleMenuIcon}
         />
       </View>
       <View style={styles.secondContainer}>

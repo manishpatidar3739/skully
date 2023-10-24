@@ -1,7 +1,7 @@
 // stripe.js
 import { StripeProvider } from '@stripe/stripe-react-native';
 
-const publishableKey = 'pi_3JhyjHBVN56aHDIQ1DZig5bd_secret_59qiWuVptdL5jGSmSexcYpzfX';
+const publishableKey = 'pk_test_51NhbfcFY9OTAnCSECoo6ayMlfEyizPyKJgmu9DBIvpYh9rfac1PXOqPufRn7pYwCYAJxTFqIPTvel8d2r7XJQzPJ00wFGytHqB';
 
 const stripeConfig = {
   publishableKey,

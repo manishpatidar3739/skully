@@ -107,6 +107,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                         keyboardType="default"
                         showLeftImage={true}
                         autoCapitalize="none"
+                        textInputContainer={{ color: colors.commonWhiteColor }}
                         value={values.fullName}
                         onChangeText={(text) => {
                           handleChange('fullName')(text);
@@ -142,7 +143,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                                 })
                               }}
                               onBlur={handleBlur('phoneNumber')}
-                              style={styles.mobileNumberTextInput}
+                              style={[styles.mobileNumberTextInput,{color: colors.commonWhiteColor}]}
                               placeholderTextColor={colors.darkGreyColor}
                               selectionColor={colors.darkGreyColor}
                             />
@@ -164,6 +165,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                             autoCapitalize="none"
                             value={values.pinCode}
                             mainContainerInput={{ width: '95%' }}
+                            textInputContainer={{ color: colors.commonWhiteColor }}
                             onChangeText={handleChange('pinCode')}
                             onBlur={handleBlur('pinCode')}
                             error={String(errors.pinCode || undefined)}
@@ -193,6 +195,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                             mainContainerInput={{ width: '95%' }}
                             onChangeText={handleChange('state')}
                             onBlur={handleBlur('state')}
+                            textInputContainer={{ color: colors.commonWhiteColor }}
                             error={String(errors.state || undefined)}
                             isError={touched.state && errors.state}
                           />
@@ -206,6 +209,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                             autoCapitalize="none"
                             value={values.city}
                             mainContainerInput={{ width: '95%' }}
+                            textInputContainer={{ color: colors.commonWhiteColor }}
                             onChangeText={handleChange('city')}
                             onBlur={handleBlur('city')}
                             error={String(errors.city || undefined)}
@@ -223,6 +227,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                         autoCapitalize="none"
                         value={values.address1}
                         onChangeText={handleChange('address1')}
+                        textInputContainer={{ color: colors.commonWhiteColor }}
                         onBlur={handleBlur('address1')}
                         error={String(errors.address1 || undefined)}
                         isError={touched.address1 && errors.address1}
@@ -232,6 +237,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                         editable={true}
                         placeholder="Address 2"
                         keyboardType="default"
+                        textInputContainer={{ color: colors.commonWhiteColor }}
                         showLeftImage={true}
                         autoCapitalize="none"
                         onChangeText={handleChange('address2')}
