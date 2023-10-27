@@ -1,8 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Image, Text, View } from "react-native";
+import { Image, Keyboard, KeyboardAvoidingView, Platform, Text, TouchableWithoutFeedback, View } from "react-native";
 import OtherUserProfileView from "./components/otheruserprofile";
 import styles from "./components/styles";
-import { BACK_ICON, CLOSE_ICON, EMAIL_ICON_OTHER_USER, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, MESSAGE_ICON_OTHER_USER, REPORT_ICON, SELLER_INFO, SELLER_POLCIY_ICON, SHARE_ICON_OTHER_USER, SHARE_SELECT_ICON, UN_FOLLOW_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { BACK_ICON, CLOSE_ICON, EMAIL_ICON_OTHER_USER, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, MESSAGE_ICON_OTHER_USER, RATING_USER_ICON, REPORT_ICON, SELLER_INFO, SELLER_POLCIY_ICON, SHARE_ICON_OTHER_USER, SHARE_SELECT_ICON, UN_FOLLOW_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import StarRating from "../../../components/RatingComponent/Rating";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
@@ -19,6 +19,8 @@ import { apiCall } from "../../../utils/httpClient";
 import { BASEURL } from "../../../services/config";
 import RNTextInput from "../../../components/Input/RNTextInput";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import { setAdjustPan, setAdjustResize } from 'rn-android-keyboard-adjust';
+import moment from "moment";
 
 const OtherUserProfile = (props: any) => {
   const params = props?.route?.params;
@@ -30,13 +32,17 @@ const OtherUserProfile = (props: any) => {
   const [isFollowing, setIsFollowing] = useState<any>();
   const [showShareModal, setShowShareModal] = useState(false);
   const [showReportModal, setShowReportModal] = useState(false);
+  const [showReviewRatingModal, setShowReviewRatingModal] = useState(false);
   const { userData }: any = useContext(UserContext);
   const [activeListing, setActiveListing] = useState([]);
+  const [reviewListing, setReviewListing] = useState([]);
   const [publishedHat, setPublishedHat] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [soldHat, setSoldHat] = useState([]);
 
   const [activeLisitngLabel, setActiveLisitngLabel] = useState('');
+  const [reviewComment, setReviewComment] = useState('');
+  const [ratingStar, setRatingStar] = useState(0);
   const [publishedHatsLabel, setPublishedHatsLabel] = useState('');
   const [soldHatsLabel, setSoldHatsLabel] = useState('');
 
@@ -64,7 +70,6 @@ const OtherUserProfile = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.OTHER_USER_PROFILE + ID, null, header);
-        console.log("OTHER_USER_PROFILE ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setIsFollowing(res?.data?.data?.attributes.is_followed_by_me)
@@ -76,12 +81,13 @@ const OtherUserProfile = (props: any) => {
           setActiveLisitngLabel(res?.data?.metadata?.section_names?.other_user_profile_page_active_listing)
           setPublishedHatsLabel(res?.data?.metadata?.section_names?.other_user_profile_page_published_hats)
           setSoldHatsLabel(res?.data?.metadata?.section_names?.other_user_profile_page_sold_hats)
+          handleReviewListData(res?.data?.data?.id)
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
-      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
 
@@ -292,14 +298,14 @@ const OtherUserProfile = (props: any) => {
 
 
   function handleMesssage() {
-    navigation.navigate("UserChatScreen",{data:otherUserProfile})
+    navigation.navigate("UserChatScreen", { data: otherUserProfile })
   }
 
   function handleactiveListing({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
         <View style={styles.imageMainContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -316,7 +322,7 @@ const OtherUserProfile = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
         <View style={styles.imageMainContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handlePublishedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -333,13 +339,13 @@ const OtherUserProfile = (props: any) => {
   function handlesoldHat({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
-          {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
-            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
-          </TouchableOpacity> :
-            <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
-              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </TouchableOpacity>}
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+        {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+          <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+        </TouchableOpacity> :
+          <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+          </TouchableOpacity>}
         <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
@@ -350,30 +356,36 @@ const OtherUserProfile = (props: any) => {
       <>
         <View style={styles.reviewsItemContainer}>
           <View style={styles.reviewProfile}>
-            <Image resizeMode={'contain'} style={styles.profileStyle} source={USER_ICON} />
+            <ImageLoader mainImageStyle={[styles.profileStyle, { borderRadius: 20 }]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
           </View>
           <View style={styles.ratingReviewsContain}>
             <View style={styles.starRatingView}>
-              <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>Rahul Rajput</Text></Text>
-                <Text style={styles.dateTextStyle}>12 May 2023</Text>
+              <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={item?.attributes?.rating} onRate={(e: any) => { }} />
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingRight: 5 }}>
+                <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>{item?.attributes?.rate_by}</Text></Text>
+                <Text style={styles.dateTextStyle}>{moment(item?.attributes?.created_at).format('D MMMM YYYY')}</Text>
               </View>
             </View>
           </View>
         </View>
-        <Text style={styles.reviewDescription}>
-          Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+        <Text numberOfLines={3} style={styles.reviewDescription}>
+          {item?.attributes?.feedback}
         </Text>
         <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
       </>
     )
   }
+
   function handleFollowFollowing(params: any) {
     navigation.navigate("FollowFollowing", { data: otherUserProfile, navType: params })
   };
+
   function handleSeeAll(data: any, title: any) {
-    navigation.navigate("SeeAllScreen", { data: data, title: title })
+    navigation.push("SeeAllScreen", { data: data, title: title })
+  };
+
+  function handleReviewNavigation() {
+    navigation.navigate("ReviewListing", { data: otherUserProfile })
   };
 
   function handleShareUser() {
@@ -416,6 +428,71 @@ const OtherUserProfile = (props: any) => {
     setUserOptionModal(false);
     navigation.navigate("SellerPolicy")
   }
+  function handleReview() {
+    setShowReviewRatingModal(true);
+  }
+  useEffect(() => {
+    setAdjustResize();
+    return () => {
+      setAdjustPan();
+    };
+  }, [])
+
+
+  async function handleReviewListData(ID: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW + '/' + `${ID}`, null, header);
+        if (res.status == 200) {
+          setReviewListing(res.data.data)
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+  async function handleReviewSent() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      const data = {
+        "rating": ratingStar,
+        "feedback": reviewComment,
+        "rate_to_id": otherUserProfile?.id
+      }
+      try {
+        const res = await apiCall('POST', apiEndPoints.CREATE_REVIEW, data, header);
+        if (res.status == 200) {
+          setShowReviewRatingModal(false);
+          setRatingStar(0)
+          setReviewComment('')
+          setUserOptionModal(false)
+          handleReviewListData(otherUserProfile?.id);
+          showCustomAlertMessage('Success', 'Review and rating successfully sent', 'success', '', 'top', '', 2500, { height: 110 })
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
+
+  function handleWriteReview() {
+    setShowReviewRatingModal(true);
+  }
 
   return (
     <View style={{ flex: 1 }}>
@@ -447,6 +524,9 @@ const OtherUserProfile = (props: any) => {
         isLoading={isLoading}
         soldHatsLabel={soldHatsLabel}
         publishedHatsLabel={publishedHatsLabel}
+        reviewListing={reviewListing}
+        handleWriteReview={handleWriteReview}
+        handleReviewNavigation={handleReviewNavigation}
       />
 
       <Modal
@@ -456,25 +536,28 @@ const OtherUserProfile = (props: any) => {
       >
         <View style={[styles.userOptionModalContainer, { paddingHorizontal: verticalScale(20) }]}>
           <View style={styles.modalSecondContainer}>
-            <TouchableOpacity onPress={() => handleSellerPolicy()} style={styles.optionContainer}>
+            {/* <TouchableOpacity onPress={() => handleSellerPolicy()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={[styles.menuoptionIcon, { tintColor: colors.blackCommonColor }]} source={SELLER_POLCIY_ICON} />
               <Text style={styles.menuItemText}>{strings.sellerInfoLabel}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleShareUser()} style={styles.optionContainer}>
+            </TouchableOpacity> */}
+            {/* <TouchableOpacity onPress={() => handleReview()} style={styles.optionContainer}>
+              <Image resizeMode="contain" style={[styles.menuoptionIcon, { tintColor: colors.blackCommonColor }]} source={RATING_USER_ICON} />
+              <Text style={styles.menuItemText}>{strings.reviewratinglabel}</Text>
+            </TouchableOpacity> */}
+            {/* <TouchableOpacity onPress={() => handleShareUser()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={SHARE_ICON_OTHER_USER} />
               <Text style={styles.menuItemText}>{strings.shareUserLabel}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleReport()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={REPORT_ICON} />
               <Text style={styles.menuItemText}>{strings.reportUserLabel}</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             <TouchableOpacity onPress={() => handleFollowUnfollow()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={UN_FOLLOW_ICON} />
               <Text style={styles.menuItemText}>{isFollowing ? strings.unfollowText : strings.followLabel}</Text>
             </TouchableOpacity>
           </View>
         </View>
-
         <Modal
           isVisible={showShareModal}
           onBackdropPress={() => setShowShareModal(false)}
@@ -548,9 +631,44 @@ const OtherUserProfile = (props: any) => {
             </View>
           </View>
         </Modal>
-
       </Modal>
 
+
+      {showReviewRatingModal && <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => { Keyboard.dismiss() }}>
+        <View style={[styles.userOptionModalContainer, { height: '100%', backgroundColor: colors.commonWhiteColor }]}>
+          <View style={{ flex: 1 }}>
+            <View style={styles.firstReviewModalContainer}>
+              <TouchableOpacity onPress={() => { setShowReviewRatingModal(false), setRatingStar(0), setReviewComment('') }} style={styles.backButtonView}>
+                <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
+              </TouchableOpacity>
+              <View style={styles.reportProblemView}>
+                <Text style={styles.reportProblemTextStyle}>{strings.writeReviewLabel}</Text>
+              </View>
+            </View>
+            <View style={styles.modalReviewSecondContainer}>
+              <StarRating disable={false} starStyle={{ width: verticalScale(35), height: verticalScale(35), top: verticalScale(20) }} totalStars={5} selectedStars={0} onRate={(e: any) => { setRatingStar(e) }} />
+              <RNTextInput
+                mainContainerInput={[styles.mainInputContainer, { marginTop: verticalScale(30) }]}
+                editable={true}
+                style={[styles.textInputStyle, { height: verticalScale(180), }]}
+                multiline={true}
+                placeholder="What is comment here....."
+                keyboardType="default"
+                textAlignVertical="top"
+                notValidWithFormik={true}
+                onChangeText={(e) => setReviewComment(e)}
+              />
+              <Button
+                buttonText={strings.sentLabel}
+                onPress={handleReviewSent}
+                isButtonDisabled={ratingStar > 0 && reviewComment.length > 0 ? false : true}
+                loading={ratingStar > 0 && reviewComment.length > 0 ? false : true}
+                style={{ marginTop: Platform.OS == 'ios' ? verticalScale(60) : verticalScale(20) }}
+              />
+            </View>
+          </View>
+        </View>
+      </TouchableWithoutFeedback>}
 
     </View>
   );

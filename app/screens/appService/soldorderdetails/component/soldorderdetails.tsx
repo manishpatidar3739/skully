@@ -147,7 +147,7 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
             <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{'2, Park St, Jaya Nagar, Ayappakkam'}</Text>
             <Text style={[styles.priceDetailTextStyle, { paddingVertical: 4 }]}>{'Chennai'}  • {'600056'}  • {'Tamil Nadu'}</Text>
             <Text style={[styles.priceDetailTextStyle, { width: '75%' }]}>{'India'}</Text>
-            <Text style={[styles.priceDetailTextStyle, { paddingTop: verticalScale(20) }]}>{'+91-99XXXXXXX00'}</Text>
+            <Text style={[styles.priceDetailTextStyle, { paddingTop: verticalScale(20) }]}>{'+1-XXXXXXX'}</Text>
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
           <View style={styles.priceDetailHeadingView}>

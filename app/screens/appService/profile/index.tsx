@@ -15,6 +15,7 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import moment from "moment";
 
 const Profile = () => {
   const navigation: any = useNavigation();
@@ -26,6 +27,7 @@ const Profile = () => {
   const [likesData, setLikesData] = useState([]);
   const [yourPurchase, setYourPurchase] = useState([]);
   const [suggestedList, setSuggestedList] = useState([]);
+  const [reviewListing, setReviewListing] = useState([]);
   const [followerCount, setUserFollowerCount] = useState(0);
   const [followingCount, setUserFollowingCount] = useState(0);
   const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
@@ -57,6 +59,9 @@ const Profile = () => {
     setLikesData(data);
     handleLikeDislike(id, isLiked)
   };
+
+
+ 
 
   async function handleLikeDislike(id: any, isLiked: any) {
     try {
@@ -201,30 +206,33 @@ const Profile = () => {
       </TouchableOpacity>
     )
   }
+
   function handleReviewList({ item, index }: any) {
     return (
       <>
         <View style={styles.reviewsItemContainer}>
           <View style={styles.reviewProfile}>
-            <Image resizeMode={'contain'} style={styles.profileStyle} source={USER_ICON} />
+        <ImageLoader mainImageStyle={[styles.profileStyle,{borderRadius:20}]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
           </View>
           <View style={styles.ratingReviewsContain}>
             <View style={styles.starRatingView}>
-              <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={3} onRate={(e: any) => { }} />
-              <View style={styles.mainreviewItem}>
-                <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>Rahul Rajput</Text></Text>
-                <Text style={styles.dateTextStyle}>12 May 2023</Text>
+              <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={item?.attributes?.rating} onRate={(e: any) => { }} />
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingRight: 5 }}>
+                <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>{item?.attributes?.rate_by}</Text></Text>
+                <Text style={styles.dateTextStyle}>{moment(item?.attributes?.created_at).format('D MMMM YYYY')}</Text>
               </View>
             </View>
           </View>
         </View>
-        <Text style={styles.reviewDescription}>
-          Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+        <Text numberOfLines={3} style={styles.reviewDescription}>
+          {item?.attributes?.feedback}
         </Text>
         <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
       </>
     )
   }
+
+
   function handleFollowFollowing(params: any) {
     navigation.navigate("FollowFollowing", { data: userData?.data?.data, navType: params })
   };
@@ -253,6 +261,7 @@ const Profile = () => {
           setUserFollowerCount(res?.data?.data?.attributes?.followers_count);
           setUserFollowingCount(res?.data?.data?.attributes?.following_count);
           setIsLoading(false);
+          handleReviewListData(res?.data?.data?.id)
           await AsyncStorage.setItem('userData', JSON.stringify(res));
           await setUserData(res);
           setSuggestedForYouLabel(res?.data?.metadata?.section_names?.current_user_profile_page_suggested_for_you)
@@ -265,10 +274,35 @@ const Profile = () => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
+  function handleReviewNavigation() {
+    navigation.navigate("ReviewListing",{ data: userData?.data?.data  })
+  };
+
+  async function handleReviewListData(ID:any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW+'/' + `${ID}`, null, header);
+        if (res.status == 200) {
+          setReviewListing(res.data.data)
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
   return (
     <View style={{ flex: 1 }}>
       <ProfileView
+        handleReviewNavigation={handleReviewNavigation}
         handleLogout={handleLogout}
         handleSelectTab={handleSelectTab}
         selectedTab={selectedTab}
@@ -288,6 +322,7 @@ const Profile = () => {
         isExpanded={isExpanded}
         userData={userData}
         isLoading={isLoading}
+        reviewListing={reviewListing}
         handleFollowFollowing={handleFollowFollowing}
         handleSeeAll={handleSeeAll}
         followingCount={followingCount}

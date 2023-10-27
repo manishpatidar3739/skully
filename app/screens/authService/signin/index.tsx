@@ -56,7 +56,6 @@ const SignInLogin = ({ navigation }: any) => {
         const header = {
           'Content-Type': 'application/json',
         }
-          console.log("🚀 ~ file: index.tsx:56 ~ handleLogin ~ header:", header)
         try {
           const res = await apiCall('POST', apiEndPoints.USER_SIGNIN, data, header);
           if (res.status == 200) {
@@ -87,8 +86,7 @@ const SignInLogin = ({ navigation }: any) => {
   };
 
   async function handleGoogleLoginApi(userInfo: any) {
-    console.log("userInfo:", userInfo)
-    setLoading(true);
+    // setLoading(true);
     try {
       try {
         let google_data = {
@@ -108,10 +106,14 @@ const SignInLogin = ({ navigation }: any) => {
           const res_google = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
           if (res_google.status == 200) {
             setLoading(false);
-            await auth.signIn(res_google.headers.authorization);
-            await AsyncStorage.setItem('userToken', JSON.stringify(res_google.headers.authorization));
-            await AsyncStorage.setItem('userData', JSON.stringify(res_google));
-            await setUserData(res_google);
+            if (res_google?.data?.data?.attributes?.user_signed_in) {
+              await auth.signIn(res_google.headers.authorization);
+              await AsyncStorage.setItem('userToken', JSON.stringify(res_google.headers.authorization));
+              await AsyncStorage.setItem('userData', JSON.stringify(res_google));
+              await setUserData(res_google);
+            } else {
+              navigation.navigate('Signup', { data: userInfo, isGooleProvider: true, isFromProvider: true })
+            }
           };
           setLoading(false);
         } catch (error: any) {
@@ -129,10 +131,10 @@ const SignInLogin = ({ navigation }: any) => {
   };
 
   async function handleAppleLoginApi(userInfo: any) {
-    const decodedToken :any = jwt_decode(userInfo?.identityToken);
+    const decodedToken: any = jwt_decode(userInfo?.identityToken);
     // Access user information from the decoded token
     const email = decodedToken.email; // Email
-    setLoading(true);
+    // setLoading(true);
     try {
       try {
         let apple_data = {
@@ -140,7 +142,7 @@ const SignInLogin = ({ navigation }: any) => {
           "user_info": {
             "email": userInfo?.email ? userInfo?.email : email,
             "profile_picture_url": null,
-            "name": userInfo?.fullName?.givenName ? userInfo?.fullName?.givenName + ' ' +  userInfo?.fullName?.familyName : null,
+            "name": userInfo?.fullName?.givenName ? userInfo?.fullName?.givenName + ' ' + userInfo?.fullName?.familyName : null,
           },
           "id_token": userInfo?.identityToken,
           "provider": "apple",
@@ -152,10 +154,14 @@ const SignInLogin = ({ navigation }: any) => {
           const res_apple = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, apple_data, header);
           if (res_apple.status == 200) {
             setLoading(false);
-            await auth.signIn(res_apple.headers.authorization);
-            await AsyncStorage.setItem('userToken', JSON.stringify(res_apple.headers.authorization));
-            await AsyncStorage.setItem('userData', JSON.stringify(res_apple));
-            await setUserData(res_apple);
+            if (res_apple?.data?.data?.attributes?.user_signed_in) {
+              await auth.signIn(res_apple.headers.authorization);
+              await AsyncStorage.setItem('userToken', JSON.stringify(res_apple.headers.authorization));
+              await AsyncStorage.setItem('userData', JSON.stringify(res_apple));
+              await setUserData(res_apple);
+            } else {
+              navigation.navigate('Signup', { data: userInfo, isAppleProvider: true, isFromProvider: true })
+            }
           };
           setLoading(false);
         } catch (error: any) {

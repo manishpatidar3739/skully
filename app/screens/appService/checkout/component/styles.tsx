@@ -246,6 +246,11 @@ const styles = StyleSheet.create({
     height: verticalScale(7),
     left: 3
   },
+  modalContainer: {
+    height: DimensionsScale.height,
+    width: DimensionsScale.width,
+    backgroundColor: colors.primaryThemeGradient,
+  },
 
 });
 

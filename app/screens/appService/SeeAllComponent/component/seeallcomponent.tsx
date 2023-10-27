@@ -76,8 +76,6 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           />
           :
           props?.isGridView ?
-
-
             <FlatList
               data={props.renderdata}
               showsHorizontalScrollIndicator={false}
@@ -85,7 +83,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
               renderItem={props.handleRenderData}
               ListEmptyComponent={() => {
                 return (
-                  <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center' }}>
+                  <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center',width: DimensionsScale.width/1.2 }}>
                     <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{props?.data?.title} not available</Text>
                   </View>
                 )
@@ -100,7 +98,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
               renderItem={props.handleListData}
               ListEmptyComponent={() => {
                 return (
-                  <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center' }}>
+                  <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center',width: DimensionsScale.width/1.2 }}>
                     <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{props?.data?.title} not available</Text>
                   </View>
                 )

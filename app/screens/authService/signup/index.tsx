@@ -25,9 +25,12 @@ import { BASEURL } from "../../../services/config";
 import { ImageBackground } from "react-native";
 import Modal from "react-native-modal";
 import { Platform } from "react-native";
+import jwt_decode from 'jwt-decode';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const SignUp = ({ props }: any) => {
+const SignUp = (props: any) => {
     const auth = useAuth();
+    const params = props?.route?.params;
     const { setUserData, userData }: any = useContext(UserContext);
 
     const [interestList, setInterestList] = useState([]);
@@ -36,12 +39,29 @@ const SignUp = ({ props }: any) => {
     const [loading, setLoading] = useState(false);
     const [isHatSelected, setIsHatSelected] = useState(0);
     const [filterCountryData, setFilterCountryData] = useState<any>(CountryCode);
+
+    let decodedToken: any;
+    let email: any;
+    let trimmedEmail: any;
+    let name: any;
+    if (params?.isAppleProvider) {
+        decodedToken = jwt_decode(params?.data?.identityToken ? params?.data?.identityToken : '');
+        email = decodedToken?.email; // Email
+        name = params?.data?.fullName?.givenName ? params?.data?.fullName?.givenName + ' ' + params?.data?.fullName?.familyName : ""; // Email
+        trimmedEmail = email ? email.split('@')[0] : "";
+    }
+    if (params?.isGooleProvider) {
+        email = params?.data?.user?.email; // Email
+        name = params?.data?.user?.name; // Email
+        trimmedEmail = params?.data?.user?.email ? params?.data?.user?.email.split('@')[0] : null;
+    }
+
     const [registrationData, setRegistrationData] = useState({
-        email: "",
+        email: email,
         password: "",
         confirmPassword: "",
-        username: "",
-        name: "",
+        username: trimmedEmail,
+        name: name,
         date: "",
         mobileNumber: "",
     });
@@ -49,7 +69,7 @@ const SignUp = ({ props }: any) => {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [countryModal, setCountryModal] = useState(false);
     const [countryCodeSearch, setCountryCodeSearch] = useState('');
-    const [selectedCountryCode, setSelectedCountryCode] = useState('+91');
+    const [selectedCountryCode, setSelectedCountryCode] = useState('+1');
 
     const registrationValidationSchema = yup.object().shape({
         email: yup
@@ -69,10 +89,28 @@ const SignUp = ({ props }: any) => {
         name: yup.string()
             .required(strings.nameRequired)
             .min(2, strings.firstNameLimit),
-        mobileNumber: yup.string()
-            .required(strings.mobileNumberRequired)
-            // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
-            .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
+        // mobileNumber: yup.string()
+        //     .required(strings.mobileNumberRequired)
+        //     // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
+        //     .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
+        date: yup.string()
+            .required(strings.dobError),
+    });
+    const registrationSSOValidationSchema = yup.object().shape({
+        email: yup
+            .string()
+            .matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please enter valid email')
+            .required(strings.emailIsRequired),
+        username: yup.string()
+            .matches(/^\S*$/, strings.noWhiteSpaceAllowed)
+            .required(strings.usernameRequired),
+        name: yup.string()
+            .required(strings.nameRequired)
+            .min(2, strings.firstNameLimit),
+        // mobileNumber: yup.string()
+        //     .required(strings.mobileNumberRequired)
+        //     // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
+        //     .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
         date: yup.string()
             .required(strings.dobError),
     });
@@ -104,42 +142,96 @@ const SignUp = ({ props }: any) => {
     }
 
     async function handleContinue() {
-        let arrayOfObjects: { hat_type_id: any; }[] = [];
-        if (interestList.length) {
-            const hatType = interestList.filter((val: any) => val.isSelected == true).map((filteredObj: any) => filteredObj.id)
-            arrayOfObjects = hatType.map(value => ({ hat_type_id: value }));
-        };
-        try {
-            setLoading(true);
-            let data = {
-                "email": registrationData.email,
-                "name": registrationData.name,
-                "username": registrationData.username,
-                "birthday": moment(registrationData.date).format('DD/MM/YYYY'),
-                "password": registrationData.password,
-                "phone_number": registrationData.mobileNumber,
-                "user_favorite_hat_types_attributes": arrayOfObjects,
-                "isd": selectedCountryCode
+        const checking = interestList.filter((val: any) => val.isSelected == true)
+        if (checking?.length > 0) {
+            let arrayOfObjects: { hat_type_id: any; }[] = [];
+            if (interestList.length) {
+                const hatType = interestList.filter((val: any) => val.isSelected == true).map((filteredObj: any) => filteredObj.id)
+                arrayOfObjects = hatType.map(value => ({ hat_type_id: value }));
             };
-            const header = {
-                'Content-Type': 'application/json'
-            }
             try {
-                const res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
-                if (res.status == 200) {
-                    setLoading(false);
-                    showCustomAlertMessage('Success', 'Email successfully send to your email address', 'success');
-                    navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
+                setLoading(true);
+                let data = {
+                    "email": registrationData.email,
+                    "name": registrationData.name,
+                    "username": registrationData.username,
+                    "birthday": moment(registrationData.date).format('DD/MM/YYYY'),
+                    "password": registrationData.password,
+                    "phone_number": registrationData.mobileNumber,
+                    "user_favorite_hat_types_attributes": arrayOfObjects,
+                    "isd": selectedCountryCode
+                };
+                const header = {
+                    'Content-Type': 'application/json'
                 }
-                setLoading(false);
+                const userInfo: any = params?.data;
+                let google_data = {
+                    "uid": userInfo?.user.email,
+                    "user_info": {
+                        "email": userInfo?.user.email,
+                        "profile_picture_url": userInfo?.user.photo,
+                        "username": registrationData?.username,
+                        "name": userInfo?.user.name ? userInfo?.user.name : registrationData?.name,
+                        "birthday": moment(registrationData?.date).format('DD/MM/YYYY'),
+                        "phone_number": registrationData?.mobileNumber,
+                        "isd": selectedCountryCode,
+                        "user_favorite_hat_types_attributes": arrayOfObjects,
+                    },
+                    "id_token": userInfo?.idToken,
+                    "provider": "google",
+                }
+                let apple_data = {
+                    "uid": userInfo?.email ? userInfo?.email : email,
+                    "user_info": {
+                        "email": userInfo?.email ? userInfo?.email : email,
+                        "profile_picture_url": null,
+                        "username": registrationData?.username,
+                        "birthday": moment(registrationData?.date).format('DD/MM/YYYY'),
+                        "name": userInfo?.fullName?.givenName ? userInfo?.fullName?.givenName + ' ' + userInfo?.fullName?.familyName : registrationData?.name,
+                        "phone_number": registrationData?.mobileNumber,
+                        "isd": selectedCountryCode,
+                        "user_favorite_hat_types_attributes": arrayOfObjects,
+                    },
+                    "id_token": userInfo?.identityToken,
+                    "provider": "apple",
+                }
+                console.log("🚀 ~ file: index.tsx:184 ~ handleContinue ~ apple_data:", apple_data)
+
+               let res: any;
+               if (params?.isGooleProvider) {
+                   res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
+                   if (res.status == 200) {
+                        setLoading(false);
+                       await auth.signIn(res.headers.authorization);
+                       await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+                       await AsyncStorage.setItem('userData', JSON.stringify(res));
+                       await setUserData(res);
+                   };
+               } else if (params?.isAppleProvider) {
+                   res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, apple_data, header);
+                   if (res.status == 200) {
+                       setLoading(false);
+                       await auth.signIn(res.headers.authorization);
+                       await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+                       await AsyncStorage.setItem('userData', JSON.stringify(res));
+                       await setUserData(res);
+                   };
+               }
+               else {
+                   res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
+                   if (res.status == 200) {
+                       setLoading(false);
+                       showCustomAlertMessage('Success', 'Email successfully send to your email address', 'success');
+                       navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
+                   }
+               }
             } catch (error: any) {
                 setLoading(false);
-                showCustomAlertMessage('Error', error.errors[0], 'danger');
+                console.log("error:", error)
+                showCustomAlertMessage('Error', 'Something went wrong', 'danger');
             }
-        } catch (error: any) {
-            setLoading(false);
-            console.log("error:", error)
-            showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+        } else {
+            showCustomAlertMessage('Error', 'Select atleast one interest', 'danger');
         }
     }
 
@@ -228,7 +320,9 @@ const SignUp = ({ props }: any) => {
                     loading={loading}
                     selectedCountryCode={selectedCountryCode}
                     registrationValidationSchema={registrationValidationSchema}
+                    registrationSSOValidationSchema={registrationSSOValidationSchema}
                     handleCountryCode={onOpen}
+                    params={params}
                 />
             }
 

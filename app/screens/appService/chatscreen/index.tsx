@@ -12,43 +12,43 @@ import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { UserContext } from "../../../utils/UserContext";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
-
+import {
+  ActionCable,
+  Cable,
+} from '@kesha-antonov/react-native-action-cable';
+import { ACTION_CABLE_URL } from "../../../services/config";
+import ChatService from "./components/chatService";
 const ChatScreen = () => {
-  const { userData }: any = useContext(UserContext);
+  const { userData, productData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const isFocused: any = useIsFocused();
-  const [cartItemCount, setCartItemCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [chatSearch, setChatSearch] = useState('');
   const [chattingList, setChattingList] = useState([]);
   const [chattingListData, setChattingListData] = useState([]);
+  const [newChannel, setNewChannel] = useState<any>(null);
 
   useEffect(() => {
-    handleList()
+    const actionCable = ActionCable.createConsumer(ACTION_CABLE_URL)
+    const cable = new Cable({})
+    const current_user_id = userData?.data?.data?.id;
+    setNewChannel(new ChatService({  actionCable, cable, current_user_id  }))
+  }, [isFocused])
+
+
+  useEffect(() => {
+    if (newChannel) {
+      newChannel.channel.on('received', async (data: any) => {
+      handleChatListing();
+      });
+    }
+  }, [newChannel])
+
+  useEffect(() => {
     handleChatListing()
   }, [isFocused]);
 
-  async function handleList() {
-    try {
-      const header = {
-        'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
-      }
-      try {
-        const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
-        if (res.status == 200) {
-          setCartItemCount(res?.data?.data?.my_cart_items_count);
-        }
-      } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
-      }
-    } catch (error: any) {
-      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    }
-  };
 
   async function handleChatListing() {
     try {
@@ -60,32 +60,37 @@ const ChatScreen = () => {
       }
       try {
         const res: any = await apiCall('GET', apiEndPoints.CHAT_LISTING, null, header);
-        console.log("🚀 ~ file: index.tsx:62 ~ handleChatListing ~ res:", res)
+        console.log("CHAT_LISTING ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false)
           setRefreshing(false);
+          if(res?.data.length > 0){
           // Convert the 'last_chat_message_at' values to JavaScript Date objects
-          const formattedList = res?.data?.data.map((item: any) => ({
+          const formattedList = res?.data.map((item: any) => ({
             ...item,
             attributes: {
               ...item.attributes,
               last_chat_message_at: new Date(item.attributes.last_chat_message_at),
             },
           }));
+          // @ts-ignore
           const sortedList: any = formattedList.slice().sort((a: any, b: any) => new Date(b.attributes.last_chat_message_at) - new Date(a.attributes.last_chat_message_at));
           setChattingList(sortedList)
           setChattingListData(sortedList);
-
+          }
         }
       } catch (error: any) {
+        setIsLoading(false)
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
+      setIsLoading(false)
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
 
   function handleUser(item: any, index: any) {
+    newChannel.unsubscribe();
     navigation.navigate("UserChatScreen", { data: item });
   };
 
@@ -143,7 +148,7 @@ const ChatScreen = () => {
             </View>
           </View>
           <View style={{ flex: 1, alignItems: 'flex-end' }}>
-            <Text style={{ fontFamily: item?.attributes?.last_message_read ? fonts.light :  fonts.heavy , fontSize: verticalScale(12), color: colors.blackCommonColor }}>{formattedDate}</Text>
+            <Text style={{ fontFamily: item?.attributes?.last_message_read ? fonts.light :  fonts.heavy , fontSize: verticalScale(10), color: colors.blackCommonColor }}>{formattedDate}</Text>
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -181,7 +186,7 @@ const ChatScreen = () => {
         handleCart={handleCart}
         chattingList={chattingList}
         isLoading={isLoading}
-        cartItemCount={cartItemCount}
+        cartItemCount={productData}
         onRefresh={onRefresh}
         refreshing={refreshing}
         handleSearching={handleSearching}

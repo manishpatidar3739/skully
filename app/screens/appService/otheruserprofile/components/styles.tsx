@@ -244,7 +244,8 @@ const styles = StyleSheet.create({
   userOptionModalContainer: {
     height: '30%',
     backgroundColor: colors.commonWhiteColor,
-    borderRadius: verticalScale(10)
+    borderTopLeftRadius:verticalScale(10),
+    borderTopRightRadius:verticalScale(10)
   },
   firstModalContainer: {
     flex: 0.2,
@@ -259,10 +260,22 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     paddingHorizontal: verticalScale(20),
   },
+  firstReviewModalContainer: {
+    flex: 0.5,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'flex-end',
+    paddingHorizontal: verticalScale(20),
+  },
+  modalReviewSecondContainer: {
+    flex: 5.5,
+    marginHorizontal: verticalScale(20)
+  },
   modalReportSecondContainer: {
     flex: 5.3,
     marginHorizontal: verticalScale(20)
   },
+ 
   crossImageStyle: {
     width: verticalScale(18),
     height: verticalScale(18)

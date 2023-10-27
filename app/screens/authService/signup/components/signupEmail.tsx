@@ -20,12 +20,14 @@ interface signUpInterface {
   handlebackButton: ((event: GestureResponderEvent) => void) | undefined;
   registrationData: any;
   setRegistrationData(arg0: any): unknown;
-  handleRegistration(email: any, password: any, username: any, name: any, date: any, confirmPassword: any, mobileNumber: number): unknown;
+  handleRegistration:any;
   registrationValidationSchema: any;
+  registrationSSOValidationSchema: any;
   setShowPassword(arg0: boolean): unknown;
   showPassword: any;
   setShowConfirmPassword(arg0: boolean): unknown;
   selectedCountryCode: any;
+  params: any;
   showConfirmPassword: any;
 }
 const SignUpView = (props: signUpInterface) => {
@@ -65,7 +67,144 @@ const SignUpView = (props: signUpInterface) => {
                     <Text style={styles.headerMainText}>{strings.SignUpLabel}</Text>
                   </View>
                 </View>
-                <Formik
+               {props?.params?.isFromProvider ?
+               <Formik
+               enableReinitialize
+               initialValues={{
+                 email: props.registrationData.email,
+                 username: props.registrationData.username,
+                 name: props.registrationData.name,
+                 date: props.registrationData.date,
+                 mobileNumber: props.registrationData.mobileNumber,
+               }}
+               onSubmit={(values, action) => {
+                 props.setRegistrationData({
+                   ...props.registrationData,
+                   email: values.email,
+                   username: values.username,
+                   name: values.name,
+                   date: values.date,
+                   mobileNumber: values.mobileNumber,
+                 });
+                 props.handleRegistration(values.email,values.username, values.name, values.date, values.mobileNumber);
+               }}
+               validationSchema={props.registrationSSOValidationSchema}
+             >
+               {({
+                 handleChange,
+                 handleBlur,
+                 handleSubmit,
+                 values,
+                 errors,
+                 touched,
+                 isValid,
+                 setFieldValue,
+                 setFieldError,
+                 setFieldTouched,
+               }) => (
+                 <>
+                   <RNTextInput
+                     textName={strings.nameLabel}
+                     editable={true}
+                     placeholder="Name"
+                     keyboardType="default"
+                     showLeftImage={true}
+                     autoCapitalize="none"
+                     value={values.name}
+                     onChangeText={handleChange('name')}
+                     onBlur={handleBlur('name')}
+                     error={String(errors.name || undefined)}
+                     isError={touched.name && errors.name}
+                     textInputContainer={{ color: colors.commonWhiteColor }}
+                   />
+                   <RNTextInput
+                     textName={strings.userNameLabel}
+                     editable={true}
+                     placeholder="User name"
+                     keyboardType="default"
+                     showLeftImage={true}
+                     autoCapitalize="none"
+                     value={values.username}
+                     onChangeText={handleChange('username')}
+                     onBlur={handleBlur('username')}
+                     error={String(errors.username || undefined)}
+                     isError={touched.username && errors.username}
+                     textInputContainer={{ color: colors.commonWhiteColor }}
+                   />
+                    <DateTimePicker
+                       error={touched.date ? String(errors.date || '') : ""}
+                       selectedDateStyle={{ color: values?.date ? colors.commonWhiteColor : colors.darkGreyColor }}
+                       renderDate={(date: any) => {
+                         setFieldValue('date', date);
+                         setFieldTouched('date', false, true);
+                         setFieldError('date', undefined);
+                       }}
+                       handleCancel={() => {
+                         setFieldError('date', '');
+                         setFieldTouched('date', true, true)
+                       }}
+                       notValidWithFormik={false}
+                       maximumDate={new Date()}
+                       value={props?.registrationData?.date ? moment(props?.registrationData?.date).format('MM/DD/YYYY') : strings.dateofBirth}
+                       isDatePicker={true}
+                       selecteddate={formatted_date ? javascriptDate : new Date()}
+                       renderTime={(time: any) => { }}
+                       textDatePicker={'Date of birth'}
+                       pickerContainer={{
+                         width: '100%',
+                       }}
+                     />
+                   <RNTextInput
+                     textName={strings.Email}
+                     editable={true}
+                     placeholder="name@school.edu"
+                     keyboardType="default"
+                     showLeftImage={true}
+                     autoCapitalize="none"
+                     textInputContainer={{ color: colors.commonWhiteColor }}
+                     value={values.email}
+                     onChangeText={handleChange('email')}
+                     onBlur={handleBlur('email')}
+                     error={String(errors.email || undefined)}
+                     isError={touched.email && errors.email}
+                   />
+                   <View style={styles.mobileMainContainer}>
+                     <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
+                     <View style={[styles.mainMobileContain,{borderColor:touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor}]}>
+                       <TouchableOpacity onPress={props.handleCountryCode} style={styles.mobileCodeView}>
+                         <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+1'}</Text>
+                         <Image style={styles.countryCodeDownArrow} source={DOWN_ARROW_ICON} />
+                       </TouchableOpacity>
+                       <View style={[styles.mobileContainLineView,{ backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor }]} />
+                       <View style={styles.textInputMobileView}>
+                         <TextInput
+                           editable={true}
+                           placeholder="Mobile Number"
+                           keyboardType="number-pad"
+                           autoCapitalize="none"
+                           value={values.mobileNumber}
+                           onChangeText={handleChange('mobileNumber')}
+                           onBlur={handleBlur('mobileNumber')}
+                           style={[styles.mobileNumberTextInput,{color: colors.commonWhiteColor}]}
+                           placeholderTextColor={colors.darkGreyColor}
+                           selectionColor={colors.darkGreyColor}
+                         />
+                       </View>
+                     </View>
+                     {touched.mobileNumber  && errors.mobileNumber &&
+                     <Text style={styles.error}>{String(errors.mobileNumber || undefined)}</Text>
+                     }
+                   </View>
+                   <Button
+                     buttonText={strings.nextLabel}
+                     onPress={handleSubmit}
+                     loading={props.loading}
+                     style={{ marginTop: verticalScale(40) }}
+                   />
+                 </>
+               )}
+             </Formik>
+               : <Formik
                   enableReinitialize
                   initialValues={{
                     email: props.registrationData.email,
@@ -118,9 +257,6 @@ const SignUpView = (props: signUpInterface) => {
                         isError={touched.name && errors.name}
                         textInputContainer={{ color: colors.commonWhiteColor }}
                       />
-                      {
-                        console.log("values",values.date)
-                      }
                       <RNTextInput
                         textName={strings.userNameLabel}
                         editable={true}
@@ -176,7 +312,7 @@ const SignUpView = (props: signUpInterface) => {
                         <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
                         <View style={[styles.mainMobileContain,{borderColor:touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor}]}>
                           <TouchableOpacity onPress={props.handleCountryCode} style={styles.mobileCodeView}>
-                            <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+91'}</Text>
+                            <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+1'}</Text>
                             <Image style={styles.countryCodeDownArrow} source={DOWN_ARROW_ICON} />
                           </TouchableOpacity>
                           <View style={[styles.mobileContainLineView,{ backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor }]} />
@@ -241,7 +377,7 @@ const SignUpView = (props: signUpInterface) => {
                       />
                     </>
                   )}
-                </Formik>
+                </Formik>}
               </View>
             </ScrollView>
           </View>

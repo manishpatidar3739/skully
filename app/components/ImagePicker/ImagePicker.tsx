@@ -19,6 +19,7 @@ const FormImagePicker = ({
   onImageChange,
   showPreview,
   renderTrigger,
+  isBackgroundImage,
   ...rest
 }: any) => {
   const [isVisible, setVisible] = useState(false);
@@ -40,15 +41,12 @@ const FormImagePicker = ({
   };
 
   async function handleCamera() {
-    console.log("handleCamera setTimeout ~---------")
-
     try {
       setTimeout(() => {
         ImageCropPicker.openCamera({
           cropping: true,
           mediaType: "photo",
         }).then((image: any) => {
-          console.log("handleCamera setTimeout ~ image:", image)
           onImageChange({
             uri: image.path,
             fileName: image.filename,
@@ -67,7 +65,7 @@ const FormImagePicker = ({
     try {
       setTimeout(() => {
         ImageCropPicker.openPicker({
-          cropping: true,
+          cropping: isBackgroundImage ? false : true,
           mediaType: "photo",
         }).then((image: any) => {
           onImageChange({
@@ -269,7 +267,8 @@ const FormImagePicker = ({
 FormImagePicker.propTypes = {
   renderTrigger: PropTypes.func.isRequired,
   onImageChange: PropTypes.func.isRequired,
-  showPreview: PropTypes.bool
+  showPreview: PropTypes.bool,
+  isBackgroundImage: PropTypes.bool
 };
 
 FormImagePicker.defaultProps = {

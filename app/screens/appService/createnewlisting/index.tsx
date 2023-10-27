@@ -113,7 +113,11 @@ const CreateNewListingScreen = (props: any) => {
       formdata.append("hat[description]", description)
       formdata.append("hat[title]", title)
       formdata.append("hat[available_quantity]", 5)
-      params?.navType == 'UpdateList' ? null : formdata.append("hat[publish_status]", 'drafted')
+      
+      params?.navType == 'UpdateList' ? 
+      value == 'update' ? '' : formdata.append("hat[publish_status]", value == 'save' ? 'drafted' : 'published') 
+      : 
+      formdata.append("hat[publish_status]", 'drafted')
       for(let i=0; i<uploadImageList.length; i++)
       {
         formdata.append("hat[pictures][]", {
@@ -122,15 +126,22 @@ const CreateNewListingScreen = (props: any) => {
           type: Platform.OS == 'android' ? 'image/jpeg' : 'image',
         })
       }
-      console.log(" formdata:", formdata)
       try {
         if (params?.navType == 'UpdateList') {
           const res = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
-          if (res.data.success === true) {
+          if (res.status == 200) {
             setIsLoading(false);
             if (value === 'save') {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
               navigation.navigate("ListPreviewUpdate", { data: res?.data?.data })
+            } 
+            if (value === 'publish') {
+              showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
+              navigation.goBack(null);
+            } 
+            if (value === 'update') {
+              showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
+              navigation.goBack(null);
             } 
           } else {
             showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
@@ -348,7 +359,7 @@ const CreateNewListingScreen = (props: any) => {
 
   async function handleFetchPhotos() {
     const response = await CameraRoll.getPhotos({
-      first: 20, // Change this to the number of photos you want to fetch
+      first: 100000, // Change this to the number of photos you want to fetch
       assetType: 'Photos',
     });
     setPhotosList(response.edges);

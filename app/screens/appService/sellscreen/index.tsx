@@ -16,7 +16,8 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 
-const SellScreen = () => {
+const SellScreen = (props:any) => {
+  const params = props?.route?.params;
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [isTermsAndCondition, setIsTermsAndCondition] = useState(false);
@@ -31,8 +32,9 @@ const SellScreen = () => {
   const isFocused = useIsFocused();
   const [soldItems, setSoldItems] = useState([]);
   const [draftListing, setDraftListing] = useState([]);
-  console.log("🚀 ~ file: index.tsx:34 ~ SellScreen ~ draftListing:", draftListing)
   const [activeListings, setactiveListings] = useState([]);
+  const [publishedHat, setpublishedHat] = useState([]);
+  const [publishedHatsLabel, setPublishedHatsLabel] = useState('');
 
   useEffect(() => {
     handleList();
@@ -53,11 +55,12 @@ const SellScreen = () => {
           setIsLoading(false);
           setSoldItems(res?.data?.data?.sold_and_fullfilled);
           setactiveListings(res?.data?.data?.active_listing);
+          setpublishedHat(res?.data?.data?.published);
           setDraftListing(res?.data?.data?.drafted);
-
           setSoldItemLabel(res?.data?.metadata?.section_names?.your_store_page_sold_hats);
           setActiveLisitingLabel(res?.data?.metadata?.section_names?.your_store_page_active_listing)
           setDraftListingLabel(res?.data?.metadata?.section_names?.your_store_page_draft_listing);
+          setPublishedHatsLabel(res?.data?.metadata?.section_names?.other_user_profile_page_published_hats)
         }
       } catch (error: any) {
         setIsLoading(false);
@@ -122,6 +125,30 @@ const SellScreen = () => {
   }
 
   function handleactiveListings({ item, index }: any) {
+    return (
+      <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+        {/* <View style={{ position: 'absolute', left: 10, right: 0, top: 10,bottom:0, justifyContent: 'flex-start', alignItems: 'flex-start' }}>
+            {item?.attributes?.hat_brand_name  && <View style={{
+               borderRadius: verticalScale(20),
+               justifyContent:'center',
+               alignItems:'center' ,
+               padding:3
+            }}>
+              <Text style={{
+                 fontFamily: fonts.heavy, 
+                 color: colors.commonWhiteColor, 
+                 fontSize: verticalScale(10),
+                 textTransform:'capitalize'
+              }}>{item.attributes.hat_brand_name}</Text>
+            </View>}
+          </View> */}
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
+    )
+  };
+  function handlepublishedHat({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
@@ -267,7 +294,7 @@ const SellScreen = () => {
     navigation.navigate("VerifyAccount")
   };
   function handleEarningSeeAll() {
-    navigation.navigate("PaymentHistory")
+    // navigation.navigate("PaymentHistory")
   };
 
   function handleChecked(params: any) {
@@ -304,7 +331,10 @@ const SellScreen = () => {
         soldItemLabel={soldItemLabel}
         activeLisitingLabel={activeLisitingLabel}
         draftListingLabel={draftListingLabel}
+        handlepublishedHat={handlepublishedHat}
+        publishedHat={publishedHat}
         handlePuchaseData={handlePuchaseData}
+        publishedHatsLabel={publishedHatsLabel}
       />
       <Modal
         isVisible={termsAndConfitionModal}

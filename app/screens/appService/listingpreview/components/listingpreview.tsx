@@ -80,7 +80,7 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
           </View>
           <View style={styles.mainContentContainer}>
             <View style={styles.priceNameView}>
-              <Text style={styles.capNameText}>{props?.sellerHatDetail?.attributes?.title}</Text>
+              <Text style={[styles.capNameText,{width:verticalScale(230)}]}>{props?.sellerHatDetail?.attributes?.title}</Text>
               <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.sellerHatDetail?.attributes?.price}</Text>
             </View>
             <View style={{ paddingVertical: verticalScale(10) }}>

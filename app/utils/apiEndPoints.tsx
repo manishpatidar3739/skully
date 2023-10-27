@@ -42,4 +42,6 @@ export default {
     CHAT_LISTING: '/api/v1/chat_messages/my_chat_users',
     SEND_NOTIFICATION: '/api/v1/notifications',
     SIGN_OUT: '/auth/sign_out',
+    PAYMENT_SHEET: '/api/v1/payments/payment_sheet',
+    CREATE_REVIEW: '/api/v1/user_ratings',
 }

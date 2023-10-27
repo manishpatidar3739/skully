@@ -1,37 +1,53 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, TouchableOpacity, StyleSheet, Image } from 'react-native';
-import { RATING_STAR, RATING_STAR_2 } from '../../theme/constantImages';
+import { RATING_HALF_STAR, RATING_STAR, RATING_STAR_2 } from '../../theme/constantImages';
 import { verticalScale } from '../../utils/scale';
 
 interface StarRatingInterface {
-  selectedStars: any;
-  onRate(newRating: number): unknown;
-  totalStars?:any;
-  starStyle?:any;
-  disable?:any;
+  selectedStars: number; // Rating with decimal support
+  onRate(newRating: number): void;
+  totalStars: number;
+  starStyle?: any;
+  disable?: boolean;
 }
-const StarRating = (props:StarRatingInterface) => {
+
+const StarRating = (props: StarRatingInterface) => {
   const [rating, setRating] = useState(props.selectedStars);
-  
+
+  useEffect(() => {
+    setRating(props.selectedStars);
+  }, [props.selectedStars]);
+
   const handleStarPress = (newRating: number) => {
     setRating(newRating);
     props.onRate(newRating);
   };
 
-  return (
-    <View style={styles.starContainer}>
-      {[...Array(props.totalStars)].map((_, index) => (
+  const renderStars = () => {
+    const stars = [];
+    for (let index = 0; index < props.totalStars; index++) {
+      const isHalfStar = index + 0.5 === rating;
+      const isFilledStar = index < Math.floor(rating);
+      
+      stars.push(
         <TouchableOpacity
           key={index}
           disabled={props.disable}
           onPress={() => handleStarPress(index + 1)}
         >
-          <Image 
-            style={[styles.star,props.starStyle]}
-            source={index < rating ? RATING_STAR : RATING_STAR_2}
+          <Image
+            style={[styles.star, props.starStyle]}
+            source={isFilledStar ? RATING_STAR : isHalfStar ? RATING_HALF_STAR : RATING_STAR_2}
           />
         </TouchableOpacity>
-      ))}
+      );
+    }
+    return stars;
+  };
+
+  return (
+    <View style={styles.starContainer}>
+      {renderStars()}
     </View>
   );
 };

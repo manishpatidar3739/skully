@@ -11,6 +11,7 @@ import strings from "../../../../components/locales";
 import { fonts } from "../../../../theme/Fonts";
 
 interface ProfileViewInterface {
+  handleReviewNavigation: any;
   userData: any;
   isExpanded: any;
   maxLength: any;
@@ -27,6 +28,7 @@ interface ProfileViewInterface {
   handleYourPurchase: any;
   suggestedList: any;
   handleSuggestedList: any;
+  reviewListing: any;
   likesData: any;
   isLoading: any;
   handleLikesData: any;
@@ -97,6 +99,9 @@ const ProfileView = (props: ProfileViewInterface) => {
         }
         {props.selectedTab == 3 &&
           <ReviewView
+            handleReviewNavigation={props.handleReviewNavigation}
+            reviewListing={props.reviewListing}
+            userData={props.userData}
             handleReviewList={props.handleReviewList}
           />
         }

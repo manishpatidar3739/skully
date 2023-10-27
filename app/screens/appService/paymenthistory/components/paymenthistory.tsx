@@ -9,6 +9,7 @@ import { verticalScale } from "../../../../utils/scale";
 interface PaymentHistoryListInterface {
   handlePaymentHistory: any
   paymentHistoryData: any
+  handleHistoryBack: any
 }
 const PaymentHistoryList = (props: PaymentHistoryListInterface) => {
   return (
@@ -18,7 +19,8 @@ const PaymentHistoryList = (props: PaymentHistoryListInterface) => {
           HeaderText={strings.paymentHistoryLabel}
           leftImg={BACK_ICON}
           isRightHeaderText={true}
-          isGoBack={true}
+          handleBackButton={props.handleHistoryBack}
+          isGoBack={false}
         />
       </View>
       <View style={styles.secondContainer}>

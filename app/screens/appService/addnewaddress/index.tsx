@@ -6,7 +6,6 @@ import { useNavigation } from "@react-navigation/native";
 import strings from "../../../components/locales";
 import * as yup from 'yup';
 import CountryCode from "../../../components/CountryCode";
-import { GOOGLE_API_KEY } from "../../../services/config";
 import Geolocation from 'react-native-geolocation-service';
 import Geocoder from 'react-native-geocoding';
 import { PERMISSIONS, RESULTS, check, request } from "react-native-permissions";

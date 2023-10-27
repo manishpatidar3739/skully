@@ -17,6 +17,7 @@ interface SellScreenViewInterface {
   handleVerifyAccount: any;
   handlePayouts: ListRenderItem<number> | null | undefined;
   handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
+  handlepublishedHat: any;
   draftListing: any;
   handledraftListing: ListRenderItem<any> | null | undefined;
   userData: any;
@@ -25,6 +26,7 @@ interface SellScreenViewInterface {
   handleSelectTab(arg0: number): void;
   selectedTab: number;
   soldItems: any;
+  publishedHat: any;
   handleSeeAll: any;
   handlesoldItems: any;
   activeListings: any;
@@ -33,6 +35,7 @@ interface SellScreenViewInterface {
   soldItemLabel: any;
   activeLisitingLabel: any;
   draftListingLabel: any;
+  publishedHatsLabel: any;
   handlePuchaseData: any;
 }
 
@@ -76,6 +79,9 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             soldItemLabel={props.soldItemLabel}
             activeLisitingLabel={props.activeLisitingLabel}
             draftListingLabel={props.draftListingLabel}
+            publishedHat={props.publishedHat}
+            publishedHatsLabel={props.publishedHatsLabel}
+            handlepublishedHat={props.handlepublishedHat}
           />
         }
         {props.selectedTab == 2 &&

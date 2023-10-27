@@ -102,6 +102,7 @@ const EditProfileView = (props: editProfileInterface) => {
                       props?.setBannerPicker(source.uri);
                       props?.setBannerPickerData(source);
                     }}
+                    isBackgroundImage={true}
                     showPreview={true}
                     renderTrigger={(selectImg: any) =>
                       <>
@@ -256,7 +257,7 @@ const EditProfileView = (props: editProfileInterface) => {
                           <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
                           <View style={[styles.mainMobileContain, { borderColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.darkGreyColor }]}>
                             <TouchableOpacity onPress={props?.handleCountryCode} style={styles.mobileCodeView}>
-                              <Text style={styles.countryCodeText}>{props?.selectedCountryCode !== "null" && props?.selectedCountryCode ? props?.selectedCountryCode : '+91'}</Text>
+                              <Text style={styles.countryCodeText}>{props?.selectedCountryCode !== "null" && props?.selectedCountryCode ? props?.selectedCountryCode : '+1'}</Text>
                               <Image style={[styles.countryCodeDownArrow, { tintColor: colors.blackCommonColor }]} source={DOWN_ARROW_ICON} />
                             </TouchableOpacity>
                             <View style={[styles.mobileContainLineView, { backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.darkGreyColor }]} />

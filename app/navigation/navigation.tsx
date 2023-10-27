@@ -57,6 +57,7 @@ import PaymentHistoryListView from '../screens/appService/paymenthistory';
 import PurchaseOrderDetailsView from '../screens/appService/purchaseorderdetails';
 import ListPreviewUpdate from '../screens/appService/listpreviewupdate';
 import { navigate, navigationRef } from '../../rootNavigation';
+import ReviewListingView from '../screens/appService/reviewlisting';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -192,6 +193,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={PaymentHistoryListView} name="PaymentHistory" />
       <AppStack.Screen component={PurchaseOrderDetailsView} name="PurchaseOrderDetails" />
       <AppStack.Screen component={ListPreviewUpdate} name="ListPreviewUpdate" />
+      <AppStack.Screen component={ReviewListingView} name="ReviewListing" />
     </AppStack.Navigator>
   );
 };

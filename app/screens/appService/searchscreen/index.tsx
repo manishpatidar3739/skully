@@ -19,7 +19,7 @@ import { BASEURL } from "../../../services/config";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 
 const SearchScreen = (props:any) => {
-  const { userData }: any = useContext(UserContext);
+  const { userData, setProductData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const [isLoading, setIsLoading] = useState(true);
   const [searchInput, setSearchInput] = useState('');
@@ -64,6 +64,7 @@ const SearchScreen = (props:any) => {
           setPopularList(res?.data?.data?.popular_queries);
           setRecentData(res?.data?.data?.recent_queries);
           setCartItemCount(res?.data?.data?.my_cart_items_count);
+          setProductData(res?.data?.data?.my_cart_items_count)
           setHatTypesLabel(res?.data?.metadata?.section_names?.search_page_suggested_hat_types)
           setSuggestedForYouLabel(res?.data?.metadata?.section_names?.search_page_suggested_for_you);
           setRecentViewedLabel(res?.data?.metadata?.section_names?.search_page_recently_viewed);

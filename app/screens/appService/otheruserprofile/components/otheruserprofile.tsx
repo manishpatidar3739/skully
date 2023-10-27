@@ -18,6 +18,7 @@ import ImageLoader from "../../../../components/ImageLoader/imageloader";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface OtherUserProfileInterface {
+  handleReviewNavigation: any;
   isFollowing: any;
   handleFollowUnfollow: any;
   otherUserProfile: any;
@@ -34,6 +35,7 @@ interface OtherUserProfileInterface {
   handleLogout: any;
   handleSelectTab(arg0: number): void;
   selectedTab: number;
+  reviewListing: any;
   activeListing: any;
   publishedHat: any;
   handleSeeAll: any;
@@ -45,6 +47,7 @@ interface OtherUserProfileInterface {
   soldHatsLabel: any;
   handleReviewList: any;
   publishedHatsLabel: any;
+  handleWriteReview: any;
 }
 
 const OtherUserProfile = (props: OtherUserProfileInterface) => {
@@ -62,7 +65,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
           leftHeaderContainer={{ flex: 1 }}
           HeaderMiddleTxt={{ flex: 4 }}
           rightHeaderContainer={{ flex: 1 }}
-          // onPressRightImage={props.handleMenuIcon}
+          onPressRightImage={props.handleMenuIcon}
         />
       </View>
       <View style={styles.secondContainer}>
@@ -155,6 +158,10 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
           {props.selectedTab == 2 &&
             <ReviewView
               handleReviewList={props.handleReviewList}
+              reviewListing={props.reviewListing}
+              handleWriteReview={props.handleWriteReview}
+              handleReviewNavigation={props.handleReviewNavigation}
+              otherUserProfile={props.otherUserProfile}
             />
           }
         </ScrollView>

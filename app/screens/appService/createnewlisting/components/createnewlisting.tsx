@@ -152,7 +152,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             paddingRight: verticalScale(20),
                             textAlignVertical: 'top'
                           }}
-                          placeholder="Provide a brief product description"
+                          placeholder="Provide a brief hat description"
                           keyboardType="default"
                           showLeftImage={false}
                           autoCapitalize="none"
@@ -176,8 +176,8 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               <TextInput
                                 editable={true}
                                 placeholder="00:00"
-                                keyboardType="number-pad"
                                 autoCapitalize="none"
+                                keyboardType="decimal-pad"
                                 value={values.buyPrice}
                                 onChangeText={handleChange('buyPrice')}
                                 onBlur={handleBlur('buyPrice')}
@@ -282,12 +282,25 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                         </View>
                         <View style={styles.boxContainer}>
                           {props?.params?.navType == "UpdateList" ?
+                          <>
+                           <View style={styles.buttonContainer}>
                             <Button
-                              buttonText={strings.savePublishLabel}
-                              onPress={() => { handleSubmit(), setFieldValue('value', 'save') }}
-                              style={styles.buttonConfirmStyle}
+                              buttonText={'Update'}
+                              onPress={() => { handleSubmit(), setFieldValue('value', 'update') }}
+                              style={styles.buttonStyle}
                               loading={props.isLoading}
-                            /> :
+                            /> 
+                            </View>
+                           <View style={styles.buttonContainer}>
+                            <Button
+                              buttonText={strings.publishLabel}
+                              onPress={() => { handleSubmit(), setFieldValue('value', 'publish') }}
+                              style={styles.buttonStyle}
+                              buttonType={'tertiary'}
+                            /> 
+                            </View>
+                          </>
+                            :
                             <>
                               <View style={styles.buttonContainer}>
                                 <Button

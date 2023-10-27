@@ -16,7 +16,7 @@ import ImageLoader from "../../../components/ImageLoader/imageloader";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Home = () => {
-  const { userData }: any = useContext(UserContext);
+  const { userData,setProductData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const isFocused = useIsFocused();
   const [mostPopular, setMostPopular] = useState([]);
@@ -54,7 +54,7 @@ const Home = () => {
           setYourLikes(res?.data?.data?.my_liked_hats);
           setOtherOption(res?.data?.data?.other_options);
           setCartItemCount(res?.data?.data?.my_cart_items_count);
-
+          setProductData(res?.data?.data?.my_cart_items_count)
           setMostPopularLabel(res?.data?.metadata?.section_names?.home_page_most_popular_hats);
           setOtherOptionLabel(res?.data?.metadata?.section_names?.home_page_suggested_other_option)
           setYourLikesLabel(res?.data?.metadata?.section_names?.home_page_your_likes);

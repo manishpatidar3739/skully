@@ -94,7 +94,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
           </View>
           <View style={styles.mainContentContainer}>
             <View style={styles.priceNameView}>
-              <Text numberOfLines={1} style={[styles.capNameText,{width:'60%'}]}>{props?.contentData?.attributes?.title}</Text>
+              <Text numberOfLines={1} style={[styles.capNameText,{width:verticalScale(230)}]}>{props?.contentData?.attributes?.title}</Text>
               <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.contentData?.attributes?.price}</Text>
             </View>
             <View style={{ paddingVertical: verticalScale(5) }}>

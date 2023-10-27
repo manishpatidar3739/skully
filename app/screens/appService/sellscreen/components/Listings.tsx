@@ -11,10 +11,12 @@ import { fonts } from "../../../../theme/Fonts";
 import { colors } from "../../../../theme/colors";
 
 interface ListingsInterface {
+  publishedHat: any;
   handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
   handledraftListing: ListRenderItem<any> | null | undefined;
   draftListing: any;
   userData: any;
+  handlepublishedHat: any;
   isLoading: any;
   handleSeeAll(soldItems: readonly any[] | null | undefined, arg1: string): void;
   soldItems: any;
@@ -127,6 +129,56 @@ const Listings = (props: ListingsInterface) => {
             }}
             contentContainerStyle={{ paddingBottom: verticalScale(10) }}
             renderItem={props.handleactiveListings}
+          />}
+
+{props?.publishedHat?.length > 0 &&
+          <>
+            <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
+            <View style={styles.contentTextContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.publishedHatsLabel}</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props?.publishedHat, props?.publishedHatsLabel)} style={styles.seeAllContainer}>
+                <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+              </TouchableOpacity>
+            </View>
+          </>
+        }
+
+        {props?.isLoading ?
+          <View style={{ alignItems: 'center' }}>
+            <FlatList
+              data={[{}, {}, {}, {}, {}, {}]}
+              numColumns={3}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              renderItem={() => {
+                return (
+                  <SkeletonPlaceholder borderRadius={4}>
+                    <TouchableOpacity style={styles.listContain}>
+                      <View style={styles.imageMainContain}>
+                        <View style={styles.mainHatImageStyle} />
+                      </View>
+                    </TouchableOpacity>
+                  </SkeletonPlaceholder>
+                )
+              }}
+            />
+          </View>
+          :
+          <FlatList
+            data={props?.publishedHat?.slice(0, 6)}
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={(_item, index) => `_key${index.toString()}`}
+            numColumns={3}
+            ListEmptyComponent={() => {
+              return (
+                 <View style={{height:verticalScale(110),width:DimensionsScale.width,alignItems:'center',justifyContent:'center'}}>
+                 <Text style={{fontFamily:fonts.heavy,fontSize:verticalScale(16),color:colors.blackCommonColor}}>Published listing not available</Text>
+               </View>
+              )
+            }}
+            contentContainerStyle={{ paddingBottom: verticalScale(10) }}
+            renderItem={props.handlepublishedHat}
           />}
 
         {props?.draftListing?.length > 0 &&

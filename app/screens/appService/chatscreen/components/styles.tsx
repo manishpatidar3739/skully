@@ -77,10 +77,10 @@ const styles = StyleSheet.create({
     marginVertical: verticalScale(10)
   },
   skeletonStyle: {
-    width: '100%',
+    width: '90%',
     height: verticalScale(40),
-    margin: verticalScale(20),
     marginVertical: verticalScale(20),
+    marginHorizontal:verticalScale(20),
     alignSelf: 'center'
   },
 });

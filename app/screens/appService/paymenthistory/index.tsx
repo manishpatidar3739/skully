@@ -1,13 +1,17 @@
 import React, { useState } from "react";
-import { Image, Text, View } from "react-native";
+import { Alert, Image, Text, View } from "react-native";
 import { PAYMENT_SUCCESS, SEE_ALL_ARROW } from "../../../theme/constantImages";
 import PaymentHistoryList from "./components/paymenthistory";
 import { colors } from "../../../theme/colors";
 import styles from "./components/styles";
+import { useNavigation } from "@react-navigation/native";
 
 const PaymentHistoryListView = () => {
   const [paymentHistoryData, setPaymentHistoryData] = useState([1, 2, 3, 4])
-
+const navigation:any = useNavigation();
+  function handleHistoryBack() {
+    navigation.navigate("Profile")
+  }
   function handlePaymentHistory() {
     return (
       <View style={styles.payoutsItemStyle}>
@@ -38,6 +42,7 @@ const PaymentHistoryListView = () => {
   return (
     <View style={{ flex: 1 }}>
       <PaymentHistoryList
+        handleHistoryBack={handleHistoryBack}
         handlePaymentHistory={handlePaymentHistory}
         paymentHistoryData={paymentHistoryData}
 

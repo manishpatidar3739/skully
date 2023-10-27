@@ -1,5 +1,5 @@
 import React, { ReactNode } from "react";
-import { Image, Keyboard, GestureResponderEvent, KeyboardAvoidingView, Text, Platform, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
+import { Image, Keyboard, GestureResponderEvent, KeyboardAvoidingView, Text, Platform, StyleSheet, TextInput, TouchableOpacity, TouchableWithoutFeedback, View, Alert } from 'react-native';
 
 import styles from "./styles";
 import { verticalScale } from "../../../../utils/scale";
@@ -12,6 +12,11 @@ import { Bubble, GiftedChat, IMessage, InputToolbarProps, User } from "react-nat
 // import { ActionCableProvider } from '@kesha-antonov/react-native-action-cable';
 
 interface UserChatScreenViewInterface {
+  handleDeleteMessage: ((event: GestureResponderEvent) => void) | undefined;
+  setOptionModal(arg0: boolean): void;
+  optionModal: any;
+  handleOptionModal: ((event: GestureResponderEvent) => void) | undefined;
+  handleProfile: any;
   messages: IMessage[] | undefined;
   sendMessages: ((messages: IMessage[]) => void) | undefined;
   user: User | undefined;
@@ -25,7 +30,8 @@ interface UserChatScreenViewInterface {
 
 const UserChatScreenView = (props: UserChatScreenViewInterface) => {
   return (
-    <View style={styles.mainContainer}>
+    <TouchableWithoutFeedback onPress={() => props.setOptionModal(false)} style={styles.mainContainer}>
+    <View style={{flex:1}}>
       <View style={styles.firstContainerStyle}>
         <View style={{
           alignItems: 'center',
@@ -46,7 +52,7 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
               />
             </TouchableOpacity>
             <View style={{ marginLeft: verticalScale(20) }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <TouchableOpacity onPress={props.handleProfile} style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <ImageLoader mainImageStyle={{
                   width: verticalScale(40),
                   height: verticalScale(40),
@@ -57,10 +63,12 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
                   <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{props?.otherUserProfile?.attributes?.name}</Text>
                   <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12), color: colors.blackCommonColor }}>{props?.seenLastTime}</Text>
                 </View>
-              </View>
+              </TouchableOpacity>
             </View>
           </View>
-          <TouchableOpacity style={{ flex: 0.5 }} >
+          <TouchableOpacity 
+          onPress={props.handleOptionModal}
+          style={{ flex: 0.5 }} >
             <Image
               source={NOTIFICATION_MENU_ICON}
               style={{
@@ -70,8 +78,19 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
               resizeMode={'contain'}
             />
           </TouchableOpacity>
+         
         </View>
       </View>
+      {props.optionModal && <View style={styles.mainMenuModalView}>
+            <TouchableOpacity onPress={props.handleDeleteMessage} style={styles.menuOptionItem}>
+              <Text style={styles.menuOptionText}>Delete all Message</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.menuOptionItem}>
+              <Text style={styles.menuOptionText}>Report the user</Text>
+            </TouchableOpacity>
+
+          </View>
+          }
       <View style={styles.secondContainer}>
         {/* <ChatComponent 
       params={props.params}
@@ -80,7 +99,7 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
           enabled={true}
           style={{ flex: 1 }}
         >
-          <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+          <TouchableWithoutFeedback onPress={() =>{ Keyboard.dismiss(), props.setOptionModal(false)}}>
             <View style={{ flex: 5.2, paddingBottom: verticalScale(30), backgroundColor: colors.primaryThemeGradient }}>
               <GiftedChat
                 messages={props.messages}
@@ -96,11 +115,13 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
                 quickReplyTextStyle={{
                   fontFamily: fonts.heavy,
                 }}
+                onPressAvatar={props.handleProfile}
                 messagesContainerStyle={{
                   width: '100%',
                   marginHorizontal: 0
                 }}
                 inverted={true}
+                // renderAvatar={(Props) => props.handleProfile()}
                 timeTextStyle={{ left: { color: colors.secondaryGreyColor }, right: { color: colors.commonWhiteColor } }}
                 renderInputToolbar={props.renderInputToolbar}
                 renderBubble={(bubbleProps: any) => {
@@ -143,6 +164,7 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
         </KeyboardAvoidingView>
       </View>
     </View>
+    </TouchableWithoutFeedback>
   );
 };
 export default UserChatScreenView;

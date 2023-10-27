@@ -356,7 +356,6 @@ const DropdownComponent: <T>(
 
     const _renderDropdown = () => {
       const isSelected = currentValue && _.get(currentValue, valueField);
-      console.log("~ isSelected:", isSelected !== null)
       return (
         <TouchableWithoutFeedback
           testID={testID}

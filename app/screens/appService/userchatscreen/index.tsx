@@ -12,7 +12,7 @@ import ChatService from "./components/chatService";
 import styles from "./components/styles";
 import { GiftedChat, IMessage } from "react-native-gifted-chat";
 import { verticalScale } from "../../../utils/scale";
-import { ATTACHMENT_ICON, EMOJI_ICON, SEND_ICON, USER_ICON } from "../../../theme/constantImages";
+import { ATTACHMENT_ICON, EMOJI_ICON, SEND_ICON } from "../../../theme/constantImages";
 import { fonts } from "../../../theme/Fonts";
 import { setAdjustPan, setAdjustResize } from 'rn-android-keyboard-adjust';
 import ImageLoader from "../../../components/ImageLoader/imageloader";
@@ -31,7 +31,8 @@ const UserChatScreen = (props: any) => {
   const [messages, setMessages]: any = useState([]);
   const [updateMessage, setUpdatedMessage]: any = useState([]);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
-  const [seenLastTime, setSeenLastTime] = useState('');
+  const [optionModal, setOptionModal] = useState(false);
+  const [seenLastTime, setSeenLastTime] = useState<any>('');
   const [user, updateUser] = useState({
     _id: '',
     name: '',
@@ -94,15 +95,13 @@ const UserChatScreen = (props: any) => {
   useEffect(() => {
     if (newChannel) {
       newChannel.channel.on('received', async (data: any) => {
-        console.log("🚀 ~ file: index.tsx:97 ~ newChannel.channel.on ~ data:", data)
         if (data?.history) {
-            // Example usage:
           const dateString = data?.receiver_last_online_at;
           const formattedDate = formatDateForChatList(dateString);
           if(data.receiver_online){
             setSeenLastTime('online')
           } else {
-          setSeenLastTime(formattedDate)
+            setSeenLastTime(data?.receiver_last_online_at ? formattedDate : null)
           }
           const result = data?.history.map((childSnapshot: any) => {
             return (
@@ -113,6 +112,7 @@ const UserChatScreen = (props: any) => {
                 user: {
                   _id: childSnapshot._id ? childSnapshot._id : null,
                   name: childSnapshot.sender_username,
+                  avatar: params.data.attributes.profile_picture_url,
                 },
                 sent: true,
                 received: childSnapshot.read,
@@ -131,6 +131,7 @@ const UserChatScreen = (props: any) => {
                 user: {
                   _id: childSnapshot._id ? childSnapshot._id : null,
                   name: childSnapshot.sender_username,
+                  avatar: params.data.attributes.profile_picture_url,
                 },
                 sent: true,
                 received: childSnapshot.read,
@@ -353,18 +354,35 @@ const UserChatScreen = (props: any) => {
   //     }
   // };
 
+  function handleProfile() {
+    navigation.navigate("OtherUserProfile", { data: params?.data })
+  }
+
+  function handleOptionModal() {
+    setOptionModal(true)
+  }
+
+  function handleDeleteMessage() {
+    
+  }
+
   return (
     <TouchableWithoutFeedback style={{ flex: 1, backgroundColor: 'red' }} onPress={() => Keyboard.dismiss()}>
       <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor, alignItems: 'center', justifyContent: 'center' }}>
         <UserChatScreenView
           handleBack={handleBack}
           userData={userData}
+          handleOptionModal={handleOptionModal}
           otherUserProfile={params?.data}
           params={params}
           seenLastTime={seenLastTime}
           renderInputToolbar={renderInputToolbar}
           sendMessages={sendMessages}
           user={user}
+          optionModal={optionModal}
+          handleDeleteMessage={handleDeleteMessage}
+          setOptionModal={setOptionModal}
+          handleProfile={handleProfile}
           messages={messages}
         />
 

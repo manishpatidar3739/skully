@@ -13,6 +13,9 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { BASEURL } from "../../../services/config";
 import QuantityDropdown from "../../../components/QuantityDropDown";
 import { useStripe } from "@stripe/stripe-react-native";
+import Modal from "react-native-modal";
+import AnimatedLottieView from "lottie-react-native";
+import { ORDER_SUCCESS } from "../../../theme/lottiejson";
 
 const CheckoutScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
@@ -22,6 +25,7 @@ const CheckoutScreenView = (props: any) => {
   const isFocused = useIsFocused();
   const [checkoutDetail, setCheckoutDetail] = useState<any>({});
   const [shippingAddress, setShippingAddress] = useState(null);
+  const [orderConfirmModal, setOrderConfirmModal] = useState(false);
   const scrollX = new Animated.Value(0);
   const navigation: any = useNavigation();
   const flatListRef: any = useRef();
@@ -55,6 +59,7 @@ const CheckoutScreenView = (props: any) => {
           setCheckoutDetail(res?.data?.data)
           setHatArray(res?.data?.data?.attributes?.cart_items)
           setShippingAddress(res?.data?.data?.attributes?.default_address)
+          initializePaymentSheet(res?.data?.data);
           // setIsLoading(false)
         }
       } catch (error: any) {
@@ -153,11 +158,11 @@ const CheckoutScreenView = (props: any) => {
               />
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <View style={{ flexDirection: 'row' }} >
+              <View style={{ flexDirection: 'row' }} >
                 <View style={styles.dropdownMainStyle}>
-                    <Text style={styles.qtyTextStyle}>Qty: {item?.attributes?.item_quantity_in_cart}</Text>
+                  <Text style={styles.qtyTextStyle}>Qty: {item?.attributes?.item_quantity_in_cart}</Text>
                 </View>
-            </View>
+              </View>
               {/* <QuantityDropdown
                 availableQty={item?.attributes?.available_quantity}
                 quantityCount={item?.attributes?.item_quantity_in_cart}
@@ -209,70 +214,87 @@ const CheckoutScreenView = (props: any) => {
   };
 
 
-
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
   const [loading, setLoading] = useState(false);
 
-  const fetchPaymentSheetParams = async () => {
-    const response = await fetch(`${API_URL}/payment-sheet`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
-    const { paymentIntent, ephemeralKey, customer} = await response.json();
-
-    return {
-      paymentIntent,
-      ephemeralKey,
-      customer,
-    };
+  function convertToInteger(value: any) {
+    // Remove the dollar sign and any spaces
+    const cleanedValue = value.replace(/\$/g, '').replace(/\s/g, '');
+    // Parse the cleaned string to an integer and multiply by 100
+    const intValue = parseInt(cleanedValue, 10) * 100;
+    return intValue;
   };
 
-  const initializePaymentSheet = async () => {
-    const {
-      paymentIntent,
-      ephemeralKey,
-      customer,
-    } = await fetchPaymentSheetParams();
+  const fetchPaymentSheetParams = async (params: any) => {
+    const amount = convertToInteger(params?.attributes?.total_price);
+    const hatIDArray = params?.attributes.cart_items.map((item:any) => item.id);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      const data = {
+        "amount": amount,
+        "hat_ids": hatIDArray,
+        "shipping_address":params?.attributes?.default_address,
+        "buyer_email": userData.data.data.attributes.email,
+        "buyer_name": userData.data.data.attributes.name,
+        "buyer_phonenumber": userData.data.data.attributes?.phone_number,
+      }
+      try {
+        const res = await apiCall('POST', apiEndPoints.PAYMENT_SHEET, data, header);
+        console.log("PAYMENT_SHEET~ fetchPaymentSheetParams ~ res:", res)
+        if (res?.data?.success === false) {
+          showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
+        } else {
+          return res;
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
-    const { error } = await initPaymentSheet({
-      merchantDisplayName: "Example, Inc.",
-      customerId: customer,
-      customerEphemeralKeySecret: ephemeralKey,
-      paymentIntentClientSecret: paymentIntent,
+  const initializePaymentSheet = async (params: any) => {
+    const { data }: any = await fetchPaymentSheetParams(params);
+    await initPaymentSheet({
+      merchantDisplayName: "Skully Marketplace",
+      // customerId: customer,
+      // customerEphemeralKeySecret: ephemeralKey,
+      paymentIntentClientSecret: data.paymentIntent,
       // Set `allowsDelayedPaymentMethods` to true if your business can handle payment
       //methods that complete payment after a delay, like SEPA Debit and Sofort.
       allowsDelayedPaymentMethods: true,
       defaultBillingDetails: {
-        name: 'Jane Doe',
+        name: userData?.data?.data?.attributes?.name,
       }
-    });
-    if (!error) {
-      setLoading(true);
-    }
+    })
   };
 
   const openPaymentSheet = async () => {
     const { error } = await presentPaymentSheet();
     if (error) {
-      Alert.alert(`Error code: ${error.code}`, error.message);
+      showCustomAlertMessage('Error', error?.message, 'danger');
     } else {
-      Alert.alert('Success', 'Your order is confirmed!');
+      setOrderConfirmModal(true)
+      setTimeout(() => {
+        setOrderConfirmModal(false)
+        navigation.navigate("Sell")
+      }, 3000);
     }
   };
 
-  useEffect(() => {
-    initializePaymentSheet();
-  }, []);
-
 
   function handlePurchase() {
-   if (checkoutDetail.attributes.default_address) {
+    if (checkoutDetail.attributes.default_address) {
       openPaymentSheet()
-   } else{
-    showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
-   }
+    } else {
+      showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
+    }
   }
   return (
     <View style={{ flex: 1 }}>
@@ -292,6 +314,30 @@ const CheckoutScreenView = (props: any) => {
         shippingAddress={shippingAddress}
         handleChangeAddress={handleChangeAddress}
       />
+      <Modal
+        isVisible={orderConfirmModal}
+        animationInTiming={500}
+        animationOutTiming={1000}
+        backdropTransitionInTiming={500}
+        backdropTransitionOutTiming={1000}
+        onBackdropPress={() => setOrderConfirmModal(!orderConfirmModal)}
+        onBackButtonPress={() => setOrderConfirmModal(!orderConfirmModal)}
+        style={{
+          justifyContent: 'flex-end',
+          margin: 0,
+          position: 'absolute',
+        }}
+        avoidKeyboard={false}
+      >
+        <View style={[styles.modalContainer]}>
+          <AnimatedLottieView
+            source={ORDER_SUCCESS}
+            autoPlay
+            duration={4000}
+            loop={true}
+          />
+        </View>
+      </Modal>
     </View>
   );
 };

@@ -59,7 +59,6 @@ function ChatComponent(props: GroupChatProps) {
       if (newChannel) {
         newChannel.channel.on('received', async (data:any) => {
          setChattingData(data?.history)
-            console.log("data?.history:", data?.history)
             const messages: { _id: string | null; createdAt: Date; text: any; user: any; }[] = [];
             data?.history.forEach((childSnapshot: any) => {
                 const transformedObject = {
@@ -77,8 +76,6 @@ function ChatComponent(props: GroupChatProps) {
                     transformedObject
                 );
             });
-            console.log(" messages:", messages)
-
             setMessages(messages)
         });
       }
@@ -125,7 +122,6 @@ function ChatComponent(props: GroupChatProps) {
             );
         });
         setMessages(messages)
-console.log("calledddd============================")
     },[])
 
     const sendMessages = (messages: any) => {

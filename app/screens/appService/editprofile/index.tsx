@@ -105,9 +105,9 @@ const EditProfile = () => {
       .min(2, strings.firstNameLimit),
     date: yup.string()
       .required(strings.dobError),
-    mobileNumber: yup.string()
-      .required(strings.mobileNumberRequired)
-      .matches(/^[0-9\b]+$/, strings.mobileNumberInvalid),
+    // mobileNumber: yup.string()
+    //   .required(strings.mobileNumberRequired)
+    //   .matches(/^[0-9\b]+$/, strings.mobileNumberInvalid),
   });
 
   function handleUpdatePassword() {
@@ -283,7 +283,7 @@ const EditProfile = () => {
     // Check if the input is a valid 10-digit number
     if (/^\d{10}$/.test(phoneNumber)) {
       // Extract the first two digits as the country code
-      const countryCode = selectedCountryCode !== "null" && selectedCountryCode ? selectedCountryCode : '+91';
+      const countryCode = selectedCountryCode !== "null" && selectedCountryCode ? selectedCountryCode : '+1';
       // Extract the last two digits
       const lastDigits = phoneNumber.substring(5, 10);
       // Combine all parts to create the formatted number
@@ -297,7 +297,6 @@ const EditProfile = () => {
 
   // Example usage:
   const formattedNumber = formatPhoneNumber(userData?.data?.data?.attributes?.phone_number);
-  // console.log(formattedNumber); // Output: +91-XXXX22
 
   return (
     <View style={{ flex: 1 }}>

@@ -29,6 +29,8 @@ export const CART_IMAGE = require('../assets/Home/cart.png');
 export const DROPDOWN_ICON = require('../assets/Dropdown/sort-arrows.png');
 export const QUANTITY_DROPDOWN_ICON = require('../assets/Dropdown/dropdownqty.png');
 
+// rating review
+export const RATING_USER_ICON = require('../assets/Rating/satisfaction.png');
 // listing preview
 export const LISTING_PREVIEW = require('../assets/ListingPreview/cap.png');
 export const LIKE_IMAGE_ICON = require('../assets/ListingPreview/like.png');
@@ -105,6 +107,7 @@ export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');
 export const SETTINGS_ICON = require('../assets/Profile/settings.png');
 export const RATING_STAR = require('../assets/Profile/rating.png');
 export const RATING_STAR_2 = require('../assets/Profile/ratingstar.png');
+export const RATING_HALF_STAR = require('../assets/Profile/Starhalf.png');
 export const RIGHT_IMAGE_ARROW = require('../assets/Profile/backicon.png');
 export const USER_ICON = require('../assets/Profile/userprofile.png');
 export const BACKGROUND_PROFILE_IMAGE = require('../assets/Profile/bgimage.png');
