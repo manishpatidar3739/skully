@@ -64,41 +64,44 @@
 			</dict>
 		</dict>
 	</dict>
-	<key>NSCameraUsageDescription</key>
-	<string>App needs Camera Access Permission for Profile</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>We need your location permission even when the app is in the background</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>We need your location permission</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>App needs Photo Access Permission for Profile</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>App needs Photo Access Permission for Profile</string>
+	<key>UIFileSharingEnabled</key>
+    <true/>
+    <key>LSSupportsOpeningDocumentsInPlace</key>
+    <true/>
+    <key>UISupportsDocumentBrowser</key>
+    <true/>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to use folder access</string>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use apple music</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your bluetooth (for location)</string>
-  <key>NSBluetoothPeripheralUsageDescription</key>
+	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your bluetooth (for location)</string>
-  <key>NSCalendarsUsageDescription</key>
+	<key>NSCalendarsUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your calendar</string>
-  <key>NSContactsUsageDescription</key>
+	<key>NSCameraUsageDescription</key>
+	<string>App needs Camera Access Permission for Profile</string>
+	<key>NSContactsUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use contacts</string>
-
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your location for location search and directions.</string>
-	
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>We need your location permission even when the app is in the background</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We need your location permission</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your microphone (for videos)</string>
 	<key>NSMotionUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use you motion detector</string>
-	
-	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to use speech recognition</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>App needs Photo Access Permission for Profile</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>App needs Photo Access Permission for Profile</string>
 	<key>NSSiriUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use SIRI</string>
-	
-	
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to use speech recognition</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>ArabicMedium.ttf</string>

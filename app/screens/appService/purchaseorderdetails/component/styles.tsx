@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   listDataView: {
-    height: verticalScale(155),
+    height: verticalScale(175),
     width: DimensionsScale.width,
     alignSelf: 'center',
     flexDirection: 'row',
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'center',
-    paddingTop: verticalScale(10)
+    paddingTop: verticalScale(10),
   },
   mainListHatImageStyle: {
     width: DimensionsScale.width * 0.3 - 20,

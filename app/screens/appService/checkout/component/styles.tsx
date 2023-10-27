@@ -250,6 +250,7 @@ const styles = StyleSheet.create({
     height: DimensionsScale.height,
     width: DimensionsScale.width,
     backgroundColor: colors.primaryThemeGradient,
+    alignItems:'center',justifyContent:'center'
   },
 
 });

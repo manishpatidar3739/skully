@@ -34,11 +34,10 @@ const styles = StyleSheet.create({
     width: DimensionsScale.width,
     alignSelf: 'center',
     flexDirection: 'row',
-    marginBottom: verticalScale(10),
+    marginBottom: verticalScale(30),
     borderRadius: verticalScale(6),
     paddingHorizontal: verticalScale(20),
     justifyContent: 'center',
-    paddingVertical: verticalScale(5),
   },
   touchlikeIconStyle: {
     width: verticalScale(30),

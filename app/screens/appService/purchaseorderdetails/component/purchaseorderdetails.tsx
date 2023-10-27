@@ -12,6 +12,7 @@ import StarRating from "../../../../components/RatingComponent/Rating";
 import OrderTracking from "../../../../components/OrderTracking/ordertracking";
 
 interface PurchaseOrderDetailsInterface {
+  handleDownloadInvoice: ((event: GestureResponderEvent) => void) | undefined;
   handleCheckoutEdit: any;
   handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
   flatListRef: LegacyRef<FlatList<any>> | undefined;
@@ -45,53 +46,56 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
             <View style={{ alignItems: 'center', paddingBottom: verticalScale(15) }}>
               <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.inputLabelColor }}>ORDER ID - <Text style={{ color: colors.secondaryTabColor, fontFamily: fonts.heavy }}>OD34ERDF56787</Text></Text>
             </View>
-            <FlatList
-              ref={props.flatListRef}
-              onViewableItemsChanged={props.onViewRef.current}
-              viewabilityConfig={props.viewConfigRef.current}
-              data={props.hatArray.length > 0 ? props?.hatArray : [{}]}
-              renderItem={({ item, index }) => props.renderItem(item, index)}
-              keyExtractor={(item, index) => index.toString()}
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              pagingEnabled
-              contentContainerStyle={{}}
-              onScroll={Animated.event(
-                [
-                  {
-                    nativeEvent: {
-                      contentOffset: {
-                        x: props.scrollX,
+            <View>
+              <FlatList
+                ref={props.flatListRef}
+                onViewableItemsChanged={props.onViewRef.current}
+                viewabilityConfig={props.viewConfigRef.current}
+                data={props.hatArray.length > 0 ? props?.hatArray : [{}]}
+                renderItem={({ item, index }) => props.renderItem(item, index)}
+                keyExtractor={(item, index) => index.toString()}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                pagingEnabled
+                contentContainerStyle={{}}
+                onScroll={Animated.event(
+                  [
+                    {
+                      nativeEvent: {
+                        contentOffset: {
+                          x: props.scrollX,
+                        },
                       },
                     },
-                  },
-                ],
-                { useNativeDriver: false },
-              )}
-            />
-            <View style={styles.indicatorContainer}>
-              <Text style={{ color: colors.blackCommonColor, position: 'absolute', left: 20, top: 10, fontFamily: fonts.light, fontSize: verticalScale(14) }}>3 Items</Text>
-              {props?.hatArray?.map((image: any, imageIndex: any) => {
-                return (
-                  <View
-                    key={imageIndex}
-                    style={{
-                      height: props.currentIndex === imageIndex ? 10 : 8,
-                      margin: 4,
-                      width: props.currentIndex === imageIndex ? 10 : 8,
-                      borderRadius: 5,
-                      backgroundColor: props.currentIndex === imageIndex ? colors.secondaryThemeColor : colors.primaryThemeGradient,
-                      opacity: props.currentIndex === imageIndex ? 2 : 0.6,
-                      borderWidth: 1,
-                      borderColor: colors.secondaryThemeColor,
-                      bottom: 0,
-                    }}
-                  />
-                );
-              })}
+                  ],
+                  { useNativeDriver: false },
+                )}
+              />
+              <View style={styles.indicatorContainer}>
+                <Text style={{ color: colors.blackCommonColor, position: 'absolute', left: 20, top: -10, fontFamily: fonts.light, fontSize: verticalScale(14) }}>3 Items</Text>
+                {props?.hatArray?.map((image: any, imageIndex: any) => {
+                  return (
+                    <View
+                      key={imageIndex}
+                      style={{
+                        height: props.currentIndex === imageIndex ? 10 : 8,
+                        margin: 4,
+                        width: props.currentIndex === imageIndex ? 10 : 8,
+                        borderRadius: 5,
+                        backgroundColor: props.currentIndex === imageIndex ? colors.secondaryThemeColor : colors.primaryThemeGradient,
+                        opacity: props.currentIndex === imageIndex ? 2 : 0.6,
+                        borderWidth: 1,
+                        borderColor: colors.secondaryThemeColor,
+                        bottom: verticalScale(20),
+                      }}
+                    />
+                  );
+                })}
+              </View>
             </View>
+
           </View>
-          <View style={{ alignItems: 'flex-start', width: '100%', paddingTop: verticalScale(15) }}>
+          <View style={{ alignItems: 'flex-start', width: '100%', paddingTop: verticalScale(30) }}>
             <OrderTracking />
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -152,7 +156,7 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
             </View>
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
-          <Button buttonText={strings.downloadInvoiceLabel} style={{ width: '50%', alignSelf: 'center', marginBottom: verticalScale(30) }} />
+          <Button onPress={props.handleDownloadInvoice} buttonText={strings.downloadInvoiceLabel} style={{ width: '50%', alignSelf: 'center', marginBottom: verticalScale(30) }} />
         </ScrollView>
       </View>
     </View>

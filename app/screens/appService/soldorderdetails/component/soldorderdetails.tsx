@@ -45,6 +45,8 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
             <View style={{ alignItems: 'center', paddingBottom: verticalScale(15) }}>
               <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.inputLabelColor }}>ORDER ID - <Text style={{ color: colors.secondaryTabColor, fontFamily: fonts.heavy }}>OD34ERDF56787</Text></Text>
             </View>
+            <View>
+
             <FlatList
               ref={props.flatListRef}
               onViewableItemsChanged={props.onViewRef.current}
@@ -70,7 +72,7 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
               )}
             />
             <View style={styles.indicatorContainer}>
-              <Text style={{ color: colors.blackCommonColor, position: 'absolute', left: 20, top: 10, fontFamily: fonts.light, fontSize: verticalScale(14) }}>3 Items</Text>
+              <Text style={{ color: colors.blackCommonColor, position: 'absolute', left: 20, top: -20, fontFamily: fonts.light, fontSize: verticalScale(14) }}>3 Items</Text>
               {props?.hatArray?.map((image: any, imageIndex: any) => {
                 return (
                   <View
@@ -84,16 +86,18 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
                       opacity: props.currentIndex === imageIndex ? 2 : 0.6,
                       borderWidth: 1,
                       borderColor: colors.secondaryThemeColor,
-                      bottom: 0,
+                      bottom: verticalScale(30),
                     }}
                   />
                 );
               })}
             </View>
+            </View>
 
 
           </View>
-          <Image style={styles.borderStyles} source={LINE_IMAGE} />
+          <Image style={[styles.borderStyles,{marginVertical:30,marginBottom:20}]} source={LINE_IMAGE} />
+
           <View style={styles.priceDetailHeadingView}>
             <Text style={styles.priceDetailHeadingText}>{strings.priceLabel}</Text>
           </View>

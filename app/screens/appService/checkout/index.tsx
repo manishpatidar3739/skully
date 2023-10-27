@@ -16,6 +16,8 @@ import { useStripe } from "@stripe/stripe-react-native";
 import Modal from "react-native-modal";
 import AnimatedLottieView from "lottie-react-native";
 import { ORDER_SUCCESS } from "../../../theme/lottiejson";
+import { DimensionsScale } from "../../../theme/Dimensions";
+import { fonts } from "../../../theme/Fonts";
 
 const CheckoutScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
@@ -227,7 +229,20 @@ const CheckoutScreenView = (props: any) => {
 
   const fetchPaymentSheetParams = async (params: any) => {
     const amount = convertToInteger(params?.attributes?.total_price);
-    const hatIDArray = params?.attributes.cart_items.map((item:any) => item.id);
+    const hatIDArray = params?.attributes.cart_items.map((item: any) => item.id);
+    const result = params?.attributes.cart_items.map((value: any) => {
+      // Remove the dollar sign and any leading/trailing white spaces
+      const strippedString = value.attributes.price.replace(/\$/g, '').trim();
+      // Convert the stripped string to an integer
+      const intValue = parseInt(strippedString, 10);
+      return (
+        {
+          item_id: value.id,
+          quantity: value.attributes.item_quantity_in_cart,
+          amount: intValue
+        }
+      )
+    });
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -238,10 +253,13 @@ const CheckoutScreenView = (props: any) => {
       const data = {
         "amount": amount,
         "hat_ids": hatIDArray,
-        "shipping_address":params?.attributes?.default_address,
+        "shipping_address": params?.attributes?.default_address,
         "buyer_email": userData.data.data.attributes.email,
         "buyer_name": userData.data.data.attributes.name,
         "buyer_phonenumber": userData.data.data.attributes?.phone_number,
+        "seller_id": params?.id,
+        "buyer_id": userData?.data?.data?.attributes?.id,
+        "items_data": result,
       }
       try {
         const res = await apiCall('POST', apiEndPoints.PAYMENT_SHEET, data, header);
@@ -290,12 +308,13 @@ const CheckoutScreenView = (props: any) => {
 
 
   function handlePurchase() {
-    if (checkoutDetail.attributes.default_address) {
-      openPaymentSheet()
-    } else {
-      showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
-    }
-  }
+    // if (checkoutDetail.attributes.default_address) {
+    //   openPaymentSheet()
+    // } else {
+    //   showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
+    // }
+  };
+
   return (
     <View style={{ flex: 1 }}>
       <CheckoutScreen
@@ -323,19 +342,28 @@ const CheckoutScreenView = (props: any) => {
         onBackdropPress={() => setOrderConfirmModal(!orderConfirmModal)}
         onBackButtonPress={() => setOrderConfirmModal(!orderConfirmModal)}
         style={{
-          justifyContent: 'flex-end',
           margin: 0,
-          position: 'absolute',
         }}
         avoidKeyboard={false}
       >
         <View style={[styles.modalContainer]}>
-          <AnimatedLottieView
-            source={ORDER_SUCCESS}
-            autoPlay
-            duration={4000}
-            loop={true}
-          />
+          <View style={{ flex: 1, width: '100%' }}>
+            <View style={{ flex: 4, alignItems: 'center', justifyContent: 'center' }}>
+              <AnimatedLottieView
+                source={ORDER_SUCCESS}
+                autoPlay
+                duration={4000}
+                loop={false}
+                style={{
+                  height: DimensionsScale.height / 2.5,
+                  width: DimensionsScale.width / 2.5,
+                }}
+              />
+            </View>
+            <View style={{ flex: 2, alignItems: 'center', justifyContent: 'flex-start' }}>
+              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(25), color: colors.secondaryThemeColor }}>Order Placed</Text>
+            </View>
+          </View>
         </View>
       </Modal>
     </View>

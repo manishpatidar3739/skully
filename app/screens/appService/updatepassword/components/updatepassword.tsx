@@ -9,6 +9,7 @@ import { Formik } from "formik";
 import Header from "../../../../components/Header";
 import { BACK_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
+import { colors } from "../../../../theme/colors";
 
 export interface updatePasswordOb {
   newPassword: string,
@@ -85,6 +86,8 @@ const UpdatePasswordView = (props: UpdatePassword) => {
                 onBlur={handleBlur('currentPassword')}
                 error={String(errors.currentPassword || undefined)}
                 isError={touched.currentPassword && errors.currentPassword}
+                textInputContainer={{ color: colors.commonWhiteColor }}
+
               />
               <RNTextInput
                 textName={strings.newPasswordLabel}
@@ -98,6 +101,8 @@ const UpdatePasswordView = (props: UpdatePassword) => {
                 onBlur={handleBlur('newPassword')}
                 error={String(errors.newPassword || undefined)}
                 isError={touched.newPassword && errors.newPassword}
+                textInputContainer={{ color: colors.commonWhiteColor }}
+
               />
               <RNTextInput
                 textName={strings.confirmNewPasswordLabel}
@@ -111,6 +116,8 @@ const UpdatePasswordView = (props: UpdatePassword) => {
                 onBlur={handleBlur('confirmPassword')}
                 error={String(errors.confirmPassword || undefined)}
                 isError={touched.confirmPassword && errors.confirmPassword}
+                textInputContainer={{ color: colors.commonWhiteColor }}
+
               />
               <Button
                 buttonText={strings.saveLabel}
