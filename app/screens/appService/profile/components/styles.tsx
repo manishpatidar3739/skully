@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
   userNameReviewTextStyle: {
     color: colors.blackCommonColor,
     fontSize: verticalScale(14),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingTop: verticalScale(4)
   },
   tabContain: {
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   },
   tabTextStyle: {
     fontSize: verticalScale(17),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     color: colors.blackCommonColor
   },
   imageMainContain: {
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   reviewTextStyle: {
     color: colors.blackCommonColor,
     fontSize: verticalScale(13),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingTop: verticalScale(4)
   },
   rightArrowImage: {
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(10),
     color: colors.blackCommonColor,
     fontSize: verticalScale(16),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingTop: verticalScale(4)
   },
   reviewsItemContainer: {
@@ -235,13 +235,13 @@ const styles = StyleSheet.create({
   dateTextStyle: {
     color: colors.blackCommonColor,
     fontSize: verticalScale(12),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingTop: verticalScale(4),
   },
   reviewDescription: {
     color: colors.blackCommonColor,
     fontSize: verticalScale(13),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingTop: verticalScale(10)
   },
   mainreviewItem: {

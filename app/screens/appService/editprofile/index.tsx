@@ -277,7 +277,7 @@ const EditProfile = () => {
       setIsLoading(false)
       showCustomAlertMessage('Error', 'Ensure a 4-digit OTP', 'danger', '', 'top', '', 2500, { height: 110 });
     }
-  }
+  };
 
   function formatPhoneNumber(phoneNumber: any) {
     // Check if the input is a valid 10-digit number
@@ -293,7 +293,7 @@ const EditProfile = () => {
       // Handle invalid input (not a 10-digit number)
       return null;
     }
-  }
+  };
 
   // Example usage:
   const formattedNumber = formatPhoneNumber(userData?.data?.data?.attributes?.phone_number);

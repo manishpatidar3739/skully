@@ -185,19 +185,19 @@ const styles = StyleSheet.create({
   reviewDescription: {
     color: colors.blackCommonColor,
     fontSize: verticalScale(13),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingTop: verticalScale(10)
   },
   userNameReviewTextStyle: {
     color: colors.blackCommonColor,
     fontSize: verticalScale(14),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingTop: verticalScale(4)
   },
   dateTextStyle: {
     color: colors.blackCommonColor,
     fontSize: verticalScale(12),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     paddingTop: verticalScale(4),
   },
 });

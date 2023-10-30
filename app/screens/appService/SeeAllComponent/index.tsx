@@ -34,9 +34,9 @@ const SeeAllView = (props: any) => {
     if(data?.isFilter) {
       handleList()
     }
-    return () => {
-      setRenderdata([])
-    };
+    // return () => {
+    //   // setRenderdata([])
+    // };
   }, [userData, isFocused])
 
   async function handleList() {

@@ -536,10 +536,10 @@ const OtherUserProfile = (props: any) => {
       >
         <View style={[styles.userOptionModalContainer, { paddingHorizontal: verticalScale(20) }]}>
           <View style={styles.modalSecondContainer}>
-            {/* <TouchableOpacity onPress={() => handleSellerPolicy()} style={styles.optionContainer}>
+            <TouchableOpacity onPress={() => handleSellerPolicy()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={[styles.menuoptionIcon, { tintColor: colors.blackCommonColor }]} source={SELLER_POLCIY_ICON} />
               <Text style={styles.menuItemText}>{strings.sellerInfoLabel}</Text>
-            </TouchableOpacity> */}
+            </TouchableOpacity>
             {/* <TouchableOpacity onPress={() => handleReview()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={[styles.menuoptionIcon, { tintColor: colors.blackCommonColor }]} source={RATING_USER_ICON} />
               <Text style={styles.menuItemText}>{strings.reviewratinglabel}</Text>
@@ -547,11 +547,11 @@ const OtherUserProfile = (props: any) => {
             {/* <TouchableOpacity onPress={() => handleShareUser()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={SHARE_ICON_OTHER_USER} />
               <Text style={styles.menuItemText}>{strings.shareUserLabel}</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             <TouchableOpacity onPress={() => handleReport()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={REPORT_ICON} />
               <Text style={styles.menuItemText}>{strings.reportUserLabel}</Text>
-            </TouchableOpacity> */}
+            </TouchableOpacity>
             <TouchableOpacity onPress={() => handleFollowUnfollow()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={UN_FOLLOW_ICON} />
               <Text style={styles.menuItemText}>{isFollowing ? strings.unfollowText : strings.followLabel}</Text>
