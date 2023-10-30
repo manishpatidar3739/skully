@@ -61,7 +61,7 @@ const CheckoutScreenView = (props: any) => {
           setCheckoutDetail(res?.data?.data)
           setHatArray(res?.data?.data?.attributes?.cart_items)
           setShippingAddress(res?.data?.data?.attributes?.default_address)
-          initializePaymentSheet(res?.data?.data);
+          // initializePaymentSheet(res?.data?.data);
           // setIsLoading(false)
         }
       } catch (error: any) {
@@ -258,8 +258,8 @@ const CheckoutScreenView = (props: any) => {
         "buyer_name": userData.data.data.attributes.name,
         "buyer_phonenumber": userData.data.data.attributes?.phone_number,
         "seller_id": params?.id,
-        "buyer_id": userData?.data?.data?.attributes?.id,
-        "items_data": result,
+        "buyer_id": userData?.data?.data?.id,
+        "items_data": JSON.stringify(result),
       }
       try {
         const res = await apiCall('POST', apiEndPoints.PAYMENT_SHEET, data, header);

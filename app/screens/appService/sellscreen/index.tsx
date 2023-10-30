@@ -128,21 +128,6 @@ const SellScreen = (props:any) => {
     return (
       <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        {/* <View style={{ position: 'absolute', left: 10, right: 0, top: 10,bottom:0, justifyContent: 'flex-start', alignItems: 'flex-start' }}>
-            {item?.attributes?.hat_brand_name  && <View style={{
-               borderRadius: verticalScale(20),
-               justifyContent:'center',
-               alignItems:'center' ,
-               padding:3
-            }}>
-              <Text style={{
-                 fontFamily: fonts.heavy, 
-                 color: colors.commonWhiteColor, 
-                 fontSize: verticalScale(10),
-                 textTransform:'capitalize'
-              }}>{item.attributes.hat_brand_name}</Text>
-            </View>}
-          </View> */}
         <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>

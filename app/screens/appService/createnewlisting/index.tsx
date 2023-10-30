@@ -101,8 +101,6 @@ const CreateNewListingScreen = (props: any) => {
       }
       value === 'save' && setIsLoading(true);
       let formdata = new FormData();
-
-      
       formdata.append("hat[hat_type_id]", hatDetail.hat_type_id)
       formdata.append("hat[hat_color_id]", hatDetail.hat_color_id)
       formdata.append("hat[hat_size_id]", hatDetail.hat_size_id)

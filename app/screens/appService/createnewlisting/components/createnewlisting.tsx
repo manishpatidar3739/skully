@@ -33,7 +33,7 @@ interface CreateNewListingInterface {
 }
 
 const CreateNewListing = (props: CreateNewListingInterface) => {
-  const [showImageRequiredError,setShowImageRequiredError]=useState(false);
+  const [showImageRequiredError, setShowImageRequiredError] = useState(false);
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -68,15 +68,20 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                     }}
                     onSubmit={(values, action) => {
                       if (props.uploadImageList.length > 0) {
+                        const stringValue = values.buyPrice; // Replace this with your string value
+                        // 1. Parse the string into a floating-point number
+                        const floatValue = parseFloat(stringValue);
+                        // 2. Round the number to two decimal places
+                        const roundedValue = floatValue.toFixed(2);
                         props.setListingData({
                           ...props.listingData,
                           titleName: values.titleName,
                           productDescription: values.productDescription,
-                          buyPrice: values.buyPrice,
+                          buyPrice: roundedValue,
                         });
-                        props.handleCreateNewListing(values.titleName, values.productDescription, values.buyPrice, values.value);
+                        props.handleCreateNewListing(values.titleName, values.productDescription, roundedValue, values.value);
                       } else {
-                       setShowImageRequiredError(true)
+                        setShowImageRequiredError(true)
                       }
                     }}
                     validationSchema={props.newListingSchema}
@@ -121,9 +126,9 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                           onPress={props.handleUpload}
                           style={styles.uploadStyle}
                         />}
-                        {showImageRequiredError  &&
-                            <Text style={[styles.error,{textAlign:'center'}]}>{'Photo required'}</Text>
-                          }
+                        {showImageRequiredError &&
+                          <Text style={[styles.error, { textAlign: 'center' }]}>{'Photo required'}</Text>
+                        }
 
                         <RNTextInput
                           textName={strings.titleLabel}
@@ -282,24 +287,24 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                         </View>
                         <View style={styles.boxContainer}>
                           {props?.params?.navType == "UpdateList" ?
-                          <>
-                           <View style={styles.buttonContainer}>
-                            <Button
-                              buttonText={'Update'}
-                              onPress={() => { handleSubmit(), setFieldValue('value', 'update') }}
-                              style={styles.buttonStyle}
-                              loading={props.isLoading}
-                            /> 
-                            </View>
-                           <View style={styles.buttonContainer}>
-                            <Button
-                              buttonText={strings.publishLabel}
-                              onPress={() => { handleSubmit(), setFieldValue('value', 'publish') }}
-                              style={styles.buttonStyle}
-                              buttonType={'tertiary'}
-                            /> 
-                            </View>
-                          </>
+                            <>
+                              <View style={styles.buttonContainer}>
+                                <Button
+                                  buttonText={'Update'}
+                                  onPress={() => { handleSubmit(), setFieldValue('value', 'update') }}
+                                  style={styles.buttonStyle}
+                                  loading={props.isLoading}
+                                />
+                              </View>
+                              <View style={styles.buttonContainer}>
+                                <Button
+                                  buttonText={strings.publishLabel}
+                                  onPress={() => { handleSubmit(), setFieldValue('value', 'publish') }}
+                                  style={styles.buttonStyle}
+                                  buttonType={'tertiary'}
+                                />
+                              </View>
+                            </>
                             :
                             <>
                               <View style={styles.buttonContainer}>
