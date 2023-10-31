@@ -42,6 +42,32 @@ const CheckoutScreenView = (props: any) => {
   useEffect(() => {
     handleCheckoutDetail();
   }, [isFocused])
+  async function handleDetail() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        let res;
+        if (params?.data?.id) {
+          res = await apiCall('GET', apiEndPoints.CHECKOUT_DETAIL + params?.data?.id, null, header);
+        } else {
+          res = await apiCall('GET', apiEndPoints.CHECKOUT_DETAIL + checkoutDetail?.id, null, header);
+        }
+        if (res.status == 200) {
+          // setIsLoading(false)
+          initializePaymentSheet(res?.data?.data)
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
   async function handleCheckoutDetail() {
     try {
       const header = {
@@ -61,7 +87,6 @@ const CheckoutScreenView = (props: any) => {
           setCheckoutDetail(res?.data?.data)
           setHatArray(res?.data?.data?.attributes?.cart_items)
           setShippingAddress(res?.data?.data?.attributes?.default_address)
-          // initializePaymentSheet(res?.data?.data);
           // setIsLoading(false)
         }
       } catch (error: any) {
@@ -71,6 +96,10 @@ const CheckoutScreenView = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
+
+  useEffect(() =>{
+    handleDetail();
+  },[])
 
 
   const handleFvrt = (index: any, id: any, isLiked: any) => {
@@ -227,7 +256,7 @@ const CheckoutScreenView = (props: any) => {
     return intValue;
   };
 
-  const fetchPaymentSheetParams = async (params: any) => {
+  const fetchPaymentSheetParams = async (params:any) => {
     const amount = convertToInteger(params?.attributes?.total_price);
     const hatIDArray = params?.attributes.cart_items.map((item: any) => item.id);
     const result = params?.attributes.cart_items.map((value: any) => {
@@ -263,7 +292,6 @@ const CheckoutScreenView = (props: any) => {
       }
       try {
         const res = await apiCall('POST', apiEndPoints.PAYMENT_SHEET, data, header);
-        console.log("PAYMENT_SHEET~ fetchPaymentSheetParams ~ res:", res)
         if (res?.data?.success === false) {
           showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
         } else {
@@ -306,13 +334,28 @@ const CheckoutScreenView = (props: any) => {
     }
   };
 
+  function handleConfirmPurchase() {
+    if (checkoutDetail?.attributes?.default_address) {
+      openPaymentSheet()
+    } else {
+      showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
+    }
+  }
 
   function handlePurchase() {
-    // if (checkoutDetail.attributes.default_address) {
-    //   openPaymentSheet()
-    // } else {
-    //   showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
-    // }
+    if (checkoutDetail?.attributes?.default_address) {
+    Alert.alert(
+      '',
+      'Are you sure you want to purchase this item?',
+      [
+        { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+        { text: 'Yes', onPress: () => handleConfirmPurchase() },
+      ],
+      { cancelable: false }
+    )
+  } else {
+    showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
+  }
   };
 
   return (
@@ -355,13 +398,13 @@ const CheckoutScreenView = (props: any) => {
                 duration={4000}
                 loop={false}
                 style={{
-                  height: DimensionsScale.height / 2.5,
-                  width: DimensionsScale.width / 2.5,
+                  height: DimensionsScale.height / 3.8,
+                  width: DimensionsScale.width / 3.8,
                 }}
               />
             </View>
             <View style={{ flex: 2, alignItems: 'center', justifyContent: 'flex-start' }}>
-              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(25), color: colors.secondaryThemeColor }}>Order Placed</Text>
+              <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(23), color: colors.secondaryThemeColor }}>Order Placed</Text>
             </View>
           </View>
         </View>

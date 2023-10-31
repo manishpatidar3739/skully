@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Image, Keyboard, KeyboardAvoidingView, Platform, Text, TouchableWithoutFeedback, View } from "react-native";
 import OtherUserProfileView from "./components/otheruserprofile";
 import styles from "./components/styles";
-import { BACK_ICON, CLOSE_ICON, EMAIL_ICON_OTHER_USER, HAT1_IMAGE, HAT2_IMAGE, HAT3_IMAGE, HAT4_IMAGE, HAT5_IMAGE, HAT6_IMAGE, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, MESSAGE_ICON_OTHER_USER, RATING_USER_ICON, REPORT_ICON, SELLER_INFO, SELLER_POLCIY_ICON, SHARE_ICON_OTHER_USER, SHARE_SELECT_ICON, UN_FOLLOW_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { BACK_ICON, CLOSE_ICON, EMAIL_ICON_OTHER_USER, HAT_IMAGE, LIKE_IMAGE, LINE_IMAGE, MESSAGE_ICON_OTHER_USER, RATING_USER_ICON, REPORT_ICON, SELLER_INFO, SELLER_POLCIY_ICON, SHARE_ICON_OTHER_USER, SHARE_SELECT_ICON, UN_FOLLOW_ICON, UN_LIKE_IMAGE, USER_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import StarRating from "../../../components/RatingComponent/Rating";
 import { verticalScale } from "../../../utils/scale";
 import { fonts } from "../../../theme/Fonts";
@@ -351,9 +351,43 @@ const OtherUserProfile = (props: any) => {
       </TouchableOpacity>
     )
   }
+
+  async function handleReviewListingData(item:any,index:any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.OTHER_USER_PROFILE + item?.attributes?.rate_by_id, null, header);
+        if (res.status == 200) {
+          setSelectedTab(1);
+          setIsLoading(false);
+          setIsFollowing(res?.data?.data?.attributes.is_followed_by_me)
+          setOtherUserProfile(res?.data?.data)
+          setActiveListing(res?.data?.data?.attributes?.active_listing)
+          setPublishedHat(res?.data?.data?.attributes?.published_hats)
+          setSoldHat(res?.data?.data?.attributes?.sold_hats)
+
+          setActiveLisitngLabel(res?.data?.metadata?.section_names?.other_user_profile_page_active_listing)
+          setPublishedHatsLabel(res?.data?.metadata?.section_names?.other_user_profile_page_published_hats)
+          setSoldHatsLabel(res?.data?.metadata?.section_names?.other_user_profile_page_sold_hats)
+          handleReviewListData(res?.data?.data?.id)
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
   function handleReviewList({ item, index }: any) {
     return (
       <>
+      <TouchableOpacity onPress={() => handleReviewListingData(item,index)}>
         <View style={styles.reviewsItemContainer}>
           <View style={styles.reviewProfile}>
             <ImageLoader mainImageStyle={[styles.profileStyle, { borderRadius: 20 }]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
@@ -371,6 +405,7 @@ const OtherUserProfile = (props: any) => {
         <Text numberOfLines={3} style={styles.reviewDescription}>
           {item?.attributes?.feedback}
         </Text>
+      </TouchableOpacity>
         <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
       </>
     )
@@ -385,6 +420,7 @@ const OtherUserProfile = (props: any) => {
   };
 
   function handleReviewNavigation() {
+    setSelectedTab(1);
     navigation.navigate("ReviewListing", { data: otherUserProfile })
   };
 

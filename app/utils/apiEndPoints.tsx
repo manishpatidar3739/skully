@@ -44,4 +44,6 @@ export default {
     SIGN_OUT: '/auth/sign_out',
     PAYMENT_SHEET: '/api/v1/payments/payment_sheet',
     CREATE_REVIEW: '/api/v1/user_ratings',
+    PAYMENT_DATASOURCE: '/api/v1/payments/store_page_payment_datasource',
+    ORDER_DETAILS: '/api/v1/seller/orders/',
 }

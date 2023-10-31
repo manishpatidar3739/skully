@@ -72,9 +72,16 @@ const ReviewListingView = (props: any) => {
     navigation.navigate("CartScreen")
   };
 
+  function handleOtherUserProfile(item:any,index:any) {
+    const contentData = item;
+    contentData.id = item?.attributes?.rate_by_id;
+    navigation.navigate("OtherUserProfile", { data: contentData })
+  };
+
   function handleListData({ item, index }: any) {
     return (
       <>
+      <TouchableOpacity onPress={() => handleOtherUserProfile(item,index)} >
         <View style={styles.reviewsItemContainer}>
           <View style={styles.reviewProfile}>
         <ImageLoader mainImageStyle={[styles.profileStyle,{borderRadius:20}]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
@@ -92,6 +99,7 @@ const ReviewListingView = (props: any) => {
         <Text numberOfLines={3} style={styles.reviewDescription}>
           {item?.attributes?.feedback}
         </Text>
+      </TouchableOpacity>
         <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
       </>
     )

@@ -10,6 +10,13 @@ import { fonts } from "../../../../theme/Fonts";
 import LinearGradient from "react-native-linear-gradient";
 
 interface SellScreenViewInterface {
+  earningData: any;
+  purchaseData: any;
+  soldData: any;
+  handleFilterLabelModal: (arg0: string) => void;
+  filterLabel: any;
+  setWeeklyModal: (arg0: boolean) => void;
+  weeklyModal: any;
   handleBankDetails: any;
   handleDefaultCard: any;
   handleBankAddress: ((event: GestureResponderEvent) => void) | undefined;
@@ -17,8 +24,10 @@ interface SellScreenViewInterface {
   handleVerifyAccount: any;
   handlePayouts: ListRenderItem<number> | null | undefined;
   handleNewListing: ((event: GestureResponderEvent) => void) | undefined;
+  handleFilterModal: any;
   handlepublishedHat: any;
   draftListing: any;
+  handleSeeAllPayments: any;
   handledraftListing: ListRenderItem<any> | null | undefined;
   userData: any;
   handleLogout: any;
@@ -28,6 +37,7 @@ interface SellScreenViewInterface {
   soldItems: any;
   publishedHat: any;
   handleSeeAll: any;
+  walletBalanceSpending: any;
   handlesoldItems: any;
   activeListings: any;
   handleactiveListings: any;
@@ -36,6 +46,8 @@ interface SellScreenViewInterface {
   activeLisitingLabel: any;
   draftListingLabel: any;
   publishedHatsLabel: any;
+  recentPurchaseData: any;
+  recentSalesData: any;
   handlePuchaseData: any;
 }
 
@@ -87,14 +99,27 @@ const SellScreenView = (props: SellScreenViewInterface) => {
         {props.selectedTab == 2 &&
           <PaymentView
             handleNewListing={props.handleNewListing}
+            weeklyModal={props.weeklyModal}
+            handleFilterModal={props.handleFilterModal}
+            setWeeklyModal={props.setWeeklyModal}
             handleDefaultCard={props.handleDefaultCard}
+            walletBalanceSpending={props.walletBalanceSpending}
+            filterLabel={props.filterLabel}
             handlePayouts={props.handlePayouts}
             handleVerifyAccount={props.handleVerifyAccount}
             handleRecentSales={props.handleRecentSales}
             handleBankDetails={props.handleBankDetails}
             handleBankAddress={props.handleBankAddress}
             handleEarningSeeAll={props.handleEarningSeeAll}
+            handleSeeAllPayments={props.handleSeeAllPayments}
             handlePuchaseData={props.handlePuchaseData}
+            handleFilterLabelModal={props.handleFilterLabelModal}
+            purchaseData={props.purchaseData}
+            soldData={props.soldData}
+            earningData={props.earningData}
+            recentPurchaseData={props.recentPurchaseData}
+            recentSalesData={props.recentSalesData}
+            isLoading={props.isLoading}
           />
         }
       </View>

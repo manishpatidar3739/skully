@@ -494,7 +494,15 @@ const styles = StyleSheet.create({
   priceTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(16),
-    color: '#6BC874'
+    color: '#6BC874',
+    textAlign:'center'
+  },
+  skeletonStyle: {
+    width: '90%',
+    height: verticalScale(80),
+    marginVertical: verticalScale(20),
+    marginHorizontal:verticalScale(20),
+    alignSelf: 'center'
   },
   priceTextIncomeStyle: {
     fontFamily: fonts.light,
@@ -523,7 +531,29 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between', 
     alignItems: 'center', 
     paddingRight: verticalScale(20)
-  }
+  },
+  mainMenuModalView: {
+    width: verticalScale(90),
+    position: 'absolute',
+    right:10,
+    top: -30,
+    zIndex:99999,
+    backgroundColor: colors.commonWhiteColor,
+    elevation: 5,
+    shadowColor: colors.primaryRedColor, // Shadow color
+    shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
+    shadowOpacity: 0.1, // Shadow opacity (0-1)
+    shadowRadius: 4, // Shadow radius
+},
+menuOptionItem: {
+    paddingVertical: verticalScale(15),
+    alignItems: 'center',
+    justifyContent: 'center'
+},
+menuOptionText: {
+    fontFamily: fonts.light,
+    color: colors.blackCommonColor
+}
 });
 
 export default styles;

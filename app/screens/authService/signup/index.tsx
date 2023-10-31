@@ -89,10 +89,10 @@ const SignUp = (props: any) => {
         name: yup.string()
             .required(strings.nameRequired)
             .min(2, strings.firstNameLimit),
-        // mobileNumber: yup.string()
-        //     .required(strings.mobileNumberRequired)
-        //     // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
-        //     .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
+        mobileNumber: yup.string()
+            // .required(strings.mobileNumberRequired)
+            // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
+            .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
         date: yup.string()
             .required(strings.dobError),
     });
@@ -107,10 +107,10 @@ const SignUp = (props: any) => {
         name: yup.string()
             .required(strings.nameRequired)
             .min(2, strings.firstNameLimit),
-        // mobileNumber: yup.string()
-        //     .required(strings.mobileNumberRequired)
-        //     // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
-        //     .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
+        mobileNumber: yup.string()
+            // .required(strings.mobileNumberRequired)
+            // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
+            .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
         date: yup.string()
             .required(strings.dobError),
     });

@@ -18,50 +18,27 @@ import strings from "../../../components/locales";
 
 const PurchaseOrderDetailsView = (props: any) => {
   const { userData }: any = useContext(UserContext);
-  const params = props?.route?.params;
-  const [hatArray, setHatArray] = useState([
-    {
-      attributes:
-      {
-        id: 0,
-        image: HAT6_IMAGE,
-        title: 'Orange Trilby Hat',
-        description: 'Go full throttle with this modern five-panel baseball cap...',
-        price: '$ 240',
-        hat_size_name: 'Large',
-        hat_condition_name: 'Large',
-        hat_type_name: 'Large',
-        hat_color_name: 'Large',
-      },
-    },
-    {
-      attributes:
-      {
-        id: 0,
-        image: HAT6_IMAGE,
-        title: 'Orange Trilby Hat',
-        description: 'Go full throttle with this modern five-panel baseball cap...',
-        price: '$ 240',
-        hat_size_name: 'Large',
-        hat_condition_name: 'Large',
-        hat_type_name: 'Large',
-        hat_color_name: 'Large',
-      },
-    },
-  ]);
+  const params = props?.route?.params?.data;
+  const [hatArray, setHatArray] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [orderDetails, setOrderDetails] = useState<any>(null);
   const scrollX = new Animated.Value(0);
   const navigation: any = useNavigation();
   const flatListRef: any = useRef();
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 });
   const onViewRef = React.useRef((viewableItems: any, changed: any) => {
-    const currentIndex: any = viewableItems.changed.length > 0 && viewableItems.changed[0].index;
+  const currentIndex: any = viewableItems.changed.length > 0 && viewableItems.changed[0].index;
     if (currentIndex >= 0) {
       setCurrentIndex(currentIndex);
     }
   });
+  const isFocused = useIsFocused();
 
-  async function handleLikeDislike(id: any, isLiked: any) {
+  useEffect(() => {
+    handleList();
+  }, [isFocused]);
+
+  async function handleList() {
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -70,80 +47,86 @@ const PurchaseOrderDetailsView = (props: any) => {
         'uid': userData.headers.uid
       }
       try {
-        if (isLiked) {
-          await apiCall('POST', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/like", null, header);
-        } else {
-          await apiCall('PUT', apiEndPoints.LIKE_DISLIKE_HAT + `${id}` + "/dislike", null, header);
+        const res = await apiCall('GET', apiEndPoints.ORDER_DETAILS+ `${params?.attributes?.order_id}` , null, header);
+        console.log("🚀 ~ file: index.tsx:81 ~ handleList ~ res:", res)
+        if (res.status == 200) {
+          setOrderDetails(res.data.data)
+          setHatArray(res?.data?.data?.attributes?.items)
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
-      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
 
   // CHECKOUT_DETAIL
   function handleHatListRenderItem(item: any, index: any) {
+    console.log("🚀 ~ file: index.tsx:105 ~ handleHatListRenderItem ~ item?.attributes:", item?.attributes)
+
     return (
       <View style={styles.listDataView}>
-        <View style={styles.sliderContainer}>
-          <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={HAT2_IMAGE} >
-            <TouchableOpacity style={styles.touchlikeIconStyle} >
+      <View style={styles.sliderContainer}>
+        <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: item?.attributes?.picture_url }} >
+          {/* {item?.attributes?.is_liked ?
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFvrt(index, item?.id, false)}>
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
-            </TouchableOpacity>
-            <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
-          </ImageBackground>
-          <View style={styles.contentSecondData}>
-            <View style={{ paddingTop: verticalScale(10) }}>
-              <Text numberOfLines={1} style={[styles.contentTitle, { width: '50%' }]}>{item?.attributes?.title}</Text>
-              <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
-              <FlatList
-                data={[
-                  {
-                    keyname: 'Size',
-                    detail: item?.attributes?.hat_size_name,
-                  },
-                  {
-                    keyname: 'Condition',
-                    detail: item?.attributes?.hat_condition_name,
-                  },
-                  {
-                    keyname: 'Style',
-                    detail: item?.attributes?.hat_type_name,
-                  },
-                  {
-                    keyname: 'Color',
-                    detail: item?.attributes?.hat_color_name,
-                  },
-                ]}
-                numColumns={2}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(_item, index) => `_key${index.toString()}`}
-                columnWrapperStyle={{ alignItems: 'center', paddingTop: 2, justifyContent: 'space-between', paddingRight: verticalScale(30) }}
-                renderItem={({ item }: any) => {
-                  return (
-                    <View style={styles.sizeViewContainer}>
-                      <Text style={styles.sizeTextStyle}>
-                        {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
-                      </Text>
+            </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFvrt(index, item?.id, true)}>
+              <Image resizeMode="contain" style={styles.likeUnLikeImage} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>} */}
+        </ImageBackground>
+        <View style={styles.contentSecondData}>
+          <View style={{ paddingTop: verticalScale(10) }}>
+            <Text numberOfLines={1} style={[styles.contentTitle, { width: '50%' }]}>{item?.attributes?.title}</Text>
+            <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+            <FlatList
+              data={[
+                {
+                  keyname: 'Size',
+                  detail: item?.attributes?.hat_size_name,
+                },
+                {
+                  keyname: 'Condition',
+                  detail: item?.attributes?.hat_condition_name,
+                },
+                {
+                  keyname: 'Style',
+                  detail: item?.attributes?.hat_type_name,
+                },
+                {
+                  keyname: 'Color',
+                  detail: item?.attributes?.hat_color_name,
+                },
+              ]}
+              numColumns={2}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              columnWrapperStyle={{ alignItems: 'center', paddingTop: 2, justifyContent: 'space-between', paddingRight: verticalScale(30) }}
+              renderItem={({ item }: any) => {
+                return (
+                  <View style={styles.sizeViewContainer}>
+                    <Text style={styles.sizeTextStyle}>
+                      {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
+                    </Text>
 
-                    </View>
-                  )
-                }}
-              />
-            </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-              <View style={{ flexDirection: 'row' }} >
-                <View style={styles.dropdownMainStyle}>
-                  <Text style={styles.qtyTextStyle}>Qty: {item?.attributes?.item_quantity_in_cart}</Text>
-                </View>
+                  </View>
+                )
+              }}
+            />
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row' }} >
+              <View style={styles.dropdownMainStyle}>
+                <Text style={styles.qtyTextStyle}>Qty: {item?.attributes?.sold_quantity}</Text>
               </View>
-              <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
             </View>
+            <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
           </View>
         </View>
       </View>
+    </View>
     )
   };
   function handleChangeAddress() {
@@ -157,6 +140,9 @@ const PurchaseOrderDetailsView = (props: any) => {
   };
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
+  };
+  function handleChat() {
+    navigation.navigate("UserChatScreen", { data: orderDetails?.attributes?.sold_by })
   };
 
   const version: any = DeviceInfo.getSystemVersion();
@@ -312,16 +298,17 @@ const PurchaseOrderDetailsView = (props: any) => {
       } catch (error) {
         console.log(" error:", error)
       }
-    
     }
-
-
-
   };
+
+  function handleUser() {
+    navigation.navigate("OtherUserProfile", { data: orderDetails?.attributes?.sold_by })
+  }
 
   return (
     <View style={{ flex: 1 }}>
       <PurchaseOrderDetails
+        orderDetails={orderDetails}
         flatListRef={flatListRef}
         onViewRef={onViewRef}
         handleBankDetails={handleBankDetails}
@@ -329,10 +316,12 @@ const PurchaseOrderDetailsView = (props: any) => {
         viewConfigRef={viewConfigRef}
         handleCheckoutEdit={handleCheckoutEdit}
         handleDownloadInvoice={handleDownloadInvoice}
+        handleChat={handleChat}
         hatArray={hatArray}
         renderItem={handleHatListRenderItem}
         scrollX={scrollX}
         currentIndex={currentIndex}
+        handleUser={handleUser}
         handleChangeAddress={handleChangeAddress}
       />
     </View>

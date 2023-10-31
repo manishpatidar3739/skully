@@ -207,9 +207,17 @@ const Profile = () => {
     )
   }
 
+  function handleOtherUserProfile(item:any,index:any) {
+    setSelectedTab(1);
+    const contentData = item;
+    contentData.id = item?.attributes?.rate_by_id;
+    navigation.navigate("OtherUserProfile", { data: contentData })
+  };
+
   function handleReviewList({ item, index }: any) {
     return (
       <>
+      <TouchableOpacity onPress={() => handleOtherUserProfile(item,index)}>
         <View style={styles.reviewsItemContainer}>
           <View style={styles.reviewProfile}>
         <ImageLoader mainImageStyle={[styles.profileStyle,{borderRadius:20}]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
@@ -227,6 +235,7 @@ const Profile = () => {
         <Text numberOfLines={3} style={styles.reviewDescription}>
           {item?.attributes?.feedback}
         </Text>
+      </TouchableOpacity>
         <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
       </>
     )

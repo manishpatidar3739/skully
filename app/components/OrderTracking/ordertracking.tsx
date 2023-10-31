@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Button, LayoutAnimation, Platform, StyleSheet, Text, UIManager, View } from 'react-native';
 import { colors } from '../../theme/colors';
 import { verticalScale } from '../../utils/scale';
@@ -10,18 +10,36 @@ if (Platform.OS === 'android') {
         UIManager.setLayoutAnimationEnabledExperimental(true);
     }
 }
-
 const status = [{ title: 'Ordered & Approved' }, { title: 'Packed' }, { title: 'Shipped' }, { title: 'Delivery' }];
 const activeColor = colors.greenLabelColor;
 
-export default function TrackingStatus() {
-    const [activeIndex, setActive] = useState(2 - 1);
+export default function TrackingStatus(props: any) {
+
+    useEffect(() => {
+    }, [props])
+
+    function getOrderStatusValue(orderstatus: any) {
+        switch (orderstatus) {
+            case 'ordered':
+                return 1;
+            case 'packed':
+                return 2;
+            case 'shipped':
+                return 3;
+            case 'delivered':
+                return 4;
+            default:
+                return 0; // or any other default value if needed
+        }
+    };
+   
+    const [activeIndex, setActive] = useState(getOrderStatusValue(props.orderstatus) - 1);
 
     const setActiveIndex = (val: any) => {
         LayoutAnimation.easeInEaseOut();
         setActive(val);
     };
-    
+
     return (
         <View style={styles.container}>
             <View style={styles.statusContainer}>
@@ -40,7 +58,7 @@ export default function TrackingStatus() {
                             </View>
                             <View style={{ left: verticalScale(30), width: '29%' }}>
                                 <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.blackCommonColor }}>{status.title}</Text>
-                                <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.darkGreyColor }}>23 Nov, 23</Text>
+                                {/* <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.darkGreyColor }}>23 Nov, 23</Text> */}
                             </View>
                         </View>
 
@@ -82,7 +100,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         borderRadius: 5,
         overflow: 'hidden',
-        left:verticalScale(28)
+        left: verticalScale(28)
     },
     activeLine: {
         width: '100%', // Change width to 100%

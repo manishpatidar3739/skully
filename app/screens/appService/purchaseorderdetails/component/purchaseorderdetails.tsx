@@ -1,5 +1,5 @@
 import React, { LegacyRef } from "react";
-import { Animated, FlatList, GestureResponderEvent, ScrollView, Text, View, Image } from "react-native";
+import { Animated, FlatList, GestureResponderEvent, ScrollView, Text, View, Image, TouchableOpacity } from "react-native";
 import Header from "../../../../components/Header";
 import { BACK_ICON, HAT1_IMAGE, INVOICE_ICON, LINE_IMAGE } from "../../../../theme/constantImages";
 import styles from "./styles";
@@ -10,8 +10,13 @@ import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import StarRating from "../../../../components/RatingComponent/Rating";
 import OrderTracking from "../../../../components/OrderTracking/ordertracking";
+import ImageLoader from "../../../../components/ImageLoader/imageloader";
+import moment from "moment";
 
 interface PurchaseOrderDetailsInterface {
+  handleUser(): void;
+  handleChat(): void;
+  orderDetails: any;
   handleDownloadInvoice: ((event: GestureResponderEvent) => void) | undefined;
   handleCheckoutEdit: any;
   handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
@@ -44,7 +49,7 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <View style={styles.container}>
             <View style={{ alignItems: 'center', paddingBottom: verticalScale(15) }}>
-              <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.inputLabelColor }}>ORDER ID - <Text style={{ color: colors.secondaryTabColor, fontFamily: fonts.heavy }}>OD34ERDF56787</Text></Text>
+              <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.inputLabelColor }}>ORDER ID - <Text style={{ color: colors.secondaryTabColor, fontFamily: fonts.heavy }}> {props?.orderDetails?.attributes?.ouid}</Text></Text>
             </View>
             <View>
               <FlatList
@@ -72,7 +77,7 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
                 )}
               />
               <View style={styles.indicatorContainer}>
-                <Text style={{ color: colors.blackCommonColor, position: 'absolute', left: 20, top: -10, fontFamily: fonts.light, fontSize: verticalScale(14) }}>3 Items</Text>
+                <Text style={{ color: colors.blackCommonColor, position: 'absolute', left: 20, top: -10, fontFamily: fonts.light, fontSize: verticalScale(14) }}>{props?.hatArray?.length} Items</Text>
                 {props?.hatArray?.map((image: any, imageIndex: any) => {
                   return (
                     <View
@@ -96,7 +101,7 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
 
           </View>
           <View style={{ alignItems: 'flex-start', width: '100%', paddingTop: verticalScale(30) }}>
-            <OrderTracking />
+            <OrderTracking orderstatus={props?.orderDetails?.attributes?.status} />
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
           <View style={styles.priceDetailHeadingView}>
@@ -105,18 +110,17 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
 
           <View style={{ paddingHorizontal: verticalScale(20) }}>
             <View style={styles.purcehaseByView}>
-              <View style={{ flexDirection: 'row' }}>
-                <Image source={HAT1_IMAGE} style={styles.userImageStyle} />
+              <TouchableOpacity onPress={() => props.handleUser()} style={{ flexDirection: 'row' }}>
+                <ImageLoader mainImageStyle={[styles.userImageStyle]} source={{ uri: props?.orderDetails?.attributes?.sold_by?.attributes?.profile_picture_url }} />
                 <View style={{ paddingLeft: verticalScale(5) }}>
-                  <Text numberOfLines={1} style={styles.userNameTextStyle}>Mohit soni</Text>
-                  <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={4} onRate={(e: any) => { }} />
+                  <Text numberOfLines={1} style={styles.userNameTextStyle}>{props?.orderDetails?.attributes?.sold_by?.attributes?.name}</Text>
+                  <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.orderDetails?.attributes?.sold_by?.attributes?.rating} onRate={(e: any) => { }} />
                 </View>
-              </View>
-              <View style={styles.chatButtonStyle}>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => props.handleChat()} style={styles.chatButtonStyle}>
                 <Text style={styles.chatTextStyle}>Chat</Text>
-              </View>
+              </TouchableOpacity>
             </View>
-
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
           <View style={styles.priceDetailHeadingView}>
@@ -124,17 +128,17 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
           </View>
           <View style={styles.priceDetailContainer}>
             <View style={styles.priceDetailSecondContainer}>
-              <Text style={styles.priceDetailTextStyle}>Price {'(3 Item)'}</Text>
-              <Text style={styles.priceDetailTextStyle}>$ 200</Text>
+              <Text style={styles.priceDetailTextStyle}>Price {`(${props?.orderDetails?.attributes?.items_count} Item)`}</Text>
+              <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.total_amount}</Text>
             </View>
             <View style={styles.deliveryChargesContain}>
               <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
-              <Text style={styles.priceDetailTextStyle}>$ 200</Text>
+              <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.shipping_amount}</Text>
             </View>
             <Image style={styles.lineStyles} source={LINE_IMAGE} />
             <View style={styles.deliveryChargesContain}>
               <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalAmountLabel}</Text>
-              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{'$ 200'}</Text>
+              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.total_amount_with_shipping}</Text>
             </View>
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -144,15 +148,15 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
           <View style={[styles.priceDetailContainer, { marginBottom: verticalScale(20) }]}>
             <View style={styles.priceDetailSecondContainer}>
               <Text style={styles.priceDetailTextStyle}>Date</Text>
-              <Text style={styles.priceDetailTextStyle}>23 Nov, 2023</Text>
+              <Text style={styles.priceDetailTextStyle}>{moment(props?.orderDetails?.attributes?.payment_at).format('D MMMM YYYY')}</Text>
             </View>
             <View style={styles.deliveryChargesContain}>
               <Text style={styles.priceDetailTextStyle}>Transaction ID</Text>
-              <Text style={styles.priceDetailTextStyle}>325667644544</Text>
+              <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.transaction_id}</Text>
             </View>
             <View style={styles.deliveryChargesContain}>
               <Text style={styles.priceDetailTextStyle}>Payment Method</Text>
-              <Text style={styles.priceDetailTextStyle}>Credit Card</Text>
+              <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.payment_method}</Text>
             </View>
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />

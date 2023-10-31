@@ -3,7 +3,7 @@ import { Image, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, 
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { colors } from "../../../../theme/colors";
-import { BACKGROUND_PROFILE_IMAGE, BACK_ICON, BANNER_EDIT, DOWN_ARROW_ICON, EDIT_ICON, ICON_WARNING, LINE_IMAGE, NO_IMAGE_PROFILE, USER_ICON, USER_ICON_TAB_BAR } from "../../../../theme/constantImages";
+import { BACK_ICON, BANNER_EDIT, DOWN_ARROW_ICON, EDIT_ICON, ICON_WARNING, LINE_IMAGE, NO_IMAGE_PROFILE } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import Button from "../../../../components/Button";
 import { Formik } from "formik";
@@ -55,7 +55,7 @@ const EditProfileView = (props: editProfileInterface) => {
       return (
         props?.userProfileData.profile_picture_url ?
           <View style={styles.mainImageView}>
-              <ImageLoader mainImageStyle={styles.imageSelectedStyle}  source={{ uri: props?.userProfileData.profile_picture_url }} />
+            <ImageLoader mainImageStyle={styles.imageSelectedStyle} source={{ uri: props?.userProfileData.profile_picture_url }} />
           </View>
           :
           <View style={styles.mainImageView}>
@@ -70,7 +70,7 @@ const EditProfileView = (props: editProfileInterface) => {
   const formatted_date = moment(props?.userProfileData?.date ? props?.userProfileData?.date : new Date()).format('MM/DD/YYYY');
   const momentDate = moment(formatted_date, 'MM/DD/YYYY');
   const javascriptDate = momentDate.toDate();
-  
+
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -278,21 +278,21 @@ const EditProfileView = (props: editProfileInterface) => {
                               </View>
                               <View style={{ flex: 0.7 }}>
                                 {props?.formattedNumber ? props?.userProfileData?.has_phone_verified ?
-                                <View>
-                                  <Text style={{color:colors?.greenLabelColor,fontFamily:fonts.light,fontSize:verticalScale(8)}}>Verified</Text>
+                                  <View>
+                                    <Text style={{ color: colors?.greenLabelColor, fontFamily: fonts.light, fontSize: verticalScale(8) }}>Verified</Text>
                                   </View>
-                                :
+                                  :
                                   <TouchableOpacity onPress={() => props.handleVerifyOtp(values)}>
                                     <Image style={{
                                       width: verticalScale(25),
                                       height: verticalScale(25),
                                     }} source={ICON_WARNING} />
-                                  </TouchableOpacity>: null
+                                  </TouchableOpacity> : null
                                 }
                               </View>
                             </View>
                           </View>
-                          {errors.mobileNumber &&
+                          {touched.mobileNumber && errors.mobileNumber &&
                             <Text style={styles.error}>{String(errors.mobileNumber || undefined)}</Text>
                           }
                         </View>

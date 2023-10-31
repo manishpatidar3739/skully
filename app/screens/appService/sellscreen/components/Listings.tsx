@@ -18,6 +18,7 @@ interface ListingsInterface {
   userData: any;
   handlepublishedHat: any;
   isLoading: any;
+  publishedHatsLabel: any;
   handleSeeAll(soldItems: readonly any[] | null | undefined, arg1: string): void;
   soldItems: any;
   handlesoldItems: ListRenderItem<any> | null | undefined;

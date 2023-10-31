@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   },
   largeTextStyle: {
     fontFamily: fonts.heavy,
-    fontSize: verticalScale(13),
+    fontSize: verticalScale(12),
     color: colors.blackCommonColor,
     textTransform: 'capitalize'
   },
@@ -239,7 +239,8 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
     color: colors.blackCommonColor,
-    width: verticalScale(120)
+    width: verticalScale(120),
+    textTransform:'capitalize'
   },
   chatTextStyle: {
     fontSize: verticalScale(14),

@@ -14,37 +14,10 @@ import { BASEURL } from "../../../services/config";
 
 const SoldOrderDetailsScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
-  const params = props?.route?.params;
-  const [hatArray, setHatArray] = useState([
-    {
-      attributes:
-      {
-        id: 0,
-        image: HAT6_IMAGE,
-        title: 'Orange Trilby Hat',
-        description: 'Go full throttle with this modern five-panel baseball cap...',
-        price: '$ 240',
-        hat_size_name: 'Large',
-        hat_condition_name: 'Large',
-        hat_type_name: 'Large',
-        hat_color_name: 'Large',
-      },
-    },
-    {
-      attributes:
-      {
-        id: 0,
-        image: HAT6_IMAGE,
-        title: 'Orange Trilby Hat',
-        description: 'Go full throttle with this modern five-panel baseball cap...',
-        price: '$ 240',
-        hat_size_name: 'Large',
-        hat_condition_name: 'Large',
-        hat_type_name: 'Large',
-        hat_color_name: 'Large',
-      },
-    },
-  ]);
+  const params = props?.route?.params?.data;
+  const [hatArray, setHatArray] = useState([]);
+  const [orderDetails, setOrderDetails] = useState<any>(null);
+  const [shippingAddress, setShippingAddress] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const scrollX = new Animated.Value(0);
   const navigation: any = useNavigation();
@@ -56,6 +29,34 @@ const SoldOrderDetailsScreenView = (props: any) => {
       setCurrentIndex(currentIndex);
     }
   });
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    handleList();
+  }, [isFocused]);
+
+  async function handleList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.ORDER_DETAILS+ `${params?.attributes?.order_id}` , null, header);
+        if (res.status == 200) {
+          setOrderDetails(res.data.data)
+          setHatArray(res?.data?.data?.attributes?.items)
+          setShippingAddress(JSON.parse(res?.data?.data?.attributes?.shipping_address))
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
 
   const handleFvrt = (index: any, id: any, isLiked: any) => {
@@ -92,66 +93,73 @@ const SoldOrderDetailsScreenView = (props: any) => {
   function handleHatListRenderItem(item: any, index: any) {
     return (
       <View style={styles.listDataView}>
-        <View style={styles.sliderContainer}>
-          <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={HAT1_IMAGE} >
-            <TouchableOpacity style={styles.touchlikeIconStyle} >
+      <View style={styles.sliderContainer}>
+        <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: item?.attributes?.picture_url }} >
+          {/* {item?.attributes?.is_liked ?
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFvrt(index, item?.id, false)}>
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.touchlikeIconStyle} >
-              <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
-            </TouchableOpacity>
-          </ImageBackground>
-           <View style={styles.contentSecondData}>
-            <View style={{ paddingTop: verticalScale(10) }}>
-              <Text numberOfLines={1} style={[styles.contentTitle, { width: '60%' }]}>{item?.attributes?.title}</Text>
-              <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
-              <FlatList
-                data={[
-                  {
-                    keyname: 'Size',
-                    detail: item?.attributes?.hat_size_name,
-                  },
-                  {
-                    keyname: 'Condition',
-                    detail: item?.attributes?.hat_condition_name,
-                  },
-                  {
-                    keyname: 'Style',
-                    detail: item?.attributes?.hat_type_name,
-                  },
-                  {
-                    keyname: 'Color',
-                    detail: item?.attributes?.hat_color_name,
-                  },
-                ]}
-                numColumns={2}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(_item, index) => `_key${index.toString()}`}
-                columnWrapperStyle={{ alignItems: 'center', paddingTop: 2, justifyContent: 'space-between', paddingRight: verticalScale(30) }}
-                renderItem={({ item }: any) => {
-                  return (
-                    <View style={styles.sizeViewContainer}>
-                      <Text style={styles.sizeTextStyle}>
-                        {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
-                      </Text>
-                    </View>
-                  )
-                }}
-              />
-            </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFvrt(index, item?.id, true)}>
+              <Image resizeMode="contain" style={styles.likeUnLikeImage} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>} */}
+        </ImageBackground>
+        <View style={styles.contentSecondData}>
+          <View style={{ paddingTop: verticalScale(10) }}>
+            <Text numberOfLines={1} style={[styles.contentTitle, { width: '50%' }]}>{item?.attributes?.title}</Text>
+            <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+            <FlatList
+              data={[
+                {
+                  keyname: 'Size',
+                  detail: item?.attributes?.hat_size_name,
+                },
+                {
+                  keyname: 'Condition',
+                  detail: item?.attributes?.hat_condition_name,
+                },
+                {
+                  keyname: 'Style',
+                  detail: item?.attributes?.hat_type_name,
+                },
+                {
+                  keyname: 'Color',
+                  detail: item?.attributes?.hat_color_name,
+                },
+              ]}
+              numColumns={2}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={(_item, index) => `_key${index.toString()}`}
+              columnWrapperStyle={{ alignItems: 'center', paddingTop: 2, justifyContent: 'space-between', paddingRight: verticalScale(30) }}
+              renderItem={({ item }: any) => {
+                return (
+                  <View style={styles.sizeViewContainer}>
+                    <Text style={styles.sizeTextStyle}>
+                      {item?.keyname}: <Text style={styles.largeTextStyle}>{item?.detail}</Text>
+                    </Text>
+
+                  </View>
+                )
+              }}
+            />
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'row' }} >
-                <View style={styles.dropdownMainStyle}>
-                    <Text style={styles.qtyTextStyle}>Qty: {2}</Text>
-                </View>
+              <View style={styles.dropdownMainStyle}>
+                <Text style={styles.qtyTextStyle}>Qty: {item?.attributes?.sold_quantity}</Text>
+              </View>
             </View>
-              <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
-            </View>
+            <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
           </View>
         </View>
       </View>
+    </View>
     )
   };
+
+  function handleChat() {
+    navigation.navigate("UserChatScreen", { data: orderDetails?.attributes?.purchased_by })
+  };
+
   function handleChangeAddress() {
     navigation.navigate("MyAddressScreen")
   }
@@ -164,13 +172,19 @@ const SoldOrderDetailsScreenView = (props: any) => {
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
   };
+  function handleUser() {
+    navigation.navigate("OtherUserProfile", { data: orderDetails?.attributes?.purchased_by })
+  };
   return (
     <View style={{ flex: 1 }}>
       <SoldOrderDetailsScreen
         flatListRef={flatListRef}
         onViewRef={onViewRef}
+        handleUser={handleUser}
+        orderDetails={orderDetails}
         handleBankDetails={handleBankDetails}
         handleDefaultCard={handleDefaultCard}
+        shippingAddress={shippingAddress}
         viewConfigRef={viewConfigRef}
         handleCheckoutEdit={handleCheckoutEdit}
         hatArray={hatArray}
@@ -178,6 +192,7 @@ const SoldOrderDetailsScreenView = (props: any) => {
         scrollX={scrollX}
         currentIndex={currentIndex}
         handleChangeAddress={handleChangeAddress}
+        handleChat={handleChat}
       />
     </View>
   );

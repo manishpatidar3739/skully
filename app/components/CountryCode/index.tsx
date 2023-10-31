@@ -603,7 +603,7 @@ const data = [
       "name": "India",
       "flag": "🇮🇳",
       "code": "IN",
-      "dial_code": "+1"
+      "dial_code": "+91"
     },
     {
       "name": "Indonesia",

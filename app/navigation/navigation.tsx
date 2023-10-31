@@ -58,6 +58,7 @@ import PurchaseOrderDetailsView from '../screens/appService/purchaseorderdetails
 import ListPreviewUpdate from '../screens/appService/listpreviewupdate';
 import { navigate, navigationRef } from '../../rootNavigation';
 import ReviewListingView from '../screens/appService/reviewlisting';
+import PurchaseSoldSeeAllView from '../screens/appService/purchasesoldseeall';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -194,6 +195,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={PurchaseOrderDetailsView} name="PurchaseOrderDetails" />
       <AppStack.Screen component={ListPreviewUpdate} name="ListPreviewUpdate" />
       <AppStack.Screen component={ReviewListingView} name="ReviewListing" />
+      <AppStack.Screen component={PurchaseSoldSeeAllView} name="PurchaseSoldSeeAll" />
     </AppStack.Navigator>
   );
 };

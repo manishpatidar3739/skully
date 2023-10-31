@@ -15,13 +15,13 @@ import { apiCall, isUploadedByCurrentUser } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import moment from "moment";
 
-const SellScreen = (props:any) => {
+const SellScreen = (props: any) => {
   const params = props?.route?.params;
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [isTermsAndCondition, setIsTermsAndCondition] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [soldItemLabel, setSoldItemLabel] = useState('');
   const [activeLisitingLabel, setActiveLisitingLabel] = useState('');
@@ -29,16 +29,182 @@ const SellScreen = (props:any) => {
   const { userData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
+  const [weeklyModal, setWeeklyModal] = useState(false);
   const isFocused = useIsFocused();
   const [soldItems, setSoldItems] = useState([]);
   const [draftListing, setDraftListing] = useState([]);
   const [activeListings, setactiveListings] = useState([]);
   const [publishedHat, setpublishedHat] = useState([]);
+  const [purchaseData, setPurchaseData] = useState<any>([]);
+  const [soldData, setSoldData] = useState([]);
+  const [recentPurchaseData, setRecentPurchaseData] = useState([]);
+  const [earningData, setEarningData] = useState([]);
+  const [recentSalesData, setRecentSalesData] = useState([]);
+  const [walletBalanceSpending, setWalletBalanceSpending] = useState({
+    walletBalance: 0,
+    spended: 0,
+    profit: 0,
+    income: 0,
+    isProfitNegative: false
+  });
   const [publishedHatsLabel, setPublishedHatsLabel] = useState('');
+  const [filterLabel, setFilterLabel] = useState('Weekly');
 
   useEffect(() => {
     handleList();
+    handlePayments();
+    return () => {
+      setSelectedTab(1);
+    };
   }, [isFocused]);
+
+  function convertToCurrencyFormat(originalValue: any) {
+    const floatValue = parseFloat(originalValue.replace('$ ', ''));
+    const roundedValue = floatValue.toFixed(2);
+    const convertedValue = `$ ${roundedValue}`;
+    return convertedValue;
+  }
+
+  async function handlePayments() {
+    setIsLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.PAYMENT_DATASOURCE, null, header);
+        if (res.status == 200) {
+          setIsLoading(false);
+          let isProfitNegative = false;
+          const value = res?.data?.profit; // Your input string
+          const numericValue = parseFloat(value.replace('$', ''));
+          if (!isNaN(numericValue) && numericValue < 0) {
+            isProfitNegative = true;
+          } else {
+            isProfitNegative = false;
+          }
+          const convertedProfitValue: any = convertToCurrencyFormat(res?.data?.profit);
+          const convertedSpendValue: any = convertToCurrencyFormat(res?.data?.spended);
+          const convertedIncomeValue: any = convertToCurrencyFormat(res?.data?.income);
+          const convertedWalletValue: any = convertToCurrencyFormat(res?.data?.wallet_balance);
+          setWalletBalanceSpending({
+            walletBalance: convertedWalletValue,
+            spended: convertedSpendValue,
+            profit: convertedProfitValue,
+            income: convertedIncomeValue,
+            isProfitNegative: isProfitNegative
+          });
+          setRecentPurchaseData(res?.data?.recent_purchased_hats)
+          setRecentSalesData(res?.data?.recent_sold_hats)
+          setEarningData(res?.data?.recent_earnings)
+          // // Create an object to store unique dates
+          // const uniqueDates: any = {};
+
+          // // Filter the array to keep only objects with unique dates
+          // const filteredPurchaseData = res?.data?.analytics?.purchase_data.filter((item: any) => {
+          //   if (!uniqueDates[item.date]) {
+          //     uniqueDates[item.date] = true;
+          //     return true;
+          //   }
+          //   return false;
+          // });
+
+          // // Create an array with unique dates
+          // const uniquePurchaseDates:any = [];
+          // const filteredPurchaseData = res?.data?.analytics?.purchase_data.filter((item:any) => {
+          //   if (!uniquePurchaseDates.includes(moment(item.date).format('DD MMM'))) {
+          //     uniquePurchaseDates.push(moment(item.date).format('DD MMM'));
+          //     return true;
+          //   }
+          //   return false;
+          // });
+
+          const uniquePurchaseDates: any = {};
+          res?.data?.analytics?.purchase_data.forEach((item: any) => {
+            const formattedDate = moment(item.date).format('DD MMM');
+            if (!uniquePurchaseDates[formattedDate] || item.date > uniquePurchaseDates[formattedDate].date) {
+              uniquePurchaseDates[formattedDate] = item;
+            }
+          });
+          const filteredPurchaseData = Object.values(uniquePurchaseDates);
+
+          const latestSoldData: any = {};
+          res?.data?.analytics?.sold_data.forEach((item: any) => {
+            const formattedDate = moment(item.date).format('DD MMM');
+            if (!latestSoldData[formattedDate] || item.date > latestSoldData[formattedDate].date) {
+              latestSoldData[formattedDate] = item;
+            }
+          });
+          const filteredSoldData = Object.values(latestSoldData);
+
+
+          const modifiedPurchaseData = filteredPurchaseData.map((item: any) => ({
+            date: moment(item.date).format('DD MMM'),
+            earnings: item.total_purchase,
+          }));
+          const modifiedSoldData = filteredSoldData.map((item: any) => ({
+            date: moment(item.date).format('DD MMM'),
+            earnings: item.total_sell,
+          }));
+
+          const purchaseArrdata: any[] = modifiedPurchaseData;
+          const soldArrData: any[] = modifiedSoldData;
+          // const purchaseArrdata: any[] = [
+          //   { date: '04 Sep', earnings: "$10" },
+          //   { date: '05 Sep', earnings: "$30" },
+          //   { date: '06 Sep', earnings: "$44" },
+          //   { date: '07 Sep', earnings: "$44" },
+          //   { date: '08 Sep', earnings: "$50" },
+          //   { date: '09 Sep', earnings: "$60" },
+          //   { date: '10 Sep', earnings: "$46" },
+          // ];
+          // const soldArrData: any[] = [
+          //   { date: '04 Sep', earnings: "$40" },
+          //   { date: '05 Sep', earnings: "$32" },
+          //   { date: '06 Sep', earnings: "$35" },
+          //   { date: '07 Sep', earnings: "$28" },
+          //   { date: '08 Sep', earnings: "$28" },
+          //   { date: '09 Sep', earnings: "$30" },
+          //   { date: '10 Sep', earnings: "$20" },
+          // ];
+
+          // Function to parse the earnings string to a number
+          const parseEarnings = (earnings: string) => {
+            return parseFloat(earnings.replace('$', ''));
+          };
+
+          // Convert the earnings strings to numbers
+          const purchasedata: any = purchaseArrdata?.length > 0 && purchaseArrdata.map((item) => ({
+            date: item.date,
+            earnings: parseEarnings(item.earnings),
+          }));
+
+          const solddata: any = soldArrData?.length > 0 && soldArrData.map((item) => ({
+            date: item.date,
+            earnings: parseEarnings(item.earnings),
+          }));
+          if (purchasedata) {
+            setPurchaseData(purchasedata)
+          } else {
+            setPurchaseData([])
+          }
+          if (solddata) {
+            setSoldData(solddata)
+          } else {
+            setSoldData([])
+          }
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
   async function handleList() {
     setIsLoading(true);
@@ -82,6 +248,7 @@ const SellScreen = (props:any) => {
   };
 
   function handleSelectTab(params: number) {
+    handlePayments();
     setSelectedTab(params);
   };
 
@@ -145,22 +312,22 @@ const SellScreen = (props:any) => {
 
   function handleSeeAll(data: any, title: any) {
     if (data[0]?.attributes?.uploaded_by_id == userData?.data?.data?.id) {
-        const transformedArray = data.map((item: any) => {
-          if (item.attributes.uploaded_by_id !== undefined) {
-            const { uploaded_by_id, ...restOfAttributes } = item.attributes;
-            return {
-              attributes: {
-                uploaded_by: {
-                  id: uploaded_by_id,
-                },
-                ...restOfAttributes, // Merge the remaining attributes
+      const transformedArray = data.map((item: any) => {
+        if (item.attributes.uploaded_by_id !== undefined) {
+          const { uploaded_by_id, ...restOfAttributes } = item.attributes;
+          return {
+            attributes: {
+              uploaded_by: {
+                id: uploaded_by_id,
               },
-              id: item.id,
-              type: item.type,
-            };
-          }
-          return item;
-        });
+              ...restOfAttributes, // Merge the remaining attributes
+            },
+            id: item.id,
+            type: item.type,
+          };
+        }
+        return item;
+      });
       navigation.navigate("SeeAllScreen", { data: transformedArray, title: title })
     } else {
       navigation.navigate("SeeAllScreen", { data: data, title: title })
@@ -171,7 +338,7 @@ const SellScreen = (props:any) => {
     navigation.navigate("CreateNewListing")
   };
 
-  function handlePayouts() {
+  function handlePayouts({ item, index }: any) {
     return (
       <View style={styles.payoutsItemStyle}>
         <View style={styles.mainPayoutsCardStyle}>
@@ -182,72 +349,78 @@ const SellScreen = (props:any) => {
                 <Text style={styles.paymentSuccessText}>Payment Successful</Text>
               </View>
               <View style={styles.mainSeeAllPayoutsView}>
-                <Text style={styles.paymentSuccessText}>$200.00</Text>
-                <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
+                <Text style={styles.paymentSuccessText}>{item?.amount}</Text>
+                {/* <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} /> */}
               </View>
             </View>
             <View style={styles.seeAllTextView}>
-              <Text style={styles.dateGreyTextStyle}>22/08/2023</Text>
-              <Text style={styles.dateGreyTextStyle}> • </Text>
-              <Text style={styles.dateGreyTextStyle}>Urban Shop</Text>
+              <Text style={styles.dateGreyTextStyle}>{moment(item?.sold_at).format('MM/DD/YYYY')}</Text>
+              {/* <Text style={styles.dateGreyTextStyle}> • </Text>
+              <Text style={styles.dateGreyTextStyle}>Urban Shop</Text> */}
             </View>
-            <Text style={styles.cardLastDigitNumberStyle}>XXXX-3456</Text>
+            <Text style={styles.cardLastDigitNumberStyle}>XXXX-{item?.card_detail?.last4}</Text>
           </View>
         </View>
       </View>
     )
   };
 
-  function handleRecentSales() {
+  function handleRecentSales({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleRecentItem()} style={styles.recentItemView}>
+      <TouchableOpacity onPress={() => handleSalesData(item,index)} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>
-          <Image style={styles.hatImageStyles} source={HAT1_IMAGE} />
+          <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
         </View>
         <View style={styles.recentSaleTextContainer}>
           <View style={styles.recentSalesUserView}>
-            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Buyer - </Text> Mohit@10</Text>
+            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Buyer - </Text>  {item?.attributes?.seller_username}</Text>
             <View style={styles.seeAllTextView}>
-              <Text style={styles.paymentSuccessText}>$200.00</Text>
+              <Text style={styles.paymentSuccessText}>{item?.attributes?.price}</Text>
               <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
             </View>
           </View>
           <View style={styles.statusContainer}>
             <View>
-              <Text style={styles.dateGreyTextStyle}>Playboy x UM - baseball</Text>
-              <Text style={styles.cardLastDigitNumberStyle}>22/08/2023</Text>
+              <Text style={styles.dateGreyTextStyle}>{item?.attributes?.title}</Text>
+              <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
             </View>
-            <View style={styles.statusTextViewStyle}>
+            {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
               <Text style={styles.statusTextStyle}>Fullfilled</Text>
-            </View>
+            </View>}
+            {item?.attributes?.fullfillment_status == "unfullfilled" && <View style={[styles.statusTextViewStyle, { backgroundColor: '#FDA9A9' }]}>
+              <Text style={[styles.statusTextStyle, { color: colors.commonRedColor }]}>Unfulfilled</Text>
+            </View>}
           </View>
         </View>
       </TouchableOpacity>
     )
   };
 
-  function handlePuchaseData() {
+  function handlePuchaseData({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handlePurchaseItem()} style={styles.recentItemView}>
+      <TouchableOpacity onPress={() => handlePurchaseItem(item,index)} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>
-          <Image style={styles.hatImageStyles} source={HAT1_IMAGE} />
+          <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
         </View>
         <View style={styles.recentSaleTextContainer}>
           <View style={styles.recentSalesUserView}>
-            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Saler - </Text> Mohit@10</Text>
+            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Saler - </Text> {item?.attributes?.seller_username}</Text>
             <View style={styles.seeAllTextView}>
-              <Text style={styles.paymentSuccessText}>$200.00</Text>
+              <Text style={styles.paymentSuccessText}>{item?.attributes?.price}</Text>
               <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
             </View>
           </View>
           <View style={styles.statusContainer}>
             <View>
-              <Text style={styles.dateGreyTextStyle}>Playboy x UM - baseball</Text>
-              <Text style={styles.cardLastDigitNumberStyle}>22/08/2023</Text>
+              <Text style={styles.dateGreyTextStyle}>{item?.attributes?.title}</Text>
+              <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
             </View>
-            <View style={styles.statusTextViewStyle}>
+            {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
               <Text style={styles.statusTextStyle}>Fullfilled</Text>
-            </View>
+            </View>}
+            {item?.attributes?.fullfillment_status == "unfullfilled" && <View style={[styles.statusTextViewStyle, { backgroundColor: '#FDA9A9' }]}>
+              <Text style={[styles.statusTextStyle, { color: colors.commonRedColor }]}>Unfulfilled</Text>
+            </View>}
           </View>
         </View>
       </TouchableOpacity>
@@ -267,19 +440,18 @@ const SellScreen = (props:any) => {
     navigation.navigate("BankAccountList")
   };
 
-  function handleRecentItem() {
-    // navigation.navigate("PurchaseOrderDetails")
-    navigation.navigate("SoldOrderDetails")
+  function handleSalesData(item:any,index:any) {
+    navigation.navigate("SoldOrderDetails",{ data: item })
   };
-  function handlePurchaseItem() {
-    navigation.navigate("PurchaseOrderDetails")
+  function handlePurchaseItem(item:any,index:any) {
+    navigation.navigate("PurchaseOrderDetails",{ data: item })
   };
 
   function handleVerifyAccount() {
     navigation.navigate("VerifyAccount")
   };
   function handleEarningSeeAll() {
-    // navigation.navigate("PaymentHistory")
+    navigation.navigate("PaymentHistory", { data: earningData })
   };
 
   function handleChecked(params: any) {
@@ -290,6 +462,17 @@ const SellScreen = (props:any) => {
     }
   };
 
+  function handleFilterModal() {
+    setWeeklyModal(!weeklyModal)
+  }
+  function handleFilterLabelModal(params: any) {
+    setWeeklyModal(false);
+    setFilterLabel(params)
+  }
+
+  function handleSeeAllPayments(data: any, title: any) {
+    navigation.navigate("PurchaseSoldSeeAll", { data: data, title: title })
+  };
   return (
     <View style={{ flex: 1 }}>
       <SellScreenView
@@ -306,20 +489,32 @@ const SellScreen = (props:any) => {
         draftListing={draftListing}
         handleSeeAll={handleSeeAll}
         handlePayouts={handlePayouts}
+        setWeeklyModal={setWeeklyModal}
         isLoading={isLoading}
         handleRecentSales={handleRecentSales}
         handleNewListing={handleNewListing}
+        walletBalanceSpending={walletBalanceSpending}
         handleBankAddress={handleBankAddress}
         handleDefaultCard={handleDefaultCard}
+        earningData={earningData}
         handleBankDetails={handleBankDetails}
         handleEarningSeeAll={handleEarningSeeAll}
         soldItemLabel={soldItemLabel}
         activeLisitingLabel={activeLisitingLabel}
         draftListingLabel={draftListingLabel}
         handlepublishedHat={handlepublishedHat}
+        weeklyModal={weeklyModal}
         publishedHat={publishedHat}
+        handleFilterModal={handleFilterModal}
         handlePuchaseData={handlePuchaseData}
         publishedHatsLabel={publishedHatsLabel}
+        filterLabel={filterLabel}
+        handleSeeAllPayments={handleSeeAllPayments}
+        purchaseData={purchaseData}
+        soldData={soldData}
+        recentSalesData={recentSalesData}
+        recentPurchaseData={recentPurchaseData}
+        handleFilterLabelModal={handleFilterLabelModal}
       />
       <Modal
         isVisible={termsAndConfitionModal}

@@ -95,7 +95,6 @@ const ContentDetail = (props: any) => {
       }
       try {
         const res: any = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
-        console.log("CONTENT_DETAIL8 ~ handleDetails ~ res:", res)
         if (res.status == 200) {
           setImageArray(res?.data?.data?.attributes?.pictures)
           setContentData(res?.data?.data)

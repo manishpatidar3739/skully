@@ -105,9 +105,9 @@ const EditProfile = () => {
       .min(2, strings.firstNameLimit),
     date: yup.string()
       .required(strings.dobError),
-    // mobileNumber: yup.string()
-    //   .required(strings.mobileNumberRequired)
-    //   .matches(/^[0-9\b]+$/, strings.mobileNumberInvalid),
+    mobileNumber: yup.string()
+      // .required(strings.mobileNumberRequired)
+      .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
   });
 
   function handleUpdatePassword() {
