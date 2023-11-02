@@ -277,7 +277,7 @@ const Profile = () => {
           setPurchasedHatsLabel(res?.data?.metadata?.section_names?.current_user_profile_page_your_purchase)
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -296,7 +296,7 @@ const Profile = () => {
         'uid': userData.headers.uid
       }
       try {
-        const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW+'/' + `${ID}`, null, header);
+        const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW + '?user_id=' + `${ID}`, null, header);
         if (res.status == 200) {
           setReviewListing(res.data.data)
         }

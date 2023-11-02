@@ -17,15 +17,6 @@ interface notificationListInterface {
 }
 const NotificationList = (props: notificationListInterface) => {
   return (
-    <TouchableOpacity
-      activeOpacity={1}
-      style={styles.mainContainer}
-      onPress={() => Keyboard.dismiss()}
-    >
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? "padding" : undefined}
-        style={[styles.mainContainer]}
-      >
         <View style={styles.mainContainer}>
           <View style={styles.headerContainer}>
             <Header
@@ -65,8 +56,6 @@ const NotificationList = (props: notificationListInterface) => {
               />}
           </View>
         </View>
-      </KeyboardAvoidingView>
-    </TouchableOpacity>
   );
 };
 export default NotificationList;

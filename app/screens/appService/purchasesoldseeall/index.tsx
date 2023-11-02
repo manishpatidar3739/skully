@@ -40,44 +40,48 @@ const PurchaseSoldSeeAllView = (props: any) => {
     }
   };
 
-  
+
   function handleGoToCart() {
     navigation.navigate("CartScreen")
   };
 
-  function handlePurchaseItem(item:any,index:any) {
-    navigation.navigate("PurchaseOrderDetails",{ data: item })
 
+  function handlePurchaseItem(item: any, index: any) {
+    if (data.status == 'isPurchase') {
+      navigation.navigate("PurchaseOrderDetails", { data: item })
+    } else {
+      navigation.navigate("SoldOrderDetails", { data: item })
+    }
   };
   function handleListData({ item, index }: any) {
     return (
       <>
-        <TouchableOpacity onPress={() => handlePurchaseItem(item,index)} style={styles.recentItemView}>
-        <View style={styles.hatRecentSaleView}>
-          <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
-        </View>
-        <View style={styles.recentSaleTextContainer}>
-          <View style={styles.recentSalesUserView}>
-            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Saler - </Text> {item?.attributes?.seller_username}</Text>
-            <View style={styles.seeAllTextView}>
-              <Text style={styles.paymentSuccessText}>{item?.attributes?.price}</Text>
-              <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
+        <TouchableOpacity onPress={() => handlePurchaseItem(item, index)} style={styles.recentItemView}>
+          <View style={styles.hatRecentSaleView}>
+            <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
+          </View>
+          <View style={styles.recentSaleTextContainer}>
+            <View style={styles.recentSalesUserView}>
+              <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>{data.status == 'isPurchase' ? 'Buyer' : 'Saler'} - </Text> {item?.attributes?.seller_username}</Text>
+              <View style={styles.seeAllTextView}>
+                <Text style={styles.paymentSuccessText}>{item?.attributes?.price}</Text>
+                <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
+              </View>
+            </View>
+            <View style={styles.statusContainer}>
+              <View>
+                <Text style={styles.dateGreyTextStyle}>{item?.attributes?.title}</Text>
+                <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
+              </View>
+              {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
+                <Text style={styles.statusTextStyle}>Fullfilled</Text>
+              </View>}
+              {item?.attributes?.fullfillment_status == "unfullfilled" && <View style={[styles.statusTextViewStyle, { backgroundColor: '#FDA9A9' }]}>
+                <Text style={[styles.statusTextStyle, { color: colors.commonRedColor }]}>Unfulfilled</Text>
+              </View>}
             </View>
           </View>
-          <View style={styles.statusContainer}>
-            <View>
-              <Text style={styles.dateGreyTextStyle}>{item?.attributes?.title}</Text>
-              <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
-            </View>
-            {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
-              <Text style={styles.statusTextStyle}>Fullfilled</Text>
-            </View>}
-            {item?.attributes?.fullfillment_status == "unfullfilled" && <View style={[styles.statusTextViewStyle, { backgroundColor: '#FDA9A9' }]}>
-              <Text style={[styles.statusTextStyle, { color: colors.commonRedColor }]}>Unfulfilled</Text>
-            </View>}
-          </View>
-        </View>
-      </TouchableOpacity>
+        </TouchableOpacity>
       </>
     )
   }

@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   secondContainPayment: {
-    marginTop: verticalScale(30)
+    marginTop: verticalScale(30),
   },
   skullyBlanceCard: {
     height: DimensionsScale.height / 4,

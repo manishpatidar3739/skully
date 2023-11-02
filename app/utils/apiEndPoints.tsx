@@ -46,4 +46,11 @@ export default {
     CREATE_REVIEW: '/api/v1/user_ratings',
     PAYMENT_DATASOURCE: '/api/v1/payments/store_page_payment_datasource',
     ORDER_DETAILS: '/api/v1/seller/orders/',
+    BANK_CARD_LIST_CREATE: '/api/v1/user_bank_cards',
+    BANK_LIST_CREATE: '/api/v1/user_bank_accounts',
+
+
+    EVENT_HANDLER_STRIPE: '/api/v1/payment_webhooks/event_tracker',
+
+
 }

@@ -24,6 +24,7 @@ import moment from "moment";
 
 const OtherUserProfile = (props: any) => {
   const params = props?.route?.params;
+  const [sellerInfoModal, setSellerInfoModal] = useState(false);
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [otherUserProfile, setOtherUserProfile] = useState<any>('');
@@ -461,9 +462,11 @@ const OtherUserProfile = (props: any) => {
     }
   };
   function handleSellerPolicy() {
-    setUserOptionModal(false);
-    navigation.navigate("SellerPolicy")
-  }
+    // setUserOptionModal(false);
+    setSellerInfoModal(true)
+    // navigation.navigate("SellerPolicy")
+  };
+
   function handleReview() {
     setShowReviewRatingModal(true);
   }
@@ -484,7 +487,7 @@ const OtherUserProfile = (props: any) => {
         'uid': userData.headers.uid
       }
       try {
-        const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW + '/' + `${ID}`, null, header);
+        const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW + '?user_id=' + `${ID}`, null, header);
         if (res.status == 200) {
           setReviewListing(res.data.data)
         }
@@ -574,7 +577,7 @@ const OtherUserProfile = (props: any) => {
           <View style={styles.modalSecondContainer}>
             <TouchableOpacity onPress={() => handleSellerPolicy()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={[styles.menuoptionIcon, { tintColor: colors.blackCommonColor }]} source={SELLER_POLCIY_ICON} />
-              <Text style={styles.menuItemText}>{strings.sellerInfoLabel}</Text>
+              <Text style={styles.menuItemText}>{strings.sellerPolicyLabel}</Text>
             </TouchableOpacity>
             {/* <TouchableOpacity onPress={() => handleReview()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={[styles.menuoptionIcon, { tintColor: colors.blackCommonColor }]} source={RATING_USER_ICON} />
@@ -667,7 +670,35 @@ const OtherUserProfile = (props: any) => {
             </View>
           </View>
         </Modal>
+        <Modal
+          isVisible={sellerInfoModal}
+          onBackdropPress={() => setSellerInfoModal(false)}
+          style={{ margin: 0, justifyContent: 'flex-end' }}
+        >
+       <View style={styles.modalContain}>
+          <View style={styles.sellerModalMainContainer}>
+
+            <View style={[styles.firstModalContainer,{flex:0.8}]}>
+              <View style={{ flex: 2.2 }}>
+                <TouchableOpacity onPress={() => setSellerInfoModal(false)}>
+                  <Image style={styles.infoImageStyle} source={BACK_ICON} />
+                </TouchableOpacity>
+              </View>
+              <View style={{ flex: 3.8 }}>
+                <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(20) }}>{strings.sellerPolicyLabel}</Text>
+              </View>
+            </View>
+            <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}>
+              <Text style={[styles.sellerInfoDescription, { textAlign: otherUserProfile?.attributes?.bio ? 'left' : 'center' }]}>
+                {otherUserProfile?.attributes?.bio ? otherUserProfile?.attributes?.bio : "There is no seller policy"}
+              </Text>
+            </View>
+          </View>
+        </View></Modal>
       </Modal>
+
+   
+ 
 
 
       {showReviewRatingModal && <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => { Keyboard.dismiss() }}>

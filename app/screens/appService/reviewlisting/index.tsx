@@ -44,7 +44,7 @@ const ReviewListingView = (props: any) => {
         'uid': userData.headers.uid
       }
       try {
-        const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW+'/' + `${data?.data?.id}`, null, header);
+        const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW + '?user_id=' + `${data?.data?.id}`, null, header);
         if (res.status == 200) {
           setIsLoading(false)
           setRenderdata(res.data.data)

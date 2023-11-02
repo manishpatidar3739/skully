@@ -53,7 +53,7 @@ const Setting = () => {
             showCustomAlertMessage('Success', 'Logout successfully', 'success')
           }
         } catch (error: any) {
-          showCustomAlertMessage('Error', error.errors[0], 'danger');
+          // showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
         // showCustomAlertMessage('Error', 'Something went wrong', 'danger');

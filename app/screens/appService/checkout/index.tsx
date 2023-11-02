@@ -10,9 +10,7 @@ import { UserContext } from "../../../utils/UserContext";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
-import { BASEURL } from "../../../services/config";
-import QuantityDropdown from "../../../components/QuantityDropDown";
-import { useStripe } from "@stripe/stripe-react-native";
+import { retrievePaymentIntent, useStripe } from "@stripe/stripe-react-native";
 import Modal from "react-native-modal";
 import AnimatedLottieView from "lottie-react-native";
 import { ORDER_SUCCESS } from "../../../theme/lottiejson";
@@ -27,6 +25,8 @@ const CheckoutScreenView = (props: any) => {
   const isFocused = useIsFocused();
   const [checkoutDetail, setCheckoutDetail] = useState<any>({});
   const [shippingAddress, setShippingAddress] = useState(null);
+  const [defaultCardLabelData, setdefaultCardLabelData] = useState('');
+  const [defaultBankLabelData, setdefaultBankLabelData] = useState('');
   const [orderConfirmModal, setOrderConfirmModal] = useState(false);
   const scrollX = new Animated.Value(0);
   const navigation: any = useNavigation();
@@ -68,6 +68,7 @@ const CheckoutScreenView = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
+
   async function handleCheckoutDetail() {
     try {
       const header = {
@@ -97,9 +98,47 @@ const CheckoutScreenView = (props: any) => {
     }
   };
 
-  useEffect(() =>{
+  useEffect(() => {
     handleDetail();
-  },[])
+  }, [])
+
+  useEffect(() => {
+    handleList()
+  }, [isFocused]);
+
+  function formatLastFourDigits(number: any) {
+    const numberAsString = number.toString();
+    const lastFourDigits = numberAsString.slice(-4);
+    const maskedNumber = "x".repeat(numberAsString.length - 4) + "-" + lastFourDigits;
+    return maskedNumber;
+  }
+
+  async function handleList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.BANK_CARD_LIST_CREATE, null, header);
+        if (res.status == 200) {
+          const itemsWithDefaultForPurchase = res.data.data.filter((item: any) => item?.attributes?.default_for_purchase);
+          setdefaultCardLabelData(itemsWithDefaultForPurchase[0]?.attributes?.card_number ? formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.card_number) : "")
+        }
+        const resbank = await apiCall('GET', apiEndPoints.BANK_LIST_CREATE, null, header);
+        if (resbank.status == 200) {
+          const itemsWithDefaultForPurchase = resbank?.data?.data.filter((item: any) => item?.attributes?.default_for_purchase);
+          setdefaultBankLabelData(itemsWithDefaultForPurchase[0]?.attributes?.account_number ? formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.account_number) : "")
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
 
   const handleFvrt = (index: any, id: any, isLiked: any) => {
@@ -238,14 +277,14 @@ const CheckoutScreenView = (props: any) => {
     // navigation.navigate("OtherUserProfile", { data: params?.data })
   };
   function handleDefaultCard() {
-    navigation.navigate("CardDetails")
+    navigation.navigate("CardDetails", { navType: "isPurchase" })
   };
   function handleBankDetails() {
-    navigation.navigate("BankAccountList")
+    navigation.navigate("BankAccountList", { navType: "isPurchase" })
   };
 
-
   const { initPaymentSheet, presentPaymentSheet } = useStripe();
+
   const [loading, setLoading] = useState(false);
 
   function convertToInteger(value: any) {
@@ -256,7 +295,7 @@ const CheckoutScreenView = (props: any) => {
     return intValue;
   };
 
-  const fetchPaymentSheetParams = async (params:any) => {
+  const fetchPaymentSheetParams = async (params: any) => {
     const amount = convertToInteger(params?.attributes?.total_price);
     const hatIDArray = params?.attributes.cart_items.map((item: any) => item.id);
     const result = params?.attributes.cart_items.map((value: any) => {
@@ -309,12 +348,13 @@ const CheckoutScreenView = (props: any) => {
     const { data }: any = await fetchPaymentSheetParams(params);
     await initPaymentSheet({
       merchantDisplayName: "Skully Marketplace",
-      // customerId: customer,
-      // customerEphemeralKeySecret: ephemeralKey,
-      paymentIntentClientSecret: data.paymentIntent,
+      customerId: data?.customer,
+      customerEphemeralKeySecret: data?.ephemeralKey,
+      paymentIntentClientSecret: data?.paymentIntent,
       // Set `allowsDelayedPaymentMethods` to true if your business can handle payment
       //methods that complete payment after a delay, like SEPA Debit and Sofort.
       allowsDelayedPaymentMethods: true,
+      style: 'alwaysDark',
       defaultBillingDetails: {
         name: userData?.data?.data?.attributes?.name,
       }
@@ -324,7 +364,7 @@ const CheckoutScreenView = (props: any) => {
   const openPaymentSheet = async () => {
     const { error } = await presentPaymentSheet();
     if (error) {
-      showCustomAlertMessage('Error', error?.message, 'danger');
+      // showCustomAlertMessage('Error', error?.message, 'danger');
     } else {
       setOrderConfirmModal(true)
       setTimeout(() => {
@@ -340,22 +380,22 @@ const CheckoutScreenView = (props: any) => {
     } else {
       showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
     }
-  }
+  };
 
   function handlePurchase() {
-    if (checkoutDetail?.attributes?.default_address) {
-    Alert.alert(
-      '',
-      'Are you sure you want to purchase this item?',
-      [
-        { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
-        { text: 'Yes', onPress: () => handleConfirmPurchase() },
-      ],
-      { cancelable: false }
-    )
-  } else {
-    showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
-  }
+      if (checkoutDetail?.attributes?.default_address) {
+        Alert.alert(
+          '',
+          'Are you sure you want to purchase this item?',
+          [
+            { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+            { text: 'Yes', onPress: () => handleConfirmPurchase() },
+          ],
+          { cancelable: false }
+        )
+      } else {
+        showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
+      }
   };
 
   return (
@@ -371,6 +411,8 @@ const CheckoutScreenView = (props: any) => {
         hatArray={hatArray}
         renderItem={handleHatListRenderItem}
         scrollX={scrollX}
+        defaultBankLabelData={defaultBankLabelData}
+        defaultCardLabelData={defaultCardLabelData}
         currentIndex={currentIndex}
         checkoutDetail={checkoutDetail}
         shippingAddress={shippingAddress}

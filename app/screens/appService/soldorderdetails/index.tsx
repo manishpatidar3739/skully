@@ -21,6 +21,7 @@ const SoldOrderDetailsScreenView = (props: any) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const scrollX = new Animated.Value(0);
   const navigation: any = useNavigation();
+  const [isLoading,setIsLoading] = useState(true)
   const flatListRef: any = useRef();
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 });
   const onViewRef = React.useRef((viewableItems: any, changed: any) => {
@@ -46,14 +47,17 @@ const SoldOrderDetailsScreenView = (props: any) => {
       try {
         const res = await apiCall('GET', apiEndPoints.ORDER_DETAILS+ `${params?.attributes?.order_id}` , null, header);
         if (res.status == 200) {
+          setIsLoading(false);
           setOrderDetails(res.data.data)
           setHatArray(res?.data?.data?.attributes?.items)
           setShippingAddress(JSON.parse(res?.data?.data?.attributes?.shipping_address))
         }
       } catch (error: any) {
+        setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
+      setIsLoading(false);
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
@@ -166,14 +170,11 @@ const SoldOrderDetailsScreenView = (props: any) => {
   function handleCheckoutEdit() {
     navigation.navigate("OtherUserProfile", { data: params?.data })
   };
-  function handleDefaultCard() {
-    navigation.navigate("CardDetails")
-  };
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
   };
   function handleUser() {
-    navigation.navigate("OtherUserProfile", { data: orderDetails?.attributes?.purchased_by })
+    navigation.navigate("Profile")
   };
   return (
     <View style={{ flex: 1 }}>
@@ -183,7 +184,7 @@ const SoldOrderDetailsScreenView = (props: any) => {
         handleUser={handleUser}
         orderDetails={orderDetails}
         handleBankDetails={handleBankDetails}
-        handleDefaultCard={handleDefaultCard}
+        isLoading={isLoading}
         shippingAddress={shippingAddress}
         viewConfigRef={viewConfigRef}
         handleCheckoutEdit={handleCheckoutEdit}

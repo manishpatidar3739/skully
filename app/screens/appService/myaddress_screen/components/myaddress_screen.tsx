@@ -89,7 +89,6 @@ const MyAddressScreen = (props: MyAddressScreenInterface) => {
                   />}
               </View>
             </ScrollView>
-            {/* <Button loading={props.loading} onPress={props.handleDeliverHere} buttonText={'Deliver Here'} style={{ marginBottom: verticalScale(20) }} /> */}
           </View>
         </View>
       </View>

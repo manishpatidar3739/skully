@@ -59,6 +59,8 @@ import ListPreviewUpdate from '../screens/appService/listpreviewupdate';
 import { navigate, navigationRef } from '../../rootNavigation';
 import ReviewListingView from '../screens/appService/reviewlisting';
 import PurchaseSoldSeeAllView from '../screens/appService/purchasesoldseeall';
+import PayoutScreenView from '../screens/appService/payoutscreen';
+import AddBankAccountScreenView from '../screens/appService/addbankaccountscreen';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -167,6 +169,7 @@ const AppStackScreen = () => {
       <AppStack.Screen component={VerifyAccount} name="VerifyAccount" />
       <AppStack.Screen component={Notifications} name="Notification" />
       <AppStack.Screen component={NotificationList} name="NotificationList" />
+      <AppStack.Screen component={BankAccountList} name="BankAccountList" />
       <AppStack.Screen component={InviteFriends} name="InviteFriends" />
       <AppStack.Screen component={HelpScreenView} name="HelpScreen" />
       <AppStack.Screen component={AboutUsScreen} name="AboutUs" />
@@ -184,7 +187,6 @@ const AppStackScreen = () => {
       <AppStack.Screen component={AddNewAddress} name="AddNewAddress" />
       <AppStack.Screen component={AddCardScreen} name="AddCardScreen" />
       <AppStack.Screen component={CardDetailsScreen} name="CardDetails" />
-      <AppStack.Screen component={BankAccountList} name="BankAccountList" />
       <AppStack.Screen component={CartScreenView} name="CartScreen" />
       <AppStack.Screen component={SellerPolicyScreen} name="SellerPolicy" />
       <AppStack.Screen component={ContentDetail} name="ContentDetail" />
@@ -196,6 +198,8 @@ const AppStackScreen = () => {
       <AppStack.Screen component={ListPreviewUpdate} name="ListPreviewUpdate" />
       <AppStack.Screen component={ReviewListingView} name="ReviewListing" />
       <AppStack.Screen component={PurchaseSoldSeeAllView} name="PurchaseSoldSeeAll" />
+      <AppStack.Screen component={PayoutScreenView} name="PayoutScreen" />
+      <AppStack.Screen component={AddBankAccountScreenView} name="AddBankAccountScreen" />
     </AppStack.Navigator>
   );
 };

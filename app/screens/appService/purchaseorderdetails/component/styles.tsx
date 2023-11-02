@@ -256,6 +256,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(15),
     height: verticalScale(40)
   },
+  skeletonStyle: {
+    width: '90%',
+    height: verticalScale(120),
+    marginVertical: verticalScale(20),
+    marginHorizontal:verticalScale(20),
+    alignSelf: 'center'
+  },
   buttonContainer: {
     flex: 3,
     marginVertical: verticalScale(10)

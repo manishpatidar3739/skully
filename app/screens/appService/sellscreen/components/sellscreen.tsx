@@ -10,6 +10,9 @@ import { fonts } from "../../../../theme/Fonts";
 import LinearGradient from "react-native-linear-gradient";
 
 interface SellScreenViewInterface {
+  defaultBankLabelData: any;
+  defaultCardLabelData: any;
+  handleWithdraw: any;
   earningData: any;
   purchaseData: any;
   soldData: any;
@@ -103,6 +106,7 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             handleFilterModal={props.handleFilterModal}
             setWeeklyModal={props.setWeeklyModal}
             handleDefaultCard={props.handleDefaultCard}
+            handleWithdraw={props.handleWithdraw}
             walletBalanceSpending={props.walletBalanceSpending}
             filterLabel={props.filterLabel}
             handlePayouts={props.handlePayouts}
@@ -120,6 +124,8 @@ const SellScreenView = (props: SellScreenViewInterface) => {
             recentPurchaseData={props.recentPurchaseData}
             recentSalesData={props.recentSalesData}
             isLoading={props.isLoading}
+            defaultBankLabelData={props.defaultBankLabelData}
+            defaultCardLabelData={props.defaultCardLabelData}
           />
         }
       </View>

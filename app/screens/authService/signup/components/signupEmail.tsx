@@ -172,7 +172,7 @@ const SignUpView = (props: signUpInterface) => {
                      <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
                      <View style={[styles.mainMobileContain,{borderColor:touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor}]}>
                        <TouchableOpacity onPress={props.handleCountryCode} style={styles.mobileCodeView}>
-                         <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+1'}</Text>
+                         <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+91'}</Text>
                          <Image style={styles.countryCodeDownArrow} source={DOWN_ARROW_ICON} />
                        </TouchableOpacity>
                        <View style={[styles.mobileContainLineView,{ backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor }]} />
@@ -312,7 +312,7 @@ const SignUpView = (props: signUpInterface) => {
                         <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
                         <View style={[styles.mainMobileContain,{borderColor:touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor}]}>
                           <TouchableOpacity onPress={props.handleCountryCode} style={styles.mobileCodeView}>
-                            <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+1'}</Text>
+                            <Text style={styles.countryCodeText}>{props?.selectedCountryCode ? props?.selectedCountryCode : '+91'}</Text>
                             <Image style={styles.countryCodeDownArrow} source={DOWN_ARROW_ICON} />
                           </TouchableOpacity>
                           <View style={[styles.mobileContainLineView,{ backgroundColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor }]} />

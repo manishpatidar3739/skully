@@ -28,6 +28,7 @@ const SellScreen = (props: any) => {
   const [draftListingLabel, setDraftListingLabel] = useState('');
   const { userData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
+  const [withdrawModal, setWithdrawModal] = useState(false);
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
   const [weeklyModal, setWeeklyModal] = useState(false);
   const isFocused = useIsFocused();
@@ -40,6 +41,8 @@ const SellScreen = (props: any) => {
   const [recentPurchaseData, setRecentPurchaseData] = useState([]);
   const [earningData, setEarningData] = useState([]);
   const [recentSalesData, setRecentSalesData] = useState([]);
+  const [defaultCardLabelData, setdefaultCardLabelData] = useState('');
+  const [defaultBankLabelData, setdefaultBankLabelData] = useState('');
   const [walletBalanceSpending, setWalletBalanceSpending] = useState({
     walletBalance: 0,
     spended: 0,
@@ -57,6 +60,44 @@ const SellScreen = (props: any) => {
       setSelectedTab(1);
     };
   }, [isFocused]);
+
+  useEffect(() => {
+    handlePaymentCardBankList()
+  }, [isFocused]);
+
+  function formatLastFourDigits(number: any) {
+    const numberAsString = number.toString();
+    const lastFourDigits = numberAsString.slice(-4);
+    const maskedNumber = "x".repeat(numberAsString.length - 4) + "-" + lastFourDigits;
+    return maskedNumber;
+  }
+
+  async function handlePaymentCardBankList() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.BANK_CARD_LIST_CREATE, null, header);
+        if (res.status == 200) {
+          const itemsWithDefaultForPurchase = res.data.data.filter((item:any) => item?.attributes?.default_for_sell);
+           setdefaultCardLabelData(formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.card_number))
+        }
+        const resbank = await apiCall('GET', apiEndPoints.BANK_LIST_CREATE, null, header);
+        if (resbank.status == 200) {
+          const itemsWithDefaultForPurchase = resbank?.data?.data.filter((item:any) => item?.attributes?.default_for_sell);
+           setdefaultBankLabelData(formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.account_number))
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
   function convertToCurrencyFormat(originalValue: any) {
     const floatValue = parseFloat(originalValue.replace('$ ', ''));
@@ -433,11 +474,12 @@ const SellScreen = (props: any) => {
   };
 
   function handleDefaultCard() {
-    navigation.navigate("CardDetails")
+    navigation.navigate("CardDetails",{ navType: "isSales" })
   };
 
   function handleBankDetails() {
-    navigation.navigate("BankAccountList")
+    navigation.navigate("BankAccountList",{ navType: "isSales" })
+
   };
 
   function handleSalesData(item:any,index:any) {
@@ -470,9 +512,14 @@ const SellScreen = (props: any) => {
     setFilterLabel(params)
   }
 
-  function handleSeeAllPayments(data: any, title: any) {
-    navigation.navigate("PurchaseSoldSeeAll", { data: data, title: title })
+  function handleSeeAllPayments(data: any, title: any, status:any) {
+    navigation.navigate("PurchaseSoldSeeAll", { data: data, title: title,status:status })
   };
+
+  function handleWithdraw() {
+     navigation.navigate("PayoutScreen")
+  };
+
   return (
     <View style={{ flex: 1 }}>
       <SellScreenView
@@ -510,12 +557,16 @@ const SellScreen = (props: any) => {
         publishedHatsLabel={publishedHatsLabel}
         filterLabel={filterLabel}
         handleSeeAllPayments={handleSeeAllPayments}
+        handleWithdraw={handleWithdraw}
         purchaseData={purchaseData}
         soldData={soldData}
         recentSalesData={recentSalesData}
         recentPurchaseData={recentPurchaseData}
         handleFilterLabelModal={handleFilterLabelModal}
+        defaultBankLabelData={defaultBankLabelData}
+        defaultCardLabelData={defaultCardLabelData}
       />
+     
       <Modal
         isVisible={termsAndConfitionModal}
         onBackdropPress={() => setTermsAndConfitionModal(false)}

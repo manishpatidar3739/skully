@@ -19,6 +19,7 @@ import strings from "../../../components/locales";
 const PurchaseOrderDetailsView = (props: any) => {
   const { userData }: any = useContext(UserContext);
   const params = props?.route?.params?.data;
+  const [isLoading,setIsLoading] = useState(true)
   const [hatArray, setHatArray] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [orderDetails, setOrderDetails] = useState<any>(null);
@@ -36,7 +37,7 @@ const PurchaseOrderDetailsView = (props: any) => {
 
   useEffect(() => {
     handleList();
-  }, [isFocused]);
+  }, [isFocused,userData]);
 
   async function handleList() {
     try {
@@ -48,15 +49,17 @@ const PurchaseOrderDetailsView = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.ORDER_DETAILS+ `${params?.attributes?.order_id}` , null, header);
-        console.log("🚀 ~ file: index.tsx:81 ~ handleList ~ res:", res)
         if (res.status == 200) {
+          setIsLoading(false)
           setOrderDetails(res.data.data)
           setHatArray(res?.data?.data?.attributes?.items)
         }
       } catch (error: any) {
+        setIsLoading(false)
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
+      setIsLoading(false)
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
@@ -129,18 +132,20 @@ const PurchaseOrderDetailsView = (props: any) => {
     </View>
     )
   };
+
   function handleChangeAddress() {
     navigation.navigate("MyAddressScreen")
-  }
+  };
+
   function handleCheckoutEdit() {
     navigation.navigate("OtherUserProfile", { data: params?.data })
   };
-  function handleDefaultCard() {
-    navigation.navigate("CardDetails")
-  };
+
+
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
   };
+  
   function handleChat() {
     navigation.navigate("UserChatScreen", { data: orderDetails?.attributes?.sold_by })
   };
@@ -312,7 +317,6 @@ const PurchaseOrderDetailsView = (props: any) => {
         flatListRef={flatListRef}
         onViewRef={onViewRef}
         handleBankDetails={handleBankDetails}
-        handleDefaultCard={handleDefaultCard}
         viewConfigRef={viewConfigRef}
         handleCheckoutEdit={handleCheckoutEdit}
         handleDownloadInvoice={handleDownloadInvoice}
@@ -320,6 +324,7 @@ const PurchaseOrderDetailsView = (props: any) => {
         hatArray={hatArray}
         renderItem={handleHatListRenderItem}
         scrollX={scrollX}
+        isLoading={isLoading}
         currentIndex={currentIndex}
         handleUser={handleUser}
         handleChangeAddress={handleChangeAddress}

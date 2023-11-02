@@ -13,8 +13,10 @@ import OrderTracking from "../../../../components/OrderTracking/ordertracking";
 import ImageLoader from "../../../../components/ImageLoader/imageloader";
 import moment from "moment";
 import { TouchableOpacity } from "react-native";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface SoldOrderDetailsScreenInterface {
+  isLoading: any;
   handleUser(): void;
   handleChat(): void;
   handleCheckoutEdit: any;
@@ -29,7 +31,6 @@ interface SoldOrderDetailsScreenInterface {
   scrollX: any;
   currentIndex: any;
   handleBankDetails: ((event: GestureResponderEvent) => void) | undefined;
-  handleDefaultCard: ((event: GestureResponderEvent) => void) | undefined;
 }
 
 const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
@@ -49,35 +50,41 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
       <View style={styles.secondContainer}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
           <View style={styles.container}>
-            <View style={{ alignItems: 'center', paddingBottom: verticalScale(15) }}>
+
+            {!props.isLoading && <View style={{ alignItems: 'center', paddingBottom: verticalScale(15) }}>
               <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.inputLabelColor }}>ORDER ID - <Text style={{ color: colors.secondaryTabColor, fontFamily: fonts.heavy }}> {props?.orderDetails?.attributes?.ouid}</Text></Text>
-            </View>
+            </View>}
+
             <View>
-              <FlatList
-                ref={props.flatListRef}
-                onViewableItemsChanged={props.onViewRef.current}
-                viewabilityConfig={props.viewConfigRef.current}
-                data={props.hatArray.length > 0 ? props?.hatArray : [{}]}
-                renderItem={({ item, index }) => props.renderItem(item, index)}
-                keyExtractor={(item, index) => index.toString()}
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                pagingEnabled
-                contentContainerStyle={{}}
-                onScroll={Animated.event(
-                  [
-                    {
-                      nativeEvent: {
-                        contentOffset: {
-                          x: props.scrollX,
+              {props.isLoading ?
+                <SkeletonPlaceholder borderRadius={4}>
+                  <View style={styles.skeletonStyle} />
+                </SkeletonPlaceholder> :
+                <FlatList
+                  ref={props.flatListRef}
+                  onViewableItemsChanged={props.onViewRef.current}
+                  viewabilityConfig={props.viewConfigRef.current}
+                  data={props.hatArray.length > 0 ? props?.hatArray : [{}]}
+                  renderItem={({ item, index }) => props.renderItem(item, index)}
+                  keyExtractor={(item, index) => index.toString()}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  pagingEnabled
+                  contentContainerStyle={{}}
+                  onScroll={Animated.event(
+                    [
+                      {
+                        nativeEvent: {
+                          contentOffset: {
+                            x: props.scrollX,
+                          },
                         },
                       },
-                    },
-                  ],
-                  { useNativeDriver: false },
-                )}
-              />
-              <View style={styles.indicatorContainer}>
+                    ],
+                    { useNativeDriver: false },
+                  )}
+                />}
+              {!props.isLoading && <View style={styles.indicatorContainer}>
                 <Text style={{ color: colors.blackCommonColor, position: 'absolute', left: 20, top: -20, fontFamily: fonts.light, fontSize: verticalScale(14) }}>{props?.hatArray?.length} Items</Text>
                 {props?.hatArray?.map((image: any, imageIndex: any) => {
                   return (
@@ -97,91 +104,115 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
                     />
                   );
                 })}
-              </View>
+              </View>}
             </View>
 
 
           </View>
           <Image style={[styles.borderStyles, { marginVertical: 30, marginBottom: 20 }]} source={LINE_IMAGE} />
 
-          <View style={styles.priceDetailHeadingView}>
-            <Text style={styles.priceDetailHeadingText}>{strings.priceLabel}</Text>
-          </View>
-          <View style={styles.priceDetailContainer}>
-            <View style={styles.priceDetailSecondContainer}>
-              <Text style={styles.priceDetailTextStyle}>Price {`(${props?.orderDetails?.attributes?.items_count} Item)`}</Text>
-              <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.total_amount}</Text>
-            </View>
-            <View style={styles.deliveryChargesContain}>
-              <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
-              <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.shipping_amount}</Text>
-            </View>
-            <Image style={styles.lineStyles} source={LINE_IMAGE} />
-            <View style={styles.deliveryChargesContain}>
-              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalAmountLabel}</Text>
-              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.total_amount_with_shipping}</Text>
-            </View>
-          </View>
-          <Image style={styles.borderStyles} source={LINE_IMAGE} />
-          <View style={styles.priceDetailHeadingView}>
-            <Text style={styles.priceDetailHeadingText}>{strings.purchaseByLabel}</Text>
-          </View>
-
-          <View style={{ paddingHorizontal: verticalScale(20) }}>
-            <View style={styles.purcehaseByView}>
-              <TouchableOpacity onPress={() => props.handleUser()} style={{ flexDirection: 'row' }}>
-                <ImageLoader mainImageStyle={[styles.userImageStyle]} source={{ uri: props?.orderDetails?.attributes?.sold_by?.attributes?.profile_picture_url }} />
-                <View style={{ paddingLeft: verticalScale(5) }}>
-                  <Text numberOfLines={1} style={styles.userNameTextStyle}>{props?.orderDetails?.attributes?.sold_by?.attributes?.name}</Text>
-                  <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.orderDetails?.attributes?.sold_by?.attributes?.rating} onRate={(e: any) => { }} />
+          {props.isLoading ?
+            <SkeletonPlaceholder borderRadius={4}>
+              <View style={styles.skeletonStyle} />
+            </SkeletonPlaceholder> :
+            <>
+              <View style={styles.priceDetailHeadingView}>
+                <Text style={styles.priceDetailHeadingText}>{strings.priceLabel}</Text>
+              </View>
+              <View style={styles.priceDetailContainer}>
+                <View style={styles.priceDetailSecondContainer}>
+                  <Text style={styles.priceDetailTextStyle}>Price {`(${props?.orderDetails?.attributes?.items_count} Item)`}</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.total_amount}</Text>
                 </View>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={() => props.handleChat()} style={styles.chatButtonStyle}>
-                <Text style={styles.chatTextStyle}>Chat</Text>
-              </TouchableOpacity>
-            </View>
-            <View style={{ alignItems: 'flex-start', width: '100%' }}>
-              <OrderTracking orderstatus={props?.orderDetails?.attributes?.status} />
-              {/* <View style={[styles.chatButtonStyle, { width: verticalScale(115), position: 'absolute', right: 0, bottom: 0 }]}>
-                <Text style={styles.chatTextStyle}>{strings.changeDateLabel}</Text>
-              </View> */}
-            </View>
-          </View>
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.shipping_amount}</Text>
+                </View>
+                <Image style={styles.lineStyles} source={LINE_IMAGE} />
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalAmountLabel}</Text>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.total_amount_with_shipping}</Text>
+                </View>
+              </View>
+            </>
+          }
+          <Image style={styles.borderStyles} source={LINE_IMAGE} />
+          {props.isLoading ?
+            <SkeletonPlaceholder borderRadius={4}>
+              <View style={styles.skeletonStyle} />
+            </SkeletonPlaceholder> :
+            <>
+              <View style={styles.priceDetailHeadingView}>
+                <Text style={styles.priceDetailHeadingText}>{strings.purchaseByLabel}</Text>
+              </View>
+              <View style={{ paddingHorizontal: verticalScale(20) }}>
+                <View style={styles.purcehaseByView}>
+                  <TouchableOpacity onPress={() => props.handleUser()} style={{ flexDirection: 'row' }}>
+                    <ImageLoader mainImageStyle={[styles.userImageStyle]} source={{ uri: props?.orderDetails?.attributes?.sold_by?.attributes?.profile_picture_url }} />
+                    <View style={{ paddingLeft: verticalScale(5) }}>
+                      <Text numberOfLines={1} style={styles.userNameTextStyle}>{props?.orderDetails?.attributes?.sold_by?.attributes?.name}</Text>
+                      <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.orderDetails?.attributes?.sold_by?.attributes?.rating} onRate={(e: any) => { }} />
+                    </View>
+                  </TouchableOpacity>
+                  <TouchableOpacity onPress={() => props.handleChat()} style={styles.chatButtonStyle}>
+                    <Text style={styles.chatTextStyle}>Chat</Text>
+                  </TouchableOpacity>
+                </View>
+                <View style={{ alignItems: 'flex-start', width: '100%' }}>
+                  <OrderTracking orderstatus={props?.orderDetails?.attributes?.status} />
+                </View>
+              </View>
+            </>
+          }
 
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
-          <View style={styles.priceDetailHeadingView}>
-            <Text style={styles.priceDetailHeadingText}>{strings.deliveryAddressLabel}</Text>
-          </View>
-          {props?.shippingAddress && <View style={styles.priceDetailContainer}>
-            <Text numberOfLines={1} style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, textTransform: 'capitalize', width: '50%' }]}>{props?.shippingAddress?.fullname}</Text>
-            <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.shippingAddress?.line1}</Text>
-            <Text style={styles.priceDetailTextStyle}>{props?.shippingAddress?.city}  • {props?.shippingAddress?.pincode}  • {props?.shippingAddress?.state}</Text>
-            {/* <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.shippingAddress?.country}</Text> */}
-            <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, paddingTop: verticalScale(20) }]}>{props?.shippingAddress?.phone_number}</Text>
-          </View>}
+          {props.isLoading ?
+            <SkeletonPlaceholder borderRadius={4}>
+              <View style={styles.skeletonStyle} />
+            </SkeletonPlaceholder> :
+            <>
+              <View style={styles.priceDetailHeadingView}>
+                <Text style={styles.priceDetailHeadingText}>{strings.deliveryAddressLabel}</Text>
+              </View>
+              <View style={styles.priceDetailContainer}>
+                <Text numberOfLines={1} style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, textTransform: 'capitalize', width: '50%' }]}>{props?.shippingAddress?.fullname}</Text>
+                <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.shippingAddress?.line1}</Text>
+                <Text style={styles.priceDetailTextStyle}>{props?.shippingAddress?.city}  • {props?.shippingAddress?.pincode}  • {props?.shippingAddress?.state}</Text>
+                <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, paddingTop: verticalScale(20) }]}>{props?.shippingAddress?.phone_number}</Text>
+              </View>
+            </>
+          }
 
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
-          <View style={styles.priceDetailHeadingView}>
-            <Text style={styles.priceDetailHeadingText}>{strings.transcationDetailsLabel}</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Image style={{ width: verticalScale(14), height: verticalScale(14) }} source={INVOICE_ICON} />
-              <Text style={styles.invoiceTextStyle}> {strings.invoiceLabel}</Text>
-            </View>
-          </View>
-          <View style={[styles.priceDetailContainer, { marginBottom: verticalScale(20) }]}>
-            <View style={styles.priceDetailSecondContainer}>
-              <Text style={styles.priceDetailTextStyle}>Date</Text>
-              <Text style={styles.priceDetailTextStyle}>{moment(props?.orderDetails?.attributes?.payment_at).format('D MMMM YYYY')}</Text>
-            </View>
-            <View style={styles.deliveryChargesContain}>
-              <Text style={styles.priceDetailTextStyle}>Transaction ID</Text>
-              <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.transaction_id}</Text>
-            </View>
-            <View style={styles.deliveryChargesContain}>
-              <Text style={styles.priceDetailTextStyle}>Payment Method</Text>
-              <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.payment_method}</Text>
-            </View>
-          </View>
+
+          {props.isLoading ?
+            <SkeletonPlaceholder borderRadius={4}>
+              <View style={styles.skeletonStyle} />
+            </SkeletonPlaceholder> :
+            <>
+              <View style={styles.priceDetailHeadingView}>
+                <Text style={styles.priceDetailHeadingText}>{strings.transcationDetailsLabel}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <Image style={{ width: verticalScale(14), height: verticalScale(14) }} source={INVOICE_ICON} />
+                  <Text style={styles.invoiceTextStyle}> {strings.invoiceLabel}</Text>
+                </View>
+              </View>
+              <View style={[styles.priceDetailContainer, { marginBottom: verticalScale(20) }]}>
+                <View style={styles.priceDetailSecondContainer}>
+                  <Text style={styles.priceDetailTextStyle}>Date</Text>
+                  <Text style={styles.priceDetailTextStyle}>{moment(props?.orderDetails?.attributes?.payment_at).format('D MMMM YYYY')}</Text>
+                </View>
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={styles.priceDetailTextStyle}>Transaction ID</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.transaction_id}</Text>
+                </View>
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={styles.priceDetailTextStyle}>Payment Method</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.payment_method}</Text>
+                </View>
+              </View>
+            </>
+          }
         </ScrollView>
       </View>
     </View>

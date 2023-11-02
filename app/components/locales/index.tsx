@@ -177,7 +177,7 @@ const strings = new LocalizedStrings({
         validLabel: "Valid",
         soldOrderDetailsLabel: "Sold Order Details",
         purchaseOrderDetailsLabel: "Purchase Order Details",
-        cardHolderNumber: "Card Holder Number",
+        cardHolderNumber: "Card Holder Name",
         cardNumberRequired: "Card Number Required",
         validRequired: "Month/Year Required",
         cvvRequired: "CVV Required",

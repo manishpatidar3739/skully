@@ -1,18 +1,20 @@
 import React, { useState } from "react";
-import { FlatList, GestureResponderEvent, Image, Keyboard, ListRenderItem, ScrollView, Text, TouchableOpacity, TouchableWithoutFeedback, View } from "react-native";
+import { FlatList, GestureResponderEvent, Image, Keyboard, ListRenderItem, Platform, ScrollView, Text, TouchableOpacity, TouchableWithoutFeedback, View } from "react-native";
 import styles from "./styles";
-import { BANK_ICON, BILLING_ADDRESS_ICON, DEFAULT_CARD_ICON, DROPDOWN_ICON, HAT1_IMAGE, IDENTIFY_ICON, LINE_IMAGE, NEW_LISTING_ICON, PAYMENT_BG_IMAGE, PAYMENT_SUCCESS, RIGHT_ARROW_PAYMENTS, SEE_ALL_ARROW, STRAIGHT_LINE_IMAGE, VERIFY_IMAGE } from "../../../../theme/constantImages";
+import { BANK_ICON, BILLING_ADDRESS_ICON, DEFAULT_CARD_ICON, DROPDOWN_ICON, HAT1_IMAGE, IDENTIFY_ICON, LINE_IMAGE, NEW_LISTING_ICON, PAYMENT_BG_IMAGE, PAYMENT_SUCCESS, RIGHT_ARROW_PAYMENTS, SEE_ALL_ARROW, STRAIGHT_LINE_IMAGE, VERIFY_IMAGE, WITHDRAW_IMAGE } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import { fonts } from "../../../../theme/Fonts";
 import { colors } from "../../../../theme/colors";
 import Button from "../../../../components/Button";
 import strings from "../../../../components/locales";
-import { VictoryAxis, VictoryBar, VictoryChart, VictoryGroup, VictoryStack } from "victory-native";
+import { VictoryAxis, VictoryBar, VictoryChart, VictoryGroup, VictoryStack, VictoryTheme } from "victory-native";
 import { DimensionsScale } from "../../../../theme/Dimensions";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import { Dimensions } from "react-native";
 
 interface PaymentInterface {
-  handleSeeAllPayments(recentPurchaseData: any, arg1: string): void;
+  handleWithdraw: ((event: GestureResponderEvent) => void) | undefined;
+  handleSeeAllPayments: any;
   earningData: any;
   isLoading: any;
   recentSalesData: any;
@@ -22,6 +24,8 @@ interface PaymentInterface {
   handleFilterLabelModal(arg0: string): void;
   filterLabel: any;
   purchaseData: any;
+  defaultBankLabelData: any;
+  defaultCardLabelData: any;
   setWeeklyModal(arg0: boolean): void;
   handleFilterModal: ((event: GestureResponderEvent) => void) | undefined;
   weeklyModal: any;
@@ -41,6 +45,8 @@ const PaymentView = (props: PaymentInterface) => {
     '#A1E8A8',
     '#FC8267',
   ];
+  const { width, height } = Dimensions.get('window');
+
 
   return (
     <TouchableOpacity
@@ -56,20 +62,25 @@ const PaymentView = (props: PaymentInterface) => {
                 <Text style={styles.skullyBalanceText}>Your growth increases by <Text style={{ fontFamily: fonts.heavy }}>24%</Text>from last month</Text>
               </View>
               <View style={styles.cardContainer}>
-                <View style={{ paddingHorizontal: verticalScale(10) }}>
+                <View style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>
                   <Text style={[styles.priceTextStyle, { color: '#6DC8E4' }]}>{props?.walletBalanceSpending?.income}</Text>
                   <Text style={styles.priceTextIncomeStyle}>Income</Text>
                 </View>
                 <Image resizeMode="contain" style={styles.lineStraightStyle} source={STRAIGHT_LINE_IMAGE} />
-                <View style={{ paddingHorizontal: verticalScale(10) }}>
+                <View style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>
                   <Text style={[styles.priceTextStyle, { color: '#FC8267' }]}>{props?.walletBalanceSpending?.spended}</Text>
                   <Text style={styles.priceTextIncomeStyle}>Spended</Text>
                 </View>
                 <Image resizeMode="contain" style={styles.lineStraightStyle} source={STRAIGHT_LINE_IMAGE} />
-                <View style={{ paddingHorizontal: verticalScale(10) }}>
+                <View style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>
                   <Text style={[styles.priceTextStyle, { color: props?.walletBalanceSpending.isProfitNegative ? 'red' : '#6BC874' }]}>{props?.walletBalanceSpending?.profit}</Text>
                   <Text style={styles.priceTextIncomeStyle}>Profit</Text>
                 </View>
+                {/* <Image resizeMode="contain" style={styles.lineStraightStyle} source={STRAIGHT_LINE_IMAGE} />
+                <TouchableOpacity onPress={props.handleWithdraw} style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>
+                  <Image resizeMode="contain" style={{ width: 20, height: 20 }} source={WITHDRAW_IMAGE} />
+                  <Text style={styles.priceTextIncomeStyle}>Withdraw</Text>
+                </TouchableOpacity> */}
               </View>
             </View>
             <View style={styles.secondContainPayment}>
@@ -91,67 +102,75 @@ const PaymentView = (props: PaymentInterface) => {
                 </View>} */}
 
                 {props?.soldData?.length > 0 || props?.purchaseData?.length > 0 ?
-                  <View style={{ paddingHorizontal: 0, alignItems: 'center' }}>
-                    <VictoryChart width={verticalScale(220)}>
-                      <VictoryGroup
-                        offset={22}
-                      // animate={{
-                      //   duration: 2000,
-                      //   onLoad: { duration: 1000 }
-                      
-                      // }}
+                  <>
+                    <Text style={[styles.payoutsTextStyle, { paddingLeft: 20 }]}>Analytics:</Text>
+                    <View style={{ paddingHorizontal: 0, alignItems: 'center' }}>
+                      <VictoryChart
+                        width={width}
+                        // padding={90}
+                        domainPadding={{ x: 120, y: 120 }}
                       >
-                        {props?.purchaseData?.length > 0 && <VictoryBar
-                          cornerRadius={2}
-                          colorScale={[
-                            '#A1E8A8',
-                          ]}
-                          data={props?.purchaseData}
-                          x="date"
-                          labels={({ datum }) => '$' + datum._y} // Display earnings as labels
-                          y="earnings"
+                        <VictoryGroup
+                          offset={22}
+                        // animate={{
+                        //   duration: 2000,
+                        //   onLoad: { duration: 1000 }
+
+                        // }}
+                        >
+                          {props?.purchaseData?.length > 0 && <VictoryBar
+                            cornerRadius={2}
+                            colorScale={[
+                              '#A1E8A8',
+                            ]}
+                            data={props?.purchaseData}
+                            x="date"
+                            labels={({ datum }) => '$' + datum._y} // Display earnings as labels
+                            y="earnings"
+                            style={{
+                              labels: {
+                                fill: colors.blackCommonColor, // Text color
+                                fontSize: verticalScale(10), // Font size
+                                fontFamily: fonts.light
+                              },
+                            }}
+                            barWidth={21}
+                          />}
+                          {props?.soldData?.length > 0 && <VictoryBar
+                            cornerRadius={2}
+                            colorScale={[
+                              '#FC8267',
+                            ]}
+                            data={props?.soldData}
+                            x="date"
+                            labels={({ datum }) => '$' + datum._y} // Display earnings as labels
+                            y="earnings"
+                            style={{
+                              labels: {
+                                fill: colors.blackCommonColor, // Text color
+                                fontSize: verticalScale(10), // Font size
+                                fontFamily: fonts.light
+                              },
+                            }}
+                            barWidth={21}
+                          />}
+                        </VictoryGroup>
+                        <VictoryAxis
+                          crossAxis={false}
                           style={{
-                            labels: {
+                            axis: { stroke: 'none' }, // Hide the x-axis line
+                            ticks: { stroke: 'none' }, // Hide the x-axis ticks
+                            tickLabels: {
                               fill: colors.blackCommonColor, // Text color
-                              fontSize: verticalScale(10), // Font size
+                              fontSize: verticalScale(12), // Font size
                               fontFamily: fonts.light
-                            },
+                            }, // Adjust the font size of the tick labels
                           }}
-                          barWidth={21}
-                        />}
-                        {props?.soldData?.length > 0 && <VictoryBar
-                          cornerRadius={2}
-                          colorScale={[
-                            '#FC8267',
-                          ]}
-                          data={props?.soldData}
-                          x="date"
-                          labels={({ datum }) => '$' + datum._y} // Display earnings as labels
-                          y="earnings"
-                          style={{
-                            labels: {
-                              fill: colors.blackCommonColor, // Text color
-                              fontSize: verticalScale(10), // Font size
-                              fontFamily: fonts.light
-                            },
-                          }}
-                          barWidth={21}
-                        />}
-                      </VictoryGroup>
-                      <VictoryAxis
-                        crossAxis={false}
-                        style={{
-                          axis: { stroke: 'none' }, // Hide the x-axis line
-                          ticks: { stroke: 'none' }, // Hide the x-axis ticks
-                          tickLabels: {
-                            fill: colors.blackCommonColor, // Text color
-                            fontSize: verticalScale(12), // Font size
-                            fontFamily: fonts.light
-                          }, // Adjust the font size of the tick labels
-                        }}
-                      />
-                    </VictoryChart>
-                  </View>:null}
+                        />
+                      </VictoryChart>
+                    </View>
+                  </>
+                  : null}
                 <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
                   {props?.purchaseData?.length > 0 && <View style={{ paddingRight: verticalScale(20), flexDirection: 'row', alignItems: 'center' }}>
                     <View style={{ backgroundColor: '#A1E8A8', height: verticalScale(10), width: verticalScale(10), borderRadius: verticalScale(2) }} />
@@ -168,7 +187,7 @@ const PaymentView = (props: PaymentInterface) => {
                     <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
                     <View style={styles.payoutesContainer}>
                       <Text style={styles.payoutsTextStyle}>Recent Purchase</Text>
-                      <TouchableOpacity onPress={() => props.handleSeeAllPayments(props.recentPurchaseData, 'Recent Purchase')} style={styles.seeAllTextView}>
+                      <TouchableOpacity onPress={() => props.handleSeeAllPayments(props.recentPurchaseData, 'Recent Purchase', 'isPurchase')} style={styles.seeAllTextView}>
                         <Text style={styles.seeAllMainTextStyle} >See All</Text>
                         <Image style={styles.mainSeeAllImage} source={SEE_ALL_ARROW} />
                       </TouchableOpacity>
@@ -186,7 +205,7 @@ const PaymentView = (props: PaymentInterface) => {
                     <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
                     <View style={styles.payoutesContainer}>
                       <Text style={styles.payoutsTextStyle}>Recent Sales</Text>
-                      <TouchableOpacity onPress={() => props.handleSeeAllPayments(props.recentSalesData, 'Recent Sales')} style={styles.seeAllTextView}>
+                      <TouchableOpacity onPress={() => props.handleSeeAllPayments(props.recentSalesData, 'Recent Sales', 'isSales')} style={styles.seeAllTextView}>
                         <Text style={styles.seeAllMainTextStyle} >See All</Text>
                         <Image style={styles.mainSeeAllImage} source={SEE_ALL_ARROW} />
                       </TouchableOpacity>
@@ -218,9 +237,9 @@ const PaymentView = (props: PaymentInterface) => {
                   contentContainerStyle={{ marginTop: verticalScale(10), width: '100%', paddingHorizontal: verticalScale(20) }}
                 />
                 <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
-                <Text style={[styles.payoutsTextStyle, { paddingHorizontal: verticalScale(20) }]}>{strings.settingLabel}</Text>
-                <View style={styles.mainPaymentSettingContainer}>
-                  {/* <TouchableOpacity onPress={props.handleVerifyAccount} style={styles.bankAccountContainer}>
+                {/* <Text style={[styles.payoutsTextStyle, { paddingHorizontal: verticalScale(20) }]}>{strings.settingLabel}</Text> */}
+                {/* <View style={styles.mainPaymentSettingContainer}>
+                  <TouchableOpacity onPress={props.handleVerifyAccount} style={styles.bankAccountContainer}>
                 <View style={styles.bankAccountImageContain}>
                   <Image style={[styles.bankAccountimageStyle]} source={VERIFY_IMAGE} />
                   <Text style={styles.bankAccountTextStyle}>{strings.verifyYourIdentityLabel}</Text>
@@ -229,11 +248,14 @@ const PaymentView = (props: PaymentInterface) => {
                   <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
                 </View>
               </TouchableOpacity>
-              <Image style={[styles.borderStyles]} source={LINE_IMAGE} /> */}
+              <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
                   <TouchableOpacity onPress={props.handleBankDetails} style={styles.bankAccountContainer}>
                     <View style={styles.bankAccountImageContain}>
                       <Image style={[styles.bankAccountimageStyle, { tintColor: colors.bankIconColor }]} source={BANK_ICON} />
-                      <Text style={styles.bankAccountTextStyle}>{strings.bankAccountLabel}</Text>
+                      <View>
+                        <Text style={styles.bankAccountTextStyle}>{strings.bankAccountLabel}</Text>
+                        {props?.defaultBankLabelData && <Text style={[styles.bankAccountTextStyle, { color: colors.inputLabelColor, fontSize: verticalScale(12), fontFamily: fonts.light, textTransform: 'uppercase' }]}>A/C - {props?.defaultBankLabelData}</Text>}
+                      </View>
                     </View>
                     <View style={styles.rightArrowContainer}>
                       <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
@@ -243,7 +265,10 @@ const PaymentView = (props: PaymentInterface) => {
                   <TouchableOpacity onPress={props.handleDefaultCard} style={styles.bankAccountContainer}>
                     <View style={styles.bankAccountImageContain}>
                       <Image style={styles.bankAccountimageStyle} source={DEFAULT_CARD_ICON} />
-                      <Text style={styles.bankAccountTextStyle}>{strings.defaultCardLabel}</Text>
+                      <View>
+                        <Text style={styles.bankAccountTextStyle}>{strings.defaultCardLabel}</Text>
+                        {props?.defaultCardLabelData && <Text style={[styles.bankAccountTextStyle, { color: colors.inputLabelColor, fontSize: verticalScale(12), fontFamily: fonts.light, textTransform: 'uppercase' }]}>{props?.defaultCardLabelData}</Text>}
+                      </View>
                     </View>
                     <View style={styles.rightArrowContainer}>
                       <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
@@ -259,7 +284,7 @@ const PaymentView = (props: PaymentInterface) => {
                       <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
                     </View>
                   </TouchableOpacity>
-                </View>
+                </View> */}
                 <View style={{ marginVertical: verticalScale(15) }}>
                   <Button
                     buttonText={strings.createListing}

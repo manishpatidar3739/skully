@@ -101,6 +101,7 @@ export const CHECKED_TERMS_ICON = require('../assets/Sell/checkedterms.png');
 export const UN_CHECKED_TERMS_ICON = require('../assets/Sell/unchecked.png');
 export const STRAIGHT_LINE_IMAGE = require('../assets/Sell/straightline.png');
 export const VERIFY_IMAGE = require('../assets/Sell/verify.png');
+export const WITHDRAW_IMAGE = require('../assets/Sell/money-withdrawal.png');
 
 // Profile
 export const NOTIFICATION_ICON = require('../assets/Profile/notification.png');
@@ -179,6 +180,10 @@ export const CHECK_IMAGE = require('../assets/MyAddress/check.png');
 export const BANK_CARD_ICON = require('../assets/CardDetails/bank.png');
 export const BANL_CARD_IMAGE = require('../assets/CardDetails/citibank.png');
 export const MENU_DOT_CARD = require('../assets/CardDetails/cardmenu.png');
+export const VISA_IMAGE = require('../assets/CardDetails/visa.png');
+export const MASTERCARD_IMAGE = require('../assets/CardDetails/mastercard.png');
+export const AMEX_IMAGE = require('../assets/CardDetails/amex.png');
+export const DISCOVER_IMAGE = require('../assets/CardDetails/discover.png');
 
 // content detail
 export const SELLER_INFO = require('../assets/ContentDetail/sellerinfo.png');

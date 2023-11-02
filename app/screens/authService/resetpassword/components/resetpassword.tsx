@@ -9,6 +9,7 @@ import { Formik } from "formik";
 import Header from "../../../../components/Header";
 import { BACK_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
+import { colors } from "../../../../theme/colors";
 
 export interface resetPasswordOb {
   newPassword: string,

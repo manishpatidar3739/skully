@@ -14,6 +14,7 @@ import AnimatedLottieView from "lottie-react-native";
 import { NO_SHIPPING } from "../../../../theme/lottiejson";
 
 interface CheckoutScreenInterface {
+  defaultCardLabelData: any;
   handlePurchase: ((event: GestureResponderEvent) => void) | undefined;
   handleCheckoutEdit: any;
   handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
@@ -25,6 +26,7 @@ interface CheckoutScreenInterface {
   renderItem(item: any, index: number): React.ReactElement<any, string | React.JSXElementConstructor<any>> | null;
   scrollX: any;
   currentIndex: any;
+  defaultBankLabelData: any;
   shippingAddress: any;
   handleBankDetails: ((event: GestureResponderEvent) => void) | undefined;
   handleDefaultCard: ((event: GestureResponderEvent) => void) | undefined;
@@ -123,7 +125,7 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
             </TouchableOpacity>
           </View>
           {props?.shippingAddress ? <View style={styles.priceDetailContainer}>
-            <Text numberOfLines={1} style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy,textTransform:'capitalize', width:'50%' }]}>{props?.shippingAddress?.fullname}</Text>
+            <Text numberOfLines={1} style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, textTransform: 'capitalize', width: '50%' }]}>{props?.shippingAddress?.fullname}</Text>
             <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.shippingAddress?.line1}</Text>
             <Text style={styles.priceDetailTextStyle}>{props?.shippingAddress?.city}  • {props?.shippingAddress?.pincode}  • {props?.shippingAddress?.state}</Text>
             {/* <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.shippingAddress?.country}</Text> */}
@@ -138,6 +140,7 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
             </View>
           }
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
+          {/* 
           <View style={styles.priceDetailHeadingView}>
             <Text style={styles.priceDetailHeadingText}>{strings.selectPaymentMethodLabel}</Text>
           </View>
@@ -145,7 +148,10 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
             <TouchableOpacity onPress={props.handleBankDetails} style={styles.bankAccountContainer}>
               <View style={styles.bankAccountImageContain}>
                 <Image style={[styles.bankAccountimageStyle, { tintColor: colors.bankIconColor }]} source={BANK_ICON} />
+                <View>
                 <Text style={styles.bankAccountTextStyle}>{strings.bankAccountLabel}</Text>
+               {props?.defaultBankLabelData && <Text style={[styles.bankAccountTextStyle, { color: colors.inputLabelColor, fontSize: verticalScale(12), fontFamily: fonts.light, textTransform: 'uppercase' }]}>A/C - {props?.defaultBankLabelData}</Text>}
+                </View>
               </View>
               <View style={styles.rightArrowContainer}>
                 <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
@@ -155,14 +161,17 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
             <TouchableOpacity onPress={props.handleDefaultCard} style={styles.bankAccountContainer}>
               <View style={styles.bankAccountImageContain}>
                 <Image style={styles.bankAccountimageStyle} source={DEFAULT_CARD_ICON} />
-                <Text style={styles.bankAccountTextStyle}>{strings.defaultCardLabel}</Text>
+                <View>
+                  <Text style={styles.bankAccountTextStyle}>{strings.defaultCardLabel}</Text>
+               {props.defaultCardLabelData && <Text style={[styles.bankAccountTextStyle, { color: colors.inputLabelColor, fontSize: verticalScale(12), fontFamily: fonts.light, textTransform: 'uppercase' }]}>{props?.defaultCardLabelData}</Text>}
+                </View>
               </View>
               <View style={styles.rightArrowContainer}>
                 <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
               </View>
             </TouchableOpacity>
             <Image style={[styles.borderStyles, { marginTop: 0 }]} source={LINE_IMAGE} />
-            {/* <TouchableOpacity style={styles.bankAccountContainer}>
+            <TouchableOpacity style={styles.bankAccountContainer}>
               <View style={styles.bankAccountImageContain}>
                 <Image style={[styles.bankAccountimageStyle, { tintColor: colors.blackCommonColor }]} source={ADD_ICON} />
                 <Text style={styles.bankAccountTextStyle}>{strings.addNewLabel}</Text>
@@ -170,8 +179,8 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
               <View style={styles.rightArrowContainer}>
                 <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
               </View>
-            </TouchableOpacity> */}
-          </View>
+            </TouchableOpacity>
+          </View> */}
           <Button
             buttonText={strings.purchaseLabel}
             onPress={props.handlePurchase}

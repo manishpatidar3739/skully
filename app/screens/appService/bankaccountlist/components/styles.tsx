@@ -39,10 +39,10 @@ const styles = StyleSheet.create({
   },
   backIconContainer: {
     flexDirection: 'row',
-    paddingVertical: verticalScale(20)
+    paddingVertical: verticalScale(20),
   },
   headerTextView: {
-    flex: 4,
+    flex: 4.5,
     justifyContent: 'center',
   },
   backIconStyle: {
@@ -56,19 +56,20 @@ const styles = StyleSheet.create({
     textTransform:'capitalize'
   },
   headerImageView: {
-    flex: 2,
+    flex: 1.5,
   },
   dateGreyTextStyle: {
     fontFamily: fonts.light,
     color: colors.commonWhiteColor,
     fontSize: verticalScale(14),
-    paddingVertical: 2
+    paddingVertical: 2,
+    
   },
   listMainContainer: {
     paddingVertical: verticalScale(10),
     borderRadius: verticalScale(6),
     marginTop: verticalScale(10),
-    flexDirection: 'row'
+    flexDirection: 'row',
   },
   nameTextStyle: {
     fontFamily: fonts.heavy,
@@ -123,6 +124,7 @@ const styles = StyleSheet.create({
     width:  verticalScale(150),
     position:'absolute',
     zIndex:9999,
+    bottom:-10,
     backgroundColor: colors.commonWhiteColor,
   },
   menuOptionItem: {

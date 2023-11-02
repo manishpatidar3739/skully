@@ -38,7 +38,7 @@ export async function apiCall(method: string, url: string, data: any = null, hea
                         // // Handle errors based on status codes here
                         if (error.response.status === 401) {
                             // Handle 404 error
-                            reject(error.response.data);
+                            // reject(error.response.data);
                         } else if (error.response.status === 500) {
                             // Handle 500 error
                             reject(error.response.data);

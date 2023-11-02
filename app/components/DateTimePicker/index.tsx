@@ -61,6 +61,7 @@ export default function DateTimePicker(props: RNDatePickerProps) {
     hideTimePicker();
   };
   const colorScheme = Appearance.getColorScheme();
+  console.log("🚀 ~ file: index.tsx:64 ~ DateTimePicker ~ colorScheme:", colorScheme)
 
   return (
     <>

@@ -17,6 +17,27 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primaryThemeGradient,
     paddingHorizontal: verticalScale(0),
   },
+  sellerInfoDescription: {
+    fontFamily: fonts.light,
+    color: colors.commonWhiteColor,
+    fontSize: verticalScale(15)
+  },
+  modalContain: {
+    justifyContent: 'flex-end',
+    height: '100%',
+    backgroundColor: colors.primaryThemeGradient
+  },
+  sellerModalMainContainer: {
+    height: Platform.OS == 'ios' ? '95%' : '98%',
+    backgroundColor: colors.secondaryThemeColor,
+    borderTopLeftRadius: verticalScale(10),
+    borderTopRightRadius: verticalScale(10),
+    justifyContent: 'flex-end'
+  },
+  infoImageStyle: {
+    width: verticalScale(25),
+    height: verticalScale(25)
+  },
   secondContainer: {
     flex: 5.4,
     backgroundColor: colors.primaryThemeGradient,

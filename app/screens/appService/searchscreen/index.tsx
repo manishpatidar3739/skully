@@ -70,7 +70,7 @@ const SearchScreen = (props:any) => {
           setRecentViewedLabel(res?.data?.metadata?.section_names?.search_page_recently_viewed);
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');

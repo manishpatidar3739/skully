@@ -22,6 +22,7 @@ interface RNDropDownProps {
   isDropDownText?: any;
   notValidWithFormik?: any;
   isError?: any;
+  selectedValueStyle?: any;
   dropDownImageStyle?: any;
 }
 const DropDownView = (props: RNDropDownProps) => {
@@ -61,7 +62,7 @@ const DropDownView = (props: RNDropDownProps) => {
           }
           <Dropdown
             style={[styles.dropdown, props.dropDownMainStyle]}
-            selectedTextStyle={styles.selectedTextStyle}
+            selectedTextStyle={[styles.selectedTextStyle,props.selectedValueStyle]}
             iconStyle={[styles.iconStyle,props.dropDownImageStyle]}
             placeholderStyle={[styles.placeholderStyle, props.placeHolderMainStyle]}
             search={true}

@@ -26,23 +26,23 @@ const styles = StyleSheet.create({
   headerContainer: {
     flex: 0.4,
     alignItems: 'center',
-    backgroundColor: colors.primaryThemeGradient
+    backgroundColor: colors.primaryThemeGradient,
   },
   secondContainer: {
     flex: 5.6,
     width: "100%",
     alignItems: "center",
-    paddingHorizontal: verticalScale(20),
     borderTopRightRadius: verticalScale(20),
     borderTopLeftRadius: verticalScale(20),
     backgroundColor: colors.secondaryThemeColor
   },
   backIconContainer: {
     flexDirection: 'row',
-    paddingVertical: verticalScale(20)
+    paddingVertical: verticalScale(20),
+    paddingHorizontal:verticalScale(20)
   },
   headerTextView: {
-    flex: 4,
+    flex: 4.5,
     justifyContent: 'center',
   },
   backIconStyle: {
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     textTransform:'capitalize'
   },
   headerImageView: {
-    flex: 2,
+    flex: 1.5,
   },
   dateGreyTextStyle: {
     fontFamily: fonts.light,
@@ -68,12 +68,16 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(10),
     borderRadius: verticalScale(6),
     marginTop: verticalScale(10),
-    flexDirection: 'row'
+    flexDirection: 'row',
+    paddingHorizontal:20,
+    zIndex:0
   },
   nameTextStyle: {
     fontFamily: fonts.heavy,
     fontSize: verticalScale(20),
-    color: colors.commonWhiteColor
+    color: colors.commonWhiteColor,
+    textTransform:'capitalize',
+    width:verticalScale(120)
   },
   menuIconStyle: {
     width: verticalScale(24),
@@ -82,6 +86,8 @@ const styles = StyleSheet.create({
   addNewAddressView: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingHorizontal:20,
+    marginTop:20,
   },
   imageBackGroundStyle: {
     width: verticalScale(65),
@@ -117,23 +123,34 @@ const styles = StyleSheet.create({
   bankMenuIconView: {
     flex: 0.5,
     justifyContent: 'flex-start',
-    alignItems: 'flex-end'
+    alignItems: 'flex-end',
   },
   mainMenuModalView: {
     width:  verticalScale(150),
     position:'absolute',
-    zIndex:9999,
+    right:20,
+    bottom:-10,
+    zIndex:999999,
     backgroundColor: colors.commonWhiteColor,
   },
   menuOptionItem: {
     paddingVertical:verticalScale(15),
     alignItems:'center',
-    justifyContent:'center'
+    justifyContent:'center',
+    zIndex:9999999
   },
   menuOptionText: {
     fontFamily:fonts.light,
     color:colors.blackCommonColor
-  }
+  },
+  menuEditOptionText: {
+    fontFamily:fonts.light,
+    color:colors.commonWhiteColor
+  },
+  modalMainContainer: {
+    backgroundColor: colors.primaryRedColor,
+    borderRadius: verticalScale(10)
+  },
 });
 
 export default styles;

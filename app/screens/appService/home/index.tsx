@@ -60,8 +60,8 @@ const Home = () => {
           setYourLikesLabel(res?.data?.metadata?.section_names?.home_page_your_likes);
         }
       } catch (error: any) {
-        console.log("🚀 ~ file: index.tsx:64 ~ handleList ~ error:", error)
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // console.log("🚀 ~ file: index.tsx:64 ~ handleList ~ error:", error)
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -84,7 +84,7 @@ const Home = () => {
           setLookingForYouLabel(res?.data?.metadata?.section_names?.home_page_waylf)
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');

@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Image, Text, View } from "react-native";
+import { Image, Text, TouchableOpacity, View } from "react-native";
 import NotificationListView from "./components/notificationlist";
 import styles from "./components/styles";
 import { LINE_IMAGE, NOTIFICATION_MENU_ICON, USER_ICON } from "../../../theme/constantImages";
-import { useIsFocused } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { UserContext } from "../../../utils/UserContext";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
@@ -15,7 +15,7 @@ const NotificationList = () => {
   const [isLoading, setIsLoading] = useState(true)
   const isFocused = useIsFocused();
   const { userData }: any = useContext(UserContext);
-
+  const navigation:any = useNavigation();
   useEffect(() => {
     handleList();
   }, [isFocused]);
@@ -43,26 +43,33 @@ const NotificationList = () => {
     }
   }
 
-  function handleNotification({item,index}:any) {
+  function handleNotification({ item, index }: any) {
     return (
-      <View style={styles.mainNotificationContain}>
+      <TouchableOpacity onPress={() => handleProfile(item)} style={styles.mainNotificationContain}>
         <View style={styles.notificationContainer}>
           <View style={[styles.notificationContainer, { flex: 5.5 }]}>
             <ImageLoader mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.notification_sender_profile_picture_url }} />
             <Text numberOfLines={2} style={styles.notificationDecrptn}>{item?.attributes?.message}</Text>
           </View>
           <View style={{ flex: 0.5 }}>
-            <Image style={styles.menuIconStyle} source={NOTIFICATION_MENU_ICON} />
+            {/* <Image style={styles.menuIconStyle} source={NOTIFICATION_MENU_ICON} /> */}
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
-      </View>
+      </TouchableOpacity>
     )
+  }
+
+  function handleProfile(item: any) {
+    const contentData = item;
+    contentData.id = item?.attributes.notify_from_id;
+    navigation.navigate("OtherUserProfile", { data: contentData })
   }
 
   return (
     <View style={{ flex: 1 }}>
       <NotificationListView
+      
         notificationList={notificationList}
         isLoading={isLoading}
         handleNotification={handleNotification}
