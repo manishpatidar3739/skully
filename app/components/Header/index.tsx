@@ -32,6 +32,7 @@ interface HeaderInterface {
     onPressRightImage2?: any;
     isHeaderWithBackBtn?: any;
     RightImage2?: any;
+    isNotification?: any;
     RightImage3?: any;
     onPressRightImage3?: any;
     isCartCount?: any;
@@ -79,6 +80,7 @@ const Header = (props: HeaderInterface) => {
                     <TouchableOpacity onPress={props.onPressRightImage} style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {props.RightImage &&
                             <>
+                   {props?.isNotification && <View style={{position:'absolute',backgroundColor:colors.commonRedColor,height:5,width:5,borderRadius:20,right:10,bottom:20,zIndex:9999}} />}
                                 <Image
                                     resizeMode={"contain"}
                                     style={[leftRightImage, props.rightImageStyle1]}

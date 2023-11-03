@@ -689,8 +689,8 @@ const OtherUserProfile = (props: any) => {
               </View>
             </View>
             <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}>
-              <Text style={[styles.sellerInfoDescription, { textAlign: otherUserProfile?.attributes?.bio ? 'left' : 'center' }]}>
-                {otherUserProfile?.attributes?.bio ? otherUserProfile?.attributes?.bio : "There is no seller policy"}
+              <Text style={[styles.sellerInfoDescription, { textAlign: otherUserProfile?.attributes?.sell_policy ? 'left' : 'center' }]}>
+                {otherUserProfile?.attributes?.sell_policy ? otherUserProfile?.attributes?.sell_policy : "There is no seller policy"}
               </Text>
             </View>
           </View>

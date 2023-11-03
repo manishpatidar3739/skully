@@ -32,7 +32,16 @@ interface CheckoutScreenInterface {
   handleDefaultCard: ((event: GestureResponderEvent) => void) | undefined;
 }
 
+
 const CheckoutScreen = (props: CheckoutScreenInterface) => {
+  function convertToCurrencyFormat(originalValue: any) {
+    if (originalValue) {
+      const floatValue = parseFloat(originalValue.replace('$ ', ''));
+      const roundedValue = floatValue.toFixed(2);
+      const convertedValue = `$ ${roundedValue}`;
+      return convertedValue;
+    }
+  }
   return (
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
@@ -104,7 +113,7 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
           <View style={styles.priceDetailContainer}>
             <View style={styles.priceDetailSecondContainer}>
               <Text style={styles.priceDetailTextStyle}>Price ({props?.checkoutDetail?.attributes?.item_count} Items)</Text>
-              <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.items_total_price}</Text>
+              <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.items_total_price ? convertToCurrencyFormat(props?.checkoutDetail?.attributes?.items_total_price):""}</Text>
             </View>
             <View style={styles.deliveryChargesContain}>
               <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
@@ -113,7 +122,7 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
             <Image style={styles.lineStyles} source={LINE_IMAGE} />
             <View style={styles.deliveryChargesContain}>
               <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalLabel}</Text>
-              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.checkoutDetail?.attributes?.total_price}</Text>
+              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.checkoutDetail?.attributes?.total_price ? convertToCurrencyFormat(props?.checkoutDetail?.attributes?.total_price): ""}</Text>
             </View>
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />

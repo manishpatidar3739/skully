@@ -85,9 +85,9 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
             <TouchableOpacity onPress={props.handleDeleteMessage} style={styles.menuOptionItem}>
               <Text style={styles.menuOptionText}>Delete all Message</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.menuOptionItem}>
+            {/* <TouchableOpacity style={styles.menuOptionItem}>
               <Text style={styles.menuOptionText}>Report the user</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
           </View>
           }

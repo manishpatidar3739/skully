@@ -45,7 +45,8 @@ const NotificationList = () => {
 
   function handleNotification({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleProfile(item)} style={styles.mainNotificationContain}>
+    <>
+    <TouchableOpacity onPress={() => handleProfile(item)} style={[styles.mainNotificationContain,{ backgroundColor: item?.attributes?.read ? '#FBF9F1' : '#F5F3E7' }]}>
         <View style={styles.notificationContainer}>
           <View style={[styles.notificationContainer, { flex: 5.5 }]}>
             <ImageLoader mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.notification_sender_profile_picture_url }} />
@@ -55,15 +56,35 @@ const NotificationList = () => {
             {/* <Image style={styles.menuIconStyle} source={NOTIFICATION_MENU_ICON} /> */}
           </View>
         </View>
-        <Image style={styles.borderStyles} source={LINE_IMAGE} />
       </TouchableOpacity>
+        <Image style={styles.borderStyles} source={LINE_IMAGE} />
+        </>
     )
   }
 
-  function handleProfile(item: any) {
-    const contentData = item;
-    contentData.id = item?.attributes.notify_from_id;
-    navigation.navigate("OtherUserProfile", { data: contentData })
+  async function handleProfile(item: any) {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('PUT', apiEndPoints.READ_UNREADNOTIFICATION + item?.id +'/mark_read', null, header);
+        console.log("READ_UNREADNOTIFICATION ~ res:", res)
+        if (res.status == 200) {
+          const contentData = item;
+          contentData.id = item?.attributes.notify_from_id;
+          navigation.navigate("OtherUserProfile", { data: contentData })
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  
   }
 
   return (

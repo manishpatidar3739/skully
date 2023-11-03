@@ -24,9 +24,10 @@ import OtpComponent from "../../../components/OtpVerification";
 import OTPInputView from "@twotalltotems/react-native-otp-input";
 import { Alert } from "react-native";
 import FlashMessage from 'react-native-flash-message';
+import { useAuth } from "../../../contexts/Auth";
 
 const EditProfile = () => {
-  const { userData, setUserData }: any = useContext(UserContext);
+  const { userData, setUserData, setProductData }: any = useContext(UserContext);
   const [loading, setLoading] = useState(false);
   const navigation: any = useNavigation();
   const [filterCountryData, setFilterCountryData] = useState<any>(CountryCode);
@@ -193,7 +194,7 @@ const EditProfile = () => {
   function handleDeleteAccount() {
     setDeleteConfirmationModal(true);
   }
-  
+
   function handleBioData(e: string) {
     setBioData(e);
   }
@@ -294,6 +295,38 @@ const EditProfile = () => {
       return null;
     }
   };
+  const auth = useAuth();
+
+  async function handleDeleteConfirmAccount() {
+    setIsLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('DELETE', apiEndPoints.DELETE_ACCOUNT, null, header);
+        if (res.status == 200) {
+          setIsLoading(false);
+          auth.signOut()
+          await setUserData([]);
+          await setProductData([]);
+          setDeleteConfirmationModal(false);
+          await AsyncStorage.removeItem('userData');
+          await AsyncStorage.removeItem('userToken');
+          showCustomAlertMessage('Success', 'Account Deleted successfully', 'success')
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        showCustomAlertMessage('Error', error.errors[0], 'danger', '', 'top', '', 2500, { height: 110 });
+      }
+    } catch (error: any) {
+      setIsLoading(false);
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger', '', 'top', '', 2500, { height: 110 });
+    }
+  }
 
   // Example usage:
   const formattedNumber = formatPhoneNumber(userData?.data?.data?.attributes?.phone_number);
@@ -342,6 +375,8 @@ const EditProfile = () => {
                 buttonText={strings.yesDeleteAccountLabel}
                 buttonType={'primary'}
                 style={{ width: '70%' }}
+                onPress={() => handleDeleteConfirmAccount()}
+                loading={isLoading}
               />
               <Button
                 buttonText={strings.cancelLabel}

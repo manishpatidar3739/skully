@@ -34,7 +34,7 @@ const Notifications = (props: notificationInterface) => {
             <View style={{ flexDirection: 'row', paddingTop: verticalScale(20), justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: verticalScale(20) }}>
               <Text style={styles.pushnotificationText}>{strings.pushNotifications}</Text>
               <TouchableOpacity onPress={props.handleEnableNotification}>
-                <Image resizeMode="contain" style={{ width: verticalScale(45), height: verticalScale(45) }} source={props.toggleNotification ? NOTIFICATION_TOGGLE_DISABLE : NOTIFICATION_TOGGLE} />
+                <Image resizeMode="contain" style={{ width: verticalScale(45), height: verticalScale(45) }} source={props.toggleNotification ? NOTIFICATION_TOGGLE: NOTIFICATION_TOGGLE_DISABLE} />
               </TouchableOpacity>
             </View>
           </View>

@@ -1,5 +1,5 @@
 import React, { useCallback, useContext, useEffect, useState } from "react";
-import { Image, Keyboard, Platform, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
+import { Alert, Image, Keyboard, Platform, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import UserChatScreenView from "./components/userchatscreen";
 import { colors } from "../../../theme/colors";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -32,6 +32,7 @@ const UserChatScreen = (props: any) => {
   const [updateMessage, setUpdatedMessage]: any = useState([]);
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const [optionModal, setOptionModal] = useState(false);
+  const [channelName, setChannelName] = useState<any>('');
   const [seenLastTime, setSeenLastTime] = useState<any>('');
   const [user, updateUser] = useState({
     _id: '',
@@ -96,6 +97,7 @@ const UserChatScreen = (props: any) => {
     if (newChannel) {
       newChannel.channel.on('received', async (data: any) => {
         if (data?.history) {
+          setChannelName(data?.history[0]?.channel_name)
           const dateString = data?.receiver_last_online_at;
           const formattedDate = formatDateForChatList(dateString);
           if(data.receiver_online){
@@ -122,6 +124,7 @@ const UserChatScreen = (props: any) => {
           setMessages(result);
           setUpdatedMessage(result);
         } else if (data?.history == undefined) {
+          setChannelName(data[0]?.channel_name)
           const result = data?.map((childSnapshot: any) => {
             return (
               {
@@ -147,7 +150,6 @@ const UserChatScreen = (props: any) => {
           setUpdatedMessage(result);
         }
       });
-
     }
     return () => {
       if (newChannel) {
@@ -360,11 +362,45 @@ const UserChatScreen = (props: any) => {
 
   function handleOptionModal() {
     setOptionModal(true)
-  }
+  };
 
   function handleDeleteMessage() {
-    
+    Alert.alert(
+      '',
+      'Are you sure you want to delete all messages?',
+      [
+        { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+        { text: 'Yes', onPress: () => handleConfirmDelete() },
+      ],
+      { cancelable: false }
+    )
   }
+
+ async function handleConfirmDelete() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const firstAsLast = messages[0];
+        const params = {
+          channel_name: channelName,
+        };
+      const res =  await apiCall('DELETE', apiEndPoints.DELETE_ALL_MESSAGES, params, header);
+      if (res.status == 200) {
+        setOptionModal(false);
+        navigation.navigate("Chat")
+      }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
   return (
     <TouchableWithoutFeedback style={{ flex: 1, backgroundColor: 'red' }} onPress={() => Keyboard.dismiss()}>

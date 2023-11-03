@@ -9,6 +9,7 @@ import { BACK_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { fonts } from "../../../../theme/Fonts";
+import { colors } from "../../../../theme/colors";
 
 const SellerPolicyScreen = (props: any) => {
   return (
@@ -38,6 +39,9 @@ const SellerPolicyScreen = (props: any) => {
           <RNTextInput
             mainContainerInput={styles.mainInputContainer}
             editable={true}
+            value={props.sellerPolicy}
+            onChangeText={props.handleChangePolicy}
+            textInputContainer={{ color:'red' }}
             style={{
               fontFamily: fonts.light,
               paddingRight: verticalScale(10),
@@ -49,7 +53,9 @@ const SellerPolicyScreen = (props: any) => {
           />
           <Button
             buttonText={strings.saveLabel}
-            loading={props.loading}
+            loading={props.sellerPolicy ? false : true}
+            isButtonDisabled={props.sellerPolicy ? false : true}
+            onPress={props.handleSavePolicy}
             style={{ marginTop: verticalScale(20) }}
           />
         </View>

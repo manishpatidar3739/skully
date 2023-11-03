@@ -179,6 +179,7 @@ const CreateNewListingScreen = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.CREATE_HAT_DATASOURCE, null, header);
+        console.log("🚀 ~ file: index.tsx:182 ~ handleFetchFilterList ~ res:", res)
         if (res.status == 200) {
           const Colors = res?.data?.filter((val: any) => val.title == 'colors')
           const Sizes = res?.data?.filter((val: any) => val.title == 'sizes')

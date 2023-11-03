@@ -36,6 +36,7 @@ interface ProfileViewInterface {
   followingCount: any;
   followerCount: any;
   suggestedForYouLabel: any;
+  isNotificationDot: any;
   purchasedHatsLabel: any;
 }
 
@@ -50,6 +51,7 @@ const ProfileView = (props: ProfileViewInterface) => {
           noMiddleLabel={true}
           RightImage={NOTIFICATION_ICON}
           RightImage2={SETTINGS_ICON}
+          isNotification={props.isNotificationDot}
           onPressRightImage={props.handleNotification}
           onPressRightImage2={props.handleLogout}
           leftHeaderContainer={{flex:1.5}}

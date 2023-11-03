@@ -32,12 +32,42 @@ const Profile = () => {
   const [followingCount, setUserFollowingCount] = useState(0);
   const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
   const [purchasedHatsLabel, setPurchasedHatsLabel] = useState('');
+  const [isNotificationDot, setIsNotificationDot] = useState(false);
   const longText = userData?.data?.data?.attributes?.bio;
   const maxLength = 95;
   const displayedContent = isExpanded ? longText : longText ? longText.slice(0, maxLength) : '';
   const toggleExpand = () => {
     setIsExpanded(!isExpanded);
   };
+
+
+  useEffect(() => {
+    handleNotificationCount();
+  }, [isFocused]);
+
+  async function handleNotificationCount() {
+    // setIsLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
+        console.log("SEND_NOTIFICATION~ res:", res)
+        if (res.status == 200) {
+        const iscount =res.data.data.filter((val:any) => val.attributes.read == false) 
+        setIsNotificationDot(iscount.length > 0 ? true : false)
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
 
   async function handleLogout(params: any) {
@@ -323,6 +353,7 @@ const Profile = () => {
         handleSuggestedList={handleSuggestedList}
         handleReviewList={handleReviewList}
         handleNotification={handleNotification}
+        isNotificationDot={isNotificationDot}
         purchasedHatsLabel={purchasedHatsLabel}
         maxLength={maxLength}
         longText={longText}

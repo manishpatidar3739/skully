@@ -280,7 +280,7 @@ const SellScreen = (props: any) => {
 
   useEffect(() => {
     setTimeout(() => {
-      setTermsAndConfitionModal(false);
+      setTermsAndConfitionModal(true);
     }, 1500);
   }, [])
 

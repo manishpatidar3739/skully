@@ -60,7 +60,6 @@ const ChatScreen = () => {
       }
       try {
         const res: any = await apiCall('GET', apiEndPoints.CHAT_LISTING, null, header);
-        console.log("CHAT_LISTING ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false)
           setRefreshing(false);
@@ -77,6 +76,9 @@ const ChatScreen = () => {
           const sortedList: any = formattedList.slice().sort((a: any, b: any) => new Date(b.attributes.last_chat_message_at) - new Date(a.attributes.last_chat_message_at));
           setChattingList(sortedList)
           setChattingListData(sortedList);
+          } else {
+            setChattingList([])
+            setChattingListData([]);
           }
         }
       } catch (error: any) {

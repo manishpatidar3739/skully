@@ -257,8 +257,8 @@ const ContentDetail = (props: any) => {
               </View>
             </View>
             <View style={{ flex: 5.8, paddingHorizontal: verticalScale(20) }}>
-              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.uploaded_by?.bio ? 'left' : 'center' }]}>
-                {contentData?.attributes?.uploaded_by?.bio ? contentData?.attributes?.uploaded_by?.bio : "There is no seller info"}
+              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.seller_policy ? 'left' : 'center' }]}>
+                {contentData?.attributes?.seller_policy ? contentData?.attributes?.seller_policy : "There is no seller info"}
               </Text>
             </View>
           </View>

@@ -48,9 +48,8 @@ export default {
     ORDER_DETAILS: '/api/v1/seller/orders/',
     BANK_CARD_LIST_CREATE: '/api/v1/user_bank_cards',
     BANK_LIST_CREATE: '/api/v1/user_bank_accounts',
-
-
-    EVENT_HANDLER_STRIPE: '/api/v1/payment_webhooks/event_tracker',
-
-
+    CREATE_SELLER_POLICY: '/api/v1/user_settings',
+    DELETE_ACCOUNT: '/auth',
+    DELETE_ALL_MESSAGES: '/api/v1/chat_messages/delete_messages',
+    READ_UNREADNOTIFICATION: '/api/v1/notifications/',
 }

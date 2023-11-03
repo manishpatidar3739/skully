@@ -117,6 +117,12 @@ const CartScreenView = (props: any) => {
     navigation.navigate("ContentDetail", { data: item })
   };
 
+  function convertToCurrencyFormat(originalValue: any) {
+    const floatValue = parseFloat(originalValue.replace('$ ', ''));
+    const roundedValue = floatValue.toFixed(2);
+    const convertedValue = `$ ${roundedValue}`;
+    return convertedValue;
+  }
   function handleCartItem({ item, index }: any) {
     const array = Array.from({ length: item?.attributes?.available_quantity }, (_, i) => i + 1);
     const quantityOptions = array; // You can customize the options
@@ -174,7 +180,7 @@ const CartScreenView = (props: any) => {
                 <Text style={styles.itemTextStyle}>{item?.attributes?.item_count} Item</Text>
               </View>
               <View style={styles.priceMainContainer}>
-                <Text style={styles.mainHatTextStyle}>{item?.attributes?.items_total_price}</Text>
+                <Text style={styles.mainHatTextStyle}>{convertToCurrencyFormat(item?.attributes?.items_total_price)}</Text>
                 <View style={styles.shippingContainer}>
                   <Text style={styles.shippingTextStyle}>Shipping:</Text>
                   <Text style={[styles.itemTextStyle, { fontSize: verticalScale(15) }]}> {item?.attributes?.shipping_price}</Text>
