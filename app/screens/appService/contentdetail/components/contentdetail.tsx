@@ -108,6 +108,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
+              scrollEnabled={false}
               renderItem={({item}:any) => {
                 return (
                   <View style={styles.sizeViewContainer}>

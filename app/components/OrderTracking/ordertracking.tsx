@@ -21,19 +21,19 @@ export default function TrackingStatus(props: any) {
     function getOrderStatusValue(orderstatus: any) {
         switch (orderstatus) {
             case 'ordered':
-                return 1;
+                return 0;
             case 'packed':
-                return 2;
+                return 1;
             case 'shipped':
-                return 3;
+                return 2;
             case 'delivered':
-                return 4;
+                return 3;
             default:
                 return 0; // or any other default value if needed
         }
     };
    
-    const [activeIndex, setActive] = useState(getOrderStatusValue(props.orderstatus) - 1);
+    const [activeIndex, setActive] = useState(getOrderStatusValue(props?.orderstatus));
 
     const setActiveIndex = (val: any) => {
         LayoutAnimation.easeInEaseOut();

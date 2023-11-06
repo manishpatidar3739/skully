@@ -670,6 +670,7 @@ const OtherUserProfile = (props: any) => {
             </View>
           </View>
         </Modal>
+       
         <Modal
           isVisible={sellerInfoModal}
           onBackdropPress={() => setSellerInfoModal(false)}
@@ -695,6 +696,8 @@ const OtherUserProfile = (props: any) => {
             </View>
           </View>
         </View></Modal>
+
+
       </Modal>
 
    

@@ -206,9 +206,9 @@ const styles = StyleSheet.create({
   },
   firstModalContainer: {
     flex: 0.2,
-    padding: verticalScale(20),
-    alignItems: 'flex-start',
     flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: verticalScale(20),
   },
   sellerInfoDescription: {
     fontFamily: fonts.light,
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     height: '100%',
     backgroundColor: colors.primaryThemeGradient
-  }
+  },
 });
 
 export default styles;

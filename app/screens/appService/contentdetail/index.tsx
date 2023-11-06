@@ -239,31 +239,32 @@ const ContentDetail = (props: any) => {
         hatDetail={hatDetail}
       />
       <Modal
-        isVisible={sellerInfoModal}
-        style={{ margin: 0 }}
-        onBackdropPress={() => setSellerInfoModal(false)}
-      >
-        <View style={styles.modalContain}>
+          isVisible={sellerInfoModal}
+          onBackdropPress={() => setSellerInfoModal(false)}
+          style={{ margin: 0, justifyContent: 'flex-end' }}
+        >
+       <View style={styles.modalContain}>
           <View style={styles.sellerModalMainContainer}>
 
-            <View style={styles.firstModalContainer}>
+            <View style={[styles.firstModalContainer,{flex:0.8}]}>
               <View style={{ flex: 2.2 }}>
                 <TouchableOpacity onPress={() => setSellerInfoModal(false)}>
                   <Image style={styles.infoImageStyle} source={BACK_ICON} />
                 </TouchableOpacity>
               </View>
               <View style={{ flex: 3.8 }}>
-                <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(20) }}>{strings.sellerInfoLabel}</Text>
+                <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(20) }}>{strings.sellerPolicyLabel}</Text>
               </View>
             </View>
-            <View style={{ flex: 5.8, paddingHorizontal: verticalScale(20) }}>
-              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.seller_policy ? 'left' : 'center' }]}>
-                {contentData?.attributes?.seller_policy ? contentData?.attributes?.seller_policy : "There is no seller info"}
+            <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}>
+              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.sell_policy ? 'left' : 'center' }]}>
+                {contentData?.attributes?.sell_policy ? contentData?.attributes?.sell_policy : "There is no seller policy"}
               </Text>
             </View>
           </View>
-        </View>
-      </Modal>
+        </View></Modal>
+
+
     </View>
   );
 };

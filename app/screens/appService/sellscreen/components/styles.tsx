@@ -486,7 +486,7 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(12),
     position: 'absolute',
     bottom: -50,
-    marginBottom: verticalScale(20),
+    marginBottom: verticalScale(15),
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center'
