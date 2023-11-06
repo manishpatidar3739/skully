@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "803368409346-9og80vrqg0l3leoca4dtf0i2npcrvj25.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.Skully",
+            "certificate_hash": "954a09ab0a28a229305446763bdd0ed17936a5b4"
+          }
+        },
+        {
           "client_id": "803368409346-bsfpddtusqqj03r82mqtv7ro5v9dcqkp.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -22,7 +30,15 @@
           }
         },
         {
-          "client_id": "803368409346-evjl29vmj3c72a4m2lulkopg2eutcvd5.apps.googleusercontent.com",
+          "client_id": "803368409346-s0lq68rfcqdaj5citpme92nitd7voca6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.Skully",
+            "certificate_hash": "ef7765e3e9d0718bca01d328db4a3d76b492f228"
+          }
+        },
+        {
+          "client_id": "803368409346-gqmk6s3gocbi3oire4ppfngv0511smhn.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
@@ -37,6 +53,13 @@
             {
               "client_id": "803368409346-evjl29vmj3c72a4m2lulkopg2eutcvd5.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "803368409346-0jb1hi7f2g71qlb82rj5ebjef29e0e95.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.reactjs.native.example.Skully"
+              }
             }
           ]
         }
