@@ -159,7 +159,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                           <RNTextInput
                             textName={strings.pinCodeLabel + '*'}
                             editable={true}
-                            placeholder="Pincode"
+                            placeholder="Zipcode"
                             showLeftImage={true}
                             keyboardType="number-pad"
                             autoCapitalize="none"
@@ -235,7 +235,7 @@ const AddNewAddressView = (props: AddNewAddressInterface) => {
                       <RNTextInput
                         textName={strings.addressLine2}
                         editable={true}
-                        placeholder="Address 2"
+                        placeholder="Address 2 (apt, unit, suite)"
                         keyboardType="default"
                         textInputContainer={{ color: colors.commonWhiteColor }}
                         showLeftImage={true}

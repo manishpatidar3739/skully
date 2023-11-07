@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { FlatList, Image, TouchableOpacity, Text, View } from 'react-native';
+import { FlatList, Image, TouchableOpacity, Text, View, Linking } from 'react-native';
 import SellScreenView from "./components/sellscreen";
 import styles from "./components/styles";
 import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON } from "../../../theme/constantImages";
@@ -16,6 +16,7 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import moment from "moment";
+import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
 
 const SellScreen = (props: any) => {
   const params = props?.route?.params;
@@ -280,9 +281,13 @@ const SellScreen = (props: any) => {
 
   useEffect(() => {
     setTimeout(() => {
-      setTermsAndConfitionModal(true);
+      handleConfirmationModal()
     }, 1500);
   }, [])
+
+ async function handleConfirmationModal() {
+    setTermsAndConfitionModal(true);
+  }
 
   async function handleLogout(params: any) {
     navigation.navigate("Settings");
@@ -519,7 +524,31 @@ const SellScreen = (props: any) => {
   function handleWithdraw() {
      navigation.navigate("PayoutScreen")
   };
+ async function handleConfirmationModalAgree() {
+    setTermsAndConfitionModal(false)
+  };
 
+  const handleTermsOfServices = (params:any) => {
+    if (params == 1) {
+      const url = TERMS_OF_SERVICES; // Replace with your desired URL
+      Linking.openURL(url)
+        .then(() => {
+          // Link opened successfully
+        })
+        .catch((error) => {
+          console.error('Failed to open link: ', error);
+        });
+    } else {
+      const url = PRIVACY_POLICY; // Replace with your desired URL
+      Linking.openURL(url)
+        .then(() => {
+          // Link opened successfully
+        })
+        .catch((error) => {
+          console.error('Failed to open link: ', error);
+        });
+    }
+  };
   return (
     <View style={{ flex: 1 }}>
       <SellScreenView
@@ -580,8 +609,12 @@ const SellScreen = (props: any) => {
           <View style={styles.modalSecondContainer}>
             <Text style={styles.welcomeTextStyle}>{strings.welcomeLabel}</Text>
             <Text style={styles.termsandconditiontext}>{strings.termsAndConditions}</Text>
+            <TouchableOpacity onPress={() => handleTermsOfServices(1)}>
             <Text style={[styles.termsOfServiceStyle]}>{strings.termsofserviceslabel}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleTermsOfServices(2)}>
             <Text style={[styles.termsOfServiceStyle]}>{strings.privacyPolicyLabel}</Text>
+            </TouchableOpacity>
 
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
             <View style={{ width: '100%', alignItems: 'center', marginVertical: verticalScale(10) }}>
@@ -589,7 +622,7 @@ const SellScreen = (props: any) => {
                 buttonText={strings.agreeLabel}
                 buttonType={'primary'}
                 style={{ width: '45%' }}
-                onPress={() => setTermsAndConfitionModal(false)}
+                onPress={() => handleConfirmationModalAgree()}
               />
             </View>
             <View style={{ flexDirection: 'row' }}>

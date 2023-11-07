@@ -92,7 +92,7 @@ const SettingScreenView = (props: settingScreenInterface) => {
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
           </TouchableOpacity>
-          <View style={styles.optionContainer}>
+          {/* <View style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={PAYMENTS_SETTING_ICON} />
               <Text style={styles.optionTextStyle}>{strings.paymentsLabel}</Text>
@@ -100,7 +100,7 @@ const SettingScreenView = (props: settingScreenInterface) => {
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
-          </View>
+          </View> */}
           <TouchableOpacity onPress={props.handleAppFeedback} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={FEEDBACK_SETTING_ICON} />

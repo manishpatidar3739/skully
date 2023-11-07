@@ -33,14 +33,14 @@ const InviteFriendsView = (props: InviteFriendsInterface) => {
               <Text style={styles.pushnotificationText}>{strings.inviteFriendsBySMS}</Text>
                 <Image resizeMode="contain" style={styles.rightArrowStyle} source={RIGHT_ARROW_ICON} />
             </View>
-            <View style={styles.optionConatiner}>
+            {/* <View style={styles.optionConatiner}>
               <Text style={styles.pushnotificationText}>{strings.inviteFriendsByWhatsapp}</Text>
                 <Image resizeMode="contain" style={styles.rightArrowStyle} source={RIGHT_ARROW_ICON} />
             </View>
             <View style={styles.optionConatiner}>
               <Text style={styles.pushnotificationText}>{strings.inviteFriendsByEmail}</Text>
                 <Image resizeMode="contain" style={styles.rightArrowStyle} source={RIGHT_ARROW_ICON} />
-            </View>
+            </View> */}
           </View>
         </View>
       </KeyboardAvoidingView>

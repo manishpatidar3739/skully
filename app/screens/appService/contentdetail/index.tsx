@@ -28,7 +28,7 @@ const ContentDetail = (props: any) => {
   const params = props?.route?.params?.data
   const navigation: any = useNavigation();
   const isFocused = useIsFocused();
-  const { userData }: any = useContext(UserContext);
+  const { userData,productData, setProductData }: any = useContext(UserContext);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sellerInfoModal, setSellerInfoModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -63,6 +63,12 @@ const ContentDetail = (props: any) => {
         :
         <TouchableOpacity>
           <View key={index} style={styles.imageSliderContainer}>
+          {contentData?.attributes?.publish_status == 'sold' || contentData?.attributes?.publish_status == 'fullfilled' &&  
+          <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: 0, bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
+          <View style={styles.statusTextViewStyle}>
+             <Text style={styles.statusTextStyle}>{'Sold'}</Text>
+           </View>
+         </View>}
           <ImageLoader mainImageStyle={styles.imageSliderContainer}  source={{ uri: item?.url }} />
           </View>
         </TouchableOpacity>
@@ -115,6 +121,26 @@ const ContentDetail = (props: any) => {
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
+        if (res.status == 200) {
+          setProductData(res?.data?.data?.my_cart_items_count)
+        }
+      } catch (error: any) {
+        // console.log("🚀 ~ file: index.tsx:64 ~ handleList ~ error:", error)
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -233,6 +259,7 @@ const ContentDetail = (props: any) => {
         contentData={contentData}
         flatListRef={flatListRef}
         currentIndex={currentIndex}
+        productData={productData}
         favourite={favourite}
         handleSellerProfile={handleSellerProfile}
         handleFvrtContent={handleFvrtContent}

@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback,
   Keyboard,
+  Alert,
 } from 'react-native';
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import styles from "./components/styles";
@@ -171,6 +172,26 @@ const ListPreviewUpdate = (props: any) => {
     }
   };
 
+  async function handleConfirmDelete() {
+    const header = {
+      "Content-Type": "multipart/form-data",
+      'access-token': userData.headers['access-token'],
+      'client': userData.headers.client,
+      'uid': userData.headers.uid
+    }
+    setIsLoading(true);
+    try {
+      const res = await apiCall('DELETE', apiEndPoints.UPDATE_PUBLISH_HAT + params?.data?.id, null, header);
+      if (res.status == 200) {
+        setIsLoading(false);
+        navigation.goBack(null);
+      }
+    } catch (error: any) {
+      setIsLoading(false);
+      showCustomAlertMessage('Error', error.errors[0], 'danger');
+    }
+  };
+
 
   function handleModalClose() {
     setShowShippingModal(false)
@@ -195,6 +216,17 @@ const ListPreviewUpdate = (props: any) => {
   function handleEditButton() {
     navigation.navigate("CreateNewListing", { data: sellerHatDetail, navType: 'UpdateList' })
   }
+  function handleDeleteListing() {
+   Alert.alert(
+    '',
+    'Are you sure you want to delete listing?',
+    [
+      { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+      { text: 'Yes', onPress: () => handleConfirmDelete() },
+    ],
+    { cancelable: false }
+  )
+  }
 
   return (
     <View style={{ flex: 1 }}>
@@ -202,6 +234,7 @@ const ListPreviewUpdate = (props: any) => {
         renderItem={renderItem}
         viewConfigRef={viewConfigRef}
         onViewRef={onViewRef}
+        handleDeleteListing={handleDeleteListing}
         imageArray={imageArray}
         scrollX={scrollX}
         flatListRef={flatListRef}

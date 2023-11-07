@@ -64,7 +64,7 @@ const ForgotPasswordView = (props: ForgotPasswordInerface) => {
             </View>
           </View>
           <View>
-            <Text style={styles.descriptionTextStyle}> Simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's</Text>
+            <Text style={styles.descriptionTextStyle}></Text>
           </View>
           <Formik
             enableReinitialize

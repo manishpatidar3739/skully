@@ -37,6 +37,7 @@ const CreateNewListingScreen = (props: any) => {
   const [conditionData, setConditionData] = useState([]);
   const [styleData, setStyle] = useState([]);
   const [brand, setBrand] = useState([]);
+  const [quantity, setQuantity] = useState([]);
 
   const [selectedPlaceholder, setSelectedPlaceholder] = useState({
     color: params?.data?.attributes?.hat_color_name ? params?.data?.attributes?.hat_color_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_color_name.slice(1) : "Color",
@@ -44,6 +45,7 @@ const CreateNewListingScreen = (props: any) => {
     condition: params?.data?.attributes?.hat_condition_name ? params?.data?.attributes?.hat_condition_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_condition_name.slice(1) : "Condition",
     style: params?.data?.attributes?.hat_type_name ? params?.data?.attributes?.hat_type_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_type_name.slice(1) : "Style",
     brand: params?.data?.attributes?.hat_brand_name ? params?.data?.attributes?.hat_brand_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_brand_name.slice(1) : "Brand",
+    quantity: params?.data?.attributes?.quantity ? params?.data?.attributes?.quantity : "Quantity",
   });
 
   const [hatDetail, setHatDetail] = useState({
@@ -52,6 +54,7 @@ const CreateNewListingScreen = (props: any) => {
     hat_color_id: "",
     hat_size_id: "",
     hat_condition_id: "",
+    quantity: 0,
   });
   const stringWithoutDollar = params?.data?.attributes?.price.replace(/\$/g, '');
 
@@ -77,11 +80,11 @@ const CreateNewListingScreen = (props: any) => {
   };
 
   function handleUpload() {
+    fetchPhotos();
     setIsImageGrid(true);
   };
 
   useEffect(() => {
-    fetchPhotos();
     handleFetchFilterList();
   }, [])
 
@@ -110,14 +113,13 @@ const CreateNewListingScreen = (props: any) => {
       formdata.append("hat[buy_now_price]", price)
       formdata.append("hat[description]", description)
       formdata.append("hat[title]", title)
-      formdata.append("hat[available_quantity]", 5)
-      
-      params?.navType == 'UpdateList' ? 
-      value == 'update' ? '' : formdata.append("hat[publish_status]", value == 'save' ? 'drafted' : 'published') 
-      : 
-      formdata.append("hat[publish_status]", 'drafted')
-      for(let i=0; i<uploadImageList.length; i++)
-      {
+      formdata.append("hat[available_quantity]", hatDetail?.quantity)
+
+      params?.navType == 'UpdateList' ?
+        value == 'update' ? '' : formdata.append("hat[publish_status]", value == 'save' ? 'drafted' : 'published')
+        :
+        formdata.append("hat[publish_status]", 'drafted')
+      for (let i = 0; i < uploadImageList.length; i++) {
         formdata.append("hat[pictures][]", {
           uri: uploadImageList[i].node?.image?.uri,
           name: 'profile_image.jpg',
@@ -125,6 +127,8 @@ const CreateNewListingScreen = (props: any) => {
         })
       }
       try {
+        console.log("🚀 ~ file: index.tsx:132 ~ handleCreateNewListing ~ formdata:", formdata)
+
         if (params?.navType == 'UpdateList') {
           const res = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
           if (res.status == 200) {
@@ -132,15 +136,15 @@ const CreateNewListingScreen = (props: any) => {
             if (value === 'save') {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
               navigation.navigate("ListPreviewUpdate", { data: res?.data?.data })
-            } 
+            }
             if (value === 'publish') {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
               navigation.goBack(null);
-            } 
+            }
             if (value === 'update') {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
               navigation.goBack(null);
-            } 
+            }
           } else {
             showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
             setIsLoading(false)
@@ -155,12 +159,12 @@ const CreateNewListingScreen = (props: any) => {
             } else {
               handlePublish(res?.data?.data, formdata)
             }
-        } else {
-          showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
-          setIsLoading(false)
+          } else {
+            showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
+            setIsLoading(false)
+          }
         }
-      } 
-    } catch (error: any) {
+      } catch (error: any) {
         setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
@@ -179,35 +183,39 @@ const CreateNewListingScreen = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.CREATE_HAT_DATASOURCE, null, header);
-        console.log("🚀 ~ file: index.tsx:182 ~ handleFetchFilterList ~ res:", res)
         if (res.status == 200) {
           const Colors = res?.data?.filter((val: any) => val.title == 'colors')
           const Sizes = res?.data?.filter((val: any) => val.title == 'sizes')
           const Conditions = res?.data?.filter((val: any) => val.title == 'conditions')
           const Styles = res?.data?.filter((val: any) => val.title == 'types')
           const Brands = res?.data?.filter((val: any) => val.title == 'brands')
+          const QuantityDummyData = [{ name: 1 }, { name: 2 }, { name: 3 }, { name: 4 }, { name: 5 }]
           const modifiedColorArray = Colors[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedSizesArray = Sizes[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedConditionArray = Conditions[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedStyleArray = Styles[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedBrandArray = Brands[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
+          const modifiedQuantityArray: any = QuantityDummyData.map(({ id, name }: any) => ({ value: name, name: name }));
+          setQuantity(modifiedQuantityArray);
+          const matchedQuantityItem = modifiedQuantityArray.find((item:any) => item?.name === params?.data?.attributes?.available_quantity);
           setColorsData(modifiedColorArray);
           const matchedColorItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
           setSizeData(modifiedSizesArray)
-          const matchedSizeItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          const matchedSizeItem = modifiedSizesArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_size_name?.toLowerCase());
           setConditionData(modifiedConditionArray)
-          const matchedConditionItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          const matchedConditionItem = modifiedConditionArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_condition_name?.toLowerCase());
           setStyle(modifiedStyleArray)
-          const matchedStyleItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          const matchedStyleItem = modifiedStyleArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_type_name?.toLowerCase());
           setBrand(modifiedBrandArray)
-          const matchedBrandItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          const matchedBrandItem = modifiedBrandArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_brand_name?.toLowerCase());
           setHatDetail({
             hat_brand_id: matchedColorItem?.value,
             hat_type_id: matchedSizeItem?.value,
             hat_color_id: matchedConditionItem?.value,
             hat_size_id: matchedStyleItem?.value,
             hat_condition_id: matchedBrandItem?.value,
-          })
+            quantity: matchedQuantityItem?.value,
+          });
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -377,8 +385,8 @@ const CreateNewListingScreen = (props: any) => {
     if (isSelectedImages.length > 4) {
       showCustomAlertMessage('Warning', 'Please select up to 4 images ', 'warning', '', 'top', '', 2500, { height: 110 });
     } else {
-      if(params?.data?.attributes?.pictures){
-        const transformedArray = params?.data?.attributes?.pictures.map((item:any) => ({
+      if (params?.data?.attributes?.pictures) {
+        const transformedArray = params?.data?.attributes?.pictures.map((item: any) => ({
           isSelected: true,
           node: {
             image: {
@@ -393,7 +401,7 @@ const CreateNewListingScreen = (props: any) => {
         setUploadImageList(isSelectedImages);
         setIsImageGrid(false);
       }
-    
+
     }
   };
 
@@ -402,8 +410,8 @@ const CreateNewListingScreen = (props: any) => {
   }
 
   useEffect(() => {
-    if(params?.data?.attributes?.pictures){
-      const transformedArray = params?.data?.attributes?.pictures.map((item:any) => ({
+    if (params?.data?.attributes?.pictures) {
+      const transformedArray = params?.data?.attributes?.pictures.map((item: any) => ({
         isSelected: true,
         node: {
           image: {
@@ -451,6 +459,7 @@ const CreateNewListingScreen = (props: any) => {
           handleCreateNewListing={handleCreateNewListing}
           handleUpload={handleUpload}
           styleData={styleData}
+          quantity={quantity}
           brand={brand}
           setHatDetail={setHatDetail}
           hatDetail={hatDetail}

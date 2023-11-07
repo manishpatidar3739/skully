@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     borderWidth: 1.3,
     bottom: verticalScale(10),
     height: verticalScale(213),
-    backgroundColor: 'grey',
+    backgroundColor: colors.commonWhiteColor,
     paddingTop: verticalScale(15)
   },
 });

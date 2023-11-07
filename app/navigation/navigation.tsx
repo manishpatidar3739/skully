@@ -61,6 +61,8 @@ import ReviewListingView from '../screens/appService/reviewlisting';
 import PurchaseSoldSeeAllView from '../screens/appService/purchasesoldseeall';
 import PayoutScreenView from '../screens/appService/payoutscreen';
 import AddBankAccountScreenView from '../screens/appService/addbankaccountscreen';
+import apiEndPoints from '../utils/apiEndPoints';
+import { apiCall } from '../utils/httpClient';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
@@ -218,7 +220,7 @@ const AuthStackScreen = () => {
 
 const Route = () => {
   const { authData, loading } = useAuth();
-  const { setUserData }: any = useContext(UserContext);
+  const { setUserData, userData }: any = useContext(UserContext);
   const [isConnected, toggleConnection] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [isInternetReachable, toggleIsInternetReachable] = useState(true);
@@ -345,7 +347,7 @@ const Route = () => {
     (created) => console.log(`createChannel returned '${created}'`) // (optional) callback returns whether the channel was created, false means it already existed.
   );
 
-     
+
   PushNotification.configure({
     // (optional) Called when Token is generated (iOS and Android)
     onRegister: function (token: any) {
@@ -398,9 +400,52 @@ const Route = () => {
     requestPermissions: Platform.OS === 'ios',
   });
 
+  const [isNotificationDot, setIsNotificationDot] = useState(0);
+
+  useEffect(() => {
+    if (userData) {
+      handleNotificationCount();
+    }
+  }, [appState]);
+
+  async function handleNotificationCount() {
+    // setIsLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
+        console.log("SEND_NOTIFICATION~ res:", res)
+        if (res.status == 200) {
+          const iscount = res.data.data.filter((val: any) => val.attributes.read == false)
+          if (Platform.OS == 'ios') {
+            if (userData) {
+              console.log("iscount.length:", iscount.length)
+              PushNotificationIOS.setApplicationIconBadgeNumber(iscount.length);
+            }
+          };
+          setIsNotificationDot(iscount.length)
+        }
+      } catch (error: any) {
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
   function handleDisplayNotification(params: any) {
     try {
+      if (Platform.OS == 'ios') {
+        if (userData) {
+          console.log("isNotificationDot:", isNotificationDot)
+          PushNotificationIOS.setApplicationIconBadgeNumber(isNotificationDot);
+        }
+      };
       PushNotification.localNotification({
         /* Android Only Properties */
         channelId: 'channel-id', // (required) channelId, if the channel doesn't exist, notification will not trigger.

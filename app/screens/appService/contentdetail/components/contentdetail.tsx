@@ -2,7 +2,7 @@ import React, { LegacyRef } from "react";
 import { Image, Text, View, ScrollView, FlatList, Animated, TouchableOpacity, GestureResponderEvent } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
-import { BACK_ICON, LIKE_IMAGE, LINE_IMAGE, NO_IMAGE_PROFILE, SELLER_INFO, UN_LIKE_IMAGE } from "../../../../theme/constantImages";
+import { BACK_ICON, CART_IMAGE, LIKE_IMAGE, LINE_IMAGE, NO_IMAGE_PROFILE, SELLER_INFO, UN_LIKE_IMAGE } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
 import Button from "../../../../components/Button";
@@ -10,6 +10,7 @@ import StarRating from "../../../../components/RatingComponent/Rating";
 import ImageLoader from "../../../../components/ImageLoader/imageloader";
 
 interface ContentDetailInterface {
+  productData: any;
   hatDetail: readonly any[] | null | undefined;
   handleGoToCart: ((event: GestureResponderEvent) => void) | undefined;
   isAddedToCart: any;
@@ -32,6 +33,8 @@ interface ContentDetailInterface {
 }
 
 const ContentDetailView = (props: ContentDetailInterface) => {
+  console.log("🚀 ~ file: contentdetail.tsx:51 ~ ContentDetailView ~ props?.contentData:", props?.contentData)
+
   return (
     <View style={styles.mainContainer}>
       <View style={styles.headerContainer}>
@@ -42,16 +45,24 @@ const ContentDetailView = (props: ContentDetailInterface) => {
         </View>
         <View style={[styles.middleContainer]}>
           <TouchableOpacity onPress={props.handleSellerProfile} >
-          <ImageLoader mainImageStyle={styles.userImageStyle}  source={props?.contentData?.attributes?.uploaded_by?.profile_picture_url ? { uri:  props?.contentData?.attributes?.uploaded_by?.profile_picture_url } : NO_IMAGE_PROFILE} />
+            <ImageLoader mainImageStyle={styles.userImageStyle} source={props?.contentData?.attributes?.uploaded_by?.profile_picture_url ? { uri: props?.contentData?.attributes?.uploaded_by?.profile_picture_url } : NO_IMAGE_PROFILE} />
           </TouchableOpacity >
           <TouchableOpacity onPress={props.handleSellerProfile} style={[styles.userViewStyle]}>
             <Text style={styles.userNameStyle}>{props?.contentData?.attributes?.uploaded_by?.name}</Text>
             <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.contentData?.attributes?.uploaded_by?.rating} onRate={(e: any) => { }} />
           </TouchableOpacity >
         </View>
+        <TouchableOpacity onPress={props.handleGoToCart} style={styles.sellerInfoView}>
+          <Image style={styles.backIconStyle} source={CART_IMAGE} />
+          {props?.productData ? <View style={styles.cartItemCountContainer} >
+          <Text style={styles.countTextStyle}>{props?.productData}</Text>
+        </View>: null
+        }
+        </TouchableOpacity>
         <TouchableOpacity onPress={props.handleSellerInfo} style={styles.sellerInfoView}>
           <Image style={styles.backIconStyle} source={SELLER_INFO} />
         </TouchableOpacity>
+     
       </View>
       <View style={styles.secondContainer}>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
@@ -94,7 +105,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
           </View>
           <View style={styles.mainContentContainer}>
             <View style={styles.priceNameView}>
-              <Text numberOfLines={1} style={[styles.capNameText,{width:verticalScale(230)}]}>{props?.contentData?.attributes?.title}</Text>
+              <Text numberOfLines={1} style={[styles.capNameText, { width: verticalScale(230) }]}>{props?.contentData?.attributes?.title}</Text>
               <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.contentData?.attributes?.price}</Text>
             </View>
             <View style={{ paddingVertical: verticalScale(5) }}>
@@ -109,7 +120,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
               scrollEnabled={false}
-              renderItem={({item}:any) => {
+              renderItem={({ item }: any) => {
                 return (
                   <View style={styles.sizeViewContainer}>
                     <Text style={styles.sizeTextStyle}>
@@ -138,6 +149,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
               />
             </View> */}
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
+           {props?.contentData?.attributes?.publish_status == 'sold' || props?.contentData?.attributes?.publish_status == 'fullfilled' ? <></> :
             <View style={styles.addToCartContainer}>
               {props?.isAddedToCart ?
                 <Button
@@ -160,7 +172,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                 isButtonDisabled={true}
                 onPress={props.handleBuyNow}
               />
-            </View>
+            </View>}
           </View>
         </ScrollView>
       </View>

@@ -104,7 +104,7 @@ const PaymentView = (props: PaymentInterface) => {
                   </View>}
                 </View>} */}
 
-                {props?.soldData?.length > 0 || props?.purchaseData?.length > 0 ?
+                {/* {props?.soldData?.length > 0 || props?.purchaseData?.length > 0 ?
                   <>
                     <Text style={[styles.payoutsTextStyle, { paddingLeft: 20 }]}>Analytics:</Text>
                     <View style={{ paddingHorizontal: 0, alignItems: 'center' }}>
@@ -183,11 +183,11 @@ const PaymentView = (props: PaymentInterface) => {
                     <View style={{ backgroundColor: '#FC8267', height: verticalScale(10), width: verticalScale(10), borderRadius: verticalScale(2) }} />
                     <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12), color: colors.blackCommonColor }}> Sold price</Text>
                   </View>}
-                </View>
+                </View> */}
 
                 {props?.recentPurchaseData?.length > 0 &&
                   <>
-                    <Image style={[styles.borderStyles]} source={LINE_IMAGE} />
+                    {/* <Image style={[styles.borderStyles]} source={LINE_IMAGE} /> */}
                     <View style={styles.payoutesContainer}>
                       <Text style={styles.payoutsTextStyle}>Recent Purchase</Text>
                       <TouchableOpacity onPress={() => props.handleSeeAllPayments(props.recentPurchaseData, 'Recent Purchase', 'isPurchase')} style={styles.seeAllTextView}>

@@ -157,7 +157,7 @@ const strings = new LocalizedStrings({
         saveAddressLabel: "Save Address",
         fullNameLabel: "Full Name",
         phoneNumberLabel: "Phone Number",
-        pinCodeLabel: "Pin Code",
+        pinCodeLabel: "Zip Code",
         stateLabel: "State",
         cityLabel: "City",
         addressLine1: "Address line 1",

@@ -27,6 +27,7 @@ interface CreateNewListingInterface {
   handleUpload: any;
   styleData: any;
   isLoading: any;
+  quantity: any;
   brand: any;
   hatDetail: any;
   params: any;
@@ -268,7 +269,8 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             />
                           </View>
                         </View>
-                        <View style={{ flex: 3 }}>
+                        <View style={styles.boxContainer}>
+                          <View style={{ flex: 3 }}>
                           <Dropdown
                             dropDownMainStyle={styles.dropdownContainer}
                             dropDownLabelText={'Brand'}
@@ -284,6 +286,24 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             data_list={props.brand}
                             isMultiple={false}
                           />
+                          </View>
+                          <View style={{ flex: 3 }}>
+                          <Dropdown
+                            dropDownMainStyle={styles.dropdownContainer}
+                            dropDownLabelText={'Quantity'}
+                            placeholder={props?.selectedPlaceholder?.quantity}
+                            renderSelectedItem={(value: any) => {
+                              props.setHatDetail({
+                                ...props.hatDetail,
+                                quantity: value?.value,
+                              })
+                            }}
+                            labelField={"name"}
+                            isDropDownText={false}
+                            data_list={props.quantity}
+                            isMultiple={false}
+                          />
+                          </View>
                         </View>
                         <View style={styles.boxContainer}>
                           {props?.params?.navType == "UpdateList" ?

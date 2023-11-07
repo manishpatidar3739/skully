@@ -132,7 +132,7 @@ const Listings = (props: ListingsInterface) => {
             renderItem={props.handleactiveListings}
           />}
 
-{props?.publishedHat?.length > 0 &&
+{/* {props?.publishedHat?.length > 0 &&
           <>
             <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
@@ -143,9 +143,9 @@ const Listings = (props: ListingsInterface) => {
               </TouchableOpacity>
             </View>
           </>
-        }
+        } */}
 
-        {props?.isLoading ?
+        {/* {props?.isLoading ?
           <View style={{ alignItems: 'center' }}>
             <FlatList
               data={[{}, {}, {}, {}, {}, {}]}
@@ -180,7 +180,7 @@ const Listings = (props: ListingsInterface) => {
             }}
             contentContainerStyle={{ paddingBottom: verticalScale(10) }}
             renderItem={props.handlepublishedHat}
-          />}
+          />} */}
 
         {props?.draftListing?.length > 0 &&
           <>

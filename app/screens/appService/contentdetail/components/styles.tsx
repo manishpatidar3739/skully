@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     fontSize: verticalScale(14),
     color: colors.blackCommonColor,
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
   },
   descrptionStyles: {
     fontFamily: fonts.light,
@@ -147,8 +147,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center'
   },
   backIconStyle: {
-    width: verticalScale(25),
-    height: verticalScale(25)
+    height: verticalScale(28),
+    width: verticalScale(28),
   },
   middleContainer: {
     flexDirection: 'row',
@@ -174,11 +174,41 @@ const styles = StyleSheet.create({
     width: verticalScale(16),
     height: verticalScale(16)
   },
+  cartItemCountContainer: {
+    position: "absolute",
+    right: -10,
+    top: 5,
+    borderRadius: 40,
+    width: DimensionsScale.width * 0.061,
+    height: DimensionsScale.width * 0.061,
+    backgroundColor: colors.primaryRedColor,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  countTextStyle: {
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.light,
+    fontSize: verticalScale(11)
+  },
   sellerInfoView: {
-    flex: 1,
+    flex: 0.7,
     alignItems: 'flex-end',
     height: '50%',
-    justifyContent: 'center'
+    justifyContent: 'center',
+  },
+  statusTextViewStyle: {
+    backgroundColor: '#FDA9A9', 
+    width:verticalScale(108),
+    height:verticalScale(40), 
+    borderRadius: verticalScale(20),
+    justifyContent:'center',
+    alignItems:'center' 
+  },
+  statusTextStyle: {
+    fontFamily: fonts.heavy, 
+    color: '#D92D2D', 
+    fontSize: verticalScale(15),
+    textTransform:'capitalize'
   },
   addToCartContainer: {
     flexDirection: 'row',

@@ -2,7 +2,7 @@ import React, { LegacyRef } from "react";
 import { Image, Text, View, ScrollView, FlatList, Animated } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
-import { BACK_ICON, EDIT_ICON_PREVIEW, LIKE_IMAGE_ICON, LINE_IMAGE } from "../../../../theme/constantImages";
+import { BACK_ICON, BIN_IMAGE, EDIT_ICON_PREVIEW, LIKE_IMAGE_ICON, LINE_IMAGE } from "../../../../theme/constantImages";
 import Header from "../../../../components/Header";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
@@ -21,6 +21,7 @@ interface ListPreviewUpdateViewInterface {
   onViewRef: any;
   viewConfigRef: any;
   sellerHatDetail: any;
+  handleDeleteListing: any;
   imageArray: any;
   params: any;
   handleFullFillItem: any;
@@ -35,8 +36,11 @@ const ListPreviewUpdateView = (props: ListPreviewUpdateViewInterface) => {
           HeaderText={strings.listingPreviewLabel}
           leftImg={BACK_ICON}
           isGoBack={true}
-          RightImage={EDIT_ICON_PREVIEW}
-          onPressRightImage={props.handleEditButton}
+          RightImage={BIN_IMAGE}
+          RightImage2={EDIT_ICON_PREVIEW}
+          rightHeaderContainer={{flex:1.3}}
+          onPressRightImage={props.handleDeleteListing}
+          onPressRightImage2={props.handleEditButton}
         />
       </View>
       <View style={styles.secondContainer}>

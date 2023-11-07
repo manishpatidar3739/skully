@@ -83,7 +83,7 @@ const ChatScreen = () => {
         }
       } catch (error: any) {
         setIsLoading(false)
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       setIsLoading(false)
