@@ -305,6 +305,21 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                           />
                           </View>
                         </View>
+                        {/* <Dropdown
+                            dropDownMainStyle={styles.dropdownContainer}
+                            dropDownLabelText={'Other'}
+                            placeholder={props?.selectedPlaceholder?.brand}
+                            renderSelectedItem={(value: any) => {
+                              props.setHatDetail({
+                                ...props.hatDetail,
+                                hat_brand_id: value?.value,
+                              })
+                            }}
+                            labelField={"name"}
+                            isDropDownText={false}
+                            data_list={props.brand}
+                            isMultiple={false}
+                          /> */}
                         <View style={styles.boxContainer}>
                           {props?.params?.navType == "UpdateList" ?
                             <>

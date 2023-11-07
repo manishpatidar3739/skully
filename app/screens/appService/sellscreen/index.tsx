@@ -56,7 +56,7 @@ const SellScreen = (props: any) => {
 
   useEffect(() => {
     handleList();
-    handlePayments();
+    // handlePayments();
     return () => {
       setSelectedTab(1);
     };

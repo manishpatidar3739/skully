@@ -63,7 +63,7 @@ const ContentDetail = (props: any) => {
         :
         <TouchableOpacity>
           <View key={index} style={styles.imageSliderContainer}>
-          {contentData?.attributes?.publish_status == 'sold' || contentData?.attributes?.publish_status == 'fullfilled' &&  
+          {contentData?.attributes?.sold &&  
           <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: 0, bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
           <View style={styles.statusTextViewStyle}>
              <Text style={styles.statusTextStyle}>{'Sold'}</Text>

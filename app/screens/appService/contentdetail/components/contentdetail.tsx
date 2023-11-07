@@ -149,7 +149,7 @@ const ContentDetailView = (props: ContentDetailInterface) => {
               />
             </View> */}
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
-           {props?.contentData?.attributes?.publish_status == 'sold' || props?.contentData?.attributes?.publish_status == 'fullfilled' ? <></> :
+           {props?.contentData?.attributes?.sold ? <></> :
             <View style={styles.addToCartContainer}>
               {props?.isAddedToCart ?
                 <Button

@@ -314,7 +314,7 @@ const Route = () => {
         'Notification caused app to open from background state:',
         remoteMessage.notification,
       );
-      navigate("Chat")
+      // navigate("Chat")
     });
     // Check whether an initial notification is available
     messaging()
@@ -363,7 +363,7 @@ const Route = () => {
         // Implement your custom logic for received notifications here
         handleDisplayNotification(notification)
       } else {
-        navigate("Chat")
+        // navigate("Chat")
       }
 
     },
@@ -424,7 +424,6 @@ const Route = () => {
           const iscount = res.data.data.filter((val: any) => val.attributes.read == false)
           if (Platform.OS == 'ios') {
             if (userData) {
-              console.log("iscount.length:", iscount.length)
               PushNotificationIOS.setApplicationIconBadgeNumber(iscount.length);
             }
           };

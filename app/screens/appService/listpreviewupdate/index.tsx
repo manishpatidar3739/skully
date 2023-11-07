@@ -90,6 +90,7 @@ const ListPreviewUpdate = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SELLER_HAT_SHOW + params?.data?.id, null, header);
+        console.log("SELLER_HAT_SHOW handleList ~ res:", res)
         if (res.status == 200) {
           setImageArray(res?.data?.data?.attributes?.pictures)
           setIsLoading(false);

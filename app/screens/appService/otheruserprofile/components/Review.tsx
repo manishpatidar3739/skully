@@ -50,7 +50,7 @@ const ReviewView = (props: reviewInterface) => {
         renderItem={props.handleReviewList}
       />
        <Image style={styles.borderStyles} source={LINE_IMAGE} />
-      <Button style={{ bottom: verticalScale(30) }} onPress={props.handleWriteReview} buttonText={'Write a review'} />
+    {props?.otherUserProfile?.attributes?.can_rate && <Button style={{ bottom: verticalScale(30) }} onPress={props.handleWriteReview} buttonText={'Write a review'} />}
     </View>
   );
 };

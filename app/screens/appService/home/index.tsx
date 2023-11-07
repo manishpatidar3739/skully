@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import HomeView from "./components/home";
 import styles from "./components/styles";
-import { UN_LIKE_IMAGE, RIGHT_ARROW, OTHER_HATS1, OTHER_HATS3, OTHER_HATS2, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
+import { UN_LIKE_IMAGE, RIGHT_ARROW, OTHER_HATS1, OTHER_HATS3, OTHER_HATS2, LIKE_IMAGE, HAT_TYPES_OVERLAY, NO_IMAGE_SELECTED, NO_IMAGE_PROFILE } from "../../../theme/constantImages";
 import { verticalScale } from "../../../utils/scale";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall, isUploadedByCurrentUser } from "../../../utils/httpClient";
@@ -217,7 +217,7 @@ const Home = () => {
     return (
       <TouchableOpacity onPress={() => handleWhatAreYouLooking(item, item?.attributes?.name)} style={styles.brandItemView}>
         <View style={styles.imageMainContain}>
-          <ImageLoader mainImageStyle={styles.otherOptionImage} source={{ uri: item?.attributes?.picture_url }} />
+          <ImageLoader mainImageStyle={styles.otherOptionImage} source={item?.attributes?.picture_url ? { uri: item?.attributes?.picture_url } : NO_IMAGE_SELECTED} />
         </View>
         <View style={{ top: verticalScale(10) }}>
           <Text style={styles.otherOptionText} >{item?.attributes?.name}</Text>

@@ -223,7 +223,7 @@ const Listings = (props: ListingsInterface) => {
             renderItem={props.handledraftListing}
             ListEmptyComponent={() => {
               return (
-                <View style={{height:verticalScale(110),width:DimensionsScale.width,alignItems:'center',justifyContent:'center'}}>
+                <View style={{height:verticalScale(120),width:DimensionsScale.width,alignItems:'center',justifyContent:'center'}}>
                   <Text style={{fontFamily:fonts.heavy,fontSize:verticalScale(16),color:colors.blackCommonColor}}>Draft listing not available</Text>
                 </View>
               )

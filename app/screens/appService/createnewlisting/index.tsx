@@ -45,7 +45,7 @@ const CreateNewListingScreen = (props: any) => {
     condition: params?.data?.attributes?.hat_condition_name ? params?.data?.attributes?.hat_condition_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_condition_name.slice(1) : "Condition",
     style: params?.data?.attributes?.hat_type_name ? params?.data?.attributes?.hat_type_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_type_name.slice(1) : "Style",
     brand: params?.data?.attributes?.hat_brand_name ? params?.data?.attributes?.hat_brand_name.charAt(0).toUpperCase() + params?.data?.attributes?.hat_brand_name.slice(1) : "Brand",
-    quantity: params?.data?.attributes?.quantity ? params?.data?.attributes?.quantity : "Quantity",
+    quantity: params?.data?.attributes?.available_quantity ? params?.data?.attributes?.available_quantity : 1,
   });
 
   const [hatDetail, setHatDetail] = useState({
@@ -54,7 +54,7 @@ const CreateNewListingScreen = (props: any) => {
     hat_color_id: "",
     hat_size_id: "",
     hat_condition_id: "",
-    quantity: 0,
+    quantity: 1,
   });
   const stringWithoutDollar = params?.data?.attributes?.price.replace(/\$/g, '');
 
@@ -173,6 +173,7 @@ const CreateNewListingScreen = (props: any) => {
     }
   };
 
+
   async function handleFetchFilterList() {
     try {
       const header = {
@@ -195,9 +196,11 @@ const CreateNewListingScreen = (props: any) => {
           const modifiedConditionArray = Conditions[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedStyleArray = Styles[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedBrandArray = Brands[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
-          const modifiedQuantityArray: any = QuantityDummyData.map(({ id, name }: any) => ({ value: name, name: name }));
+          const modifiedQuantityArray: any = QuantityDummyData.map(({ id, name }: any) => ({ value: name, name: name.toString() }));
           setQuantity(modifiedQuantityArray);
-          const matchedQuantityItem = modifiedQuantityArray.find((item:any) => item?.name === params?.data?.attributes?.available_quantity);
+          const matchedQuantityItem = modifiedQuantityArray.find((item:any) => 
+          item?.value === params?.data?.attributes?.available_quantity
+          );
           setColorsData(modifiedColorArray);
           const matchedColorItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
           setSizeData(modifiedSizesArray)
@@ -214,7 +217,7 @@ const CreateNewListingScreen = (props: any) => {
             hat_color_id: matchedConditionItem?.value,
             hat_size_id: matchedStyleItem?.value,
             hat_condition_id: matchedBrandItem?.value,
-            quantity: matchedQuantityItem?.value,
+            quantity: matchedQuantityItem ? matchedQuantityItem?.value : 1,
           });
         }
       } catch (error: any) {

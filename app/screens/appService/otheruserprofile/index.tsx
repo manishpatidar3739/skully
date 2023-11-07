@@ -513,13 +513,16 @@ const OtherUserProfile = (props: any) => {
       }
       try {
         const res = await apiCall('POST', apiEndPoints.CREATE_REVIEW, data, header);
-        if (res.status == 200) {
+        if (res.data.success === true) {
           setShowReviewRatingModal(false);
           setRatingStar(0)
           setReviewComment('')
           setUserOptionModal(false)
           handleReviewListData(otherUserProfile?.id);
           showCustomAlertMessage('Success', 'Review and rating successfully sent', 'success', '', 'top', '', 2500, { height: 110 })
+        } else {
+          showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
+          setIsLoading(false)
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
