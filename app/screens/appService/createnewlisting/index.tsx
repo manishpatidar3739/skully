@@ -67,6 +67,7 @@ const CreateNewListingScreen = (props: any) => {
     titleName: params?.data?.attributes?.title ? params?.data?.attributes?.title : "",
     productDescription: params?.data?.attributes?.description ? params?.data?.attributes?.description : "",
     buyPrice: stringWithoutDollar ? stringWithoutDollar : "",
+    // shippingPrice: "",
   });
 
   const newListingSchema = yup.object().shape({
@@ -78,6 +79,8 @@ const CreateNewListingScreen = (props: any) => {
       .min(2, strings.productDescriptionLimit),
     buyPrice: yup.string()
       .required(strings.buyNowPriceRequired),
+      // shippingPrice: yup.string()
+      // .required("Shipping price required"),
   });
 
   function handlePublish(item: any, formdata: any) {
@@ -459,6 +462,8 @@ const CreateNewListingScreen = (props: any) => {
   };
 
   function handleChangeImage() {
+    fetchPhotos()
+    setFetchLoader(true);
     setIsImageGrid(true);
   }
 

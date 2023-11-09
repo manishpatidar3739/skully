@@ -24,7 +24,7 @@ interface CreateNewListingInterface {
   sizeData: any;
   listingData: any;
   setListingData(arg0: any): unknown;
-  handleCreateNewListing(titleName: any, productDescription: any, buyPrice: any, value: any): unknown;
+  handleCreateNewListing(titleName: any, productDescription: any, buyPrice:any, value: any): unknown;
   newListingSchema: any;
   handleUpload: any;
   styleData: any;
@@ -68,22 +68,30 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                       titleName: props.listingData.titleName,
                       productDescription: props.listingData.productDescription,
                       buyPrice: props.listingData.buyPrice,
+                      // shippingPrice: props.listingData.shippingPrice,
                       value: '',
                     }}
                     onSubmit={(values, action) => {
                       if (props.uploadImageList.length > 0) {
-                        const stringValue = values.buyPrice; // Replace this with your string value
+                        const stringBuyNowValue = values.buyPrice; // Replace this with your string value
                         // 1. Parse the string into a floating-point number
-                        const floatValue = parseFloat(stringValue);
+                        const floatBuyNowValue = parseFloat(stringBuyNowValue);
                         // 2. Round the number to two decimal places
-                        const roundedValue = floatValue.toFixed(2);
+                        const roundedBuyNowValue = floatBuyNowValue.toFixed(2);
+                        
+                        // const stringshippingPriceValue = values.shippingPrice; // Replace this with your string value
+                        // // 1. Parse the string into a floating-point number
+                        // const floatShippingValue = parseFloat(stringshippingPriceValue);
+                        // // 2. Round the number to two decimal places
+                        // const roundedShippingValue = floatShippingValue.toFixed(2);
                         props.setListingData({
                           ...props.listingData,
                           titleName: values.titleName,
                           productDescription: values.productDescription,
-                          buyPrice: roundedValue,
+                          buyPrice: roundedBuyNowValue,
+                          // shippingPrice: roundedShippingValue,
                         });
-                        props.handleCreateNewListing(values.titleName, values.productDescription, roundedValue, values.value);
+                        props.handleCreateNewListing(values.titleName, values.productDescription, roundedBuyNowValue, values.value);
                       } else {
                         setShowImageRequiredError(true)
                       }
@@ -200,6 +208,32 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             <Text style={styles.error}>{String(errors.buyPrice || undefined)}</Text>
                           }
                         </View>
+                        {/* <View style={styles.mobileMainContainer}>
+                          <Text style={styles.mobileNumberlabel}>{strings.buyNowPriceLabel}</Text>
+                          <View style={[styles.mainMobileContain, { borderColor: colors.darkGreyColor }]}>
+                            <View style={styles.mobileCodeView}>
+                              <Text style={styles.countryCodeText}>{'$'}</Text>
+                            </View>
+                            <View style={[styles.mobileContainLineView, { backgroundColor: colors.darkGreyColor }]} />
+                            <View style={styles.textInputMobileView}>
+                              <TextInput
+                                editable={true}
+                                placeholder="00:00"
+                                autoCapitalize="none"
+                                keyboardType="decimal-pad"
+                                value={values.shippingPrice}
+                                onChangeText={handleChange('shippingPrice')}
+                                onBlur={handleBlur('shippingPrice')}
+                                style={styles.mobileNumberTextInput}
+                                placeholderTextColor={colors.darkGreyColor}
+                                selectionColor={colors.darkGreyColor}
+                              />
+                            </View>
+                          </View>
+                          {errors.shippingPrice &&
+                            <Text style={styles.error}>{String(errors.shippingPrice || undefined)}</Text>
+                          }
+                        </View> */}
                         <View style={styles.boxContainer}>
                           <View style={{ flex: 3 }}>
                             <Dropdown
