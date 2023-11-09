@@ -294,7 +294,7 @@ const OtherUserProfile = (props: any) => {
   };
 
   function handleDetail(item: any) {
-    navigation.navigate("ContentDetail", { data: item })
+    navigation.push("ContentDetail", { data: item })
   }
 
 

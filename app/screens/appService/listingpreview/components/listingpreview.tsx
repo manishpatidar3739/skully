@@ -1,5 +1,5 @@
 import React, { LegacyRef } from "react";
-import { Image, Text, View, ScrollView, FlatList, Animated } from "react-native";
+import { Image, Text, View, ScrollView, FlatList, Animated, GestureResponderEvent } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { BACK_ICON, HAT1_IMAGE, HAT6_IMAGE, LIKE_IMAGE_ICON, LINE_IMAGE } from "../../../../theme/constantImages";
@@ -12,6 +12,7 @@ import ImageLoader from "../../../../components/ImageLoader/imageloader";
 
 
 interface ListingPreviewInterface {
+  handleSalesReceipt: ((event: GestureResponderEvent) => void) | undefined;
   hatDetail: readonly any[] | null | undefined;
   currentIndex: any;
   renderItem(item: any, index: number): React.ReactElement<any, string | React.JSXElementConstructor<any>> | null;
@@ -92,6 +93,7 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
               data={props?.hatDetail}
               numColumns={2}
               showsHorizontalScrollIndicator={false}
+              scrollEnabled={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
               renderItem={({ item }: any) => {
@@ -109,13 +111,22 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
             />
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
             {props?.params?.navType == 'Listings' ?
-              <Button
-                buttonText={props?.sellerHatDetail?.attributes?.fullfillment_status == 'fullfilled' ? strings.itemfulfilledLabel : strings.fullfillItemLabel}
+             props?.sellerHatDetail?.attributes?.fullfillment_status == 'fullfilled' ? 
+             <Button
+                buttonText={'Sales Receipt'}
                 style={styles.buttonStyle}
                 isButtonDisabled={true}
-                onPress={props.handleFullFillItem}
-                loading={props?.sellerHatDetail?.attributes?.fullfillment_status == 'fullfilled' ? true : false}
+                onPress={props.handleSalesReceipt}
+                loading={false}
               />
+              :
+              <Button
+              buttonText={strings.fullfillItemLabel}
+              style={styles.buttonStyle}
+              isButtonDisabled={true}
+              onPress={props.handleFullFillItem}
+              loading={false}
+            />
               :
               <>
                 <View style={{ paddingHorizontal: verticalScale(30) }}>

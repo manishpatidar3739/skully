@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Alert, Dimensions, Image, Linking, PermissionsAndroid, Platform, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, Image, Linking, PermissionsAndroid, Platform, Text, TouchableOpacity, View } from "react-native";
 import CreateNewListingScreenView from "./components/createnewlisting";
 import * as yup from 'yup';
 import strings from "../../../components/locales";
@@ -20,6 +20,9 @@ import { UserContext } from "../../../utils/UserContext";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
+import ImageLoader from "../../../components/ImageLoader/imageloader";
+import AnimatedLottieView from "lottie-react-native";
+import { BUTTON_LOADER, IMAGE_GRID_LOADER } from "../../../theme/lottiejson";
 
 const CreateNewListingScreen = (props: any) => {
   const params = props?.route?.params
@@ -31,6 +34,7 @@ const CreateNewListingScreen = (props: any) => {
   const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
   const [uploadImageList, setUploadImageList] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [otherOptionValue, setOtherOptionValue] = useState(params?.data?.attributes?.other ? params?.data?.attributes?.other: "");
 
   const [colorsData, setColorsData] = useState([]);
   const [sizeData, setSizeData] = useState([]);
@@ -81,6 +85,7 @@ const CreateNewListingScreen = (props: any) => {
 
   function handleUpload() {
     fetchPhotos();
+    setFetchLoader(true);
     setIsImageGrid(true);
   };
 
@@ -114,6 +119,7 @@ const CreateNewListingScreen = (props: any) => {
       formdata.append("hat[description]", description)
       formdata.append("hat[title]", title)
       formdata.append("hat[available_quantity]", hatDetail?.quantity)
+      formdata.append("hat[other]", otherOptionValue)
 
       params?.navType == 'UpdateList' ?
         value == 'update' ? '' : formdata.append("hat[publish_status]", value == 'save' ? 'drafted' : 'published')
@@ -127,8 +133,6 @@ const CreateNewListingScreen = (props: any) => {
         })
       }
       try {
-        console.log("🚀 ~ file: index.tsx:132 ~ handleCreateNewListing ~ formdata:", formdata)
-
         if (params?.navType == 'UpdateList') {
           const res = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
           if (res.status == 200) {
@@ -190,7 +194,7 @@ const CreateNewListingScreen = (props: any) => {
           const Conditions = res?.data?.filter((val: any) => val.title == 'conditions')
           const Styles = res?.data?.filter((val: any) => val.title == 'types')
           const Brands = res?.data?.filter((val: any) => val.title == 'brands')
-          const QuantityDummyData = [{ name: 1 }, { name: 2 }, { name: 3 }, { name: 4 }, { name: 5 }]
+          const QuantityDummyData = [{ name: 1 }, { name: 2 }, { name: 3 }, { name: 4 }, { name: 5 },{ name: 6 }, { name: 7 }, { name: 8 }, { name: 9 }, { name: 10 }]
           const modifiedColorArray = Colors[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedSizesArray = Sizes[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedConditionArray = Conditions[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
@@ -355,6 +359,7 @@ const CreateNewListingScreen = (props: any) => {
   const renderImageGridItem = ({ item, index }: any) => {
     return (
       <TouchableOpacity onPress={() => handleImageSelector(item, index)} style={[styles.itemGrid]} >
+          {/* <ImageLoader mainImageStyle={{height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9}} source={{ uri: item?.node?.image?.uri }} /> */}
         <Image source={{ uri: item?.node?.image?.uri }} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} />
         {item.isSelected && (
           <View style={[styles.innerItem, { height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9, left: verticalScale(2) }]} />
@@ -366,13 +371,51 @@ const CreateNewListingScreen = (props: any) => {
     );
   };
   const version: any = DeviceInfo.getSystemVersion();
+  const [isFetchingPhotos, setIsFetchingPhotos] = useState(false);
+  const [fetchLoader, setFetchLoader] = useState(false);
+  const [pagesFetched, setPagesFetched] = useState(0);
+  const [currentPageInfo, setCurrentPageInfo] = useState<any>({ has_next_page: true });
+
+  const IMAGES_PER_PAGE = 15;
 
   async function handleFetchPhotos() {
-    const response = await CameraRoll.getPhotos({
-      first: 100000, // Change this to the number of photos you want to fetch
-      assetType: 'Photos',
-    });
-    setPhotosList(response.edges);
+    setTimeout(() => {
+      setFetchLoader(false)
+    }, 4000);
+    // const response = await CameraRoll.getPhotos({
+    //   first: 100000, // Change this to the number of photos you want to fetch
+    //   assetType: 'Photos',
+    // });
+    // setPhotosList(response.edges);
+    if (isFetchingPhotos || !currentPageInfo.has_next_page) {
+      return;
+    }
+    setIsFetchingPhotos(true);
+    try {
+      const cameraRollParams:any = {
+        first: IMAGES_PER_PAGE,
+        after: currentPageInfo.end_cursor,
+        assetType: 'Photos',
+      };
+      const data = await CameraRoll.getPhotos(cameraRollParams);
+      setPhotosList([...photosList, ...data.edges.map((edge) => edge)])
+      setPagesFetched(pagesFetched + 1);
+      setCurrentPageInfo(data.page_info);
+    } catch (e) {
+    console.log("error:", e)
+    } finally {
+      setIsFetchingPhotos(false);
+    }
+  };
+
+  const renderFooter = () => {
+    return isFetchingPhotos ? (
+      <View style={{ alignItems:'center' , justifyContent:'center' }}>
+        <AnimatedLottieView
+          style={{ width: 120, height: 120 }}
+          source={IMAGE_GRID_LOADER} autoPlay loop />
+      </View>
+    ) : null;
   };
 
 
@@ -439,14 +482,21 @@ const CreateNewListingScreen = (props: any) => {
 
   }
 
+  function handleOtherFeild(value:any){
+    setOtherOptionValue(value)
+  };
+
   return (
     <View style={{ flex: 1 }}>
       {isImageGrid ?
         <ImageGridView
+          handleFetchPhotos={handleFetchPhotos}
           handleImageData={handleImageData}
+          renderFooter={renderFooter}
           handleBack={handleBack}
           photosList={photosList}
           selectedCount={selectedCount}
+          fetchLoader={fetchLoader}
           renderImageGridItem={renderImageGridItem}
           formatData={formatData} /> :
         <CreateNewListingScreenView
@@ -459,6 +509,8 @@ const CreateNewListingScreen = (props: any) => {
           conditionData={conditionData}
           isLoading={isLoading}
           sizeData={sizeData}
+          otherOptionValue={otherOptionValue}
+          handleOtherFeild={handleOtherFeild}
           handleCreateNewListing={handleCreateNewListing}
           handleUpload={handleUpload}
           styleData={styleData}

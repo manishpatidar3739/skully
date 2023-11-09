@@ -98,6 +98,7 @@ const ListingPreview = (props: any) => {
             res?.data?.data?.attributes?.hat_size_name && { keyname: "Size", detail: res?.data?.data?.attributes?.hat_size_name },
             res?.data?.data?.attributes?.hat_condition_name && { keyname: "Condition", detail: res?.data?.data?.attributes?.hat_condition_name },
             res?.data?.data?.attributes?.hat_type_name && { keyname: "Style", detail: res?.data?.data?.attributes?.hat_type_name },
+            res?.data?.data?.attributes?.hat_brand_name && { keyname: "Brand", detail: res?.data?.data?.attributes?.hat_brand_name },
           ];
           const filteredArray = outputArray.filter(item => {
             return item !== false && item !== undefined && item !== null;
@@ -144,6 +145,10 @@ const ListingPreview = (props: any) => {
       showCustomAlertMessage('Error', error.errors[0], 'danger');
     }
 
+  };
+
+  function handleSalesReceipt() {
+    navigation.navigate("SoldOrderDetails",{ data: sellerHatDetail })
   };
 
   async function handleConfirmPublish() {
@@ -203,6 +208,7 @@ const ListingPreview = (props: any) => {
         scrollX={scrollX}
         flatListRef={flatListRef}
         currentIndex={currentIndex}
+        handleSalesReceipt={handleSalesReceipt}
         sellerHatDetail={sellerHatDetail}
         hatDetail={hatDetail}
         params={params}

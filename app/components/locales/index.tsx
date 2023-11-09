@@ -187,7 +187,6 @@ const strings = new LocalizedStrings({
         checkoutLabel: "Checkout",
         sellerPolicyLabel: "Seller Policy",
         sellerProfile: "Seller Profile",
-        sellerInfoLabel: "Seller Info",
         contactSellerLabel: "Contact Seller",
         followersText: "Followers",
         reportUser: "Report User",

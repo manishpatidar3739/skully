@@ -31,7 +31,7 @@ const ContentDetail = (props: any) => {
   const { userData,productData, setProductData }: any = useContext(UserContext);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sellerInfoModal, setSellerInfoModal] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [isAddedToCart, setIsAddedToCart] = useState(false);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [contentData, setContentData] = useState<any>({});
@@ -102,6 +102,7 @@ const ContentDetail = (props: any) => {
       try {
         const res: any = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
         if (res.status == 200) {
+          setIsLoading(false)
           setImageArray(res?.data?.data?.attributes?.pictures)
           setContentData(res?.data?.data)
           const outputArray = [
@@ -110,6 +111,7 @@ const ContentDetail = (props: any) => {
             res?.data?.data?.attributes?.hat_condition_name && { keyname: "Condition", detail: res?.data?.data?.attributes?.hat_condition_name },
             res?.data?.data?.attributes?.hat_type_name && { keyname: "Style", detail: res?.data?.data?.attributes?.hat_type_name },
             res?.data?.data?.attributes?.hat_brand_name && { keyname: "Brand", detail: res?.data?.data?.attributes?.hat_brand_name },
+            res?.data?.data?.attributes?.available_quantity && { keyname: "Available quantity", detail: res?.data?.data?.attributes?.available_quantity },
           ];
           const filteredArray = outputArray.filter(item => {
             return item !== false && item !== undefined && item !== null;
@@ -228,6 +230,9 @@ const ContentDetail = (props: any) => {
   function handleGoToCart() {
     navigation.navigate("CartScreen")
   };
+  function handlePurchaseReceipt() {
+    navigation.navigate("PurchaseOrderDetails",{ data: contentData })
+  };
 
   return (
     <View style={{ flex: 1 }}>
@@ -255,7 +260,9 @@ const ContentDetail = (props: any) => {
         handleBuyNow={handleBuyNow}
         imageArray={imageArray}
         scrollX={scrollX}
+        handlePurchaseReceipt={handlePurchaseReceipt}
         params={params}
+        isLoading={isLoading}
         contentData={contentData}
         flatListRef={flatListRef}
         currentIndex={currentIndex}

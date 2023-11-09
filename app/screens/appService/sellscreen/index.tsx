@@ -17,6 +17,7 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import moment from "moment";
 import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const SellScreen = (props: any) => {
   const params = props?.route?.params;
@@ -27,7 +28,7 @@ const SellScreen = (props: any) => {
   const [soldItemLabel, setSoldItemLabel] = useState('');
   const [activeLisitingLabel, setActiveLisitingLabel] = useState('');
   const [draftListingLabel, setDraftListingLabel] = useState('');
-  const { userData }: any = useContext(UserContext);
+  const { userData,setUserData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
   const [withdrawModal, setWithdrawModal] = useState(false);
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
@@ -286,7 +287,11 @@ const SellScreen = (props: any) => {
   }, [])
 
  async function handleConfirmationModal() {
+  if(userData?.data?.data?.attributes?.read_privacy_policy && userData?.data?.data?.attributes?.read_terms_of_services){
+    setTermsAndConfitionModal(false);
+  } else {
     setTermsAndConfitionModal(true);
+  }
   }
 
   async function handleLogout(params: any) {
@@ -501,6 +506,36 @@ const SellScreen = (props: any) => {
     navigation.navigate("PaymentHistory", { data: earningData })
   };
 
+  async function handleUpdateTermsAndCondition() {
+    try {
+      let formdata = new FormData();
+      formdata.append("read_terms_of_services", true)
+      formdata.append("read_privacy_policy", true)
+      const header = {
+        "Content-Type": "multipart/form-data",
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
+        if (res.status == 200) {
+          await AsyncStorage.setItem('userData', JSON.stringify(res));
+          await setUserData(res);
+          setTermsAndConfitionModal(false)
+        }
+      } catch (error: any) {
+        setTermsAndConfitionModal(false)
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      setTermsAndConfitionModal(false)
+      console.log("error:", error)
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
+
   function handleChecked(params: any) {
     if (params == 1) {
       setIsTermsAndCondition(!isTermsAndCondition)
@@ -525,7 +560,7 @@ const SellScreen = (props: any) => {
      navigation.navigate("PayoutScreen")
   };
  async function handleConfirmationModalAgree() {
-    setTermsAndConfitionModal(false)
+    handleUpdateTermsAndCondition()
   };
 
   const handleTermsOfServices = (params:any) => {
@@ -621,6 +656,8 @@ const SellScreen = (props: any) => {
               <Button
                 buttonText={strings.agreeLabel}
                 buttonType={'primary'}
+                isButtonDisabled={isSellerPolicy && isTermsAndCondition ? false : true}
+                loading={isSellerPolicy && isTermsAndCondition ? false : true}
                 style={{ width: '45%' }}
                 onPress={() => handleConfirmationModalAgree()}
               />

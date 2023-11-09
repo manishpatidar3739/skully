@@ -10,35 +10,15 @@ if (Platform.OS === 'android') {
         UIManager.setLayoutAnimationEnabledExperimental(true);
     }
 }
-const status = [{ title: 'Ordered & Approved' }, { title: 'Packed' }, { title: 'Shipped' }, { title: 'Delivery' }];
+const status = [{ title: 'Ordered & Approved' }, { title: 'Shipped' }];
 const activeColor = colors.greenLabelColor;
 
 export default function TrackingStatus(props: any) {
+    const ordertrackstatus = props?.orderstatus == 'ordered' ? 0 : 1;
+    // const [activeIndex, setActive] = useState(ordertrackstatus);
 
     useEffect(() => {
     }, [props])
-
-    function getOrderStatusValue(orderstatus: any) {
-        switch (orderstatus) {
-            case 'ordered':
-                return 0;
-            case 'packed':
-                return 1;
-            case 'shipped':
-                return 2;
-            case 'delivered':
-                return 3;
-            default:
-                return 0; // or any other default value if needed
-        }
-    };
-   
-    const [activeIndex, setActive] = useState(getOrderStatusValue(props?.orderstatus));
-
-    const setActiveIndex = (val: any) => {
-        LayoutAnimation.easeInEaseOut();
-        setActive(val);
-    };
 
     return (
         <View style={styles.container}>
@@ -52,8 +32,8 @@ export default function TrackingStatus(props: any) {
                             <View style={[styles.dot, { left: DimensionsScale.width * 0.05 }]} key={index}>
                                 <View
                                     style={[
-                                        index <= activeIndex ? { width: '100%', height: '100%' } : { width: '65%', height: '65%' },
-                                        { backgroundColor: index <= activeIndex ? colors.greenLabelColor : colors.primaryThemeGradient, borderRadius: 20 },
+                                        index <= ordertrackstatus ? { width: '100%', height: '100%' } : { width: '65%', height: '65%' },
+                                        { backgroundColor: index <= ordertrackstatus ? colors.greenLabelColor : colors.primaryThemeGradient, borderRadius: 20 },
                                     ]} />
                             </View>
                             <View style={{ left: verticalScale(30), width: '29%' }}>
@@ -81,7 +61,7 @@ const styles = StyleSheet.create({
         flexDirection: 'column', // Change to 'column'
         alignItems: 'center',
         width: '100%',
-        height: 300, // Increase the height as needed
+        height: 120, // Increase the height as needed
         justifyContent: 'space-between',
     },
     dot: {

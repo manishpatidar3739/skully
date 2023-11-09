@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from "react";
+import React, { ComponentType, JSXElementConstructor, ReactElement, ReactNode, useState } from "react";
 import { Image, Text, TouchableOpacity, View, FlatList, ListRenderItem } from "react-native";
 import styles from "./styles";
 import { CLOSE_ICON, HAT3_IMAGE } from "../../../../theme/constantImages";
@@ -7,8 +7,14 @@ import { colors } from "../../../../theme/colors";
 import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import strings from "../../../../components/locales";
+import { ActivityIndicator } from "react-native";
+import AnimatedLottieView from "lottie-react-native";
+import { IMAGE_GRID_LOADER } from "../../../../theme/lottiejson";
 
 interface ImageGridInterface {
+  handleFetchPhotos: ((info: { distanceFromEnd: number; }) => void) | null | undefined;
+  fetchLoader: any;
+  renderFooter: any;
   handleImageData(): void;
   selectedCount: ReactNode;
   photosList: any;
@@ -38,19 +44,29 @@ const ImageGridView = (props: ImageGridInterface) => {
         </TouchableOpacity>
       </View>
       <View style={styles.imageSecondContainer}>
-        <FlatList
+      {props?.fetchLoader ?
+                  <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+                    <AnimatedLottieView
+                      style={{ width: 120, height: 120 }}
+                      source={IMAGE_GRID_LOADER} autoPlay loop />
+                  </View>
+                  :  <FlatList
           data={props.formatData(props.photosList, 3)}
           style={styles.containerImageGrid}
           renderItem={props.renderImageGridItem}
           numColumns={3}
+          onEndReached={props.handleFetchPhotos}
+          ListFooterComponent={props.renderFooter}
           ListEmptyComponent={() => {
-            return(
+            return (
               <View>
-              <Text style={{fontFamily:fonts.light,textAlign:'center',paddingTop:verticalScale(30)}}>There is no image in gallery</Text>
+               
+                  <Text style={{ fontFamily: fonts.light, textAlign: 'center', paddingTop: verticalScale(30) }}>There is no image in gallery</Text>
+                
               </View>
             )
           }}
-        />
+        />}
       </View>
       <View style={styles.footerContainer}>
         <View style={{ flex: 3.5 }}>

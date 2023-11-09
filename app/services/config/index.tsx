@@ -1,8 +1,13 @@
 
 // local server
-export const ACTION_CABLE_URL = 'wss://539d-2409-4081-ad13-ef3e-1bd4-4667-509d-daf4.ngrok-free.app/cable';
+export const ACTION_CABLE_URL = 'wss://2020-2401-4900-55cf-bf87-fb51-bde7-d091-8f6.ngrok-free.app/cable';
 // local server
-export const BASEURL = 'https://539d-2409-4081-ad13-ef3e-1bd4-4667-509d-daf4.ngrok-free.app';
+export const BASEURL = 'https://2020-2401-4900-55cf-bf87-fb51-bde7-d091-8f6.ngrok-free.app';
+
+
+// http://3.101.150.250/api/v1/payment_webhooks/event_tracker
+// https://2020-2401-4900-55cf-bf87-fb51-bde7-d091-8f6.ngrok-free.app/v1/payment_webhooks/event_tracker
+
 
 // // s3 server
 // export const ACTION_CABLE_URL = 'ws://3.101.150.250/cable';

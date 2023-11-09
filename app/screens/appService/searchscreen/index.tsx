@@ -193,7 +193,7 @@ const SearchScreen = (props:any) => {
   }
 
   function handleDetail(item: any) {
-    navigation.navigate("ContentDetail", { data: item })
+    navigation.push("ContentDetail", { data: item })
   }
 
   function handleRecentViewed({ item, index }: any) {
@@ -434,6 +434,7 @@ const SearchScreen = (props:any) => {
           "filters": filtersValue
         };
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        console.log("SEARCH_QUERY~ res:", res)
         if (res.status == 200) {
           // setSearchInput('')
           setfilterData(res.data.data)

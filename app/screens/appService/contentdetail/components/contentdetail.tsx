@@ -17,6 +17,8 @@ interface ContentDetailInterface {
   handleAddToCart: ((event: GestureResponderEvent) => void) | undefined;
   contentData: any;
   handleBuyNow: any;
+  isLoading: any;
+  handlePurchaseReceipt: any;
   favourite: any;
   handleFvrtContent(id: any, arg1: boolean): void;
   params: any;
@@ -149,7 +151,16 @@ const ContentDetailView = (props: ContentDetailInterface) => {
               />
             </View> */}
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
-           {props?.contentData?.attributes?.sold ? <></> :
+           {
+           props.isLoading ?
+           <></>:
+           props?.contentData?.attributes?.sold ? <>
+            <Button
+                  buttonText={'Purchase Receipt'}
+                  style={styles.buttonStyle}
+                  onPress={props.handlePurchaseReceipt}
+                />
+           </> :
             <View style={styles.addToCartContainer}>
               {props?.isAddedToCart ?
                 <Button

@@ -13,12 +13,14 @@ import { Formik } from "formik";
 import Dropdown from "../../../../components/dropdown";
 
 interface CreateNewListingInterface {
+  handleOtherFeild(e: string): void;
   selectedPlaceholder: any;
   setHatDetail(arg0: any): unknown;
   uploadImageList: any;
   handleSelectedImages: ListRenderItem<any> | null | undefined;
   colorsData: any;
   conditionData: any;
+  otherOptionValue: any;
   sizeData: any;
   listingData: any;
   setListingData(arg0: any): unknown;
@@ -305,21 +307,20 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                           />
                           </View>
                         </View>
-                        {/* <Dropdown
-                            dropDownMainStyle={styles.dropdownContainer}
-                            dropDownLabelText={'Other'}
-                            placeholder={props?.selectedPlaceholder?.brand}
-                            renderSelectedItem={(value: any) => {
-                              props.setHatDetail({
-                                ...props.hatDetail,
-                                hat_brand_id: value?.value,
-                              })
-                            }}
-                            labelField={"name"}
-                            isDropDownText={false}
-                            data_list={props.brand}
-                            isMultiple={false}
-                          /> */}
+                        <RNTextInput
+                          textName={'Other'}
+                          editable={true}
+                          placeholder="Other"
+                          keyboardType="default"
+                          showLeftImage={true}
+                          autoCapitalize="none"
+                          value={props.otherOptionValue}
+                          notValidWithFormik={true}
+                          onChangeText={props.handleOtherFeild}
+                          textStylelabel={{ color: colors.commonGreyColor }}
+                          textInputContainer={{ color: colors.blackCommonColor }}
+                        />
+                        
                         <View style={styles.boxContainer}>
                           {props?.params?.navType == "UpdateList" ?
                             <>

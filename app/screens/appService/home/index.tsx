@@ -155,7 +155,7 @@ const Home = () => {
     if (isUploadedByCurrentUser(item, userData)) {
       navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
     } else {
-      navigation.navigate("ContentDetail", { data: item })
+      navigation.push("ContentDetail", { data: item })
     }
   };
 

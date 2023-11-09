@@ -46,6 +46,8 @@ const SoldOrderDetailsScreenView = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.ORDER_DETAILS+ `${params?.attributes?.order_id}` , null, header);
+        console.log("ORDER_DETAILS res:", res)
+      
         if (res.status == 200) {
           setIsLoading(false);
           setOrderDetails(res.data.data)

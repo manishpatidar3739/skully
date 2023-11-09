@@ -34,6 +34,14 @@ interface SoldOrderDetailsScreenInterface {
 }
 
 const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
+  function convertToCurrencyFormat(originalValue: any) {
+    if (originalValue) {
+      const floatValue = parseFloat(originalValue.replace('$ ', ''));
+      const roundedValue = floatValue.toFixed(2);
+      const convertedValue = `$ ${roundedValue}`;
+      return convertedValue;
+    }
+  }
   return (
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
@@ -125,13 +133,21 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
                   <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.total_amount}</Text>
                 </View>
                 <View style={styles.deliveryChargesContain}>
+                  <Text style={styles.priceDetailTextStyle}>Transcation fee</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.transaction_fee}</Text>
+                </View>
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={styles.priceDetailTextStyle}>Skully fee</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.application_fee}</Text>
+                </View>
+                <View style={styles.deliveryChargesContain}>
                   <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
                   <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.shipping_amount}</Text>
                 </View>
                 <Image style={styles.lineStyles} source={LINE_IMAGE} />
                 <View style={styles.deliveryChargesContain}>
                   <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalAmountLabel}</Text>
-                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.total_amount_with_shipping}</Text>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.total_amount_with_shipping ? convertToCurrencyFormat(props?.orderDetails?.attributes?.total_amount_with_shipping): "0" }</Text>
                 </View>
               </View>
             </>

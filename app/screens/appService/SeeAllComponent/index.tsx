@@ -146,7 +146,7 @@ const SeeAllView = (props: any) => {
     if (isUploadedByCurrentUser(item, userData)) {
       navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
     } else {
-      navigation.navigate("ContentDetail", { data: item })
+      navigation.push("ContentDetail", { data: item })
     }
   };
 
@@ -218,7 +218,7 @@ const SeeAllView = (props: any) => {
               </TouchableOpacity>}
         </ImageBackground>
         <View style={styles.contentSecondData}>
-          <Text numberOfLines={1} style={[styles.contentTitle, { width: '60%' }]}>{item?.attributes?.title}</Text>
+          <Text numberOfLines={1} style={[styles.contentTitle]}>{item?.attributes?.title}</Text>
           <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
           <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
           {isUploadedByCurrentUser(item, userData) ? null : <View style={styles.addToCarytMainView}>

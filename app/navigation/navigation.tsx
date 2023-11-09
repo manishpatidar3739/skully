@@ -403,8 +403,15 @@ const Route = () => {
   const [isNotificationDot, setIsNotificationDot] = useState(0);
 
   useEffect(() => {
+    console.log("🚀 ~ file: navigation.tsx:407 ~ useEffect ~ userData:", userData)
     if (userData) {
       handleNotificationCount();
+    } 
+    if (userData && userData?.length == 0) {
+        if (Platform.OS == 'ios') {
+        setIsNotificationDot(0);
+        PushNotificationIOS.setApplicationIconBadgeNumber(0);
+        };
     }
   }, [appState]);
 
@@ -419,7 +426,6 @@ const Route = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
-        console.log("SEND_NOTIFICATION~ res:", res)
         if (res.status == 200) {
           const iscount = res.data.data.filter((val: any) => val.attributes.read == false)
           if (Platform.OS == 'ios') {

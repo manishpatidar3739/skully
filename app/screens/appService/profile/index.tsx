@@ -56,7 +56,6 @@ const Profile = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
-        console.log("SEND_NOTIFICATION~ res:", res)
         if (res.status == 200) {
         const iscount =res.data.data.filter((val:any) => val.attributes.read == false) 
         setIsNotificationDot(iscount.length > 0 ? true : false)
@@ -216,7 +215,7 @@ const Profile = () => {
   };
 
   function handleDetail(item: any) {
-    navigation.navigate("ContentDetail", { data: item })
+    navigation.push("ContentDetail", { data: item })
   };
 
   function handleSuggestedList({ item, index }: any) {

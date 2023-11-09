@@ -44,6 +44,7 @@ const NotificationList = () => {
   }
 
   function handleNotification({ item, index }: any) {
+    console.log("🚀 ~ file: index.tsx:47 ~ handleNotification ~ item:", item)
     return (
     <>
     <TouchableOpacity onPress={() => handleProfile(item)} style={[styles.mainNotificationContain,{ backgroundColor: item?.attributes?.read ? '#FBF9F1' : '#F5F3E7' }]}>

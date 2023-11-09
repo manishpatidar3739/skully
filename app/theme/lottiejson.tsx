@@ -5,3 +5,4 @@ export const CART_EMPTY = require('../assets/LottieAnimation/cart.json');
 export const CART_PREPARING = require('../assets/LottieAnimation/cartprparing.json');
 export const NO_SHIPPING = require('../assets/LottieAnimation/noshipping.json');
 export const ORDER_SUCCESS = require('../assets/LottieAnimation/ordersuccess.json');
+export const IMAGE_GRID_LOADER = require('../assets/LottieAnimation/imagegrid.json');

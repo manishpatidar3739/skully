@@ -19,6 +19,7 @@ import strings from "../../../components/locales";
 const PurchaseOrderDetailsView = (props: any) => {
   const { userData }: any = useContext(UserContext);
   const params = props?.route?.params?.data;
+  console.log("🚀 ~ file: index.tsx:22 ~ PurchaseOrderDetailsView ~ params:", params)
   const [isLoading,setIsLoading] = useState(true)
   const [hatArray, setHatArray] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
