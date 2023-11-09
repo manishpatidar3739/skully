@@ -46,6 +46,7 @@ const OtherUserProfile = (props: any) => {
   const [ratingStar, setRatingStar] = useState(0);
   const [publishedHatsLabel, setPublishedHatsLabel] = useState('');
   const [soldHatsLabel, setSoldHatsLabel] = useState('');
+  const [reportUserText, setReportUserText] = useState('');
 
   const longText = otherUserProfile?.attributes?.bio ? otherUserProfile?.attributes?.bio : '';
   const maxLength = 95;
@@ -353,7 +354,7 @@ const OtherUserProfile = (props: any) => {
     )
   }
 
-  async function handleReviewListingData(item:any,index:any) {
+  async function handleReviewListingData(item: any, index: any) {
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -388,25 +389,25 @@ const OtherUserProfile = (props: any) => {
   function handleReviewList({ item, index }: any) {
     return (
       <>
-      <TouchableOpacity onPress={() => handleReviewListingData(item,index)}>
-        <View style={styles.reviewsItemContainer}>
-          <View style={styles.reviewProfile}>
-            <ImageLoader mainImageStyle={[styles.profileStyle, { borderRadius: 20 }]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
-          </View>
-          <View style={styles.ratingReviewsContain}>
-            <View style={styles.starRatingView}>
-              <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={item?.attributes?.rating} onRate={(e: any) => { }} />
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingRight: 5 }}>
-                <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>{item?.attributes?.rate_by}</Text></Text>
-                <Text style={styles.dateTextStyle}>{moment(item?.attributes?.created_at).format('D MMMM YYYY')}</Text>
+        <TouchableOpacity onPress={() => handleReviewListingData(item, index)}>
+          <View style={styles.reviewsItemContainer}>
+            <View style={styles.reviewProfile}>
+              <ImageLoader mainImageStyle={[styles.profileStyle, { borderRadius: 20 }]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
+            </View>
+            <View style={styles.ratingReviewsContain}>
+              <View style={styles.starRatingView}>
+                <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={item?.attributes?.rating} onRate={(e: any) => { }} />
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingRight: 5 }}>
+                  <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>{item?.attributes?.rate_by}</Text></Text>
+                  <Text style={styles.dateTextStyle}>{moment(item?.attributes?.created_at).format('D MMMM YYYY')}</Text>
+                </View>
               </View>
             </View>
           </View>
-        </View>
-        <Text numberOfLines={3} style={styles.reviewDescription}>
-          {item?.attributes?.feedback}
-        </Text>
-      </TouchableOpacity>
+          <Text numberOfLines={3} style={styles.reviewDescription}>
+            {item?.attributes?.feedback}
+          </Text>
+        </TouchableOpacity>
         <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
       </>
     )
@@ -429,7 +430,11 @@ const OtherUserProfile = (props: any) => {
     setShowShareModal(true)
   }
   function handleReport() {
-    setShowReportModal(true)
+    setUserOptionModal(false);
+    setShowShareModal(false);
+    setTimeout(() => {
+      setShowReportModal(true)
+    }, 500);
   }
 
   function handleFollowUnfollow() {
@@ -535,6 +540,37 @@ const OtherUserProfile = (props: any) => {
   function handleWriteReview() {
     setShowReviewRatingModal(true);
   }
+  function handleReportUserComment(e: any) {
+    setReportUserText(e);
+  };
+
+  async function handleSubmitReportUser() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      const data = {
+        "report_user": {"description": reportUserText}
+      }
+      try {
+        const res = await apiCall('POST', apiEndPoints.REPORT_USER, data, header);
+        if (res?.data?.success === true) {
+          setShowReportModal(false)
+          showCustomAlertMessage('Success', 'Report successfully sent', 'success', '', 'top', '', 2500, { height: 110 })
+        } else {
+          showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
+          setIsLoading(false)
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
 
   return (
     <View style={{ flex: 1 }}>
@@ -642,12 +678,45 @@ const OtherUserProfile = (props: any) => {
             </View>
           </View>
         </Modal>
+
+
+
         <Modal
-          isVisible={showReportModal}
-          onBackdropPress={() => setShowReportModal(false)}
+          isVisible={sellerInfoModal}
+          onBackdropPress={() => setSellerInfoModal(false)}
           style={{ margin: 0, justifyContent: 'flex-end' }}
         >
-          <View style={[styles.userOptionModalContainer, { height: '55%', backgroundColor: colors.commonWhiteColor }]}>
+          <View style={styles.modalContain}>
+            <View style={styles.sellerModalMainContainer}>
+
+              <View style={[styles.firstModalContainer, { flex: 0.8 }]}>
+                <View style={{ flex: 2.2 }}>
+                  <TouchableOpacity onPress={() => setSellerInfoModal(false)}>
+                    <Image style={styles.infoImageStyle} source={BACK_ICON} />
+                  </TouchableOpacity>
+                </View>
+                <View style={{ flex: 3.8 }}>
+                  <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(20) }}>{strings.sellerPolicyLabel}</Text>
+                </View>
+              </View>
+              <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}>
+                <Text style={[styles.sellerInfoDescription, { textAlign: otherUserProfile?.attributes?.sell_policy ? 'left' : 'center' }]}>
+                  {otherUserProfile?.attributes?.sell_policy ? otherUserProfile?.attributes?.sell_policy : "There is no seller policy"}
+                </Text>
+              </View>
+            </View>
+          </View>
+        </Modal>
+
+
+      </Modal>
+
+
+
+
+      {showReportModal &&
+        <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => { Keyboard.dismiss() }}>
+          <View style={[styles.userOptionModalContainer, { height: '100%', backgroundColor: colors.commonWhiteColor }]}>
             <View style={styles.firstReportModalContainer}>
               <TouchableOpacity onPress={() => setShowReportModal(false)} style={styles.backButtonView}>
                 <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
@@ -665,83 +734,58 @@ const OtherUserProfile = (props: any) => {
                 placeholder="What is your reason for report?"
                 keyboardType="default"
                 notValidWithFormik={true}
+                onChangeText={(e) => handleReportUserComment(e)}
+                value={reportUserText}
               />
               <Button
                 buttonText={strings.reportUser}
+                onPress={() => handleSubmitReportUser()}
+                loading={reportUserText ? false : true}
+                isButtonDisabled={reportUserText ? false : true}
                 style={{ marginTop: verticalScale(20) }}
               />
             </View>
           </View>
-        </Modal>
-       
-        <Modal
-          isVisible={sellerInfoModal}
-          onBackdropPress={() => setSellerInfoModal(false)}
-          style={{ margin: 0, justifyContent: 'flex-end' }}
-        >
-       <View style={styles.modalContain}>
-          <View style={styles.sellerModalMainContainer}>
+        </TouchableWithoutFeedback>
 
-            <View style={[styles.firstModalContainer,{flex:0.8}]}>
-              <View style={{ flex: 2.2 }}>
-                <TouchableOpacity onPress={() => setSellerInfoModal(false)}>
-                  <Image style={styles.infoImageStyle} source={BACK_ICON} />
+      }
+
+      {showReviewRatingModal &&
+        <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => { Keyboard.dismiss() }}>
+          <View style={[styles.userOptionModalContainer, { height: '100%', backgroundColor: colors.commonWhiteColor }]}>
+            <View style={{ flex: 1 }}>
+              <View style={styles.firstReviewModalContainer}>
+                <TouchableOpacity onPress={() => { setShowReviewRatingModal(false), setRatingStar(0), setReviewComment('') }} style={styles.backButtonView}>
+                  <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
                 </TouchableOpacity>
+                <View style={styles.reportProblemView}>
+                  <Text style={styles.reportProblemTextStyle}>{strings.writeReviewLabel}</Text>
+                </View>
               </View>
-              <View style={{ flex: 3.8 }}>
-                <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(20) }}>{strings.sellerPolicyLabel}</Text>
+              <View style={styles.modalReviewSecondContainer}>
+                <StarRating disable={false} starStyle={{ width: verticalScale(35), height: verticalScale(35), top: verticalScale(20) }} totalStars={5} selectedStars={0} onRate={(e: any) => { setRatingStar(e) }} />
+                <RNTextInput
+                  mainContainerInput={[styles.mainInputContainer, { marginTop: verticalScale(30) }]}
+                  editable={true}
+                  style={[styles.textInputStyle, { height: verticalScale(180), }]}
+                  multiline={true}
+                  placeholder="What is comment here....."
+                  keyboardType="default"
+                  textAlignVertical="top"
+                  notValidWithFormik={true}
+                  onChangeText={(e) => setReviewComment(e)}
+                />
+                <Button
+                  buttonText={strings.sentLabel}
+                  onPress={handleReviewSent}
+                  isButtonDisabled={ratingStar > 0 && reviewComment.length > 0 ? false : true}
+                  loading={ratingStar > 0 && reviewComment.length > 0 ? false : true}
+                  style={{ marginTop: Platform.OS == 'ios' ? verticalScale(60) : verticalScale(20) }}
+                />
               </View>
-            </View>
-            <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}>
-              <Text style={[styles.sellerInfoDescription, { textAlign: otherUserProfile?.attributes?.sell_policy ? 'left' : 'center' }]}>
-                {otherUserProfile?.attributes?.sell_policy ? otherUserProfile?.attributes?.sell_policy : "There is no seller policy"}
-              </Text>
             </View>
           </View>
-        </View></Modal>
-
-
-      </Modal>
-
-   
- 
-
-
-      {showReviewRatingModal && <TouchableWithoutFeedback style={{ flex: 1 }} onPress={() => { Keyboard.dismiss() }}>
-        <View style={[styles.userOptionModalContainer, { height: '100%', backgroundColor: colors.commonWhiteColor }]}>
-          <View style={{ flex: 1 }}>
-            <View style={styles.firstReviewModalContainer}>
-              <TouchableOpacity onPress={() => { setShowReviewRatingModal(false), setRatingStar(0), setReviewComment('') }} style={styles.backButtonView}>
-                <Image resizeMode="contain" style={styles.backIconStyle} source={BACK_ICON} />
-              </TouchableOpacity>
-              <View style={styles.reportProblemView}>
-                <Text style={styles.reportProblemTextStyle}>{strings.writeReviewLabel}</Text>
-              </View>
-            </View>
-            <View style={styles.modalReviewSecondContainer}>
-              <StarRating disable={false} starStyle={{ width: verticalScale(35), height: verticalScale(35), top: verticalScale(20) }} totalStars={5} selectedStars={0} onRate={(e: any) => { setRatingStar(e) }} />
-              <RNTextInput
-                mainContainerInput={[styles.mainInputContainer, { marginTop: verticalScale(30) }]}
-                editable={true}
-                style={[styles.textInputStyle, { height: verticalScale(180), }]}
-                multiline={true}
-                placeholder="What is comment here....."
-                keyboardType="default"
-                textAlignVertical="top"
-                notValidWithFormik={true}
-                onChangeText={(e) => setReviewComment(e)}
-              />
-              <Button
-                buttonText={strings.sentLabel}
-                onPress={handleReviewSent}
-                isButtonDisabled={ratingStar > 0 && reviewComment.length > 0 ? false : true}
-                loading={ratingStar > 0 && reviewComment.length > 0 ? false : true}
-                style={{ marginTop: Platform.OS == 'ios' ? verticalScale(60) : verticalScale(20) }}
-              />
-            </View>
-          </View>
-        </View>
-      </TouchableWithoutFeedback>}
+        </TouchableWithoutFeedback>}
 
     </View>
   );

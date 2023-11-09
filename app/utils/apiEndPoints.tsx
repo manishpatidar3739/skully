@@ -52,4 +52,7 @@ export default {
     DELETE_ACCOUNT: '/auth',
     DELETE_ALL_MESSAGES: '/api/v1/chat_messages/delete_messages',
     READ_UNREADNOTIFICATION: '/api/v1/notifications/',
+
+    APP_FEEDBACK: '/api/v1/app_feedbacks',
+    REPORT_USER: '/api/v1/report_users',
 }

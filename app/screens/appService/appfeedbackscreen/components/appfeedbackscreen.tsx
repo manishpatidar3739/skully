@@ -46,10 +46,14 @@ const AppfeedBackScreen = (props: any) => {
             placeholder="Briefly explain what happened or what’s not working not working"
             keyboardType="default"
             notValidWithFormik={true}
+            value={props?.appFeedBackValue}
+            onChangeText={(e) => props?.handleFeedbackChange(e)}
           />
           <Button
             buttonText={strings.sendLabel}
-            loading={props.loading}
+            loading={props?.appFeedBackValue ? false : true}
+            isButtonDisabled={props?.appFeedBackValue ? false : true}
+            onPress={props.handleAppFeedbackSubmit}
             style={{ marginTop: verticalScale(20) }}
           />
         </View>

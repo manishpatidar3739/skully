@@ -41,7 +41,7 @@ const SellerPolicyScreen = (props: any) => {
             editable={true}
             value={props.sellerPolicy}
             onChangeText={props.handleChangePolicy}
-            textInputContainer={{ color:'red' }}
+            textInputContainer={{}}
             style={{
               fontFamily: fonts.light,
               paddingRight: verticalScale(10),
