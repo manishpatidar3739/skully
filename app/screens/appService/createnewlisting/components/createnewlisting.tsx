@@ -28,6 +28,7 @@ interface CreateNewListingInterface {
   newListingSchema: any;
   handleUpload: any;
   styleData: any;
+  isLoadingPublish: any;
   isLoading: any;
   quantity: any;
   brand: any;
@@ -329,7 +330,6 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                                   buttonText={'Update'}
                                   onPress={() => { handleSubmit(), setFieldValue('value', 'update') }}
                                   style={styles.buttonStyle}
-                                  loading={props.isLoading}
                                 />
                               </View>
                               <View style={styles.buttonContainer}>
@@ -348,7 +348,6 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                                   buttonText={strings.saveLabel}
                                   onPress={() => { handleSubmit(), setFieldValue('value', 'save') }}
                                   style={styles.buttonStyle}
-                                  loading={props.isLoading}
                                 />
                               </View>
                               <View style={styles.buttonContainer}>

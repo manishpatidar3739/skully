@@ -92,10 +92,10 @@ const Slider = (props: sliderInterface) => {
               }>
                 <View style={{ paddingHorizontal: verticalScale(20), paddingVertical: verticalScale(35) }}>
                   <Text numberOfLines={1} style={styles.contentTxt}>
-                    {'HAT OF THE WEEK'}
+                    {'HATS OF THE WEEK'}
                   </Text>
                   <Text numberOfLines={1} style={styles.contentTxt2}>
-                    {item?.attributes?.description}
+                    {/* {item?.attributes?.description} */}
                   </Text>
                 </View>
 

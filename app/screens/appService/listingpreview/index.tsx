@@ -99,6 +99,7 @@ const ListingPreview = (props: any) => {
             res?.data?.data?.attributes?.hat_condition_name && { keyname: "Condition", detail: res?.data?.data?.attributes?.hat_condition_name },
             res?.data?.data?.attributes?.hat_type_name && { keyname: "Style", detail: res?.data?.data?.attributes?.hat_type_name },
             res?.data?.data?.attributes?.hat_brand_name && { keyname: "Brand", detail: res?.data?.data?.attributes?.hat_brand_name },
+            res?.data?.data?.attributes?.available_quantity && { keyname: "Available quantity", detail: res?.data?.data?.attributes?.available_quantity },
           ];
           const filteredArray = outputArray.filter(item => {
             return item !== false && item !== undefined && item !== null;

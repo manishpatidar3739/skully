@@ -30,11 +30,12 @@ const CreateNewListingScreen = (props: any) => {
   const navigation: any = useNavigation();
   const [photosList, setPhotosList] = useState<any>([]);
   const [isImageGrid, setIsImageGrid] = useState(false);
+  const [isLoadingPublish, setIsLoadingPublish] = useState(false);
   const [selectedImages, setSelectedImages] = useState<any>([]);
   const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
   const [uploadImageList, setUploadImageList] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [otherOptionValue, setOtherOptionValue] = useState(params?.data?.attributes?.other ? params?.data?.attributes?.other: "");
+  const [otherOptionValue, setOtherOptionValue] = useState(params?.data?.attributes?.other ? params?.data?.attributes?.other : "");
 
   const [colorsData, setColorsData] = useState([]);
   const [sizeData, setSizeData] = useState([]);
@@ -107,19 +108,20 @@ const CreateNewListingScreen = (props: any) => {
         'client': userData.headers.client,
         'uid': userData.headers.uid
       }
-      value === 'save' && setIsLoading(true);
+     setIsLoading(true);
+      // value === 'publish' && setIsLoadingPublish(true);
       let formdata = new FormData();
-      formdata.append("hat[hat_type_id]", hatDetail.hat_type_id)
-      formdata.append("hat[hat_color_id]", hatDetail.hat_color_id)
-      formdata.append("hat[hat_size_id]", hatDetail.hat_size_id)
-      formdata.append("hat[hat_brand_id]", hatDetail.hat_brand_id)
-      formdata.append("hat[hat_condition_id]", hatDetail.hat_condition_id)
+      hatDetail.hat_type_id && formdata.append("hat[hat_type_id]", hatDetail.hat_type_id)
+      hatDetail.hat_color_id && formdata.append("hat[hat_color_id]", hatDetail.hat_color_id)
+      hatDetail.hat_size_id && formdata.append("hat[hat_size_id]", hatDetail.hat_size_id)
+      hatDetail.hat_brand_id && formdata.append("hat[hat_brand_id]", hatDetail.hat_brand_id)
+      hatDetail.hat_condition_id && formdata.append("hat[hat_condition_id]", hatDetail.hat_condition_id)
       formdata.append("hat[price]", price)
       formdata.append("hat[buy_now_price]", price)
       formdata.append("hat[description]", description)
       formdata.append("hat[title]", title)
       formdata.append("hat[available_quantity]", hatDetail?.quantity)
-      formdata.append("hat[other]", otherOptionValue)
+      otherOptionValue && formdata.append("hat[other]", otherOptionValue)
 
       params?.navType == 'UpdateList' ?
         value == 'update' ? '' : formdata.append("hat[publish_status]", value == 'save' ? 'drafted' : 'published')
@@ -137,6 +139,7 @@ const CreateNewListingScreen = (props: any) => {
           const res = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
           if (res.status == 200) {
             setIsLoading(false);
+            setIsLoadingPublish(false);
             if (value === 'save') {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
               navigation.navigate("ListPreviewUpdate", { data: res?.data?.data })
@@ -152,11 +155,13 @@ const CreateNewListingScreen = (props: any) => {
           } else {
             showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
             setIsLoading(false)
+            setIsLoadingPublish(false);
           }
         } else {
           const res = await apiCall('POST', apiEndPoints.GET_CREATE_SELLER_HATS, formdata, header);
           if (res.data.success === true) {
             setIsLoading(false);
+            setIsLoadingPublish(false);
             if (value === 'save') {
               showCustomAlertMessage('Success', 'Saved to your draft', 'success')
               navigation.goBack(null);
@@ -166,10 +171,12 @@ const CreateNewListingScreen = (props: any) => {
           } else {
             showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
             setIsLoading(false)
+            setIsLoadingPublish(false);
           }
         }
       } catch (error: any) {
         setIsLoading(false);
+        setIsLoadingPublish(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
@@ -194,7 +201,7 @@ const CreateNewListingScreen = (props: any) => {
           const Conditions = res?.data?.filter((val: any) => val.title == 'conditions')
           const Styles = res?.data?.filter((val: any) => val.title == 'types')
           const Brands = res?.data?.filter((val: any) => val.title == 'brands')
-          const QuantityDummyData = [{ name: 1 }, { name: 2 }, { name: 3 }, { name: 4 }, { name: 5 },{ name: 6 }, { name: 7 }, { name: 8 }, { name: 9 }, { name: 10 }]
+          const QuantityDummyData = [{ name: 1 }, { name: 2 }, { name: 3 }, { name: 4 }, { name: 5 }, { name: 6 }, { name: 7 }, { name: 8 }, { name: 9 }, { name: 10 }]
           const modifiedColorArray = Colors[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedSizesArray = Sizes[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedConditionArray = Conditions[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
@@ -202,19 +209,19 @@ const CreateNewListingScreen = (props: any) => {
           const modifiedBrandArray = Brands[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedQuantityArray: any = QuantityDummyData.map(({ id, name }: any) => ({ value: name, name: name.toString() }));
           setQuantity(modifiedQuantityArray);
-          const matchedQuantityItem = modifiedQuantityArray.find((item:any) => 
-          item?.value === params?.data?.attributes?.available_quantity
+          const matchedQuantityItem = modifiedQuantityArray.find((item: any) =>
+            item?.value === params?.data?.attributes?.available_quantity
           );
           setColorsData(modifiedColorArray);
-          const matchedColorItem = modifiedColorArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
+          const matchedColorItem = modifiedColorArray.find((item: any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_color_name?.toLowerCase());
           setSizeData(modifiedSizesArray)
-          const matchedSizeItem = modifiedSizesArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_size_name?.toLowerCase());
+          const matchedSizeItem = modifiedSizesArray.find((item: any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_size_name?.toLowerCase());
           setConditionData(modifiedConditionArray)
-          const matchedConditionItem = modifiedConditionArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_condition_name?.toLowerCase());
+          const matchedConditionItem = modifiedConditionArray.find((item: any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_condition_name?.toLowerCase());
           setStyle(modifiedStyleArray)
-          const matchedStyleItem = modifiedStyleArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_type_name?.toLowerCase());
+          const matchedStyleItem = modifiedStyleArray.find((item: any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_type_name?.toLowerCase());
           setBrand(modifiedBrandArray)
-          const matchedBrandItem = modifiedBrandArray.find((item:any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_brand_name?.toLowerCase());
+          const matchedBrandItem = modifiedBrandArray.find((item: any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_brand_name?.toLowerCase());
           setHatDetail({
             hat_brand_id: matchedColorItem?.value,
             hat_type_id: matchedSizeItem?.value,
@@ -359,7 +366,7 @@ const CreateNewListingScreen = (props: any) => {
   const renderImageGridItem = ({ item, index }: any) => {
     return (
       <TouchableOpacity onPress={() => handleImageSelector(item, index)} style={[styles.itemGrid]} >
-          {/* <ImageLoader mainImageStyle={{height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9}} source={{ uri: item?.node?.image?.uri }} /> */}
+        {/* <ImageLoader mainImageStyle={{height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9}} source={{ uri: item?.node?.image?.uri }} /> */}
         <Image source={{ uri: item?.node?.image?.uri }} style={{ height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9 }} />
         {item.isSelected && (
           <View style={[styles.innerItem, { height: Dimensions.get('window').width / 3 * 0.9, width: Dimensions.get('window').width / 3 * 0.9, left: verticalScale(2) }]} />
@@ -392,7 +399,7 @@ const CreateNewListingScreen = (props: any) => {
     }
     setIsFetchingPhotos(true);
     try {
-      const cameraRollParams:any = {
+      const cameraRollParams: any = {
         first: IMAGES_PER_PAGE,
         after: currentPageInfo.end_cursor,
         assetType: 'Photos',
@@ -402,7 +409,7 @@ const CreateNewListingScreen = (props: any) => {
       setPagesFetched(pagesFetched + 1);
       setCurrentPageInfo(data.page_info);
     } catch (e) {
-    console.log("error:", e)
+      console.log("error:", e)
     } finally {
       setIsFetchingPhotos(false);
     }
@@ -410,7 +417,7 @@ const CreateNewListingScreen = (props: any) => {
 
   const renderFooter = () => {
     return isFetchingPhotos ? (
-      <View style={{ alignItems:'center' , justifyContent:'center' }}>
+      <View style={{ alignItems: 'center', justifyContent: 'center' }}>
         <AnimatedLottieView
           style={{ width: 120, height: 120 }}
           source={IMAGE_GRID_LOADER} autoPlay loop />
@@ -482,7 +489,7 @@ const CreateNewListingScreen = (props: any) => {
 
   }
 
-  function handleOtherFeild(value:any){
+  function handleOtherFeild(value: any) {
     setOtherOptionValue(value)
   };
 
@@ -507,6 +514,7 @@ const CreateNewListingScreen = (props: any) => {
           setListingData={setListingData}
           colorsData={colorsData}
           conditionData={conditionData}
+          isLoadingPublish={isLoadingPublish}
           isLoading={isLoading}
           sizeData={sizeData}
           otherOptionValue={otherOptionValue}
@@ -522,6 +530,11 @@ const CreateNewListingScreen = (props: any) => {
           params={params}
         />
       }
+        {isLoading && <View style={{ backgroundColor: 'rgba(0, 0, 0, 0.2)', flex: 1, position: 'absolute', zIndex: 9999, bottom: 0, top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}>
+        <AnimatedLottieView
+          style={{ width: 50, height: 50 }}
+          source={BUTTON_LOADER} autoPlay loop />
+      </View>}
     </View>
   );
 };
