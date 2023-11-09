@@ -1,8 +1,8 @@
 
 // local server
-export const ACTION_CABLE_URL = 'wss://2020-2401-4900-55cf-bf87-fb51-bde7-d091-8f6.ngrok-free.app/cable';
+export const ACTION_CABLE_URL = 'wss://f98c-2401-4900-55aa-9d73-7b4a-aabe-7467-a149.ngrok-free.app/cable';
 // local server
-export const BASEURL = 'https://2020-2401-4900-55cf-bf87-fb51-bde7-d091-8f6.ngrok-free.app';
+export const BASEURL = 'https://f98c-2401-4900-55aa-9d73-7b4a-aabe-7467-a149.ngrok-free.app';
 
 
 // http://3.101.150.250/api/v1/payment_webhooks/event_tracker
