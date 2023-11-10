@@ -403,53 +403,47 @@ const Route = () => {
   const [isNotificationDot, setIsNotificationDot] = useState(0);
 
   useEffect(() => {
-    if (userData) {
-      handleNotificationCount();
-    } 
-    if (userData && userData?.length == 0) {
-        if (Platform.OS == 'ios') {
-        setIsNotificationDot(0);
-        PushNotificationIOS.setApplicationIconBadgeNumber(0);
-        };
-    }
+    // if (userData) {
+    //   handleNotificationCount();
+    // } 
+    // if (userData && userData?.length == 0) {
+    //     if (Platform.OS == 'ios') {
+    //     setIsNotificationDot(0);
+    //     PushNotificationIOS.setApplicationIconBadgeNumber(0);
+    //     };
+    // }
   }, [appState]);
 
-  async function handleNotificationCount() {
-    // setIsLoading(true);
-    try {
-      const header = {
-        'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
-      }
-      try {
-        const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
-        if (res.status == 200) {
-          const iscount = res.data.data.filter((val: any) => val.attributes.read == false)
-          if (Platform.OS == 'ios') {
-            if (userData) {
-              PushNotificationIOS.setApplicationIconBadgeNumber(iscount.length);
-            }
-          };
-          setIsNotificationDot(iscount.length)
-        }
-      } catch (error: any) {
-        // showCustomAlertMessage('Error', error.errors[0], 'danger');
-      }
-    } catch (error: any) {
-      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    }
-  }
+  // async function handleNotificationCount() {
+  //   // setIsLoading(true);
+  //   try {
+  //     const header = {
+  //       'Content-Type': 'application/json',
+  //       'access-token': userData.headers['access-token'],
+  //       'client': userData.headers.client,
+  //       'uid': userData.headers.uid
+  //     }
+  //     try {
+  //       const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
+  //       if (res.status == 200) {
+  //         const iscount = res.data.data.filter((val: any) => val.attributes.read == false)
+  //         if (Platform.OS == 'ios') {
+  //           if (userData) {
+  //             PushNotificationIOS.setApplicationIconBadgeNumber(iscount.length);
+  //           }
+  //         };
+  //         setIsNotificationDot(iscount.length)
+  //       }
+  //     } catch (error: any) {
+  //       // showCustomAlertMessage('Error', error.errors[0], 'danger');
+  //     }
+  //   } catch (error: any) {
+  //     // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+  //   }
+  // }
 
   function handleDisplayNotification(params: any) {
     try {
-      if (Platform.OS == 'ios') {
-        if (userData) {
-          console.log("isNotificationDot:", isNotificationDot)
-          PushNotificationIOS.setApplicationIconBadgeNumber(isNotificationDot);
-        }
-      };
       PushNotification.localNotification({
         /* Android Only Properties */
         channelId: 'channel-id', // (required) channelId, if the channel doesn't exist, notification will not trigger.

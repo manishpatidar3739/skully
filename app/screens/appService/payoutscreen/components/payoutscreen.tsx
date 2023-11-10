@@ -1,6 +1,6 @@
 
 import React from "react";
-import { Keyboard, TouchableOpacity, Text, View, Image, FlatList, ScrollView } from "react-native";
+import { Keyboard, TouchableOpacity, Text, View, Image, FlatList, ScrollView, RefreshControl } from "react-native";
 import styles from "./styles";
 import Button from "../../../../components/Button";
 import Header from "../../../../components/Header";
@@ -37,24 +37,35 @@ const PayoutScreen = (props: any) => {
             <Text style={styles.headerMainText}>{'Payout'}</Text>
           </View>
         </View>
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1,paddingHorizontal:verticalScale(20) }}>
-          <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor, fontSize: verticalScale(15), textAlign: 'center' }}>Wallet Balance</Text>
-          <Text style={{ fontFamily: fonts.heavy, color: colors.greenLabelColor, fontSize: verticalScale(30), textAlign: 'center', paddingVertical: 20, paddingBottom: 0 }}>$ 400.00</Text>
-          <RNTextInput
+        <View style={{flexDirection:'row',justifyContent:'space-evenly'}}>
+        <View>
+        <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor, fontSize: verticalScale(15), textAlign: 'center' }}>Wallet Balance</Text>
+        <Text style={{ fontFamily: fonts.heavy, color: colors.greenLabelColor, fontSize: verticalScale(28), textAlign: 'center', paddingVertical: 20, paddingBottom: 0 }}>{props?.walletAmount}</Text>
+        </View>
+        <View>
+        <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor, fontSize: verticalScale(15), textAlign: 'center' }}>Withdrawable Balance</Text>
+        <Text style={{ fontFamily: fonts.heavy, color: colors.primaryRedColor, fontSize: verticalScale(28), textAlign: 'center', paddingVertical: 20, paddingBottom: 0 }}>{props?.withdrableAmount}</Text>
+        </View>
+        </View>
+        <View style={{paddingHorizontal:verticalScale(20)}}>
+        <RNTextInput
             editable={true}
             placeholder="Enter withdrawn amount"
             keyboardType="number-pad"
             showLeftImage={true}
             autoCapitalize="none"
             maxLength={25}
+            onChangeText={props.handleChangeWithdraw}
+            value={props.withdrawalAmt}
             notValidWithFormik={true}
             textStylelabel={{ color: colors.commonGreyColor }}
             textInputContainer={{ color: colors.blackCommonColor }}
           />
-          <Button buttonText={'Withdraw'} />
-          <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
-          <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor, fontSize: verticalScale(18), paddingTop: 20, paddingBottom: 10 }}>Bank Details:</Text>
-          <TouchableOpacity onPress={props.handleBankDetails} style={styles.bankAccountContainer}>
+          <Button buttonText={'Withdraw'} onPress={props.handleWithdrawAmount} />
+        </View>
+        
+          {/* <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor, fontSize: verticalScale(18), paddingTop: 20, paddingBottom: 10 }}>Bank Details:</Text> */}
+          {/* <TouchableOpacity onPress={props.handleBankDetails} style={styles.bankAccountContainer}>
             <View style={styles.bankAccountImageContain}>
               <Image style={[styles.bankAccountimageStyle, { tintColor: colors.bankIconColor }]} source={BANK_ICON} />
               <View>
@@ -65,18 +76,24 @@ const PayoutScreen = (props: any) => {
             <View style={styles.rightArrowContainer}>
               <Image style={styles.rightIconStyle} source={RIGHT_ARROW_PAYMENTS} />
             </View>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
-          <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor, fontSize: verticalScale(18), paddingTop: 20, paddingBottom: 10 }}>Payout history:</Text>
+          <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor,paddingHorizontal:20, fontSize: verticalScale(18), paddingTop: 20, paddingBottom: 10 }}>Payout history:</Text>
+        <ScrollView
+        refreshControl={
+          <RefreshControl
+          refreshing={props.refreshing}
+          onRefresh={props.onRefresh} />
+        }
+        showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1,paddingHorizontal:verticalScale(20) }}>
           <View onStartShouldSetResponder={() => true}>
             <FlatList
-              data={props.payoutData?.slice(0, 4)}
+              data={props.payoutData}
               renderItem={props.handlePayouthistory}
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ marginTop: verticalScale(10), width: '100%', paddingHorizontal: verticalScale(5) }}
             />
           </View>
-
 
         </ScrollView>
 

@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { FlatList, Image, TouchableOpacity, Text, View, Linking } from 'react-native';
+import { FlatList, Image, TouchableOpacity, Text, View, Linking, ActivityIndicator } from 'react-native';
 import SellScreenView from "./components/sellscreen";
 import styles from "./components/styles";
 import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON } from "../../../theme/constantImages";
@@ -18,6 +18,7 @@ import ImageLoader from "../../../components/ImageLoader/imageloader";
 import moment from "moment";
 import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { WebView } from 'react-native-webview';
 
 const SellScreen = (props: any) => {
   const params = props?.route?.params;
@@ -28,10 +29,12 @@ const SellScreen = (props: any) => {
   const [soldItemLabel, setSoldItemLabel] = useState('');
   const [activeLisitingLabel, setActiveLisitingLabel] = useState('');
   const [draftListingLabel, setDraftListingLabel] = useState('');
-  const { userData,setUserData }: any = useContext(UserContext);
+  const { userData, setUserData }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
+  const [isLoadingWebView, setIsLoadingWebView] = useState(false);
   const [withdrawModal, setWithdrawModal] = useState(false);
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
+  const [webViewModal, setWebViewModal] = useState(false);
   const [weeklyModal, setWeeklyModal] = useState(false);
   const isFocused = useIsFocused();
   const [soldItems, setSoldItems] = useState([]);
@@ -54,6 +57,7 @@ const SellScreen = (props: any) => {
   });
   const [publishedHatsLabel, setPublishedHatsLabel] = useState('');
   const [filterLabel, setFilterLabel] = useState('Weekly');
+  const [stripeOnBoard, setStripeOnBoard] = useState('');
 
   useEffect(() => {
     handleList();
@@ -85,13 +89,13 @@ const SellScreen = (props: any) => {
       try {
         const res = await apiCall('GET', apiEndPoints.BANK_CARD_LIST_CREATE, null, header);
         if (res.status == 200) {
-          const itemsWithDefaultForPurchase = res.data.data.filter((item:any) => item?.attributes?.default_for_sell);
-           setdefaultCardLabelData(formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.card_number))
+          const itemsWithDefaultForPurchase = res.data.data.filter((item: any) => item?.attributes?.default_for_sell);
+          setdefaultCardLabelData(formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.card_number))
         }
         const resbank = await apiCall('GET', apiEndPoints.BANK_LIST_CREATE, null, header);
         if (resbank.status == 200) {
-          const itemsWithDefaultForPurchase = resbank?.data?.data.filter((item:any) => item?.attributes?.default_for_sell);
-           setdefaultBankLabelData(formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.account_number))
+          const itemsWithDefaultForPurchase = resbank?.data?.data.filter((item: any) => item?.attributes?.default_for_sell);
+          setdefaultBankLabelData(formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.account_number))
         }
       } catch (error: any) {
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -286,12 +290,12 @@ const SellScreen = (props: any) => {
     }, 1500);
   }, [])
 
- async function handleConfirmationModal() {
-  if(userData?.data?.data?.attributes?.read_privacy_policy && userData?.data?.data?.attributes?.read_terms_of_services){
-    setTermsAndConfitionModal(false);
-  } else {
-    setTermsAndConfitionModal(true);
-  }
+  async function handleConfirmationModal() {
+    if (userData?.data?.data?.attributes?.read_privacy_policy && userData?.data?.data?.attributes?.read_terms_of_services) {
+      setTermsAndConfitionModal(false);
+    } else {
+      setTermsAndConfitionModal(true);
+    }
   }
 
   async function handleLogout(params: any) {
@@ -418,7 +422,7 @@ const SellScreen = (props: any) => {
 
   function handleRecentSales({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleSalesData(item,index)} style={styles.recentItemView}>
+      <TouchableOpacity onPress={() => handleSalesData(item, index)} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>
           <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
         </View>
@@ -449,7 +453,7 @@ const SellScreen = (props: any) => {
 
   function handlePuchaseData({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handlePurchaseItem(item,index)} style={styles.recentItemView}>
+      <TouchableOpacity onPress={() => handlePurchaseItem(item, index)} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>
           <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
         </View>
@@ -484,19 +488,19 @@ const SellScreen = (props: any) => {
   };
 
   function handleDefaultCard() {
-    navigation.navigate("CardDetails",{ navType: "isSales" })
+    navigation.navigate("CardDetails", { navType: "isSales" })
   };
 
   function handleBankDetails() {
-    navigation.navigate("BankAccountList",{ navType: "isSales" })
+    navigation.navigate("BankAccountList", { navType: "isSales" })
 
   };
 
-  function handleSalesData(item:any,index:any) {
-    navigation.navigate("SoldOrderDetails",{ data: item })
+  function handleSalesData(item: any, index: any) {
+    navigation.navigate("SoldOrderDetails", { data: item })
   };
-  function handlePurchaseItem(item:any,index:any) {
-    navigation.navigate("PurchaseOrderDetails",{ data: item })
+  function handlePurchaseItem(item: any, index: any) {
+    navigation.navigate("PurchaseOrderDetails", { data: item })
   };
 
   function handleVerifyAccount() {
@@ -552,18 +556,48 @@ const SellScreen = (props: any) => {
     setFilterLabel(params)
   }
 
-  function handleSeeAllPayments(data: any, title: any, status:any) {
-    navigation.navigate("PurchaseSoldSeeAll", { data: data, title: title,status:status })
+  function handleSeeAllPayments(data: any, title: any, status: any) {
+    navigation.navigate("PurchaseSoldSeeAll", { data: data, title: title, status: status })
   };
 
-  function handleWithdraw() {
-     navigation.navigate("PayoutScreen")
+  async function handleWithdraw() {
+    setIsLoadingWebView(true)
+    setWebViewModal(true);
+    setTimeout(() => {
+      setIsLoadingWebView(false)
+    }, 5000);
+    try {
+      const header = {
+        "Content-Type": "multipart/form-data",
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);
+        if (res.status == 200) {
+        setIsLoadingWebView(false)
+          setStripeOnBoard(res?.data?.url)
+        }
+      } catch (error: any) {
+        setIsLoadingWebView(false)
+        setTermsAndConfitionModal(false)
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      setIsLoadingWebView(false)
+      setTermsAndConfitionModal(false)
+      console.log("error:", error)
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+
+    //  navigation.navigate("PayoutScreen")
   };
- async function handleConfirmationModalAgree() {
+  async function handleConfirmationModalAgree() {
     handleUpdateTermsAndCondition()
   };
 
-  const handleTermsOfServices = (params:any) => {
+  const handleTermsOfServices = (params: any) => {
     if (params == 1) {
       const url = TERMS_OF_SERVICES; // Replace with your desired URL
       Linking.openURL(url)
@@ -584,8 +618,59 @@ const SellScreen = (props: any) => {
         });
     }
   };
+
+  async function handleStripeResponse(params: any) {
+    // Regular expression to match the 'status' parameter
+    try {
+      if(params?.canGoBack){
+        const regex = /[\?&]status=([^&]+)/;
+        const match = params?.url?.match(regex);
+        if (match) {
+          const status = match[1];
+          if(status) {
+            console.log(" handleStripeResponse ~ status:", status)
+            if (status == "return") {
+              setWebViewModal(false);
+              navigation.navigate("PayoutScreen")
+            } else {
+              setWebViewModal(false);
+              showCustomAlertMessage('Error', 'Link has been expired, Please restart the process', 'danger');
+            }
+          }
+        } else {
+          console.log("Parameter 'status' not found in the URL");
+        }
+      }
+     
+    } catch (error) {
+      console.log("error",error);
+    }
+   
+    // try {
+    //   const header = {
+    //     "Content-Type": "multipart/form-data",
+    //     'access-token': userData.headers['access-token'],
+    //     'client': userData.headers.client,
+    //     'uid': userData.headers.uid
+    //   }
+    //   try {
+    //     const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);
+    //     console.log("--------- ~ res:", res)
+    //   } catch (error: any) {
+    //     setTermsAndConfitionModal(false)
+    //     showCustomAlertMessage('Error', error.errors[0], 'danger');
+    //   }
+    // } catch (error: any) {
+    //   setTermsAndConfitionModal(false)
+    //   console.log("error:", error)
+    //   showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    // }
+  }
+
   return (
     <View style={{ flex: 1 }}>
+
+
       <SellScreenView
         handleLogout={handleLogout}
         handleSelectTab={handleSelectTab}
@@ -630,7 +715,7 @@ const SellScreen = (props: any) => {
         defaultBankLabelData={defaultBankLabelData}
         defaultCardLabelData={defaultCardLabelData}
       />
-     
+
       <Modal
         isVisible={termsAndConfitionModal}
         onBackdropPress={() => setTermsAndConfitionModal(false)}
@@ -645,10 +730,10 @@ const SellScreen = (props: any) => {
             <Text style={styles.welcomeTextStyle}>{strings.welcomeLabel}</Text>
             <Text style={styles.termsandconditiontext}>{strings.termsAndConditions}</Text>
             <TouchableOpacity onPress={() => handleTermsOfServices(1)}>
-            <Text style={[styles.termsOfServiceStyle]}>{strings.termsofserviceslabel}</Text>
+              <Text style={[styles.termsOfServiceStyle]}>{strings.termsofserviceslabel}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleTermsOfServices(2)}>
-            <Text style={[styles.termsOfServiceStyle]}>{strings.privacyPolicyLabel}</Text>
+              <Text style={[styles.termsOfServiceStyle]}>{strings.privacyPolicyLabel}</Text>
             </TouchableOpacity>
 
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
@@ -683,6 +768,22 @@ const SellScreen = (props: any) => {
               </View>
             </View>
           </View>
+        </View>
+      </Modal>
+
+      <Modal
+        isVisible={webViewModal}
+        onBackdropPress={() => setWebViewModal(false)}
+      >
+        <View style={[styles.deletModalMainContainer, { height: '90%', width: '100%' }]}>
+        {isLoadingWebView  ?
+        <View style={{ backgroundColor: 'rgba(0, 0, 0, 0.2)', flex: 1, position: 'absolute', zIndex: 9999, bottom: 0, top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}>
+          <ActivityIndicator size="large" color={colors.primaryRedColor} />
+      </View>
+        :
+        <WebView
+            onNavigationStateChange={(e) => handleStripeResponse(e)}
+            source={{ uri: stripeOnBoard }} style={{ flex: 1 }} />}
         </View>
       </Modal>
 

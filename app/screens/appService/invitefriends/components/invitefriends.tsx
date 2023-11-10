@@ -8,6 +8,7 @@ import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
 
 interface InviteFriendsInterface {
+  handleInviteFrnds:any
 }
 const InviteFriendsView = (props: InviteFriendsInterface) => {
   return (
@@ -29,10 +30,10 @@ const InviteFriendsView = (props: InviteFriendsInterface) => {
             />
           </View>
           <View style={styles.secondContainer}>
-            <View style={styles.optionConatiner}>
+            <TouchableOpacity onPress={props.handleInviteFrnds} style={styles.optionConatiner}>
               <Text style={styles.pushnotificationText}>{strings.inviteFriendsBySMS}</Text>
                 <Image resizeMode="contain" style={styles.rightArrowStyle} source={RIGHT_ARROW_ICON} />
-            </View>
+            </TouchableOpacity>
             {/* <View style={styles.optionConatiner}>
               <Text style={styles.pushnotificationText}>{strings.inviteFriendsByWhatsapp}</Text>
                 <Image resizeMode="contain" style={styles.rightArrowStyle} source={RIGHT_ARROW_ICON} />

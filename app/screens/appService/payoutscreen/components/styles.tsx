@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     flex: 5.6,
     borderTopRightRadius: verticalScale(20),
     borderTopLeftRadius: verticalScale(20),
-    backgroundColor: colors.primaryThemeGradient
+    backgroundColor: colors.primaryThemeGradient,
   },
   backIconContainer: {
     flexDirection: 'row',
@@ -47,6 +47,12 @@ const styles = StyleSheet.create({
   backIconStyle: {
     width: verticalScale(28),
     height: verticalScale(28)
+  },
+  modalContainer: {
+    height: DimensionsScale.height,
+    width: DimensionsScale.width,
+    backgroundColor: colors.primaryThemeGradient,
+    alignItems:'center',justifyContent:'center'
   },
   borderStyles: {
     width: '100%',

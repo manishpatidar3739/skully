@@ -95,6 +95,7 @@ export const EMAIL_ICON_OTHER_USER = require('../assets/OtherUser/email.png');
 export const SHARE_SELECT_ICON = require('../assets/OtherUser/checkbox.png');
 
 // Sell
+export const PENDING_STATUS = require('../assets/Sell/pending.png');
 export const HEADER_POSTER = require('../assets/Sell/bgheader.png');
 export const NEW_LISTING_ICON = require('../assets/Sell/newlistingicon.png');
 export const PAYMENT_BG_IMAGE = require('../assets/Sell/balance-card-bg.jpg');

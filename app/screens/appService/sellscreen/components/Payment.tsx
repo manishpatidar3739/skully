@@ -60,9 +60,9 @@ const PaymentView = (props: PaymentInterface) => {
                 <Text style={[styles.skullyBalanceText, { fontSize: verticalScale(16) }]}>Your Balance</Text>
                 <Text style={{ marginVertical: verticalScale(8), fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(25) }}>{props?.walletBalanceSpending?.walletBalance}</Text>
                 <Text style={styles.skullyBalanceText}>Your growth increases by <Text style={{ fontFamily: fonts.heavy }}>24%</Text>from last month</Text>
-                {/* <TouchableOpacity onPress={props.handleWithdraw} style={{backgroundColor:colors.primaryRedColor,paddingHorizontal:verticalScale(7),paddingVertical:verticalScale(4), borderRadius:3,marginVertical:10,bottom:5}}>
+                <TouchableOpacity onPress={props.handleWithdraw} style={{backgroundColor:colors.primaryRedColor,paddingHorizontal:verticalScale(7),paddingVertical:verticalScale(4), borderRadius:3,marginVertical:10,bottom:5}}>
                   <Text style={{ fontFamily:fonts.light, fontSize:verticalScale(10), color:colors.commonWhiteColor }}>Withdraw</Text>
-                </TouchableOpacity> */}
+                </TouchableOpacity>
               </View>
               <View style={styles.cardContainer}>
                 <View style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>

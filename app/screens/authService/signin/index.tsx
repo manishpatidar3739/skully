@@ -243,7 +243,7 @@ const SignInLogin = ({ navigation }: any) => {
   async function generateLink() {
     try {
       const link = await dynamicLinks().buildShortLink({
-        link: 'https://skullyproject.page.link/bjYi?id="skullyDemo',
+        link: 'https://skullyproject.page.link',
         domainUriPrefix: "https://skullyproject.page.link",
         android: {
           packageName: 'com.Skully'
