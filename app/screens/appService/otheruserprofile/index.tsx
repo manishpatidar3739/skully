@@ -626,10 +626,10 @@ const OtherUserProfile = (props: any) => {
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={SHARE_ICON_OTHER_USER} />
               <Text style={styles.menuItemText}>{strings.shareUserLabel}</Text>
             </TouchableOpacity> */}
-            <TouchableOpacity onPress={() => handleReport()} style={styles.optionContainer}>
+            {/* <TouchableOpacity onPress={() => handleReport()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={REPORT_ICON} />
               <Text style={styles.menuItemText}>{strings.reportUserLabel}</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             <TouchableOpacity onPress={() => handleFollowUnfollow()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={UN_FOLLOW_ICON} />
               <Text style={styles.menuItemText}>{isFollowing ? strings.unfollowText : strings.followLabel}</Text>

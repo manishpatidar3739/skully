@@ -281,7 +281,6 @@
       "subtype" : "44mm"
     },
     {
-      "filename" : "1023 1.png",
       "idiom" : "watch",
       "role" : "appLauncher",
       "scale" : "2x",
@@ -289,7 +288,6 @@
       "subtype" : "45mm"
     },
     {
-      "filename" : "1022 1.png",
       "idiom" : "watch",
       "role" : "appLauncher",
       "scale" : "2x",
@@ -339,6 +337,14 @@
       "idiom" : "watch-marketing",
       "scale" : "1x",
       "size" : "1024x1024"
+    },
+    {
+      "filename" : "102.png",
+      "idiom" : "watch",
+      "role" : "appLauncher",
+      "scale" : "2x",
+      "size" : "45x45",
+      "subtype" : "41mm"
     }
   ],
   "info" : {

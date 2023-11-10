@@ -171,8 +171,8 @@ const styles = StyleSheet.create({
     paddingVertical: verticalScale(5)
   },
   rocketImageStyle: {
-    width: verticalScale(45),
-    height: verticalScale(45)
+    width: verticalScale(70),
+    height: verticalScale(70)
   },
   bestShippingText: {
     fontFamily: fonts.heavy,

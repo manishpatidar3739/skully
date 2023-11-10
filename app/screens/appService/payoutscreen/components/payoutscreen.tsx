@@ -61,7 +61,12 @@ const PayoutScreen = (props: any) => {
             textStylelabel={{ color: colors.commonGreyColor }}
             textInputContainer={{ color: colors.blackCommonColor }}
           />
-          <Button buttonText={'Withdraw'} onPress={props.handleWithdrawAmount} />
+          <Button 
+           buttonText={'Withdraw'} 
+           loading={props.withdrawalAmt ? false : true}
+            isButtonDisabled={props.withdrawalAmt ? false : true}
+           onPress={props.handleWithdrawAmount} 
+           />
         </View>
         
           {/* <Text style={{ fontFamily: fonts.heavy, color: colors.blackCommonColor, fontSize: verticalScale(18), paddingTop: 20, paddingBottom: 10 }}>Bank Details:</Text> */}

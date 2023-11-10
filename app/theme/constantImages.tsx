@@ -42,6 +42,8 @@ export const DEFAULT_CARD_ICON = require('../assets/ListingPreview/default-card.
 export const BILLING_ADDRESS_ICON = require('../assets/ListingPreview/billingaddress.png');
 export const EDIT_ICON_PREVIEW = require('../assets/ListingPreview/edit.png');
 export const BIN_IMAGE = require('../assets/ListingPreview/bin.png');
+export const SKULLY_LOGO = require('../assets/ListingPreview/Skully_logos.png');
+
 
 // Header
 export const APP_ICON_HEADER = require('../assets/Header/main.png');

@@ -191,7 +191,7 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
               </View>
             </>
           }
-          <Image style={styles.borderStyles} source={LINE_IMAGE} />
+          {/* <Image style={styles.borderStyles} source={LINE_IMAGE} />
           {props.isLoading ?
             <SkeletonPlaceholder borderRadius={4}>
               <View style={{
@@ -202,7 +202,7 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
                  alignSelf: 'center'
               }} />
             </SkeletonPlaceholder>
-            :    <Button onPress={props.handleDownloadInvoice} buttonText={strings.downloadInvoiceLabel} style={{ width: '50%', alignSelf: 'center', marginBottom: verticalScale(30) }} />}
+            :    <Button onPress={props.handleDownloadInvoice} buttonText={strings.downloadInvoiceLabel} style={{ width: '50%', alignSelf: 'center', marginBottom: verticalScale(30) }} />} */}
         </ScrollView>
       </View>
     </View>

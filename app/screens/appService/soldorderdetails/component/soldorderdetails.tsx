@@ -208,10 +208,10 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
             <>
               <View style={styles.priceDetailHeadingView}>
                 <Text style={styles.priceDetailHeadingText}>{strings.transcationDetailsLabel}</Text>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                {/* <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <Image style={{ width: verticalScale(14), height: verticalScale(14) }} source={INVOICE_ICON} />
                   <Text style={styles.invoiceTextStyle}> {strings.invoiceLabel}</Text>
-                </View>
+                </View> */}
               </View>
               <View style={[styles.priceDetailContainer, { marginBottom: verticalScale(20) }]}>
                 <View style={styles.priceDetailSecondContainer}>

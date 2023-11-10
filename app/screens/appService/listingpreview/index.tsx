@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import styles from "./components/styles";
-import { CLOSE_ICON, ICON_WARNING, LISTING_PREVIEW, ROCKET_IMAGE } from "../../../theme/constantImages";
+import { CLOSE_ICON, ICON_WARNING, LISTING_PREVIEW, ROCKET_IMAGE, SKULLY_LOGO } from "../../../theme/constantImages";
 import { UserContext } from "../../../utils/UserContext";
 import { StackActions, useIsFocused, useNavigation } from "@react-navigation/native";
 import apiEndPoints from "../../../utils/apiEndPoints";
@@ -283,10 +283,13 @@ const ListingPreview = (props: any) => {
               </TouchableOpacity>
             </View>
             <View style={[styles.modalSecondContainer, { paddingHorizontal: verticalScale(70) }]}>
-              <Image style={styles.rocketImageStyle} source={ROCKET_IMAGE} />
+              <Image style={styles.rocketImageStyle} source={SKULLY_LOGO} />
               <Text style={styles.bestShippingText}>Best Shipping Practices</Text>
               <Text style={styles.shppingDecription}>
-                Psum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled
+              Use a small box when shipping your hat to ensure safe and secure travel.
+              </Text>
+              <Text style={styles.shppingDecription}>
+              Fill the hat with packing material to maintain its shape during transit.
               </Text>
               <TouchableOpacity onPress={() => handleModalClose()}>
                 <Text style={styles.dontShowAgainText}>Don't show again</Text>

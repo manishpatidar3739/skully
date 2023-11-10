@@ -119,10 +119,12 @@ const isFocused = useIsFocused()
 
   async function handleWithdrawAmount() {
     Keyboard.dismiss();
-    setIsWalletLoading(true)
+    setIsWalletLoading(true);
+
     setTimeout(() => {
       setIsWalletLoading(false)
     }, 4000);
+
     try {
       const header = {
         "Content-Type": "multipart/form-data",
@@ -138,16 +140,20 @@ const isFocused = useIsFocused()
       }
       try {
         const res = await apiCall('POST', apiEndPoints.WITHDRAWL_REQUEST, data, header);
+        console.log("WITHDRAWL_REQUEST~ res:", res)
         if (res?.data?.success == true) {
           setWithdrawalAmt('');
           handleList(0);
           Keyboard.dismiss();
           showCustomAlertMessage('Success', 'Withdrawal amount successfully', 'success')
         } else {
-          showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
+          setWithdrawalAmt('');
+          setTimeout(() => {
+          showCustomAlertMessage('Error', res?.data?.errors[0], 'danger');
+          }, 4500);
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        showCustomAlertMessage('Error', error?.errors[0], 'danger');
       }
     } catch (error: any) {
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
