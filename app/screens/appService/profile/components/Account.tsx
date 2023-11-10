@@ -41,7 +41,7 @@ const AccountView = (props: AccountViewInterface) => {
         <ImageBackground
           style={styles.imageBackGroundStyle} source={{ uri: props?.userData?.data?.data?.attributes?.banner_picture_url }}>
           
-          {props.isLoading ? <SkeletonPlaceholder>
+          {props.isLoading ?<SkeletonPlaceholder>
             <View style={styles.profileViewContainer}>
               <View style={styles.userProfileStyle} />
             </View>
@@ -61,7 +61,7 @@ const AccountView = (props: AccountViewInterface) => {
           }
           <View>
             {props.isLoading ?
-              <SkeletonPlaceholder>
+             <SkeletonPlaceholder>
                 <View style={{ width: verticalScale(90), height: verticalScale(20), alignSelf: 'center' }} />
               </SkeletonPlaceholder>
               :
@@ -74,7 +74,7 @@ const AccountView = (props: AccountViewInterface) => {
         <View style={{ flex: 1, paddingHorizontal: verticalScale(15) }}>
           <View style={{ paddingTop: verticalScale(15) }}>
             {props.isLoading ?
-              <SkeletonPlaceholder>
+             <SkeletonPlaceholder>
                 <View style={[styles.followingViewContainer]} />
               </SkeletonPlaceholder> : <Text style={styles.bioDataText}>
                 {props.displayedContent}
@@ -85,7 +85,7 @@ const AccountView = (props: AccountViewInterface) => {
                 )}
               </Text>}
             {props.isLoading ?
-              <SkeletonPlaceholder>
+             <SkeletonPlaceholder>
                 <View style={[styles.followingViewContainer, { marginVertical: 10 }]} />
               </SkeletonPlaceholder> :
               <View style={styles.followingViewContainer}>

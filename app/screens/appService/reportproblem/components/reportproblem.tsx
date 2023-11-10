@@ -42,6 +42,8 @@ const ReportProblemScreen = (props: any) => {
               fontFamily: fonts.light,
               paddingRight: verticalScale(10),
             }}
+            onChangeText={(e) => props.handleReportUserComment(e)}
+            value={props.reportUserText}
             multiline={true}
             placeholder="Briefly explain what happened or what’s not working not working"
             keyboardType="default"
@@ -49,7 +51,9 @@ const ReportProblemScreen = (props: any) => {
           />
           <Button
             buttonText={strings.sendLabel}
-            loading={props.loading}
+            onPress={() => props.handleSubmitReportUser()}
+            loading={props.reportUserText ? false : true}
+            isButtonDisabled={props.reportUserText ? false : true}
             style={{ marginTop: verticalScale(20) }}
           />
         </View>

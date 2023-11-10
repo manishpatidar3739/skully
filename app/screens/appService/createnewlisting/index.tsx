@@ -5,7 +5,7 @@ import * as yup from 'yup';
 import strings from "../../../components/locales";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import ImageGridView from "./components/imagegrid";
-import { HAT2_IMAGE, HAT3_IMAGE, HAT6_IMAGE, IMAGE_BG_BLACK, HAT1_IMAGE, HAT5_IMAGE, HAT4_IMAGE } from "../../../theme/constantImages";
+import { HAT2_IMAGE, HAT3_IMAGE, HAT6_IMAGE, IMAGE_BG_BLACK, HAT1_IMAGE, HAT5_IMAGE, HAT4_IMAGE, CLOSE_ICON, LINE_IMAGE, CHECKED_TERMS_ICON, UN_CHECKED_TERMS_ICON } from "../../../theme/constantImages";
 import styles from "./components/styles";
 import { CameraRoll } from "@react-native-camera-roll/camera-roll";
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
@@ -23,19 +23,26 @@ import { apiCall } from "../../../utils/httpClient";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import AnimatedLottieView from "lottie-react-native";
 import { BUTTON_LOADER, IMAGE_GRID_LOADER } from "../../../theme/lottiejson";
+import Modal from "react-native-modal";
+import Button from "../../../components/Button";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
 
 const CreateNewListingScreen = (props: any) => {
   const params = props?.route?.params
   const { userData, setUserData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const [photosList, setPhotosList] = useState<any>([]);
+  const [isSellerPolicy, setIsSellerPolicy] = useState(false);
   const [isImageGrid, setIsImageGrid] = useState(false);
   const [isLoadingPublish, setIsLoadingPublish] = useState(false);
   const [selectedImages, setSelectedImages] = useState<any>([]);
+  const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
   const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
   const [uploadImageList, setUploadImageList] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [otherOptionValue, setOtherOptionValue] = useState(params?.data?.attributes?.other ? params?.data?.attributes?.other : "");
+  const [isTermsAndCondition, setIsTermsAndCondition] = useState(false);
 
   const [colorsData, setColorsData] = useState([]);
   const [sizeData, setSizeData] = useState([]);
@@ -79,8 +86,8 @@ const CreateNewListingScreen = (props: any) => {
       .min(2, strings.productDescriptionLimit),
     buyPrice: yup.string()
       .required(strings.buyNowPriceRequired),
-      // shippingPrice: yup.string()
-      // .required("Shipping price required"),
+    // shippingPrice: yup.string()
+    // .required("Shipping price required"),
   });
 
   function handlePublish(item: any, formdata: any) {
@@ -89,11 +96,13 @@ const CreateNewListingScreen = (props: any) => {
 
   function handleUpload() {
     fetchPhotos();
+
     setFetchLoader(true);
     setIsImageGrid(true);
   };
 
   useEffect(() => {
+
     handleFetchFilterList();
   }, [])
 
@@ -111,7 +120,7 @@ const CreateNewListingScreen = (props: any) => {
         'client': userData.headers.client,
         'uid': userData.headers.uid
       }
-     setIsLoading(true);
+      setIsLoading(true);
       // value === 'publish' && setIsLoadingPublish(true);
       let formdata = new FormData();
       hatDetail.hat_type_id && formdata.append("hat[hat_type_id]", hatDetail.hat_type_id)
@@ -139,42 +148,81 @@ const CreateNewListingScreen = (props: any) => {
       }
       try {
         if (params?.navType == 'UpdateList') {
-          const res = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
-          if (res.status == 200) {
-            setIsLoading(false);
-            setIsLoadingPublish(false);
-            if (value === 'save') {
+
+          if (value === 'save') {
+            const ressave = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
+            if (ressave.status == 200) {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
-              navigation.navigate("ListPreviewUpdate", { data: res?.data?.data })
+              navigation.navigate("ListPreviewUpdate", { data: ressave?.data?.data })
+              setIsLoading(false);
+              setIsLoadingPublish(false);
+            } else {
+              showCustomAlertMessage('Error', ressave?.data.errors[0], 'danger');
+              setIsLoading(false)
+              setIsLoadingPublish(false);
             }
-            if (value === 'publish') {
+          }
+
+          if (value === 'publish') {
+            const res = await apiCall('GET', apiEndPoints.CHECK_USER_AGREEMENT, null, header);
+            if (res.data.success === true) {
+
+              const respublish = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
+              if (respublish.status == 200) {
+                showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
+                navigation.goBack(null);
+              } else {
+                showCustomAlertMessage('Error', respublish?.data.errors[0], 'danger');
+                setIsLoading(false)
+                setIsLoadingPublish(false);
+              }
+            } else {
+              setIsLoading(false)
+              setTermsAndConfitionModal(true);
+            }
+          }
+
+          if (value === 'update') {
+            const resupdate = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
+            if (resupdate.status == 200) {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
               navigation.goBack(null);
+            } else {
+              showCustomAlertMessage('Error', resupdate?.data.errors[0], 'danger');
+              setIsLoading(false)
+              setIsLoadingPublish(false);
             }
-            if (value === 'update') {
-              showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
-              navigation.goBack(null);
-            }
-          } else {
-            showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
-            setIsLoading(false)
-            setIsLoadingPublish(false);
           }
         } else {
-          const res = await apiCall('POST', apiEndPoints.GET_CREATE_SELLER_HATS, formdata, header);
-          if (res.data.success === true) {
-            setIsLoading(false);
-            setIsLoadingPublish(false);
-            if (value === 'save') {
+          if (value === 'save') {
+            const saveres = await apiCall('POST', apiEndPoints.GET_CREATE_SELLER_HATS, formdata, header);
+            if (saveres.data.success === true) {
+              setIsLoading(false);
+              setIsLoadingPublish(false);
               showCustomAlertMessage('Success', 'Saved to your draft', 'success')
               navigation.goBack(null);
             } else {
-              handlePublish(res?.data?.data, formdata)
+              showCustomAlertMessage('Error', saveres?.data.errors[0], 'danger');
+              setIsLoading(false)
+              setIsLoadingPublish(false);
             }
           } else {
-            showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
-            setIsLoading(false)
-            setIsLoadingPublish(false);
+            const res = await apiCall('GET', apiEndPoints.CHECK_USER_AGREEMENT, null, header);
+            if (res.data.success === true) {
+              const publishres = await apiCall('POST', apiEndPoints.GET_CREATE_SELLER_HATS, formdata, header);
+              if (publishres.data.success === true) {
+                setIsLoading(false);
+                setIsLoadingPublish(false);
+                handlePublish(publishres?.data?.data, formdata)
+              } else {
+                showCustomAlertMessage('Error', publishres?.data.errors[0], 'danger');
+                setIsLoading(false)
+                setIsLoadingPublish(false);
+              }
+            } else {
+              setIsLoading(false)
+              setTermsAndConfitionModal(true);
+            }
           }
         }
       } catch (error: any) {
@@ -498,6 +546,69 @@ const CreateNewListingScreen = (props: any) => {
     setOtherOptionValue(value)
   };
 
+  function handleChecked(params: any) {
+    if (params == 1) {
+      setIsTermsAndCondition(!isTermsAndCondition)
+    } else {
+      setIsSellerPolicy(!isSellerPolicy)
+    }
+  };
+
+  async function handleUpdateTermsAndCondition() {
+    try {
+      let formdata = new FormData();
+      formdata.append("read_terms_of_services", true)
+      formdata.append("read_privacy_policy", true)
+      const header = {
+        "Content-Type": "multipart/form-data",
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
+        if (res.status == 200) {
+          await AsyncStorage.setItem('userData', JSON.stringify(res));
+          await setUserData(res);
+          setTermsAndConfitionModal(false)
+        }
+      } catch (error: any) {
+        setTermsAndConfitionModal(false)
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      setTermsAndConfitionModal(false)
+      console.log("error:", error)
+      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
+  async function handleConfirmationModalAgree() {
+    handleUpdateTermsAndCondition()
+  };
+
+  const handleTermsOfServices = (params: any) => {
+    if (params == 1) {
+      const url = TERMS_OF_SERVICES; // Replace with your desired URL
+      Linking.openURL(url)
+        .then(() => {
+          // Link opened successfully
+        })
+        .catch((error) => {
+          console.error('Failed to open link: ', error);
+        });
+    } else {
+      const url = PRIVACY_POLICY; // Replace with your desired URL
+      Linking.openURL(url)
+        .then(() => {
+          // Link opened successfully
+        })
+        .catch((error) => {
+          console.error('Failed to open link: ', error);
+        });
+    }
+  };
+
   return (
     <View style={{ flex: 1 }}>
       {isImageGrid ?
@@ -535,11 +646,68 @@ const CreateNewListingScreen = (props: any) => {
           params={params}
         />
       }
-        {isLoading && <View style={{ backgroundColor: 'rgba(0, 0, 0, 0.2)', flex: 1, position: 'absolute', zIndex: 9999, bottom: 0, top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}>
+      {isLoading && <View style={{ backgroundColor: 'rgba(0, 0, 0, 0.2)', flex: 1, position: 'absolute', zIndex: 9999, bottom: 0, top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}>
         <AnimatedLottieView
           style={{ width: 50, height: 50 }}
           source={BUTTON_LOADER} autoPlay loop />
       </View>}
+
+
+      <Modal
+        isVisible={termsAndConfitionModal}
+        onBackdropPress={() => setTermsAndConfitionModal(false)}
+      >
+        <View style={styles.deletModalMainContainer}>
+          <View style={styles.firstModalContainer}>
+            <TouchableOpacity onPress={() => setTermsAndConfitionModal(false)}>
+              <Image style={styles.crossImageStyle} source={CLOSE_ICON} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.modalSecondContainer}>
+            <Text style={styles.welcomeTextStyle}>{strings.welcomeLabel}</Text>
+            <Text style={styles.termsandconditiontext}>{strings.termsAndConditions}</Text>
+            <TouchableOpacity onPress={() => handleTermsOfServices(1)}>
+              <Text style={[styles.termsOfServiceStyle]}>{strings.termsofserviceslabel}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleTermsOfServices(2)}>
+              <Text style={[styles.termsOfServiceStyle]}>{strings.privacyPolicyLabel}</Text>
+            </TouchableOpacity>
+
+            <Image style={styles.borderStyles} source={LINE_IMAGE} />
+            <View style={{ width: '100%', alignItems: 'center', marginVertical: verticalScale(10) }}>
+              <Button
+                buttonText={strings.agreeLabel}
+                buttonType={'primary'}
+                isButtonDisabled={isSellerPolicy && isTermsAndCondition ? false : true}
+                loading={isSellerPolicy && isTermsAndCondition ? false : true}
+                style={{ width: '45%' }}
+                onPress={() => handleConfirmationModalAgree()}
+              />
+            </View>
+            <View style={{ flexDirection: 'row' }}>
+              <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
+                <TouchableOpacity onPress={() => handleChecked(1)}>
+                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isTermsAndCondition ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+                </TouchableOpacity>
+              </View>
+              <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
+                <Text style={styles.readTermsOfServicesStyle}>{strings.readTermsOfServicesLabel}</Text>
+              </View>
+            </View>
+            <View style={{ flexDirection: 'row', marginTop: verticalScale(5) }}>
+              <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
+                <TouchableOpacity onPress={() => handleChecked(2)}>
+                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isSellerPolicy ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+                </TouchableOpacity>
+              </View>
+              <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
+                <Text style={styles.readTermsOfServicesStyle}>{strings.readPrivacyPolicyLabel}</Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
     </View>
   );
 };

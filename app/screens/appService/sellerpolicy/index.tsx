@@ -14,7 +14,7 @@ const SellerPolicyScreen = () => {
   const [loading, setLoading] = useState(false);
   const { userData, setUserData }: any = useContext(UserContext);
   const [sellerPolicy, setSellerPolicy] = useState('');
-  console.log("🚀 ~ file: index.tsx:18 ~ SellerPolicyScreen ~ sellerPolicy:", sellerPolicy)
+  const [shippingPrice, setShippingPrice] = useState('');
   // const stringWordsLength = e?.replace(/\s/g, '').length;
 
   function handlebackButton() {
@@ -24,11 +24,16 @@ const SellerPolicyScreen = () => {
   function handleChangePolicy(e: any) {
     setSellerPolicy(e);
   };
+  function handleShippingPrice(e: any) {
+    setShippingPrice(e);
+  };
   const isFocused = useIsFocused();
 
   useEffect(() => {
     if(userData){
       setSellerPolicy(userData?.data?.data?.attributes?.sell_policy)
+      setShippingPrice(userData?.data?.data?.attributes?.shipping_price == 0 ? "" : userData?.data?.data?.attributes?.shipping_price?.toString())
+      console.log("🚀 ~ file: index.tsx:36 ~ useEffect ~ userData?.data?.data?.attributes?.shipping_price:", userData?.data?.data?.attributes?.shipping_price)
     }
   }, [isFocused]);
 
@@ -42,8 +47,12 @@ const SellerPolicyScreen = () => {
           'client': userData.headers.client,
           'uid': userData.headers.uid
         }
+         const stringshippingPriceValue = shippingPrice; // Replace this with your string value
+          const floatShippingValue = parseFloat(stringshippingPriceValue);
+          const roundedShippingValue = floatShippingValue.toFixed(2);
         let data = {
-          "sell_policy": sellerPolicy
+          "sell_policy": sellerPolicy,
+          "shipping_price": roundedShippingValue,
         }
         try {
           const res = await apiCall('PUT', apiEndPoints.CREATE_SELLER_POLICY, data, header);
@@ -51,6 +60,7 @@ const SellerPolicyScreen = () => {
           if (res.status == 200) {
             await AsyncStorage.setItem('userData', JSON.stringify(res));
             await setUserData(res);
+            navigation.goBack(null);
             showCustomAlertMessage('Success', 'Seller Policy Updated', 'success')
          };
           setLoading(false);
@@ -73,8 +83,10 @@ const SellerPolicyScreen = () => {
       <SellerPolicyScreenView
         handlebackButton={handlebackButton}
         sellerPolicy={sellerPolicy}
+        handleShippingPrice={handleShippingPrice}
         handleSavePolicy={handleSavePolicy}
         handleChangePolicy={handleChangePolicy}
+        shippingPrice={shippingPrice}
         loading={loading}
       />
     </View>

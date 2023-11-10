@@ -67,7 +67,6 @@ const PurchaseOrderDetailsView = (props: any) => {
 
   // CHECKOUT_DETAIL
   function handleHatListRenderItem(item: any, index: any) {
-    console.log("🚀 ~ file: index.tsx:105 ~ handleHatListRenderItem ~ item?.attributes:", item?.attributes)
 
     return (
       <View style={styles.listDataView}>

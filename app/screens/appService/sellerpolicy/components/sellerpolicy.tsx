@@ -1,6 +1,6 @@
 
 import React from "react";
-import { Keyboard, TouchableOpacity, Text, View, Image } from "react-native";
+import { Keyboard, TouchableOpacity, Text, View, Image, TextInput } from "react-native";
 import strings from "../../../../components/locales";
 import styles from "./styles";
 import Button from "../../../../components/Button";
@@ -51,6 +51,30 @@ const SellerPolicyScreen = (props: any) => {
             keyboardType="default"
             notValidWithFormik={true}
           />
+
+          <View style={styles.mobileMainContainer}>
+            <Text style={styles.mobileNumberlabel}>{'Shipping Price'}</Text>
+            <View style={[styles.mainMobileContain, { borderColor: colors.commonWhiteColor }]}>
+              <View style={styles.mobileCodeView}>
+                <Text style={styles.countryCodeText}>{'$'}</Text>
+              </View>
+              <View style={[styles.mobileContainLineView, { backgroundColor: colors.commonWhiteColor }]} />
+              <View style={styles.textInputMobileView}>
+                <TextInput
+                  editable={true}
+                  placeholder="00:00"
+                  autoCapitalize="none"
+                  keyboardType="decimal-pad"
+                  value={props.shippingPrice}
+                  onChangeText={props.handleShippingPrice}
+                  style={styles.mobileNumberTextInput}
+                  placeholderTextColor={colors.commonWhiteColor}
+                  selectionColor={colors.commonWhiteColor}
+                />
+              </View>
+            </View>
+          </View>
+
           <Button
             buttonText={strings.saveLabel}
             loading={props.sellerPolicy ? false : true}

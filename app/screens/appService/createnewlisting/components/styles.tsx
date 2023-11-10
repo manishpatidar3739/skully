@@ -219,6 +219,151 @@ const styles = StyleSheet.create({
     height: verticalScale(117),
     borderRadius: verticalScale(6)
   },
+
+  deletModalMainContainer: {
+    height: verticalScale(390),
+    backgroundColor: colors.commonWhiteColor,
+  },
+  firstModalContainer: {
+    flex: 0.5,
+    padding: 20,
+    alignItems: 'flex-end',
+  },
+  firstContainPayment: {
+    height: '13%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  secondContainPayment: {
+    marginTop: verticalScale(30),
+  },
+
+  crossImageStyle: {
+    width: verticalScale(18),
+    height: verticalScale(18)
+  },
+  modalSecondContainer: {
+    flex: 5.5,
+    alignItems: 'center',
+    paddingBottom: verticalScale(30),
+  },
+  welcomeTextStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(17),
+    color: colors.blackCommonColor
+  },
+  termsandconditiontext: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(15),
+    textAlign: 'center',
+    paddingHorizontal: verticalScale(30),
+    paddingVertical: verticalScale(15),
+    color: colors.blackCommonColor
+
+  },
+  readTermsOfServicesStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(15),
+    left: verticalScale(10),
+    color: colors.blackCommonColor
+
+  },
+  termsOfServiceStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(15),
+    color: colors.primaryRedColor,
+    textAlign: 'center',
+    paddingHorizontal: verticalScale(30),
+    paddingVertical: verticalScale(5),
+    textDecorationLine: 'underline'
+  },
+  borderStyles: {
+    width: '90%',
+    height: 1,
+    alignSelf:'center',
+    marginVertical: verticalScale(10),
+  },
+  cardContainer: {
+    elevation: 5,
+    shadowColor: colors.primaryRedColor, // Shadow color
+    shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
+    shadowOpacity: 0.1, // Shadow opacity (0-1)
+    shadowRadius: 4, // Shadow radius
+    backgroundColor: colors.commonWhiteColor,
+    width: '90%',
+    borderRadius: verticalScale(10),
+    padding: verticalScale(20),
+    paddingVertical: verticalScale(12),
+    position: 'absolute',
+    bottom: -50,
+    marginBottom: verticalScale(15),
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  priceTextStyle: {
+    fontFamily: fonts.heavy,
+    fontSize: verticalScale(16),
+    color: '#6BC874',
+    textAlign:'center'
+  },
+  skeletonStyle: {
+    width: '90%',
+    height: verticalScale(80),
+    marginVertical: verticalScale(20),
+    marginHorizontal:verticalScale(20),
+    alignSelf: 'center'
+  },
+  priceTextIncomeStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(12),
+    color: colors.blackCommonColor
+  },
+  lineStraightStyle: {
+    width: verticalScale(20),
+    height: verticalScale(60)
+  },
+  statusTextViewStyle: {
+    backgroundColor: '#A1E8A8', 
+    width:verticalScale(60),
+    height:verticalScale(18), 
+    borderRadius: verticalScale(20),
+    justifyContent:'center',
+    alignItems:'center' 
+  },
+  statusTextStyle: {
+    fontFamily: fonts.heavy, 
+    color: colors.greenLabelColor, 
+    fontSize: verticalScale(10)
+  },
+  statusContainer: {
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    alignItems: 'center', 
+    paddingRight: verticalScale(20)
+  },
+  mainMenuModalView: {
+    width: verticalScale(90),
+    position: 'absolute',
+    right:10,
+    top: -30,
+    zIndex:99999,
+    backgroundColor: colors.commonWhiteColor,
+    elevation: 5,
+    shadowColor: colors.primaryRedColor, // Shadow color
+    shadowOffset: { width: 4, height: 1 }, // Shadow offset (x, y)
+    shadowOpacity: 0.1, // Shadow opacity (0-1)
+    shadowRadius: 4, // Shadow radius
+},
+menuOptionItem: {
+    paddingVertical: verticalScale(15),
+    alignItems: 'center',
+    justifyContent: 'center'
+},
+menuOptionText: {
+    fontFamily: fonts.light,
+    color: colors.blackCommonColor
+}
 });
 
 export default styles;

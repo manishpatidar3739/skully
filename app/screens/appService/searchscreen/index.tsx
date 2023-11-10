@@ -434,7 +434,6 @@ const SearchScreen = (props:any) => {
           "filters": filtersValue
         };
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-        console.log("SEARCH_QUERY~ res:", res)
         if (res.status == 200) {
           // setSearchInput('')
           setfilterData(res.data.data)

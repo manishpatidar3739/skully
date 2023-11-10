@@ -55,4 +55,5 @@ export default {
 
     APP_FEEDBACK: '/api/v1/app_feedbacks',
     REPORT_USER: '/api/v1/report_users',
+    CHECK_USER_AGREEMENT: '/api/v1/seller/hats/check_seller_agreement',
 }

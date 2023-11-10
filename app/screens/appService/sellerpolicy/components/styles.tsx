@@ -73,6 +73,54 @@ const styles = StyleSheet.create({
     backgroundColor: colors.commonWhiteColor,
     paddingTop: verticalScale(15)
   },
+
+  mobileMainContainer: {
+    width: "100%",
+    marginVertical: 4,
+  },
+  mobileNumberlabel: {
+    color: colors.commonWhiteColor,
+    paddingVertical: verticalScale(8),
+    fontFamily: fonts.medium,
+    fontSize: verticalScale(15)
+  },
+  mainMobileContain: {
+    flexDirection: 'row',
+    borderWidth: 1.3,
+    borderRadius: verticalScale(6),
+  },
+  mobileCodeView: {
+    // flex: 1,
+    flexDirection: 'row',
+    height: verticalScale(42),
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: verticalScale(10),
+  },
+  countryCodeText: {
+    fontSize: verticalScale(14),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.heavy,
+  },
+  mobileContainLineView: {
+    width: 1.2,
+    height: '100%',
+  },
+  textInputMobileView: {
+    flex: 1,
+    justifyContent: 'center'
+  },
+  mobileNumberTextInput: {
+    fontSize: verticalScale(15),
+    color: colors.commonWhiteColor,
+    flexDirection: "row",
+    alignItems: "center",
+    fontFamily: fonts.light,
+    paddingLeft: verticalScale(10),
+    height: verticalScale(42),
+    justifyContent: "center",
+    marginTop: verticalScale(3),
+  },
 });
 
 export default styles;

@@ -21,4 +21,5 @@ export const colors = {
   headerRightTextColor:'#282625',
   greenLabelColor:'#1CA610',
   bankIconColor:'#348ABA',
+  skeletonPlaceholderColor:'#F5F3E7',
 };

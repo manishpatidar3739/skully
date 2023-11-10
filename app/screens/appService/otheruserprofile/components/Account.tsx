@@ -5,6 +5,7 @@ import { LINE_IMAGE, SEE_ALL_ARROW, USER_ICON } from "../../../../theme/constant
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import { colors } from "../../../../theme/colors";
 
 interface AccountViewInterface {
   publishedHat: any;
