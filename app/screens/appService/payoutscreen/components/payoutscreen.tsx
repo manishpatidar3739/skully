@@ -96,6 +96,13 @@ const PayoutScreen = (props: any) => {
               data={props.payoutData}
               renderItem={props.handlePayouthistory}
               showsVerticalScrollIndicator={false}
+              ListEmptyComponent={() => {
+                return (
+                  <View style={{ height: verticalScale(110)}}>
+                    <Text style={{ fontFamily: fonts.heavy,textAlign:'center', fontSize: verticalScale(16), color: colors.blackCommonColor,marginTop:verticalScale(20) }}>Payout listing not available</Text>
+                  </View>
+                )
+              }}
               contentContainerStyle={{ marginTop: verticalScale(10), width: '100%', paddingHorizontal: verticalScale(5) }}
             />
           </View>
