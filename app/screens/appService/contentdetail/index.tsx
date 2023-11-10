@@ -20,7 +20,7 @@ import { UserContext } from "../../../utils/UserContext";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { apiCall } from "../../../utils/httpClient";
 import apiEndPoints from "../../../utils/apiEndPoints";
-import { CART_PREPARING } from "../../../theme/lottiejson";
+import { BUTTON_LOADER, CART_PREPARING } from "../../../theme/lottiejson";
 import AnimatedLottieView from "lottie-react-native";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 
@@ -89,7 +89,30 @@ const ContentDetail = (props: any) => {
 
   useEffect(() => {
     handleDetails()
+    handleCount()
   }, [isFocused]);
+
+  async function handleCount() {
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData.headers['access-token'],
+        'client': userData.headers.client,
+        'uid': userData.headers.uid
+      }
+      try {
+        const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
+        if (res.status == 200) {
+          setProductData(res?.data?.data?.my_cart_items_count)
+        }
+      } catch (error: any) {
+        // console.log("🚀 ~ file: index.tsx:64 ~ handleList ~ error:", error)
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
 
   async function handleDetails() {
     try {
@@ -128,25 +151,7 @@ const ContentDetail = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
 
-    try {
-      const header = {
-        'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
-      }
-      try {
-        const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
-        if (res.status == 200) {
-          setProductData(res?.data?.data?.my_cart_items_count)
-        }
-      } catch (error: any) {
-        // console.log("🚀 ~ file: index.tsx:64 ~ handleList ~ error:", error)
-        // showCustomAlertMessage('Error', error.errors[0], 'danger');
-      }
-    } catch (error: any) {
-      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    }
+  
   }
 
 
@@ -181,7 +186,7 @@ const ContentDetail = (props: any) => {
     setIsAddingToCart(true);
     setTimeout(() => {
       setIsAddingToCart(false);
-    }, 4000);
+    }, 2000);
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -192,7 +197,8 @@ const ContentDetail = (props: any) => {
       try {
         const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
         if (res.status == 200) {
-          // showCustomAlertMessage('Success', 'Item has been added to your cart', 'success')
+          handleCount()
+          showCustomAlertMessage('Success', 'Item has been added to your cart', 'success')
           setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
           setIsLoading(false);
         }
@@ -239,11 +245,12 @@ const ContentDetail = (props: any) => {
       {isAddingToCart &&
         <Modal
           isVisible={isAddingToCart}
-          style={{ margin: 0, backgroundColor: 'rgba(0,0,0,0.5)' }}
+          style={{ alignSelf:'center' }}
         >
           <AnimatedLottieView
-            source={CART_PREPARING}
+            source={BUTTON_LOADER}
             autoPlay
+            style={{width:70,height:70}}
             loop
           />
         </Modal>
@@ -290,9 +297,9 @@ const ContentDetail = (props: any) => {
                 <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(20) }}>{strings.sellerPolicyLabel}</Text>
               </View>
             </View>
-            <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}>
-              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.sell_policy ? 'left' : 'center' }]}>
-                {contentData?.attributes?.sell_policy ? contentData?.attributes?.sell_policy : "There is no seller policy"}
+            <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}> 
+              <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.seller_policy ? 'left' : 'center' }]}>
+                {contentData?.attributes?.seller_policy ? contentData?.attributes?.seller_policy : "There is no seller policy"}
               </Text>
             </View>
           </View>

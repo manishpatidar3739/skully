@@ -181,7 +181,6 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(16),
     fontFamily: fonts.heavy,
     color: colors.blackCommonColor,
-    textTransform: 'capitalize'
   },
   seeAllContainer: {
     flexDirection: 'row',
@@ -335,6 +334,7 @@ const styles = StyleSheet.create({
     color: colors.primaryRedColor,
     top: verticalScale(2),
     textDecorationLine: 'underline',
+    textAlign: 'center',
     fontFamily: fonts.light, fontSize: verticalScale(15)
   },
   displyaedText: {

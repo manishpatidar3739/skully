@@ -116,7 +116,7 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
               <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.items_total_price ? convertToCurrencyFormat(props?.checkoutDetail?.attributes?.items_total_price):""}</Text>
             </View>
             <View style={styles.deliveryChargesContain}>
-              <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
+              <Text style={styles.priceDetailTextStyle}>Shipping</Text>
               <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.shipping_price}</Text>
             </View>
             <Image style={styles.lineStyles} source={LINE_IMAGE} />

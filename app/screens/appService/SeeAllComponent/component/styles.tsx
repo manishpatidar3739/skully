@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingTop: verticalScale(5),
     width: verticalScale(100),
-    textTransform:'capitalize'
+    textTransform:'capitalize',
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),

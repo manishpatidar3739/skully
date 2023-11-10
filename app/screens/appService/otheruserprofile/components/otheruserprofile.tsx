@@ -82,7 +82,7 @@ const OtherUserProfile = (props: OtherUserProfileInterface) => {
             </View>
           </ImageBackground>
           <View style={{ paddingHorizontal: verticalScale(20) }}>
-            <View style={{ paddingTop: verticalScale(10) }}>
+            <View style={{ paddingTop: verticalScale(10),alignItems:'center' }}>
               <Text style={styles.displyaedText}>
                 {props.displayedContent}
                 {props.longText.length > props.maxLength && (
