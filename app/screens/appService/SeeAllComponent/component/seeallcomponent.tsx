@@ -30,7 +30,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
         <Header
           HeaderText={props.data.title}
           leftImg={BACK_ICON}
-          MainHeadStyle={{textTransform:'none'}}
+          MainHeadStyle={{textTransform:'none',fontSize:verticalScale(17)}}
           isRightHeaderText={true}
           isGoBack={true}
           RightImage={props.data.isFilter ? null : ICON_FILTER_ICON}

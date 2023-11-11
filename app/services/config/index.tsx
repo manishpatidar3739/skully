@@ -1,8 +1,8 @@
 
 // // local server
-// export const ACTION_CABLE_URL = 'wss://e132-2401-4900-1a57-a4d6-1b5d-8ac3-fe21-61a6.ngrok-free.app/cable';
+// export const ACTION_CABLE_URL = 'wss://fce5-2401-4900-51c3-5aea-b542-3636-5ef3-f4a.ngrok-free.app/cable';
 // // local server
-// export const BASEURL = 'https://e132-2401-4900-1a57-a4d6-1b5d-8ac3-fe21-61a6.ngrok-free.app';
+// export const BASEURL = 'https://fce5-2401-4900-51c3-5aea-b542-3636-5ef3-f4a.ngrok-free.app';
 
 
 // http://3.101.150.250/api/v1/payment_webhooks/event_tracker

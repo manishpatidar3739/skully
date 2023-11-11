@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   },
   largeTextStyle: {
     fontFamily: fonts.heavy,
-    fontSize: verticalScale(12),
+    fontSize: verticalScale(11),
     color: colors.blackCommonColor,
     textTransform: 'capitalize'
   },

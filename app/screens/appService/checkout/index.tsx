@@ -196,19 +196,19 @@ const CheckoutScreenView = (props: any) => {
                 data={[
                   {
                     keyname: 'Size',
-                    detail: item?.attributes?.hat_size_name,
+                    detail: item?.attributes?.hat_size_name ? item?.attributes?.hat_size_name : 'N/A',
                   },
                   {
                     keyname: 'Condition',
-                    detail: item?.attributes?.hat_condition_name,
+                    detail: item?.attributes?.hat_condition_name ? item?.attributes?.hat_condition_name : 'N/A',
                   },
                   {
                     keyname: 'Style',
-                    detail: item?.attributes?.hat_type_name,
+                    detail: item?.attributes?.hat_type_name ? item?.attributes?.hat_type_name : 'N/A',
                   },
                   {
                     keyname: 'Color',
-                    detail: item?.attributes?.hat_color_name,
+                    detail: item?.attributes?.hat_color_name ? item?.attributes?.hat_color_name: 'N/A',
                   },
                 ]}
                 numColumns={2}
@@ -296,7 +296,8 @@ const CheckoutScreenView = (props: any) => {
   };
 
   const fetchPaymentSheetParams = async (params: any) => {
-    const amount = convertToInteger(params?.attributes?.total_price);
+    const amount = params?.attributes?.raw_total_price*100;
+    // const amount = convertToInteger(params?.attributes?.total_price);
     const hatIDArray = params?.attributes.cart_items.map((item: any) => item.id);
     const result = params?.attributes.cart_items.map((value: any) => {
       // Remove the dollar sign and any leading/trailing white spaces

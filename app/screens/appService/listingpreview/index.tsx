@@ -276,7 +276,7 @@ const ListingPreview = (props: any) => {
         isVisible={showShippingModal}
       >
         <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
-          <View style={[styles.modalMainContainer, { height: verticalScale(320) }]}>
+          <View style={[styles.modalMainContainer, { height: verticalScale(370) }]}>
             <View style={styles.firstModalContainer}>
               <TouchableOpacity onPress={() => handleModalClose()}>
                 <Image style={styles.crossImageStyle} source={CLOSE_ICON} />

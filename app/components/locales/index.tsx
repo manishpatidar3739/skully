@@ -79,7 +79,7 @@ const strings = new LocalizedStrings({
         selectHatLabel: "Select Hat",
         accountLabel: "Account",
         myaccountLabel: "My Account",
-        notificationLabel: "Notification",
+        notificationLabel: "Notifications",
         selectLabel: "Select",
         helpLabel: "Help",
         aboutLabel: "About",

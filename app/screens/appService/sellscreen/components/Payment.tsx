@@ -72,7 +72,7 @@ const PaymentView = (props: PaymentInterface) => {
                 <Image resizeMode="contain" style={styles.lineStraightStyle} source={STRAIGHT_LINE_IMAGE} />
                 <View style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>
                   <Text style={[styles.priceTextStyle, { color: '#FC8267' }]}>{props?.walletBalanceSpending?.spended}</Text>
-                  <Text style={styles.priceTextIncomeStyle}>Spended</Text>
+                  <Text style={styles.priceTextIncomeStyle}>Expenses</Text>
                 </View>
                 <Image resizeMode="contain" style={styles.lineStraightStyle} source={STRAIGHT_LINE_IMAGE} />
                 <View style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>
@@ -189,8 +189,8 @@ const PaymentView = (props: PaymentInterface) => {
                   <>
                     {/* <Image style={[styles.borderStyles]} source={LINE_IMAGE} /> */}
                     <View style={styles.payoutesContainer}>
-                      <Text style={styles.payoutsTextStyle}>Recent Purchase</Text>
-                      <TouchableOpacity onPress={() => props.handleSeeAllPayments(props.recentPurchaseData, 'Recent Purchase', 'isPurchase')} style={styles.seeAllTextView}>
+                      <Text style={styles.payoutsTextStyle}>Recent Purchases</Text>
+                      <TouchableOpacity onPress={() => props.handleSeeAllPayments(props.recentPurchaseData, 'Recent Purchases', 'isPurchase')} style={styles.seeAllTextView}>
                         <Text style={styles.seeAllMainTextStyle} >See All</Text>
                         <Image style={styles.mainSeeAllImage} source={SEE_ALL_ARROW} />
                       </TouchableOpacity>

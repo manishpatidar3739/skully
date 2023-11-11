@@ -130,7 +130,15 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
               <View style={styles.priceDetailContainer}>
                 <View style={styles.priceDetailSecondContainer}>
                   <Text style={styles.priceDetailTextStyle}>Price {`(${props?.orderDetails?.attributes?.items_count} Item)`}</Text>
-                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.total_amount}</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.items_amount}</Text>
+                </View>
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={styles.priceDetailTextStyle}>Shipping</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.shipping_amount}</Text>
+                </View>
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={styles.priceDetailTextStyle}>Subtotal</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.subtotal_amount}</Text>
                 </View>
                 <View style={styles.deliveryChargesContain}>
                   <Text style={styles.priceDetailTextStyle}>Transcation fee</Text>
@@ -140,14 +148,10 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
                   <Text style={styles.priceDetailTextStyle}>Skully fee</Text>
                   <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.application_fee}</Text>
                 </View>
-                <View style={styles.deliveryChargesContain}>
-                  <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
-                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.shipping_amount}</Text>
-                </View>
                 <Image style={styles.lineStyles} source={LINE_IMAGE} />
                 <View style={styles.deliveryChargesContain}>
-                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalAmountLabel}</Text>
-                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.total_amount_with_shipping ? convertToCurrencyFormat(props?.orderDetails?.attributes?.total_amount_with_shipping): "0" }</Text>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{'Profit'}</Text>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.profit}</Text>
                 </View>
               </View>
             </>

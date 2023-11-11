@@ -178,8 +178,6 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                           value={values.productDescription}
                           onChangeText={handleChange('productDescription')}
                           textStylelabel={{ color: colors.commonGreyColor }}
-                          error={String(errors.productDescription || undefined)}
-                          isError={touched.productDescription && errors.productDescription}
                         />
 
                         <View style={styles.mobileMainContainer}>

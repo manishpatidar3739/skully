@@ -62,13 +62,13 @@ const ContentDetail = (props: any) => {
         </SkeletonPlaceholder>
         :
         <TouchableOpacity>
-          <View key={index} style={styles.imageSliderContainer}>
-          {contentData?.attributes?.sold &&  
-          <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: 0, bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
+        {contentData?.attributes?.sold &&  
+          <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: verticalScale(30), bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
           <View style={styles.statusTextViewStyle}>
              <Text style={styles.statusTextStyle}>{'Sold'}</Text>
            </View>
          </View>}
+          <View key={index} style={styles.imageSliderContainer}>
           <ImageLoader mainImageStyle={styles.imageSliderContainer}  source={{ uri: item?.url }} />
           </View>
         </TouchableOpacity>

@@ -35,6 +35,7 @@ const SellScreen = (props: any) => {
   const [withdrawModal, setWithdrawModal] = useState(false);
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
   const [webViewModal, setWebViewModal] = useState(false);
+  const [showAttention, setShowAttention] = useState(false);
   const [weeklyModal, setWeeklyModal] = useState(false);
   const isFocused = useIsFocused();
   const [soldItems, setSoldItems] = useState([]);
@@ -294,7 +295,7 @@ const SellScreen = (props: any) => {
     if (userData?.data?.data?.attributes?.read_privacy_policy && userData?.data?.data?.attributes?.read_terms_of_services) {
       setTermsAndConfitionModal(false);
     } else {
-      setTermsAndConfitionModal(true);
+    setTermsAndConfitionModal(true);
     }
   }
 
@@ -524,17 +525,23 @@ const SellScreen = (props: any) => {
       try {
         const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
         if (res.status == 200) {
+          setShowAttention(true);
+          setIsTermsAndCondition(false);
+          setIsSellerPolicy(false);
           await AsyncStorage.setItem('userData', JSON.stringify(res));
           await setUserData(res);
-          setTermsAndConfitionModal(false)
         }
       } catch (error: any) {
-        setTermsAndConfitionModal(false)
+        setShowAttention(false);
+        setIsTermsAndCondition(false);
+        setIsSellerPolicy(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
-      setTermsAndConfitionModal(false)
       console.log("error:", error)
+      setShowAttention(false);
+      setIsTermsAndCondition(false);
+      setIsSellerPolicy(false);
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
@@ -576,7 +583,7 @@ const SellScreen = (props: any) => {
       try {
         const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);
         if (res.status == 200) {
-        setIsLoadingWebView(false)
+          setIsLoadingWebView(false)
           setStripeOnBoard(res?.data?.url)
         }
       } catch (error: any) {
@@ -594,6 +601,7 @@ const SellScreen = (props: any) => {
     //  navigation.navigate("PayoutScreen")
   };
   async function handleConfirmationModalAgree() {
+   
     handleUpdateTermsAndCondition()
   };
 
@@ -622,13 +630,12 @@ const SellScreen = (props: any) => {
   async function handleStripeResponse(params: any) {
     // Regular expression to match the 'status' parameter
     try {
-      if(params?.canGoBack){
+      if (params?.canGoBack) {
         const regex = /[\?&]status=([^&]+)/;
         const match = params?.url?.match(regex);
         if (match) {
           const status = match[1];
-          if(status) {
-            console.log(" handleStripeResponse ~ status:", status)
+          if (status) {
             if (status == "return") {
               setWebViewModal(false);
               navigation.navigate("PayoutScreen")
@@ -641,30 +648,10 @@ const SellScreen = (props: any) => {
           console.log("Parameter 'status' not found in the URL");
         }
       }
-     
+
     } catch (error) {
-      console.log("error",error);
+      console.log("error", error);
     }
-   
-    // try {
-    //   const header = {
-    //     "Content-Type": "multipart/form-data",
-    //     'access-token': userData.headers['access-token'],
-    //     'client': userData.headers.client,
-    //     'uid': userData.headers.uid
-    //   }
-    //   try {
-    //     const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);
-    //     console.log("--------- ~ res:", res)
-    //   } catch (error: any) {
-    //     setTermsAndConfitionModal(false)
-    //     showCustomAlertMessage('Error', error.errors[0], 'danger');
-    //   }
-    // } catch (error: any) {
-    //   setTermsAndConfitionModal(false)
-    //   console.log("error:", error)
-    //   showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    // }
   }
 
   return (
@@ -715,58 +702,65 @@ const SellScreen = (props: any) => {
         defaultBankLabelData={defaultBankLabelData}
         defaultCardLabelData={defaultCardLabelData}
       />
-
       <Modal
         isVisible={termsAndConfitionModal}
-        onBackdropPress={() => setTermsAndConfitionModal(false)}
+        onBackdropPress={() => { setTermsAndConfitionModal(false),setShowAttention(false)}}
       >
-        <View style={styles.deletModalMainContainer}>
+        <View style={[styles.deletModalMainContainer, { height: showAttention ?  verticalScale(260) : verticalScale(390) }]}>
           <View style={styles.firstModalContainer}>
-            <TouchableOpacity onPress={() => setTermsAndConfitionModal(false)}>
+            <TouchableOpacity onPress={() =>{ setTermsAndConfitionModal(false),setShowAttention(false)}}>
               <Image style={styles.crossImageStyle} source={CLOSE_ICON} />
             </TouchableOpacity>
           </View>
           <View style={styles.modalSecondContainer}>
-            <Text style={styles.welcomeTextStyle}>{strings.welcomeLabel}</Text>
-            <Text style={styles.termsandconditiontext}>{strings.termsAndConditions}</Text>
-            <TouchableOpacity onPress={() => handleTermsOfServices(1)}>
-              <Text style={[styles.termsOfServiceStyle]}>{strings.termsofserviceslabel}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => handleTermsOfServices(2)}>
-              <Text style={[styles.termsOfServiceStyle]}>{strings.privacyPolicyLabel}</Text>
-            </TouchableOpacity>
+            {showAttention ?
+              <Text style={[styles.termsandconditiontext,{fontSize:verticalScale(16)}]}><Text style={{ fontFamily: fonts.heavy }}>Attention Sellers! </Text>{'Please add your shipping cost in your Seller Policy, which can be accessed through your Profile in Settings. Your shipping rate will automatically be applied to all of your listings and can be adjusted or removed at any time.'}</Text>
+              :
+              <>
+                <Text style={styles.welcomeTextStyle}>{strings.welcomeLabel}</Text>
+                <Text style={styles.termsandconditiontext}>{strings.termsAndConditions}</Text>
+                <TouchableOpacity onPress={() => handleTermsOfServices(1)}>
+                  <Text style={[styles.termsOfServiceStyle]}>{strings.termsofserviceslabel}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => handleTermsOfServices(2)}>
+                  <Text style={[styles.termsOfServiceStyle]}>{strings.privacyPolicyLabel}</Text>
+                </TouchableOpacity>
 
-            <Image style={styles.borderStyles} source={LINE_IMAGE} />
-            <View style={{ width: '100%', alignItems: 'center', marginVertical: verticalScale(10) }}>
-              <Button
-                buttonText={strings.agreeLabel}
-                buttonType={'primary'}
-                isButtonDisabled={isSellerPolicy && isTermsAndCondition ? false : true}
-                loading={isSellerPolicy && isTermsAndCondition ? false : true}
-                style={{ width: '45%' }}
-                onPress={() => handleConfirmationModalAgree()}
-              />
-            </View>
-            <View style={{ flexDirection: 'row' }}>
-              <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
-                <TouchableOpacity onPress={() => handleChecked(1)}>
-                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isTermsAndCondition ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
-                </TouchableOpacity>
-              </View>
-              <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
-                <Text style={styles.readTermsOfServicesStyle}>{strings.readTermsOfServicesLabel}</Text>
-              </View>
-            </View>
-            <View style={{ flexDirection: 'row', marginTop: verticalScale(5) }}>
-              <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
-                <TouchableOpacity onPress={() => handleChecked(2)}>
-                  <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isSellerPolicy ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
-                </TouchableOpacity>
-              </View>
-              <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
-                <Text style={styles.readTermsOfServicesStyle}>{strings.readPrivacyPolicyLabel}</Text>
-              </View>
-            </View>
+                <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                <View style={{ width: '100%', alignItems: 'center', marginVertical: verticalScale(10) }}>
+                  <Button
+                    buttonText={strings.agreeLabel}
+                    buttonType={'primary'}
+                    isButtonDisabled={isSellerPolicy && isTermsAndCondition ? false : true}
+                    loading={isSellerPolicy && isTermsAndCondition ? false : true}
+                    style={{ width: '45%' }}
+                    onPress={() => handleConfirmationModalAgree()}
+                  />
+                </View>
+                <View style={{ flexDirection: 'row' }}>
+                  <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
+                    <TouchableOpacity onPress={() => handleChecked(1)}>
+                      <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isTermsAndCondition ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
+                    <Text style={styles.readTermsOfServicesStyle}>{strings.readTermsOfServicesLabel}</Text>
+                  </View>
+                </View>
+                <View style={{ flexDirection: 'row', marginTop: verticalScale(5) }}>
+                  <View style={{ flex: 1.2, alignItems: 'flex-end' }}>
+                    <TouchableOpacity onPress={() => handleChecked(2)}>
+                      <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={isSellerPolicy ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={{ flex: 4.8, alignItems: 'flex-start' }}>
+                    <Text style={styles.readTermsOfServicesStyle}>{strings.readPrivacyPolicyLabel}</Text>
+                  </View>
+                </View>
+              </>
+            }
+
+
           </View>
         </View>
       </Modal>
@@ -776,14 +770,14 @@ const SellScreen = (props: any) => {
         onBackdropPress={() => setWebViewModal(false)}
       >
         <View style={[styles.deletModalMainContainer, { height: '90%', width: '100%' }]}>
-        {isLoadingWebView  ?
-        <View style={{ backgroundColor: 'rgba(0, 0, 0, 0.2)', flex: 1, position: 'absolute', zIndex: 9999, bottom: 0, top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}>
-          <ActivityIndicator size="large" color={colors.primaryRedColor} />
-      </View>
-        :
-        <WebView
-            onNavigationStateChange={(e) => handleStripeResponse(e)}
-            source={{ uri: stripeOnBoard }} style={{ flex: 1 }} />}
+          {isLoadingWebView ?
+            <View style={{ backgroundColor: 'rgba(0, 0, 0, 0.2)', flex: 1, position: 'absolute', zIndex: 9999, bottom: 0, top: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}>
+              <ActivityIndicator size="large" color={colors.primaryRedColor} />
+            </View>
+            :
+            <WebView
+              onNavigationStateChange={(e) => handleStripeResponse(e)}
+              source={{ uri: stripeOnBoard }} style={{ flex: 1 }} />}
         </View>
       </Modal>
 

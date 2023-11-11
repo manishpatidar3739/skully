@@ -64,12 +64,6 @@
 			</dict>
 		</dict>
 	</dict>
-	<key>UIFileSharingEnabled</key>
-    <true/>
-    <key>LSSupportsOpeningDocumentsInPlace</key>
-    <true/>
-    <key>UISupportsDocumentBrowser</key>
-    <true/>
 	<key>NSDocumentsFolderUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use folder access</string>
 	<key>NSAppleMusicUsageDescription</key>

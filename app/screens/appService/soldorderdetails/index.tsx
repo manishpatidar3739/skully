@@ -117,19 +117,19 @@ const SoldOrderDetailsScreenView = (props: any) => {
               data={[
                 {
                   keyname: 'Size',
-                  detail: item?.attributes?.hat_size_name,
+                  detail: item?.attributes?.hat_size_name ? item?.attributes?.hat_size_name : 'N/A',
                 },
                 {
                   keyname: 'Condition',
-                  detail: item?.attributes?.hat_condition_name,
+                  detail: item?.attributes?.hat_condition_name ? item?.attributes?.hat_condition_name : 'N/A',
                 },
                 {
                   keyname: 'Style',
-                  detail: item?.attributes?.hat_type_name,
+                  detail: item?.attributes?.hat_type_name ? item?.attributes?.hat_type_name : 'N/A',
                 },
                 {
                   keyname: 'Color',
-                  detail: item?.attributes?.hat_color_name,
+                  detail: item?.attributes?.hat_color_name ? item?.attributes?.hat_color_name: 'N/A',
                 },
               ]}
               numColumns={2}

@@ -19,7 +19,6 @@ import strings from "../../../components/locales";
 const PurchaseOrderDetailsView = (props: any) => {
   const { userData }: any = useContext(UserContext);
   const params = props?.route?.params?.data;
-  console.log("🚀 ~ file: index.tsx:22 ~ PurchaseOrderDetailsView ~ params:", params)
   const [isLoading,setIsLoading] = useState(true)
   const [hatArray, setHatArray] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -51,6 +50,7 @@ const PurchaseOrderDetailsView = (props: any) => {
       try {
         const res = await apiCall('GET', apiEndPoints.ORDER_DETAILS+ `${params?.attributes?.order_id}` , null, header);
         if (res.status == 200) {
+          console.log("ORDER_DETAILS ~ res:", res)
           setIsLoading(false)
           setOrderDetails(res.data.data)
           setHatArray(res?.data?.data?.attributes?.items)
@@ -88,19 +88,19 @@ const PurchaseOrderDetailsView = (props: any) => {
               data={[
                 {
                   keyname: 'Size',
-                  detail: item?.attributes?.hat_size_name,
+                  detail: item?.attributes?.hat_size_name ? item?.attributes?.hat_size_name : 'N/A',
                 },
                 {
                   keyname: 'Condition',
-                  detail: item?.attributes?.hat_condition_name,
+                  detail: item?.attributes?.hat_condition_name ? item?.attributes?.hat_condition_name : 'N/A',
                 },
                 {
                   keyname: 'Style',
-                  detail: item?.attributes?.hat_type_name,
+                  detail: item?.attributes?.hat_type_name ? item?.attributes?.hat_type_name : 'N/A',
                 },
                 {
                   keyname: 'Color',
-                  detail: item?.attributes?.hat_color_name,
+                  detail: item?.attributes?.hat_color_name ? item?.attributes?.hat_color_name: 'N/A',
                 },
               ]}
               numColumns={2}

@@ -150,16 +150,16 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
               <View style={styles.priceDetailContainer}>
                 <View style={styles.priceDetailSecondContainer}>
                   <Text style={styles.priceDetailTextStyle}>Price {`(${props?.orderDetails?.attributes?.items_count} Item)`}</Text>
-                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.total_amount}</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.items_amount}</Text>
                 </View>
                 <View style={styles.deliveryChargesContain}>
-                  <Text style={styles.priceDetailTextStyle}>Delivery Charges</Text>
+                  <Text style={styles.priceDetailTextStyle}>Shipping Cost</Text>
                   <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.shipping_amount}</Text>
                 </View>
                 <Image style={styles.lineStyles} source={LINE_IMAGE} />
                 <View style={styles.deliveryChargesContain}>
                   <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalAmountLabel}</Text>
-                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.total_amount_with_shipping}</Text>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.orderDetails?.attributes?.subtotal_amount}</Text>
                 </View>
               </View>
             </>
