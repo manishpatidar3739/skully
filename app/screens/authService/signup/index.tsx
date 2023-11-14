@@ -93,8 +93,8 @@ const SignUp = (props: any) => {
             // .required(strings.mobileNumberRequired)
             // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
             .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
-        date: yup.string()
-            .required(strings.dobError),
+        // date: yup.string()
+        //     .required(strings.dobError),
     });
     const registrationSSOValidationSchema = yup.object().shape({
         email: yup
@@ -111,8 +111,8 @@ const SignUp = (props: any) => {
             // .required(strings.mobileNumberRequired)
             // .matches(/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/im, strings.mobileNumberInvalid),
             .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
-        date: yup.string()
-            .required(strings.dobError),
+        // date: yup.string()
+        //     .required(strings.dobError),
     });
 
     useEffect(() => {

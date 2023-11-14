@@ -104,8 +104,8 @@ const EditProfile = () => {
     name: yup.string()
       .required(strings.nameRequired)
       .min(2, strings.firstNameLimit),
-    date: yup.string()
-      .required(strings.dobError),
+    // date: yup.string()
+    //   .required(strings.dobError),
     mobileNumber: yup.string()
       // .required(strings.mobileNumberRequired)
       .matches(/^[0-9]{10}$/, strings.mobileNumberInvalid),
