@@ -117,9 +117,9 @@ const CreateNewListingScreen = (props: any) => {
       const header = {
         accept: 'application/json',
         "Content-Type": "multipart/form-data",
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       setIsLoading(true);
       // value === 'publish' && setIsLoadingPublish(true);
@@ -241,9 +241,9 @@ const CreateNewListingScreen = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.CREATE_HAT_DATASOURCE, null, header);
@@ -562,9 +562,9 @@ const CreateNewListingScreen = (props: any) => {
       formdata.append("read_privacy_policy", true)
       const header = {
         "Content-Type": "multipart/form-data",
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);

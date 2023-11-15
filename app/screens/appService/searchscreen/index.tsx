@@ -17,9 +17,10 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import { useAuth } from "../../../contexts/Auth";
 
-const SearchScreen = (props:any) => {
-  const { userData, setProductData }: any = useContext(UserContext);
+const SearchScreen = (props: any) => {
+  const { userData, setProductData, setIsGuest }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const [isLoading, setIsLoading] = useState(true);
   const [searchInput, setSearchInput] = useState('');
@@ -39,6 +40,7 @@ const SearchScreen = (props:any) => {
   const [hatTypesLabel, setHatTypesLabel] = useState('');
   const [recentViewedLabel, setRecentViewedLabel] = useState('');
   const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
+  const { authData } = useAuth();
 
   useEffect(() => {
     handleList();
@@ -50,12 +52,13 @@ const SearchScreen = (props:any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEARCH_LIST, null, header);
+        console.log("SEARCH_LIST ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setHatTypes(res?.data?.data?.hat_types);
@@ -80,9 +83,9 @@ const SearchScreen = (props:any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.FILTER_LIST, null, header);
@@ -90,7 +93,7 @@ const SearchScreen = (props:any) => {
           setSections(res.data);
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -100,9 +103,9 @@ const SearchScreen = (props:any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         if (isLiked) {
@@ -120,76 +123,93 @@ const SearchScreen = (props:any) => {
   };
 
   const handleRecentFvrt = (index: any, id: any, isLiked: any) => {
-    let data: any = [...recentViewed];
-    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
-    if (isLiked) {
-      let suggest: any = [...suggestedForYou];
-      let arr = suggest.filter((item: any) => {
-        if (item.id == id) {
-          let arr = item;
-          arr.attributes.is_liked = true
-          return { ...arr }
-        } else {
-          return item
-        }
-      });
-      setSuggestedForYou(arr);
+    if (authData) {
+      let data: any = [...recentViewed];
+      data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+      if (isLiked) {
+        let suggest: any = [...suggestedForYou];
+        let arr = suggest.filter((item: any) => {
+          if (item.id == id) {
+            let arr = item;
+            arr.attributes.is_liked = true
+            return { ...arr }
+          } else {
+            return item
+          }
+        });
+        setSuggestedForYou(arr);
 
+      } else {
+        let suggest: any = [...suggestedForYou];
+        let arr = suggest.filter((item: any) => {
+          if (item.id == id) {
+            let arr = item;
+            arr.attributes.is_liked = false
+            return { ...arr }
+          } else {
+            return item
+          }
+        });
+        setSuggestedForYou(arr);
+      }
+      setRecentViewed(data);
+      handleLikeDislike(id, isLiked)
     } else {
-      let suggest: any = [...suggestedForYou];
-      let arr = suggest.filter((item: any) => {
-        if (item.id == id) {
-          let arr = item;
-          arr.attributes.is_liked = false
-          return { ...arr }
-        } else {
-          return item
-        }
-      });
-      setSuggestedForYou(arr);
+      navigation.navigate("Guest")
+      // setIsGuest(true)
     }
-    setRecentViewed(data);
-    handleLikeDislike(id, isLiked)
   };
 
 
   function handleSuggestedFvrt(index: any, id: any, isLiked: any) {
-    let data: any = [...suggestedForYou];
-    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
-    if (isLiked) {
-      let suggest: any = [...suggestedForYou];
-      let arr = suggest.filter((item: any) => {
-        if (item.id == id) {
-          let arr = item;
-          arr.attributes.is_liked = true
-          return { ...arr }
-        } else {
-          return item
-        }
-      });
-      setRecentViewed(arr);
+    if (authData) {
+      let data: any = [...suggestedForYou];
+      data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+      if (isLiked) {
+        let suggest: any = [...suggestedForYou];
+        let arr = suggest.filter((item: any) => {
+          if (item.id == id) {
+            let arr = item;
+            arr.attributes.is_liked = true
+            return { ...arr }
+          } else {
+            return item
+          }
+        });
+        setRecentViewed(arr);
+      } else {
+        let recent: any = [...recentViewed];
+        let arr = recent.filter((item: any) => {
+          if (item.id == id) {
+            let arr = item;
+            arr.attributes.is_liked = false
+            return { ...arr }
+          } else {
+            return item
+          }
+        });
+        setRecentViewed(arr);
+      }
+      setSuggestedForYou(data);
+      handleLikeDislike(id, isLiked)
     } else {
-      let recent: any = [...recentViewed];
-      let arr = recent.filter((item: any) => {
-        if (item.id == id) {
-          let arr = item;
-          arr.attributes.is_liked = false
-          return { ...arr }
-        } else {
-          return item
-        }
-      });
-      setRecentViewed(arr);
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+
     }
-    setSuggestedForYou(data);
-    handleLikeDislike(id, isLiked)
   };
 
   function handleFilterFvrt(index: any, id: any, isLiked: any) {
-    let data: any = [...filterData];
-    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
-    setFilteredData(data);
-    handleLikeDislike(id, isLiked)
+    if (authData) {
+      let data: any = [...filterData];
+      data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+      setFilteredData(data);
+      handleLikeDislike(id, isLiked)
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+
+    }
   }
 
   function handleDetail(item: any) {
@@ -200,7 +220,7 @@ const SearchScreen = (props:any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -217,7 +237,7 @@ const SearchScreen = (props:any) => {
   function handleSuggestedForYou({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
         {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleSuggestedFvrt(index, item.id, false)}>
           <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
         </TouchableOpacity> :
@@ -230,13 +250,13 @@ const SearchScreen = (props:any) => {
     )
   };
 
-  function handleHatTypesItem(item:any,title:any) {
+  function handleHatTypesItem(item: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: item, title: title, isFilter: true })
   }
   function handleHatTypes({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleHatTypesItem(item,item?.attributes?.name)} style={styles.lookinForNewMainContain}>
-        <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.attributes?.picture_url  }} />
+      <TouchableOpacity onPress={() => handleHatTypesItem(item, item?.attributes?.name)} style={styles.lookinForNewMainContain}>
+        <ImageLoader mainImageStyle={styles.hatImageLookingFor} source={{ uri: item?.attributes?.picture_url }} />
         <Image style={styles.rightArrowStyle} source={RIGHT_ARROW} />
         <View style={styles.mainContainerLookingOffer}>
           <Image style={styles.hatImageLookingFor} source={HAT_TYPES_OVERLAY} />
@@ -358,9 +378,9 @@ const SearchScreen = (props:any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const params = {
@@ -393,7 +413,7 @@ const SearchScreen = (props:any) => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -407,7 +427,12 @@ const SearchScreen = (props:any) => {
     )
   };
   function handleCart() {
-    navigation.navigate("CartScreen")
+    if (authData) {
+      navigation.navigate("CartScreen")
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+    }
   }
 
   async function handleRecentPopularSearch(query: any) {
@@ -424,9 +449,9 @@ const SearchScreen = (props:any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const params = {
@@ -439,13 +464,13 @@ const SearchScreen = (props:any) => {
           setfilterData(res.data.data)
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
-  async function handleSearchKey(funType:any) {
+  async function handleSearchKey(funType: any) {
     if (searchInput.length > 0) {
       const formattedData: any = {
         filters: {}
@@ -459,9 +484,9 @@ const SearchScreen = (props:any) => {
       try {
         const header = {
           'Content-Type': 'application/json',
-          'access-token': userData.headers['access-token'],
-          'client': userData.headers.client,
-          'uid': userData.headers.uid
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
         }
         try {
           const params = {
@@ -474,12 +499,12 @@ const SearchScreen = (props:any) => {
             setfilterData(res?.data?.data)
           }
         } catch (error: any) {
-          showCustomAlertMessage('Error', error.errors[0], 'danger');
+          // showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
         // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
-    } else if(funType === 'isFilter') {
+    } else if (funType === 'isFilter') {
       const formattedData: any = {
         filters: {}
       };
@@ -492,9 +517,9 @@ const SearchScreen = (props:any) => {
       try {
         const header = {
           'Content-Type': 'application/json',
-          'access-token': userData.headers['access-token'],
-          'client': userData.headers.client,
-          'uid': userData.headers.uid
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
         }
         try {
           const params = {

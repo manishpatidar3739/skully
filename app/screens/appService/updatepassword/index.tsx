@@ -44,9 +44,9 @@ const UpdatePassword = () => {
       };
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, data, header);

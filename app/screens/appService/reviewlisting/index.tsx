@@ -39,9 +39,9 @@ const ReviewListingView = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW + '?user_id=' + `${data?.data?.id}`, null, header);

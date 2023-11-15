@@ -34,9 +34,9 @@ const BankAccountListScreen = (props:any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.BANK_LIST_CREATE, null, header);
@@ -62,9 +62,9 @@ const BankAccountListScreen = (props:any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       let data;
       if (params?.navType == "isPurchase") {
@@ -152,9 +152,9 @@ const BankAccountListScreen = (props:any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('DELETE', apiEndPoints.BANK_LIST_CREATE + '/' + item?.id, null, header);

@@ -16,12 +16,13 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import moment from "moment";
+import { useAuth } from "../../../contexts/Auth";
 
 const Profile = () => {
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { userData,setUserData }: any = useContext(UserContext);
+  const { userData,setUserData, isGuest,setIsGuest }: any = useContext(UserContext);
   const isFocused = useIsFocused();
   const [isLoading, setIsLoading] = useState(true);
   const [likesData, setLikesData] = useState([]);
@@ -40,7 +41,6 @@ const Profile = () => {
     setIsExpanded(!isExpanded);
   };
 
-
   useEffect(() => {
     handleNotificationCount();
   }, [isFocused]);
@@ -50,9 +50,9 @@ const Profile = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
@@ -61,7 +61,7 @@ const Profile = () => {
         setIsNotificationDot(iscount.length > 0 ? true : false)
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -96,9 +96,9 @@ const Profile = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         if (isLiked) {
@@ -320,9 +320,9 @@ const Profile = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW + '?user_id=' + `${ID}`, null, header);
@@ -330,7 +330,7 @@ const Profile = () => {
           setReviewListing(res.data.data)
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -339,7 +339,7 @@ const Profile = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      <ProfileView
+   <ProfileView
         handleReviewNavigation={handleReviewNavigation}
         handleLogout={handleLogout}
         handleSelectTab={handleSelectTab}

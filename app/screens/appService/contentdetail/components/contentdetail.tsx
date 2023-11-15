@@ -35,7 +35,6 @@ interface ContentDetailInterface {
 }
 
 const ContentDetailView = (props: ContentDetailInterface) => {
-  console.log("🚀 ~ file: contentdetail.tsx:51 ~ ContentDetailView ~ props?.contentData:", props?.contentData)
 
   return (
     <View style={styles.mainContainer}>

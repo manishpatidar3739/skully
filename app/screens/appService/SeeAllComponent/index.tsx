@@ -17,6 +17,7 @@ import { useIsFocused, useNavigation } from "@react-navigation/native";
 import { DimensionsScale } from "../../../theme/Dimensions";
 import SeeAllComponent from "./component/seeallcomponent";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import { useAuth } from "../../../contexts/Auth";
 
 const SeeAllView = (props: any) => {
   const data = props?.route?.params;
@@ -26,12 +27,13 @@ const SeeAllView = (props: any) => {
   const [filterModal, setFilterModal] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [renderdata, setRenderdata] = useState(data?.data);
-  const { userData }: any = useContext(UserContext);
+  const { userData, setIsGuest }: any = useContext(UserContext);
   const [sections, setSections] = useState<any>([]);
+  const { authData } = useAuth();
 
   useEffect(() => {
     handleFilterList()
-    if(data?.isFilter) {
+    if (data?.isFilter) {
       handleList()
     }
     // return () => {
@@ -44,19 +46,19 @@ const SeeAllView = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const params = {
-          "q": data.title,
+          "q": data?.title,
         };
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-        if (res.status == 200) {
-          // setSearchInput('')
+        console.log("SEARCH_QUERY ~ res:", res)
+        if (res?.status == 200) {
           setIsLoading(false)
-          if (res.data.data.length > 0) {
+          if (res?.data?.data?.length > 0) {
             setRenderdata(res.data.data)
           } else {
             setIsLoading(false)
@@ -76,9 +78,9 @@ const SeeAllView = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.FILTER_LIST, null, header);
@@ -86,7 +88,7 @@ const SeeAllView = (props: any) => {
           setSections(res.data);
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -94,20 +96,26 @@ const SeeAllView = (props: any) => {
   }
 
   const handleRenderFvrt = (index: any, id: any, isLiked: any) => {
-    const renderData = renderdata;
-    let data: any = [...renderData];
-    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
-    setRenderdata(data);
-    handleLikeDislike(id, isLiked)
+    if (authData) {
+      const renderData = renderdata;
+      let data: any = [...renderData];
+      data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+      setRenderdata(data);
+      handleLikeDislike(id, isLiked)
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+
+    }
   };
 
   async function handleLikeDislike(id: any, isLiked: any) {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         if (isLiked) {
@@ -151,12 +159,13 @@ const SeeAllView = (props: any) => {
   };
 
   async function handleAddToCart(params: any, index: number) {
+    if (authData) {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + params?.id, null, header);
@@ -172,33 +181,42 @@ const SeeAllView = (props: any) => {
       }
     } catch (error: any) {
       showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    }
+    } 
+  } else {
+    // setIsGuest(true);
+    navigation.navigate("Guest")
+
+  }
   }
   async function handleBuyNow(params: any, index: number) {
-    try {
-      const header = {
-        'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
-      }
+    if (authData) {
       try {
-        const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + params?.id, null, header);
-        if (res.status == 200) {
-          const renderData = renderdata;
-          let data: any = [...renderData];
-          data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
-          setRenderdata(data);
-          navigation.navigate('Checkout', { data: params?.attributes?.uploaded_by })
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
+        }
+        try {
+          const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + params?.id, null, header);
+          if (res.status == 200) {
+            const renderData = renderdata;
+            let data: any = [...renderData];
+            data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
+            setRenderdata(data);
+            navigation.navigate('Checkout', { data: params?.attributes?.uploaded_by })
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
-    } catch (error: any) {
-      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+
     }
-
-
   }
 
   function handleGoToCart() {
@@ -287,9 +305,9 @@ const SeeAllView = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const params = {

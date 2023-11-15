@@ -65,9 +65,9 @@ const AddCardScreen = (props: any) => {
             try {
                 const header = {
                     'Content-Type': 'application/json',
-                    'access-token': userData.headers['access-token'],
-                    'client': userData.headers.client,
-                    'uid': userData.headers.uid
+                    'access-token': userData?.headers['access-token'],
+                    'client': userData?.headers?.client,
+                    'uid': userData?.headers?.uid
                 }
                 let data = {
                     "bank_card": {

@@ -14,9 +14,10 @@ import { Platform } from "react-native";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAuth } from "../../../contexts/Auth";
 
 const Home = () => {
-  const { userData,setProductData }: any = useContext(UserContext);
+  const { userData, setProductData, setIsGuest }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const isFocused = useIsFocused();
   const [mostPopular, setMostPopular] = useState([]);
@@ -31,19 +32,21 @@ const Home = () => {
   const [otherOptionLabel, setOtherOptionLabel] = useState('');
   const [yourLikesLabel, setYourLikesLabel] = useState('');
   const [mostPopularLabel, setMostPopularLabel] = useState('');
+  const { authData } = useAuth();
 
   useEffect(() => {
     handleList()
     handleLookingForData()
   }, [userData, isFocused]);
+  console.log("🚀 ~ file: index.tsx:41 ~ Home ~ userData:", userData)
 
   async function handleList() {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
@@ -64,17 +67,18 @@ const Home = () => {
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
+      console.log("🚀 ~ file: index.tsx:70 ~ handleList ~ error:", error)
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
-  
+
   async function handleLookingForData() {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.LOOKING_FOR_DATA, null, header);
@@ -95,9 +99,9 @@ const Home = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         if (isLiked) {
@@ -115,40 +119,50 @@ const Home = () => {
   };
 
   const handlePopularFvrt = (index: any, id: any, isLiked: any) => {
-    let data: any = [...mostPopular];
-    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
-    let arr = data.filter((item: any) => item.attributes.is_liked == true);
-    setYourLikes(arr);
-    setMostPopular(data);
-    handleLikeDislike(id, isLiked)
+    if (authData) {
+      let data: any = [...mostPopular];
+      data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+      let arr = data.filter((item: any) => item.attributes.is_liked == true);
+      setYourLikes(arr);
+      setMostPopular(data);
+      handleLikeDislike(id, isLiked)
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+    }
   };
 
   const handleLikedFvrt = (index: any, id: any, isLiked: any) => {
-    let data: any = [...yourLikes];
-    let mostpopulardata: any = [...mostPopular];
-    if (isLiked) {
-      data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
-      mostpopulardata[index]["attributes"]['is_liked'] = !mostpopulardata[index]["attributes"]['is_liked']
-    } else {
-      const filterArr = mostpopulardata.filter((item: any) => {
-        // if (item.attributes.likes_count == 1) {
-        //   return item.id !== id
-        // } else 
-        if (item.id == id) {
-          let arr = item;
-          arr.attributes.is_liked = false
-          return { ...arr }
-        } else {
-          return item
-        }
-      })
-      setMostPopular(filterArr);
-      !isLiked && data.splice(index, 1)
+    if (authData) {
+      let data: any = [...yourLikes];
+      let mostpopulardata: any = [...mostPopular];
+      if (isLiked) {
+        data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+        mostpopulardata[index]["attributes"]['is_liked'] = !mostpopulardata[index]["attributes"]['is_liked']
+      } else {
+        const filterArr = mostpopulardata.filter((item: any) => {
+          // if (item.attributes.likes_count == 1) {
+          //   return item.id !== id
+          // } else 
+          if (item.id == id) {
+            let arr = item;
+            arr.attributes.is_liked = false
+            return { ...arr }
+          } else {
+            return item
+          }
+        })
+        setMostPopular(filterArr);
+        !isLiked && data.splice(index, 1)
 
+      }
+      setYourLikes(data);
+      setMostPopular(mostpopulardata);
+      handleLikeDislike(id, isLiked)
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
     }
-    setYourLikes(data);
-    setMostPopular(mostpopulardata);
-    handleLikeDislike(id, isLiked)
   };
 
   function handleDetail(item: any) {
@@ -213,6 +227,7 @@ const Home = () => {
       </TouchableOpacity>
     )
   };
+
   function handleOtherOption({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleWhatAreYouLooking(item, item?.attributes?.name)} style={styles.brandItemView}>
@@ -229,12 +244,20 @@ const Home = () => {
     // setIsSearching(!isSearching)
     navigation.navigate("Search")
   };
+
   function handleCart() {
-    navigation.navigate("CartScreen")
+    if (authData) {
+      navigation.navigate("CartScreen")
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+    }
   };
+
   function handleSeeAll(data: any, title: any) {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
   };
+
   return (
     <View style={{ flex: 1 }}>
       <HomeView

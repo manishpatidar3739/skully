@@ -27,15 +27,15 @@ const ReportproblemScreen = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       const data = {
-        "report_user": {"description": reportUserText}
+        "report_a_problem": {"description": reportUserText}
       }
       try {
-        const res = await apiCall('POST', apiEndPoints.REPORT_USER, data, header);
+        const res = await apiCall('POST', apiEndPoints.REPORT_PROBLEM, data, header);
         if (res?.data?.success === true) {
           showCustomAlertMessage('Success', 'Report successfully sent', 'success', '', 'top', '', 2500, { height: 110 })
           navigation.goBack(null);

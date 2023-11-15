@@ -22,22 +22,6 @@
           }
         },
         {
-          "client_id": "803368409346-bsfpddtusqqj03r82mqtv7ro5v9dcqkp.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.Skully",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "803368409346-s0lq68rfcqdaj5citpme92nitd7voca6.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.Skully",
-            "certificate_hash": "ef7765e3e9d0718bca01d328db4a3d76b492f228"
-          }
-        },
-        {
           "client_id": "803368409346-gqmk6s3gocbi3oire4ppfngv0511smhn.apps.googleusercontent.com",
           "client_type": 3
         }

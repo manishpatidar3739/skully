@@ -39,9 +39,9 @@ const Followingfollowlist = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const followers_list = await apiCall('GET', apiEndPoints.FOLLOWING_FOLLOWERS_USER + `${props?.route?.params?.data?.id}` + '/followers', null, header);
@@ -66,9 +66,9 @@ const Followingfollowlist = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const followers_list = await apiCall('GET', apiEndPoints.FOLLOWERS_CURRENT_USER, null, header);
@@ -149,9 +149,9 @@ const Followingfollowlist = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         if (isFollowing) {

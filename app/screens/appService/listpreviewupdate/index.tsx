@@ -84,9 +84,9 @@ const ListPreviewUpdate = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SELLER_HAT_SHOW + params?.data?.id, null, header);
@@ -123,9 +123,9 @@ const ListPreviewUpdate = (props: any) => {
   async function handleConfirmFullFillment() {
     const header = {
       "Content-Type": "multipart/form-data",
-      'access-token': userData.headers['access-token'],
-      'client': userData.headers.client,
-      'uid': userData.headers.uid
+      'access-token': userData?.headers['access-token'],
+      'client': userData?.headers?.client,
+      'uid': userData?.headers?.uid
     }
 
     setIsLoading(true);
@@ -152,9 +152,9 @@ const ListPreviewUpdate = (props: any) => {
   async function handleConfirmPublish() {
     const header = {
       "Content-Type": "multipart/form-data",
-      'access-token': userData.headers['access-token'],
-      'client': userData.headers.client,
-      'uid': userData.headers.uid
+      'access-token': userData?.headers['access-token'],
+      'client': userData?.headers?.client,
+      'uid': userData?.headers?.uid
     }
     setIsLoading(true);
     try {
@@ -177,9 +177,9 @@ const ListPreviewUpdate = (props: any) => {
   async function handleConfirmDelete() {
     const header = {
       "Content-Type": "multipart/form-data",
-      'access-token': userData.headers['access-token'],
-      'client': userData.headers.client,
-      'uid': userData.headers.uid
+      'access-token': userData?.headers['access-token'],
+      'client': userData?.headers?.client,
+      'uid': userData?.headers?.uid
     }
     setIsLoading(true);
     try {

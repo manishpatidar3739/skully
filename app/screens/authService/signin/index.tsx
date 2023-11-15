@@ -107,6 +107,7 @@ const SignInLogin = ({ navigation }: any) => {
           if (res_google.status == 200) {
             setLoading(false);
             if (res_google?.data?.data?.attributes?.user_signed_in) {
+              navigation.goBack(null);
               await auth.signIn(res_google.headers.authorization);
               await AsyncStorage.setItem('userToken', JSON.stringify(res_google.headers.authorization));
               await AsyncStorage.setItem('userData', JSON.stringify(res_google));

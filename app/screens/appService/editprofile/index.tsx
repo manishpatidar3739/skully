@@ -134,9 +134,9 @@ const EditProfile = () => {
       bannerPickerData?.uri ? formdata.append('banner_picture', { uri: bannerPickerData?.uri, name: 'profile_image.jpg', type: bannerPickerData?.type }) : null
       const header = {
         "Content-Type": "multipart/form-data",
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
@@ -216,9 +216,9 @@ const EditProfile = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEND_PHONE_OTP, null, header);
@@ -239,9 +239,9 @@ const EditProfile = () => {
       try {
         const header = {
           'Content-Type': 'application/json',
-          'access-token': userData.headers['access-token'],
-          'client': userData.headers.client,
-          'uid': userData.headers.uid
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
         }
         try {
           const res = await apiCall('GET', apiEndPoints.PHONE_OTP_VERIFICATION + "?otp=" + otp, null, header);
@@ -302,16 +302,16 @@ const EditProfile = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('DELETE', apiEndPoints.DELETE_ACCOUNT, null, header);
         if (res.status == 200) {
           setIsLoading(false);
           auth.signOut()
-          await setUserData([]);
+          await setUserData(null);
           await setProductData([]);
           setDeleteConfirmationModal(false);
           await AsyncStorage.removeItem('userData');

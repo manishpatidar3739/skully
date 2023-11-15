@@ -25,7 +25,7 @@ const App = () => {
       />}
       <AuthProvider>
         <UserProvider>
-          <StripeProvider {...stripeConfig}>
+        <StripeProvider {...stripeConfig}>
             <Navigation />
           </StripeProvider>
           <FlashMessage />

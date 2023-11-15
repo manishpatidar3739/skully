@@ -19,6 +19,7 @@ import moment from "moment";
 import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { WebView } from 'react-native-webview';
+import { useAuth } from "../../../contexts/Auth";
 
 const SellScreen = (props: any) => {
   const params = props?.route?.params;
@@ -29,7 +30,7 @@ const SellScreen = (props: any) => {
   const [soldItemLabel, setSoldItemLabel] = useState('');
   const [activeLisitingLabel, setActiveLisitingLabel] = useState('');
   const [draftListingLabel, setDraftListingLabel] = useState('');
-  const { userData, setUserData }: any = useContext(UserContext);
+  const { userData, setUserData, setIsGuest }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
   const [isLoadingWebView, setIsLoadingWebView] = useState(false);
   const [withdrawModal, setWithdrawModal] = useState(false);
@@ -60,6 +61,19 @@ const SellScreen = (props: any) => {
   const [filterLabel, setFilterLabel] = useState('Weekly');
   const [stripeOnBoard, setStripeOnBoard] = useState('');
 
+
+  const { authData } = useAuth();
+
+  useEffect(() => {
+    if (authData) {
+      setIsGuest(false)
+    } else {
+      setTimeout(() => {
+      navigation.navigate("Guest")
+      }, 2000);
+    }
+  }, []);
+
   useEffect(() => {
     handleList();
     // handlePayments();
@@ -83,9 +97,9 @@ const SellScreen = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.BANK_CARD_LIST_CREATE, null, header);
@@ -99,7 +113,7 @@ const SellScreen = (props: any) => {
           setdefaultBankLabelData(formatLastFourDigits(itemsWithDefaultForPurchase[0]?.attributes?.account_number))
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -118,16 +132,16 @@ const SellScreen = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.PAYMENT_DATASOURCE, null, header);
         if (res.status == 200) {
           setIsLoading(false);
           let isProfitNegative = false;
-          const value = res?.data?.profit; // Your input string
+          const value = res?.data?.profit; // sYour input string
           const numericValue = parseFloat(value.replace('$', ''));
           if (!isNaN(numericValue) && numericValue < 0) {
             isProfitNegative = true;
@@ -247,7 +261,7 @@ const SellScreen = (props: any) => {
         }
       } catch (error: any) {
         setIsLoading(false);
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -259,9 +273,9 @@ const SellScreen = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.GET_CREATE_SELLER_HATS, null, header);
@@ -278,7 +292,7 @@ const SellScreen = (props: any) => {
         }
       } catch (error: any) {
         setIsLoading(false);
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -518,9 +532,9 @@ const SellScreen = (props: any) => {
       formdata.append("read_privacy_policy", true)
       const header = {
         "Content-Type": "multipart/form-data",
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, formdata, header);
@@ -576,9 +590,9 @@ const SellScreen = (props: any) => {
     try {
       const header = {
         "Content-Type": "multipart/form-data",
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);

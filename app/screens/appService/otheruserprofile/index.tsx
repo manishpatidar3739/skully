@@ -66,9 +66,9 @@ const OtherUserProfile = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.OTHER_USER_PROFILE + ID, null, header);
@@ -276,9 +276,9 @@ const OtherUserProfile = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         if (isLiked) {
@@ -358,9 +358,9 @@ const OtherUserProfile = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.OTHER_USER_PROFILE + item?.attributes?.rate_by_id, null, header);
@@ -447,9 +447,9 @@ const OtherUserProfile = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         if (isFollowing) {
@@ -487,9 +487,9 @@ const OtherUserProfile = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.CREATE_REVIEW + '?user_id=' + `${ID}`, null, header);
@@ -507,9 +507,9 @@ const OtherUserProfile = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       const data = {
         "rating": ratingStar,
@@ -548,12 +548,15 @@ const OtherUserProfile = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       const data = {
-        "report_user": {"description": reportUserText}
+        "report_user": { 
+          "description": reportUserText,
+          "report_of_id": otherUserProfile?.id
+         }
       }
       try {
         const res = await apiCall('POST', apiEndPoints.REPORT_USER, data, header);
@@ -626,10 +629,10 @@ const OtherUserProfile = (props: any) => {
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={SHARE_ICON_OTHER_USER} />
               <Text style={styles.menuItemText}>{strings.shareUserLabel}</Text>
             </TouchableOpacity> */}
-            {/* <TouchableOpacity onPress={() => handleReport()} style={styles.optionContainer}>
+            <TouchableOpacity onPress={() => handleReport()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={REPORT_ICON} />
               <Text style={styles.menuItemText}>{strings.reportUserLabel}</Text>
-            </TouchableOpacity> */}
+            </TouchableOpacity>
             <TouchableOpacity onPress={() => handleFollowUnfollow()} style={styles.optionContainer}>
               <Image resizeMode="contain" style={styles.menuoptionIcon} source={UN_FOLLOW_ICON} />
               <Text style={styles.menuItemText}>{isFollowing ? strings.unfollowText : strings.followLabel}</Text>

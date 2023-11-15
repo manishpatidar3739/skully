@@ -15,7 +15,7 @@ const Setting = () => {
   const auth = useAuth();
   const [loading, setLoading] = useState(false);
   const [logoutModal, setLogutModal] = useState(false);
-  const { userData, setUserData, productData, setProductData }: any = useContext(UserContext);
+  const { userData, setUserData, productData, setProductData,setIsGuest }: any = useContext(UserContext);
   const navigation: any = useNavigation();
 
   async function handleLogout() {
@@ -28,29 +28,31 @@ const Setting = () => {
     setLoading(true);
     setTimeout(async() => {
       auth.signOut()
-      await setUserData([]);
+      await setUserData(null);
       await setProductData([]);
       await AsyncStorage.removeItem('userData');
       await AsyncStorage.removeItem('userToken');
       try {
         const header = {
           'Content-Type': 'application/json',
-          'access-token': userData.headers['access-token'],
-          'client': userData.headers.client,
-          'uid': userData.headers.uid
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
         }
         try {
           const deviceToken: any = await AsyncStorage.getItem('DeviceToken');
           const res = await apiCall('DELETE', apiEndPoints.SIGN_OUT + '?device_id=' + JSON.parse(deviceToken) , null, header);
           if (res.status == 200) {
             setLoading(false)
-            auth.signOut()
-            await setUserData([]);
+            auth.signOut();
+            // navigation.navigate("Guest")
+            // setIsGuest(true)
+            await setUserData(null);
             await setProductData([]);
             await AsyncStorage.removeItem('userData');
             await AsyncStorage.removeItem('userToken');
             // await AsyncStorage.removeItem('DeviceToken');
-            showCustomAlertMessage('Success', 'Logout successfully', 'success')
+            // showCustomAlertMessage('Success', 'Logout successfully', 'success')
           }
         } catch (error: any) {
           // showCustomAlertMessage('Error', error.errors[0], 'danger');

@@ -18,8 +18,9 @@ import {
 } from '@kesha-antonov/react-native-action-cable';
 import { ACTION_CABLE_URL } from "../../../services/config";
 import ChatService from "./components/chatService";
+import { useAuth } from "../../../contexts/Auth";
 const ChatScreen = () => {
-  const { userData, productData }: any = useContext(UserContext);
+  const { userData, productData,setIsGuest }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const isFocused: any = useIsFocused();
   const [isLoading, setIsLoading] = useState(true);
@@ -44,6 +45,7 @@ const ChatScreen = () => {
       });
     }
   }, [newChannel])
+  const { authData } = useAuth();
 
   useEffect(() => {
     handleChatListing()
@@ -54,9 +56,9 @@ const ChatScreen = () => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res: any = await apiCall('GET', apiEndPoints.CHAT_LISTING, null, header);
@@ -179,7 +181,12 @@ const ChatScreen = () => {
   };
 
   function handleCart() {
-    navigation.navigate("CartScreen")
+    if (authData) {
+      navigation.navigate("CartScreen")
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+    }
   };
 
   return (

@@ -23,12 +23,13 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { BUTTON_LOADER, CART_PREPARING } from "../../../theme/lottiejson";
 import AnimatedLottieView from "lottie-react-native";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import { useAuth } from "../../../contexts/Auth";
 
 const ContentDetail = (props: any) => {
   const params = props?.route?.params?.data
   const navigation: any = useNavigation();
   const isFocused = useIsFocused();
-  const { userData,productData, setProductData }: any = useContext(UserContext);
+  const { userData, productData, setProductData, setIsGuest }: any = useContext(UserContext);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [sellerInfoModal, setSellerInfoModal] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -39,6 +40,9 @@ const ContentDetail = (props: any) => {
   const [favourite, setFavourite] = useState(false);
   const [imageArray, setImageArray] = useState([]);
   const scrollX = new Animated.Value(0);
+  const { authData } = useAuth();
+
+
   const flatListRef: any = useRef();
   const onViewRef = React.useRef((viewableItems: any, changed: any) => {
     const currentIndex: any = viewableItems.changed.length > 0 && viewableItems.changed[0].index;
@@ -62,14 +66,14 @@ const ContentDetail = (props: any) => {
         </SkeletonPlaceholder>
         :
         <TouchableOpacity>
-        {contentData?.attributes?.sold &&  
-          <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: verticalScale(30), bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
-          <View style={styles.statusTextViewStyle}>
-             <Text style={styles.statusTextStyle}>{'Sold'}</Text>
-           </View>
-         </View>}
+          {contentData?.attributes?.sold &&
+            <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: verticalScale(30), bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
+              <View style={styles.statusTextViewStyle}>
+                <Text style={styles.statusTextStyle}>{'Sold'}</Text>
+              </View>
+            </View>}
           <View key={index} style={styles.imageSliderContainer}>
-          <ImageLoader mainImageStyle={styles.imageSliderContainer}  source={{ uri: item?.url }} />
+            <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: item?.url }} />
           </View>
         </TouchableOpacity>
     );
@@ -84,7 +88,13 @@ const ContentDetail = (props: any) => {
   };
 
   function handleSellerProfile() {
-    navigation.navigate("OtherUserProfile", { data: contentData, navigation_type: 'fromContentDetail' })
+    if (authData) {
+      navigation.navigate("OtherUserProfile", { data: contentData, navigation_type: 'fromContentDetail' })
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+
+    }
   };
 
   useEffect(() => {
@@ -96,9 +106,9 @@ const ContentDetail = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
@@ -118,9 +128,9 @@ const ContentDetail = (props: any) => {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res: any = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
@@ -151,21 +161,27 @@ const ContentDetail = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
 
-  
+
   }
 
 
   function handleFvrtContent(id: any, isLiked: any) {
-    setFavourite(!favourite);
-    handleLikeDislike(id, isLiked);
+    if (authData) {
+      setFavourite(!favourite);
+      handleLikeDislike(id, isLiked);
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
+
+    }
   }
   async function handleLikeDislike(id: any, isLiked: any) {
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         if (isLiked) {
@@ -182,62 +198,78 @@ const ContentDetail = (props: any) => {
     }
   };
 
+
   async function handleAddToCart() {
-    setIsAddingToCart(true);
-    setTimeout(() => {
-      setIsAddingToCart(false);
-    }, 2000);
-    try {
-      const header = {
-        'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
-      }
+    if (authData) {
+      setIsAddingToCart(true);
+      setTimeout(() => {
+        setIsAddingToCart(false);
+      }, 2000);
       try {
-        const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
-        if (res.status == 200) {
-          handleCount()
-          showCustomAlertMessage('Success', 'Item has been added to your cart', 'success')
-          setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
-          setIsLoading(false);
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
+        }
+        try {
+          const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
+          if (res.status == 200) {
+            handleCount()
+            showCustomAlertMessage('Success', 'Item has been added to your cart', 'success')
+            setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
+            setIsLoading(false);
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
-    } catch (error: any) {
-      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    } else {
+      navigation.navigate("Guest")
+      // setIsGuest(true)
     }
   }
 
   async function handleBuyNow() {
-    try {
-      const header = {
-        'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
-      }
+    if (authData) {
       try {
-        const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
-        console.log("ADD_TO_CART~ res:", res)
-        if (res.status == 200) {
-          setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
-          setIsLoading(false);
-          navigation.navigate('Checkout', { data: contentData?.attributes?.uploaded_by })
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
+        }
+        try {
+          const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + contentData?.id, null, header);
+          if (res.status == 200) {
+            setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
+            setIsLoading(false);
+            navigation.navigate('Checkout', { data: contentData?.attributes?.uploaded_by })
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
-    } catch (error: any) {
-      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    } else {
+      // setIsGuest(true)
+      navigation.navigate("Guest")
     }
+
   }
   function handleGoToCart() {
+    if (authData) {
     navigation.navigate("CartScreen")
+    }else {
+      // setIsGuest(true);
+      navigation.navigate("Guest")
+    }
   };
   function handlePurchaseReceipt() {
-    navigation.navigate("PurchaseOrderDetails",{ data: contentData })
+    navigation.navigate("PurchaseOrderDetails", { data: contentData })
   };
 
   return (
@@ -245,12 +277,12 @@ const ContentDetail = (props: any) => {
       {isAddingToCart &&
         <Modal
           isVisible={isAddingToCart}
-          style={{ alignSelf:'center' }}
+          style={{ alignSelf: 'center' }}
         >
           <AnimatedLottieView
             source={BUTTON_LOADER}
             autoPlay
-            style={{width:70,height:70}}
+            style={{ width: 70, height: 70 }}
             loop
           />
         </Modal>
@@ -280,14 +312,14 @@ const ContentDetail = (props: any) => {
         hatDetail={hatDetail}
       />
       <Modal
-          isVisible={sellerInfoModal}
-          onBackdropPress={() => setSellerInfoModal(false)}
-          style={{ margin: 0, justifyContent: 'flex-end' }}
-        >
-       <View style={styles.modalContain}>
+        isVisible={sellerInfoModal}
+        onBackdropPress={() => setSellerInfoModal(false)}
+        style={{ margin: 0, justifyContent: 'flex-end' }}
+      >
+        <View style={styles.modalContain}>
           <View style={styles.sellerModalMainContainer}>
 
-            <View style={[styles.firstModalContainer,{flex:0.8}]}>
+            <View style={[styles.firstModalContainer, { flex: 0.8 }]}>
               <View style={{ flex: 2.2 }}>
                 <TouchableOpacity onPress={() => setSellerInfoModal(false)}>
                   <Image style={styles.infoImageStyle} source={BACK_ICON} />
@@ -297,7 +329,7 @@ const ContentDetail = (props: any) => {
                 <Text style={{ fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(20) }}>{strings.sellerPolicyLabel}</Text>
               </View>
             </View>
-            <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}> 
+            <View style={{ flex: 5.2, paddingHorizontal: verticalScale(20) }}>
               <Text style={[styles.sellerInfoDescription, { textAlign: contentData?.attributes?.seller_policy ? 'left' : 'center' }]}>
                 {contentData?.attributes?.seller_policy ? contentData?.attributes?.seller_policy : "There is no seller policy"}
               </Text>

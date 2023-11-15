@@ -63,10 +63,12 @@ import PayoutScreenView from '../screens/appService/payoutscreen';
 import AddBankAccountScreenView from '../screens/appService/addbankaccountscreen';
 import apiEndPoints from '../utils/apiEndPoints';
 import { apiCall } from '../utils/httpClient';
+import IsGuestModeComponent from '../components/IsGuestModeComponent';
 
 const Stack: any = createStackNavigator();
 const AppStack: any = createStackNavigator();
 const AuthStack: any = createStackNavigator();
+const GuestStack: any = createStackNavigator();
 const HomeS: any = createStackNavigator();
 const Tab: any = createBottomTabNavigator();
 
@@ -119,6 +121,9 @@ const resetStackActions = ({ navigation }: any) => ({
 });
 
 const TabStack = () => {
+  const { authData } = useAuth();
+  const { setUserData, userData, isGuest }: any = useContext(UserContext);
+
   return (
     <Tab.Navigator
       screenOptions={{
@@ -129,10 +134,9 @@ const TabStack = () => {
     >
       <Tab.Screen name="Home" component={HomeStack} />
       <Tab.Screen name="Search" component={SearchStack} />
-      <Tab.Screen name="Sell" component={SellStack} />
+      {authData && <Tab.Screen name="Sell" component={SellStack} />}
       <Tab.Screen name="Chat" component={ChatStack} />
-      <Tab.Screen name="Profile" component={ProfileStack} />
-
+     <Tab.Screen name="Profile" component={ProfileStack} />
     </Tab.Navigator>
   );
 };
@@ -207,20 +211,58 @@ const AppStackScreen = () => {
 };
 
 const AuthStackScreen = () => {
+  const { setUserData, userData, isGuest }: any = useContext(UserContext);
   return (
     <AuthStack.Navigator screenOptions={{ headerShown: false }}>
-      <AuthStack.Screen component={SignIn} name="SignIn" />
+      <AppStack.Screen component={TabStack} name="HomeTab" />
       <AuthStack.Screen component={Signup} name="Signup" />
+      <AppStack.Screen component={IsGuestModeComponent} name="Guest" />
+      <AppStack.Screen component={SignIn} name="SignIn" />
       <AuthStack.Screen component={ForgotPasswordView} name="ForgotPassword" />
       <AuthStack.Screen component={Otpverification} name="OtpVerification" />
       <AuthStack.Screen component={ResetPassword} name="ResetPassword" />
+      <AuthStack.Screen component={Setting} name="Settings" />
+      <AuthStack.Screen component={EditProfile} name="EditProfile" />
+      <AuthStack.Screen component={UpdatePassword} name="UpdatePassword" />
+      <AuthStack.Screen component={VerifyAccount} name="VerifyAccount" />
+      <AuthStack.Screen component={Notifications} name="Notification" />
+      <AuthStack.Screen component={NotificationList} name="NotificationList" />
+      <AuthStack.Screen component={BankAccountList} name="BankAccountList" />
+      <AuthStack.Screen component={InviteFriends} name="InviteFriends" />
+      <AuthStack.Screen component={HelpScreenView} name="HelpScreen" />
+      <AuthStack.Screen component={AboutUsScreen} name="AboutUs" />
+      <AuthStack.Screen component={AppfeedBackScreen} name="AppfeedBack" />
+      <AuthStack.Screen component={ReportproblemScreen} name="ReportProblem" />
+      <AuthStack.Screen component={UserChatScreen} name="UserChatScreen" />
+      <AuthStack.Screen component={SeeAllView} name="SeeAllScreen" />
+      <AuthStack.Screen component={OtherUserProfile} name="OtherUserProfile" />
+      <AuthStack.Screen component={CreateNewListingScreen} name="CreateNewListing" />
+      <AuthStack.Screen component={ListingPreview} name="ListingPreview" />
+      <AuthStack.Screen component={MyAddressScreen} name="MyAddressScreen" />
+      <AuthStack.Screen component={AddNewAddress} name="AddNewAddress" />
+      <AuthStack.Screen component={AddCardScreen} name="AddCardScreen" />
+      <AuthStack.Screen component={CardDetailsScreen} name="CardDetails" />
+      <AuthStack.Screen component={CartScreenView} name="CartScreen" />
+      <AuthStack.Screen component={SellerPolicyScreen} name="SellerPolicy" />
+      <AuthStack.Screen component={ContentDetail} name="ContentDetail" />
+      <AuthStack.Screen component={Followingfollowlist} name="FollowFollowing" />
+      <AuthStack.Screen component={CheckoutScreen} name="Checkout" />
+      <AuthStack.Screen component={SoldOrderDetailsScreenView} name="SoldOrderDetails" />
+      <AuthStack.Screen component={PaymentHistoryListView} name="PaymentHistory" />
+      <AuthStack.Screen component={PurchaseOrderDetailsView} name="PurchaseOrderDetails" />
+      <AuthStack.Screen component={ListPreviewUpdate} name="ListPreviewUpdate" />
+      <AuthStack.Screen component={ReviewListingView} name="ReviewListing" />
+      <AuthStack.Screen component={PurchaseSoldSeeAllView} name="PurchaseSoldSeeAll" />
+      <AuthStack.Screen component={PayoutScreenView} name="PayoutScreen" />
+      <AuthStack.Screen component={AddBankAccountScreenView} name="AddBankAccountScreen" />
     </AuthStack.Navigator>
   );
 };
 
+
 const Route = () => {
-  const { authData, loading } = useAuth();
-  const { setUserData, userData }: any = useContext(UserContext);
+  const { authData } = useAuth();
+  const { setUserData, userData, isGuest }: any = useContext(UserContext);
   const [isConnected, toggleConnection] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [isInternetReachable, toggleIsInternetReachable] = useState(true);
@@ -419,9 +461,9 @@ const Route = () => {
   //   try {
   //     const header = {
   //       'Content-Type': 'application/json',
-  //       'access-token': userData.headers['access-token'],
-  //       'client': userData.headers.client,
-  //       'uid': userData.headers.uid
+  //       'access-token': userData?.headers['access-token'],
+  //       'client': userData?.headers?.client,
+  //       'uid': userData?.headers?.uid
   //     }
   //     try {
   //       const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
@@ -507,7 +549,6 @@ const Route = () => {
     }, 3500);
   }, [])
 
-
   return (
     isConnected && isInternetReachable ?
       <NavigationContainer ref={navigationRef}>
@@ -538,6 +579,9 @@ const Route = () => {
             {authData ?
               <Stack.Screen name="App" component={AppStackScreen} />
               :
+              // isGuest ?
+              //   <Stack.Screen name="Guest" component={GuestStackScreen} />
+              //   :
               <Stack.Screen name="Auth" component={AuthStackScreen} />
             }
           </Stack.Navigator>

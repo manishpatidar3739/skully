@@ -86,13 +86,14 @@ const isFocused = useIsFocused()
     try {
       const header = {
         'Content-Type': 'application/json',
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       try {
         const res = await apiCall('GET', apiEndPoints.WITHDRAWL_REQUEST_LIST, null, header);
         const paymentres = await apiCall('GET', apiEndPoints.PAYMENT_DATASOURCE, null, header);
+        console.log("🚀 ~ file: index.tsx:96 ~ handleList ~ paymentres:", paymentres)
         if (res.status == 200) {
           setIsLoading(false);
           Keyboard.dismiss();
@@ -128,9 +129,9 @@ const isFocused = useIsFocused()
     try {
       const header = {
         "Content-Type": "multipart/form-data",
-        'access-token': userData.headers['access-token'],
-        'client': userData.headers.client,
-        'uid': userData.headers.uid
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
       }
       const stringshippingPriceValue = withdrawalAmt; // Replace this with your string value
       const floatShippingValue = parseFloat(stringshippingPriceValue);

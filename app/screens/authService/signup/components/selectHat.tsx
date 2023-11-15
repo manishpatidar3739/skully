@@ -49,7 +49,7 @@ const SelectHatView = (props: SelectHatViewInterface) => {
                 </View>
               </View>
               <View>
-                <Text style={{ color: colors.commonWhiteColor, fontSize: verticalScale(13), fontFamily: fonts.normal, textAlign: 'center' }}>Best shipping practices</Text>
+                <Text style={{ color: colors.commonWhiteColor, fontSize: verticalScale(13), fontFamily: fonts.normal, textAlign: 'center' }}>Select your favorite styles of hats for a personalized Skully experience</Text>
               </View>
               <View style={styles.selectHatGridStyle}>
                 <FlatList

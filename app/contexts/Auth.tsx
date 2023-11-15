@@ -73,7 +73,7 @@ const AuthProvider = ({children}:any) => {
     //This component will be used to encapsulate the whole App,
     //so all components will have access to the Context
     // @ts-ignore
-    <AuthContext.Provider value={{authData, loading, signIn, signOut}}>
+    <AuthContext.Provider value={{authData, signIn, signOut}}>
       {children}
     </AuthContext.Provider>
   );

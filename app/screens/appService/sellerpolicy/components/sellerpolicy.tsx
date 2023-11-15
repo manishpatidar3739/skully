@@ -47,7 +47,7 @@ const SellerPolicyScreen = (props: any) => {
               paddingRight: verticalScale(10),
             }}
             multiline={true}
-            placeholder="Briefly explain what happened or what’s not working not working"
+            placeholder="Please share your store policies and guidelines for buyers"
             keyboardType="default"
             notValidWithFormik={true}
           />

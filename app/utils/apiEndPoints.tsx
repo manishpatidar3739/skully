@@ -55,6 +55,7 @@ export default {
 
     APP_FEEDBACK: '/api/v1/app_feedbacks',
     REPORT_USER: '/api/v1/report_users',
+    REPORT_PROBLEM: '/api/v1/report_a_problems',
     CHECK_USER_AGREEMENT: '/api/v1/seller/hats/check_seller_agreement',
     STRIPE_WITHDRAW: '/api/v1/payments/initiate_seller_onboarding',
     WITHDRAWL_REQUEST: '/api/v1/payments/withdrawl_request',

@@ -70,9 +70,9 @@ const AddNewAddress = (props: any) => {
             try {
                 const header = {
                     'Content-Type': 'application/json',
-                    'access-token': userData.headers['access-token'],
-                    'client': userData.headers.client,
-                    'uid': userData.headers.uid
+                    'access-token': userData?.headers['access-token'],
+                    'client': userData?.headers?.client,
+                    'uid': userData?.headers?.uid
                 }
                 let data = {
                     "fullname": fullName,
@@ -211,9 +211,9 @@ const AddNewAddress = (props: any) => {
                 try {
                     const header = {
                         'Content-Type': 'application/json',
-                        'access-token': userData.headers['access-token'],
-                        'client': userData.headers.client,
-                        'uid': userData.headers.uid
+                        'access-token': userData?.headers['access-token'],
+                        'client': userData?.headers?.client,
+                        'uid': userData?.headers?.uid
                     }
                     try {
                         const res = await apiCall('GET', apiEndPoints.GET_LOCATION + '?lat=' + position?.coords?.latitude + '&' + 'lng=' + position?.coords?.longitude, null, header);
