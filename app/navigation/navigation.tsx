@@ -576,14 +576,14 @@ const Route = () => {
           </>
           :
           <Stack.Navigator screenOptions={{ headerShown: false, gestureEnabled: false }}>
-            {authData ?
+            {/* {authData ?
               <Stack.Screen name="App" component={AppStackScreen} />
               :
               // isGuest ?
               //   <Stack.Screen name="Guest" component={GuestStackScreen} />
               //   :
+            } */}
               <Stack.Screen name="Auth" component={AuthStackScreen} />
-            }
           </Stack.Navigator>
         }
       </NavigationContainer> :

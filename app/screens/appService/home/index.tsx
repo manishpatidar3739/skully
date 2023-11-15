@@ -38,7 +38,6 @@ const Home = () => {
     handleList()
     handleLookingForData()
   }, [userData, isFocused]);
-  console.log("🚀 ~ file: index.tsx:41 ~ Home ~ userData:", userData)
 
   async function handleList() {
     try {
