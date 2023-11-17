@@ -33,7 +33,6 @@ const SellScreen = (props: any) => {
   const { userData, setUserData, setIsGuest }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
   const [isLoadingWebView, setIsLoadingWebView] = useState(false);
-  const [withdrawModal, setWithdrawModal] = useState(false);
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
   const [webViewModal, setWebViewModal] = useState(false);
   const [showAttention, setShowAttention] = useState(false);
@@ -50,6 +49,7 @@ const SellScreen = (props: any) => {
   const [recentSalesData, setRecentSalesData] = useState([]);
   const [defaultCardLabelData, setdefaultCardLabelData] = useState('');
   const [defaultBankLabelData, setdefaultBankLabelData] = useState('');
+  const [isCheckWalletBalance, setIsCheckWalletBalance] = useState('');
   const [walletBalanceSpending, setWalletBalanceSpending] = useState({
     walletBalance: 0,
     spended: 0,
@@ -69,7 +69,7 @@ const SellScreen = (props: any) => {
       setIsGuest(false)
     } else {
       setTimeout(() => {
-      navigation.navigate("Guest")
+        navigation.navigate("Guest")
       }, 2000);
     }
   }, []);
@@ -83,7 +83,7 @@ const SellScreen = (props: any) => {
   }, [isFocused]);
 
   useEffect(() => {
-    handlePaymentCardBankList()
+    // handlePaymentCardBankList()
   }, [isFocused]);
 
   function formatLastFourDigits(number: any) {
@@ -152,6 +152,7 @@ const SellScreen = (props: any) => {
           const convertedSpendValue: any = convertToCurrencyFormat(res?.data?.spended);
           const convertedIncomeValue: any = convertToCurrencyFormat(res?.data?.income);
           const convertedWalletValue: any = convertToCurrencyFormat(res?.data?.wallet_balance);
+          setIsCheckWalletBalance(res?.data?.wallet_balance)
           setWalletBalanceSpending({
             walletBalance: convertedWalletValue,
             spended: convertedSpendValue,
@@ -159,9 +160,11 @@ const SellScreen = (props: any) => {
             income: convertedIncomeValue,
             isProfitNegative: isProfitNegative
           });
-          setRecentPurchaseData(res?.data?.recent_purchased_hats)
-          setRecentSalesData(res?.data?.recent_sold_hats)
-          setEarningData(res?.data?.recent_earnings)
+          // @ts-ignore
+          const sortedList: any = res?.data?.recent_purchases.slice().sort((a: any, b: any) => new Date(b.attributes.sold_at) - new Date(a.attributes.sold_at));
+          setRecentPurchaseData(sortedList);
+          setRecentSalesData(res?.data?.recent_sells);
+          setEarningData(res?.data?.recent_earnings);
           // // Create an object to store unique dates
           // const uniqueDates: any = {};
 
@@ -309,7 +312,7 @@ const SellScreen = (props: any) => {
     if (userData?.data?.data?.attributes?.read_privacy_policy && userData?.data?.data?.attributes?.read_terms_of_services) {
       setTermsAndConfitionModal(false);
     } else {
-    setTermsAndConfitionModal(true);
+      setTermsAndConfitionModal(true);
     }
   }
 
@@ -323,14 +326,14 @@ const SellScreen = (props: any) => {
   };
 
   function handleSelectSoldItems(item: any) {
-    navigation.navigate("ListingPreview", { data: item, navType: 'Listings' })
+    navigation.navigate("ListingPreview", { data: item, navType: 'Listings', isSales: true })
   };
 
   function handlesoldItems({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleSelectSoldItems(item)} style={styles.listContain}>
         <View>
-          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.item_picture_url }} />
           <View style={{ position: 'absolute', bottom: 15, left: 0, right: 0, top: 0, justifyContent: 'flex-end', alignItems: 'center' }}>
             {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
               <Text style={styles.statusTextStyle}>Fullfilled</Text>
@@ -340,8 +343,8 @@ const SellScreen = (props: any) => {
             </View>}
           </View>
         </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.item_title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.total_sell_price}</Text>
       </TouchableOpacity>
     )
   };
@@ -439,19 +442,19 @@ const SellScreen = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleSalesData(item, index)} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>
-          <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
+          <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.item_picture_url }} />
         </View>
         <View style={styles.recentSaleTextContainer}>
           <View style={styles.recentSalesUserView}>
             <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Buyer - </Text>  {item?.attributes?.seller_username}</Text>
             <View style={styles.seeAllTextView}>
-              <Text style={styles.paymentSuccessText}>{item?.attributes?.price}</Text>
+              <Text style={styles.paymentSuccessText}>{item?.attributes?.total_sell_price}</Text>
               <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
             </View>
           </View>
           <View style={styles.statusContainer}>
             <View>
-              <Text style={styles.dateGreyTextStyle}>{item?.attributes?.title}</Text>
+              <Text style={styles.dateGreyTextStyle}>{item?.attributes?.item_title}</Text>
               <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
             </View>
             {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
@@ -470,19 +473,19 @@ const SellScreen = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handlePurchaseItem(item, index)} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>
-          <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
+          <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.item_picture_url }} />
         </View>
         <View style={styles.recentSaleTextContainer}>
           <View style={styles.recentSalesUserView}>
             <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Saler - </Text> {item?.attributes?.seller_username}</Text>
             <View style={styles.seeAllTextView}>
-              <Text style={styles.paymentSuccessText}>{item?.attributes?.price}</Text>
+              <Text style={styles.paymentSuccessText}>{item?.attributes?.total_sell_price}</Text>
               <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
             </View>
           </View>
           <View style={styles.statusContainer}>
             <View>
-              <Text style={styles.dateGreyTextStyle}>{item?.attributes?.title}</Text>
+              <Text style={styles.dateGreyTextStyle}>{item?.attributes?.item_title}</Text>
               <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
             </View>
             {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
@@ -581,41 +584,47 @@ const SellScreen = (props: any) => {
     navigation.navigate("PurchaseSoldSeeAll", { data: data, title: title, status: status })
   };
 
+
   async function handleWithdraw() {
-    setIsLoadingWebView(true)
-    setWebViewModal(true);
-    setTimeout(() => {
-      setIsLoadingWebView(false)
-    }, 5000);
-    try {
-      const header = {
-        "Content-Type": "multipart/form-data",
-        'access-token': userData?.headers['access-token'],
-        'client': userData?.headers?.client,
-        'uid': userData?.headers?.uid
-      }
+    const balanceString = isCheckWalletBalance;
+    const numericBalance = parseFloat(balanceString.replace(/[^\d.-]/g, ''));
+    if (numericBalance) {
+      setIsLoadingWebView(true)
+      setWebViewModal(true);
+      setTimeout(() => {
+        setIsLoadingWebView(false)
+      }, 5000);
       try {
-        const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);
-        if (res.status == 200) {
+        const header = {
+          "Content-Type": "multipart/form-data",
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
+        }
+        try {
+          const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);
+          if (res.status == 200) {
+            setIsLoadingWebView(false)
+            setStripeOnBoard(res?.data?.url)
+          }
+        } catch (error: any) {
           setIsLoadingWebView(false)
-          setStripeOnBoard(res?.data?.url)
+          setTermsAndConfitionModal(false)
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
         setIsLoadingWebView(false)
         setTermsAndConfitionModal(false)
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        console.log("error:", error)
+        showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
-    } catch (error: any) {
-      setIsLoadingWebView(false)
-      setTermsAndConfitionModal(false)
-      console.log("error:", error)
-      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    } else {
+      showCustomAlertMessage('Error', 'Low balance for payment verification', 'danger');
     }
-
     //  navigation.navigate("PayoutScreen")
   };
   async function handleConfirmationModalAgree() {
-   
+
     handleUpdateTermsAndCondition()
   };
 
@@ -718,17 +727,17 @@ const SellScreen = (props: any) => {
       />
       <Modal
         isVisible={termsAndConfitionModal}
-        onBackdropPress={() => { setTermsAndConfitionModal(false),setShowAttention(false)}}
+        onBackdropPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}
       >
-        <View style={[styles.deletModalMainContainer, { height: showAttention ?  verticalScale(260) : verticalScale(390) }]}>
+        <View style={[styles.deletModalMainContainer, { height: showAttention ? verticalScale(260) : verticalScale(390) }]}>
           <View style={styles.firstModalContainer}>
-            <TouchableOpacity onPress={() =>{ setTermsAndConfitionModal(false),setShowAttention(false)}}>
+            <TouchableOpacity onPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}>
               <Image style={styles.crossImageStyle} source={CLOSE_ICON} />
             </TouchableOpacity>
           </View>
           <View style={styles.modalSecondContainer}>
             {showAttention ?
-              <Text style={[styles.termsandconditiontext,{fontSize:verticalScale(16)}]}><Text style={{ fontFamily: fonts.heavy }}>Attention Sellers! </Text>{'Please add your shipping cost in your Seller Policy, which can be accessed through your Profile in Settings. Your shipping rate will automatically be applied to all of your listings and can be adjusted or removed at any time.'}</Text>
+              <Text style={[styles.termsandconditiontext, { fontSize: verticalScale(16) }]}><Text style={{ fontFamily: fonts.heavy }}>Attention Sellers! </Text>{'Please add your shipping cost in your Seller Policy, which can be accessed through your Profile in Settings. Your shipping rate will automatically be applied to all of your listings and can be adjusted or removed at any time.'}</Text>
               :
               <>
                 <Text style={styles.welcomeTextStyle}>{strings.welcomeLabel}</Text>

@@ -55,7 +55,6 @@ const SeeAllView = (props: any) => {
           "q": data?.title,
         };
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-        console.log("SEARCH_QUERY ~ res:", res)
         if (res?.status == 200) {
           setIsLoading(false)
           if (res?.data?.data?.length > 0) {

@@ -36,6 +36,7 @@ const ListingPreview = (props: any) => {
   const [showShippingModal, setShowShippingModal] = useState(false);
   const [modalItemFullFilled, setModalItemFullFilled] = useState(false);
   const [sellerHatDetail, setSellerHatDetail] = useState<any>({});
+  const [saleHatDetail, setSaleHatDetail] = useState<any>({});
   const [shippingID, setShippingID] = useState<any>({});
   const [trackingID, setTrackingID] = useState<any>('');
   const { userData }: any = useContext(UserContext);
@@ -53,6 +54,8 @@ const ListingPreview = (props: any) => {
   });
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 });
 
+  console.log("=======~ saleHatDetail?.attributes:", saleHatDetail?.attributes)
+
   const renderItem = (item: any, index: any) => {
     return (
       isLoading ?
@@ -67,10 +70,18 @@ const ListingPreview = (props: any) => {
         </SkeletonPlaceholder>
         :
         <TouchableOpacity>
-          <View key={index} style={styles.imageSliderContainer}>
-            <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: item.url }} />
-          </View>
-        </TouchableOpacity>
+        {saleHatDetail?.attributes?.fullfillment_status == 'fullfilled' ?
+          <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: verticalScale(0), bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
+            <View style={styles.statusTextViewStyle}>
+              <Text style={styles.statusTextStyle}>{'Sold'}</Text>
+            </View>
+          </View>:
+          <></>
+        }
+        <View key={index} style={styles.imageSliderContainer}>
+          <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: item?.url }} />
+        </View>
+      </TouchableOpacity>
     );
   };
 
@@ -88,24 +99,26 @@ const ListingPreview = (props: any) => {
         'uid': userData?.headers?.uid
       }
       try {
-        const res = await apiCall('GET', apiEndPoints.SELLER_HAT_SHOW + params?.data?.id, null, header);
-        if (res.status == 200) {
-          setIsLoading(false);
-          setImageArray(res?.data?.data?.attributes?.pictures)
-          setSellerHatDetail(res?.data?.data);
-          const outputArray = [
-            res?.data?.data?.attributes?.hat_color_name && { keyname: "Color", detail: res?.data?.data?.attributes?.hat_color_name },
-            res?.data?.data?.attributes?.hat_size_name && { keyname: "Size", detail: res?.data?.data?.attributes?.hat_size_name },
-            res?.data?.data?.attributes?.hat_condition_name && { keyname: "Condition", detail: res?.data?.data?.attributes?.hat_condition_name },
-            res?.data?.data?.attributes?.hat_type_name && { keyname: "Style", detail: res?.data?.data?.attributes?.hat_type_name },
-            res?.data?.data?.attributes?.hat_brand_name && { keyname: "Brand", detail: res?.data?.data?.attributes?.hat_brand_name },
-            // res?.data?.data?.attributes?.available_quantity && { keyname: "Available quantity", detail: res?.data?.data?.attributes?.available_quantity },
-          ];
-          const filteredArray = outputArray.filter(item => {
-            return item !== false && item !== undefined && item !== null;
-          });
-          setHatDetail(filteredArray);
-        }
+        if(params?.isSales){
+          const res = await apiCall('GET', apiEndPoints.SALE_HAT_SHOW + `${params?.data?.attributes?.item_id}/sales/${params?.data?.id}`, null, header);
+          if (res.status == 200) {
+            setIsLoading(false);
+            setImageArray(res?.data?.data?.attributes?.item_picture_urls)
+            setSaleHatDetail(res?.data?.data);
+            const outputArray = [
+              res?.data?.data?.attributes?.item_color_name && { keyname: "Color", detail: res?.data?.data?.attributes?.item_color_name },
+              res?.data?.data?.attributes?.item_size_name && { keyname: "Size", detail: res?.data?.data?.attributes?.item_size_name },
+              res?.data?.data?.attributes?.item_condition_name && { keyname: "Condition", detail: res?.data?.data?.attributes?.item_condition_name },
+              res?.data?.data?.attributes?.item_type_name && { keyname: "Style", detail: res?.data?.data?.attributes?.item_type_name },
+              res?.data?.data?.attributes?.item_brand_name && { keyname: "Brand", detail: res?.data?.data?.attributes?.item_brand_name },
+              res?.data?.data?.attributes?.quantity && { keyname: "Quantity", detail: res?.data?.data?.attributes?.quantity },
+            ];
+            const filteredArray = outputArray.filter(item => {
+              return item !== false && item !== undefined && item !== null;
+            });
+            setHatDetail(filteredArray);
+          }
+        } 
       } catch (error: any) {
         setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -135,7 +148,7 @@ const ListingPreview = (props: any) => {
           "tracking_number": trackingID
         }
       }
-      const res = await apiCall('PUT', apiEndPoints.UPDATE_PROVIDER_TRACKING_ID + sellerHatDetail?.id + "/sales", data, header);
+      const res = await apiCall('PUT', apiEndPoints.UPDATE_PROVIDER_TRACKING_ID + saleHatDetail?.attributes?.item_id + "/sales", data, header);
       if (res.status == 200) {
         setIsLoading(false);
         setModalItemFullFilled(false);
@@ -149,7 +162,7 @@ const ListingPreview = (props: any) => {
   };
 
   function handleSalesReceipt() {
-    navigation.navigate("SoldOrderDetails",{ data: sellerHatDetail })
+    navigation.navigate("SoldOrderDetails",{ data: saleHatDetail })
   };
 
   async function handleConfirmPublish() {
@@ -183,13 +196,13 @@ const ListingPreview = (props: any) => {
     navigation.navigate("Sell")
   };
 
-  const transformedArray = sellerHatDetail?.attributes?.shipping_providers.map((item: any) => ({
+  const transformedArray = saleHatDetail?.attributes?.shipping_providers.map((item: any) => ({
     value: item?.id,
     name: item?.attributes?.name,
   }));
 
   function handleShippingProvider(value:any){
-    const result = sellerHatDetail?.attributes?.shipping_providers.filter((item:any) => {
+    const result = saleHatDetail?.attributes?.shipping_providers.filter((item:any) => {
       return item.attributes.name === value?.name && item.id === value?.value;
     });
     setShippingID(result[0])
@@ -206,6 +219,7 @@ const ListingPreview = (props: any) => {
         viewConfigRef={viewConfigRef}
         onViewRef={onViewRef}
         imageArray={imageArray}
+        saleHatDetail={saleHatDetail}
         scrollX={scrollX}
         flatListRef={flatListRef}
         currentIndex={currentIndex}

@@ -25,7 +25,7 @@ export async function apiCall(method: string, url: string, data: any = null, hea
             },
         };
         const result = removeNullUndefinedKeys(config);
-        // console.log("🚀 ~ file: httpClient.tsx:27 ~ apiCall ~ result:", result)
+        console.log("🚀 ~ file: httpClient.tsx:27 ~ apiCall ~ result:", result)
         return new Promise((resolve, reject) => {
             axios(result)
                 .then(async (response) => {
@@ -61,4 +61,18 @@ export async function apiCall(method: string, url: string, data: any = null, hea
 
 export function isUploadedByCurrentUser(item:any, userData:any) {
     return item?.attributes?.uploaded_by?.id === userData?.data?.data?.id;
+};
+
+
+export function getUniqueItemsWithId(dataArray:any) {
+    const uniqueMap = new Map();
+    dataArray?.forEach((item:any) => {
+      const { id, ...rest } = item;
+  
+      if (!uniqueMap.has(id)) {
+        uniqueMap.set(id, { id, ...rest });
+      }
+    });
+  
+    return Array.from(uniqueMap.values());
   }

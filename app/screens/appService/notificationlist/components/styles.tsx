@@ -35,8 +35,8 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   userProfileStyle: {
-    width: verticalScale(40),
-    height: verticalScale(40),
+    width: verticalScale(45),
+    height: verticalScale(45),
     borderRadius: verticalScale(50),
   },
   notificationDecrptn: {

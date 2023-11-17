@@ -33,7 +33,6 @@ const SellerPolicyScreen = () => {
     if(userData){
       setSellerPolicy(userData?.data?.data?.attributes?.sell_policy)
       setShippingPrice(userData?.data?.data?.attributes?.shipping_price == 0 ? "" : userData?.data?.data?.attributes?.shipping_price?.toString())
-      console.log("🚀 ~ file: index.tsx:36 ~ useEffect ~ userData?.data?.data?.attributes?.shipping_price:", userData?.data?.data?.attributes?.shipping_price)
     }
   }, [isFocused]);
 
@@ -56,7 +55,6 @@ const SellerPolicyScreen = () => {
         }
         try {
           const res = await apiCall('PUT', apiEndPoints.CREATE_SELLER_POLICY, data, header);
-          console.log("CREATE_SELLER_POLICY handleSavePolicy ~ res:", res)
           if (res.status == 200) {
             await AsyncStorage.setItem('userData', JSON.stringify(res));
             await setUserData(res);

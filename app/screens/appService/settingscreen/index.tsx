@@ -32,6 +32,7 @@ const Setting = () => {
       await setProductData([]);
       await AsyncStorage.removeItem('userData');
       await AsyncStorage.removeItem('userToken');
+      navigation.push('HomeTab')
       try {
         const header = {
           'Content-Type': 'application/json',
@@ -45,6 +46,7 @@ const Setting = () => {
           if (res.status == 200) {
             setLoading(false)
             auth.signOut();
+            // navigation.popToTop();
             // navigation.navigate("Guest")
             // setIsGuest(true)
             await setUserData(null);
@@ -89,6 +91,9 @@ const Setting = () => {
   function handleSellerPolicy() {
     navigation.navigate("SellerPolicy")
   }
+  function handlelogin() {
+    navigation.push("SignIn")
+  }
   return (
     <View style={{ flex: 1 }}>
       <SettingView
@@ -101,6 +106,7 @@ const Setting = () => {
         handleAboutUs={handleAboutUs}
         handleHelpScreen={handleHelpScreen}
         handleSellerPolicy={handleSellerPolicy}
+        handlelogin={handlelogin}
         handleAppFeedback={handleAppFeedback}
       />
       <PickerModal

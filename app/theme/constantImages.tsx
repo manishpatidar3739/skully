@@ -51,6 +51,7 @@ export const SEARCH_ICON_HEADER = require('../assets/Header/Icon.png');
 
 // Guest
 export const GUEST_POSTER = require('../assets/GuestLogin/guest.png');
+export const LOGIN_ICON = require('../assets/GuestLogin/login.png');
 
 // content
 export const VIDEO_ICON = require('../assets/Content/youtube.png');

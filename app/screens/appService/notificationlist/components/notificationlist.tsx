@@ -43,6 +43,7 @@ const NotificationList = (props: notificationListInterface) => {
               :
               <FlatList
                 data={props.notificationList}
+                showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
                 renderItem={props.handleNotification}

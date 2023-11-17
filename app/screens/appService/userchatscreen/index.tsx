@@ -6,6 +6,7 @@ import { useIsFocused, useNavigation } from "@react-navigation/native";
 import {
   ActionCable,
   Cable,
+  // @ts-ignore
 } from '@kesha-antonov/react-native-action-cable';
 import { UserContext } from "../../../utils/UserContext";
 import ChatService from "./components/chatService";

@@ -9,13 +9,14 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
+import { fonts } from "../../../theme/Fonts";
 
 const NotificationList = () => {
   const [notificationList, setNotificationList] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const isFocused = useIsFocused();
   const { userData }: any = useContext(UserContext);
-  const navigation:any = useNavigation();
+  const navigation: any = useNavigation();
   useEffect(() => {
     handleList();
   }, [isFocused]);
@@ -44,22 +45,24 @@ const NotificationList = () => {
   }
 
   function handleNotification({ item, index }: any) {
-    console.log("🚀 ~ file: index.tsx:47 ~ handleNotification ~ item:", item)
     return (
-    <>
-    <TouchableOpacity onPress={() => handleProfile(item)} style={[styles.mainNotificationContain,{ backgroundColor: item?.attributes?.read ? '#FBF9F1' : '#F5F3E7' }]}>
-        <View style={styles.notificationContainer}>
-          <View style={[styles.notificationContainer, { flex: 5.5 }]}>
-            <ImageLoader mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.notification_sender_profile_picture_url }} />
-            <Text numberOfLines={2} style={styles.notificationDecrptn}>{item?.attributes?.message}</Text>
+      <>
+        <TouchableOpacity onPress={() => handleProfile(item)} style={[styles.mainNotificationContain, { backgroundColor: item?.attributes?.read ? '#FBF9F1' : '#F5F3E7' }]}>
+          <View style={styles.notificationContainer}>
+            <View style={[styles.notificationContainer, { flex: 5.5 }]}>
+              <ImageLoader mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.notification_sender_profile_picture_url }} />
+             <View>
+             <Text numberOfLines={1} style={[styles.notificationDecrptn,{fontFamily:fonts.heavy}]}>{item?.attributes?.sender_username}</Text>
+             <Text numberOfLines={2} style={styles.notificationDecrptn}>{item?.attributes?.message}</Text>
+             </View>
+            </View>
+            <View style={{ flex: 0.5 }}>
+              {/* <Image style={styles.menuIconStyle} source={NOTIFICATION_MENU_ICON} /> */}
+            </View>
           </View>
-          <View style={{ flex: 0.5 }}>
-            {/* <Image style={styles.menuIconStyle} source={NOTIFICATION_MENU_ICON} /> */}
-          </View>
-        </View>
-      </TouchableOpacity>
+        </TouchableOpacity>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />
-        </>
+      </>
     )
   }
 
@@ -72,8 +75,7 @@ const NotificationList = () => {
         'uid': userData?.headers?.uid
       }
       try {
-        const res = await apiCall('PUT', apiEndPoints.READ_UNREADNOTIFICATION + item?.id +'/mark_read', null, header);
-        console.log("READ_UNREADNOTIFICATION ~ res:", res)
+        const res = await apiCall('PUT', apiEndPoints.READ_UNREADNOTIFICATION + item?.id + '/mark_read', null, header);
         if (res.status == 200) {
           const contentData = item;
           contentData.id = item?.attributes.notify_from_id;
@@ -85,13 +87,13 @@ const NotificationList = () => {
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
-  
+
   }
 
   return (
     <View style={{ flex: 1 }}>
       <NotificationListView
-      
+
         notificationList={notificationList}
         isLoading={isLoading}
         handleNotification={handleNotification}

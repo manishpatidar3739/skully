@@ -37,6 +37,7 @@ const ContentDetail = (props: any) => {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [contentData, setContentData] = useState<any>({});
   const [hatDetail, setHatDetail] = useState<any>([]);
+  const [purchaseReceiptList, setPurchaseReceiptList] = useState<any>([]);
   const [favourite, setFavourite] = useState(false);
   const [imageArray, setImageArray] = useState([]);
   const scrollX = new Animated.Value(0);
@@ -66,7 +67,8 @@ const ContentDetail = (props: any) => {
         </SkeletonPlaceholder>
         :
         <TouchableOpacity>
-          {contentData?.attributes?.sold &&
+          {contentData?.attributes?.available ? 
+            <></>:
             <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: verticalScale(30), bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
               <View style={styles.statusTextViewStyle}>
                 <Text style={styles.statusTextStyle}>{'Sold'}</Text>
@@ -116,13 +118,13 @@ const ContentDetail = (props: any) => {
           setProductData(res?.data?.data?.my_cart_items_count)
         }
       } catch (error: any) {
-        // console.log("🚀 ~ file: index.tsx:64 ~ handleList ~ error:", error)
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   }
+
 
   async function handleDetails() {
     try {
@@ -135,7 +137,7 @@ const ContentDetail = (props: any) => {
       try {
         const res: any = await apiCall('GET', apiEndPoints.CONTENT_DETAIL + params?.id, null, header);
         if (res.status == 200) {
-          setIsLoading(false)
+          setIsLoading(false);
           setImageArray(res?.data?.data?.attributes?.pictures)
           setContentData(res?.data?.data)
           const outputArray = [
@@ -154,8 +156,15 @@ const ContentDetail = (props: any) => {
           setIsAddedToCart(res?.data?.data?.attributes?.in_cart);
           setIsLoading(false);
         }
+        const purchaseReceiptRes = await apiCall('GET', apiEndPoints.PURCHASE_RECEIPT_LIST  + `${params?.id}/sales` , null, header);
+        console.log("PURCHASE_RECEIPT_LIST purchaseReceiptRes:", purchaseReceiptRes)
+
+        if (purchaseReceiptRes.status == 200) {
+          setIsLoading(false)
+          setPurchaseReceiptList(purchaseReceiptRes?.data?.data)
+        }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
@@ -259,7 +268,9 @@ const ContentDetail = (props: any) => {
       navigation.navigate("Guest")
     }
 
-  }
+  };
+
+
   function handleGoToCart() {
     if (authData) {
     navigation.navigate("CartScreen")
@@ -268,8 +279,10 @@ const ContentDetail = (props: any) => {
       navigation.navigate("Guest")
     }
   };
+
+
   function handlePurchaseReceipt() {
-    navigation.navigate("PurchaseOrderDetails", { data: contentData })
+    navigation.navigate("PurchaseSoldSeeAll", { data: purchaseReceiptList, title: 'Purchase List', status: 'isPurchase' })
   };
 
   return (
@@ -297,6 +310,7 @@ const ContentDetail = (props: any) => {
         viewConfigRef={viewConfigRef}
         onViewRef={onViewRef}
         handleBuyNow={handleBuyNow}
+        purchaseReceiptList={purchaseReceiptList}
         imageArray={imageArray}
         scrollX={scrollX}
         handlePurchaseReceipt={handlePurchaseReceipt}

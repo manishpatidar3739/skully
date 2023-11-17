@@ -60,4 +60,7 @@ export default {
     STRIPE_WITHDRAW: '/api/v1/payments/initiate_seller_onboarding',
     WITHDRAWL_REQUEST: '/api/v1/payments/withdrawl_request',
     WITHDRAWL_REQUEST_LIST: '/api/v1/seller/withdrawls/withdrawl_requests',
+
+    SALE_HAT_SHOW: '/api/v1/seller/hats/',
+    PURCHASE_RECEIPT_LIST: '/api/v1/hats/',
 }

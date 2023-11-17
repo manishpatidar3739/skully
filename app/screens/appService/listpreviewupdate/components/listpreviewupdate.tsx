@@ -87,6 +87,7 @@ const ListPreviewUpdateView = (props: ListPreviewUpdateViewInterface) => {
             <FlatList
               data={props?.hatDetail}
               numColumns={2}
+              scrollEnabled={false}
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}

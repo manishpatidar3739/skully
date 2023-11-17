@@ -11,7 +11,6 @@ import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 
 const AddCardScreen = (props: any) => {
     const params = props?.route?.params;
-    console.log("🚀 ~ file: index.tsx:14 ~ AddCardScreen ~ params:", params)
     const navigation: any = useNavigation();
     const { userData }: any = useContext(UserContext);
     const [isLoading, setIsLoading] = useState(false);

@@ -32,6 +32,7 @@ interface ContentDetailInterface {
   onViewRef: any;
   viewConfigRef: any;
   imageArray: any;
+  purchaseReceiptList: any;
 }
 
 const ContentDetailView = (props: ContentDetailInterface) => {
@@ -56,14 +57,14 @@ const ContentDetailView = (props: ContentDetailInterface) => {
         <TouchableOpacity onPress={props.handleGoToCart} style={styles.sellerInfoView}>
           <Image style={styles.backIconStyle} source={CART_IMAGE} />
           {props?.productData ? <View style={styles.cartItemCountContainer} >
-          <Text style={styles.countTextStyle}>{props?.productData}</Text>
-        </View>: null
-        }
+            <Text style={styles.countTextStyle}>{props?.productData}</Text>
+          </View> : null
+          }
         </TouchableOpacity>
         <TouchableOpacity onPress={props.handleSellerInfo} style={styles.sellerInfoView}>
           <Image style={styles.backIconStyle} source={SELLER_INFO} />
         </TouchableOpacity>
-     
+
       </View>
       <View style={styles.secondContainer}>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
@@ -150,39 +151,41 @@ const ContentDetailView = (props: ContentDetailInterface) => {
               />
             </View> */}
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
-           {
-           props.isLoading ?
-           <></>:
-           props?.contentData?.attributes?.sold ? <>
-            <Button
-                  buttonText={'Purchase Receipt'}
-                  style={styles.buttonStyle}
-                  onPress={props.handlePurchaseReceipt}
-                />
-           </> :
-            <View style={styles.addToCartContainer}>
-              {props?.isAddedToCart ?
-                <Button
-                  buttonText={strings.goToCartLabel}
-                  style={styles.buttonStyle}
-                  onPress={props.handleGoToCart}
-                  buttonType={'tertiary'}
-                /> :
-                <Button
-                  buttonText={strings.addToCartLabel}
-                  style={styles.buttonStyle}
-                  onPress={props.handleAddToCart}
-                  buttonType={'tertiary'}
-                />
-              }
-              <Button
-                buttonText={strings.buyNowLabel}
-                style={[styles.buttonStyle]}
-                loading={props?.isAddedToCart}
-                isButtonDisabled={true}
-                onPress={props.handleBuyNow}
-              />
-            </View>}
+            {
+              props.isLoading ?
+                <></> :
+                props?.contentData?.attributes?.available ? <>
+                  <View style={styles.addToCartContainer}>
+                    {props?.isAddedToCart ?
+                      <Button
+                        buttonText={strings.goToCartLabel}
+                        style={styles.buttonStyle}
+                        onPress={props.handleGoToCart}
+                        buttonType={'tertiary'}
+                      /> :
+                      <Button
+                        buttonText={strings.addToCartLabel}
+                        style={styles.buttonStyle}
+                        onPress={props.handleAddToCart}
+                        buttonType={'tertiary'}
+                      />
+                    }
+                    <Button
+                      buttonText={strings.buyNowLabel}
+                      style={[styles.buttonStyle]}
+                      loading={props?.isAddedToCart}
+                      isButtonDisabled={true}
+                      onPress={props.handleBuyNow}
+                    />
+                  </View>
+                </> :
+                props.purchaseReceiptList.length > 0 &&
+                  <Button
+                    buttonText={'Purchase Receipt'}
+                    style={styles.buttonStyle}
+                    onPress={props.handlePurchaseReceipt}
+                  />
+            }
           </View>
         </ScrollView>
       </View>

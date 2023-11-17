@@ -49,11 +49,11 @@ const PurchaseOrderDetailsView = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.ORDER_DETAILS+ `${params?.attributes?.order_id}` , null, header);
+
         if (res.status == 200) {
-          console.log("ORDER_DETAILS ~ res:", res)
           setIsLoading(false)
           setOrderDetails(res.data.data)
-          setHatArray(res?.data?.data?.attributes?.items)
+          setHatArray(res?.data?.data?.attributes?.sells)
         }
       } catch (error: any) {
         setIsLoading(false)
@@ -67,11 +67,10 @@ const PurchaseOrderDetailsView = (props: any) => {
 
   // CHECKOUT_DETAIL
   function handleHatListRenderItem(item: any, index: any) {
-
     return (
       <View style={styles.listDataView}>
       <View style={styles.sliderContainer}>
-        <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: item?.attributes?.picture_url }} >
+        <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: item?.attributes?.item_picture_url }} >
           {/* {item?.attributes?.is_liked ?
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFvrt(index, item?.id, false)}>
               <Image resizeMode="contain" style={styles.likeUnLikeImage} source={LIKE_IMAGE} />
@@ -82,25 +81,25 @@ const PurchaseOrderDetailsView = (props: any) => {
         </ImageBackground>
         <View style={styles.contentSecondData}>
           <View style={{ paddingTop: verticalScale(10) }}>
-            <Text numberOfLines={1} style={[styles.contentTitle, { width: '50%' }]}>{item?.attributes?.title}</Text>
-            <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
+            <Text numberOfLines={1} style={[styles.contentTitle, { width: '50%' }]}>{item?.attributes?.item_title}</Text>
+            <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.item_description}</Text>
             <FlatList
               data={[
                 {
                   keyname: 'Size',
-                  detail: item?.attributes?.hat_size_name ? item?.attributes?.hat_size_name : 'N/A',
+                  detail: item?.attributes?.item_size_name ? item?.attributes?.item_size_name : 'N/A',
                 },
                 {
                   keyname: 'Condition',
-                  detail: item?.attributes?.hat_condition_name ? item?.attributes?.hat_condition_name : 'N/A',
+                  detail: item?.attributes?.item_condition_name ? item?.attributes?.item_condition_name : 'N/A',
                 },
                 {
                   keyname: 'Style',
-                  detail: item?.attributes?.hat_type_name ? item?.attributes?.hat_type_name : 'N/A',
+                  detail: item?.attributes?.item_type_name ? item?.attributes?.item_type_name : 'N/A',
                 },
                 {
                   keyname: 'Color',
-                  detail: item?.attributes?.hat_color_name ? item?.attributes?.hat_color_name: 'N/A',
+                  detail: item?.attributes?.item_color_name ? item?.attributes?.item_color_name: 'N/A',
                 },
               ]}
               numColumns={2}
@@ -122,7 +121,7 @@ const PurchaseOrderDetailsView = (props: any) => {
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'row' }} >
               <View style={styles.dropdownMainStyle}>
-                <Text style={styles.qtyTextStyle}>Qty: {item?.attributes?.sold_quantity}</Text>
+                <Text style={styles.qtyTextStyle}>Qty: {item?.attributes?.quantity}</Text>
               </View>
             </View>
             <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>

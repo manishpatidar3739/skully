@@ -58,7 +58,6 @@ const SearchScreen = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.SEARCH_LIST, null, header);
-        console.log("SEARCH_LIST ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setHatTypes(res?.data?.data?.hat_types);

@@ -63,6 +63,7 @@ const Otpverification = (props: OtpverificationInterface) => {
             await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
             await AsyncStorage.setItem('userData', JSON.stringify(res));
             await setUserData(res);
+            navigation.push("HomeTab")
           }
         }
         setLoading(false);

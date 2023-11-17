@@ -22,7 +22,7 @@ const Profile = () => {
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
-  const { userData,setUserData, isGuest,setIsGuest }: any = useContext(UserContext);
+  const { userData, setUserData, isGuest, setIsGuest }: any = useContext(UserContext);
   const isFocused = useIsFocused();
   const [isLoading, setIsLoading] = useState(true);
   const [likesData, setLikesData] = useState([]);
@@ -57,8 +57,8 @@ const Profile = () => {
       try {
         const res = await apiCall('GET', apiEndPoints.SEND_NOTIFICATION, null, header);
         if (res.status == 200) {
-        const iscount =res.data.data.filter((val:any) => val.attributes.read == false) 
-        setIsNotificationDot(iscount.length > 0 ? true : false)
+          const iscount = res.data.data.filter((val: any) => val.attributes.read == false)
+          setIsNotificationDot(iscount.length > 0 ? true : false)
         }
       } catch (error: any) {
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -90,7 +90,7 @@ const Profile = () => {
   };
 
 
- 
+
 
   async function handleLikeDislike(id: any, isLiked: any) {
     try {
@@ -118,7 +118,7 @@ const Profile = () => {
   function handleLikesData({ item, index }: any) {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <ImageLoader mainImageStyle={styles.mainLikesHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+        <ImageLoader mainImageStyle={styles.mainLikesHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
         {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleLikedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
           <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
         </TouchableOpacity> :
@@ -135,7 +135,7 @@ const Profile = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleYourPurchaseFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -222,7 +222,7 @@ const Profile = () => {
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
-        <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url  }} />
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
           {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleSuggestedFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
             <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
           </TouchableOpacity> :
@@ -236,7 +236,7 @@ const Profile = () => {
     )
   }
 
-  function handleOtherUserProfile(item:any,index:any) {
+  function handleOtherUserProfile(item: any, index: any) {
     setSelectedTab(1);
     const contentData = item;
     contentData.id = item?.attributes?.rate_by_id;
@@ -246,25 +246,25 @@ const Profile = () => {
   function handleReviewList({ item, index }: any) {
     return (
       <>
-      <TouchableOpacity onPress={() => handleOtherUserProfile(item,index)}>
-        <View style={styles.reviewsItemContainer}>
-          <View style={styles.reviewProfile}>
-        <ImageLoader mainImageStyle={[styles.profileStyle,{borderRadius:20}]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
-          </View>
-          <View style={styles.ratingReviewsContain}>
-            <View style={styles.starRatingView}>
-              <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={item?.attributes?.rating} onRate={(e: any) => { }} />
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingRight: 5 }}>
-                <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>{item?.attributes?.rate_by}</Text></Text>
-                <Text style={styles.dateTextStyle}>{moment(item?.attributes?.created_at).format('D MMMM YYYY')}</Text>
+        <TouchableOpacity onPress={() => handleOtherUserProfile(item, index)}>
+          <View style={styles.reviewsItemContainer}>
+            <View style={styles.reviewProfile}>
+              <ImageLoader mainImageStyle={[styles.profileStyle, { borderRadius: 20 }]} source={{ uri: item?.attributes?.user_profile_picture_url }} />
+            </View>
+            <View style={styles.ratingReviewsContain}>
+              <View style={styles.starRatingView}>
+                <StarRating disable={true} starStyle={{ width: verticalScale(16), height: verticalScale(16) }} totalStars={5} selectedStars={item?.attributes?.rating} onRate={(e: any) => { }} />
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingRight: 5 }}>
+                  <Text style={styles.userNameReviewTextStyle}>by, <Text style={{ fontFamily: fonts.medium }}>{item?.attributes?.rate_by}</Text></Text>
+                  <Text style={styles.dateTextStyle}>{moment(item?.attributes?.created_at).format('D MMMM YYYY')}</Text>
+                </View>
               </View>
             </View>
           </View>
-        </View>
-        <Text numberOfLines={3} style={styles.reviewDescription}>
-          {item?.attributes?.feedback}
-        </Text>
-      </TouchableOpacity>
+          <Text numberOfLines={3} style={styles.reviewDescription}>
+            {item?.attributes?.feedback}
+          </Text>
+        </TouchableOpacity>
         <Image style={[styles.borderStyles, { marginTop: 20 }]} source={LINE_IMAGE} />
       </>
     )
@@ -278,11 +278,14 @@ const Profile = () => {
     navigation.navigate("SeeAllScreen", { data: data, title: title })
   };
 
+  const { authData } = useAuth();
+
   useEffect(() => {
-    handleList()
-  }, [isFocused]);
+    handleList();
+  }, [isFocused, authData]);
 
   async function handleList() {
+    console.log(" ---------------------------------------- handle lsit -------------------------------")
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -313,10 +316,10 @@ const Profile = () => {
     }
   };
   function handleReviewNavigation() {
-    navigation.navigate("ReviewListing",{ data: userData?.data?.data  })
+    navigation.navigate("ReviewListing", { data: userData?.data?.data })
   };
 
-  async function handleReviewListData(ID:any) {
+  async function handleReviewListData(ID: any) {
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -339,7 +342,7 @@ const Profile = () => {
 
   return (
     <View style={{ flex: 1 }}>
-   <ProfileView
+      <ProfileView
         handleReviewNavigation={handleReviewNavigation}
         handleLogout={handleLogout}
         handleSelectTab={handleSelectTab}

@@ -15,6 +15,7 @@ import ImageLoader from "../../../components/ImageLoader/imageloader";
 import {
   ActionCable,
   Cable,
+  // @ts-ignore
 } from '@kesha-antonov/react-native-action-cable';
 import { ACTION_CABLE_URL } from "../../../services/config";
 import ChatService from "./components/chatService";

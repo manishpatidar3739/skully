@@ -72,7 +72,7 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
                   ref={props.flatListRef}
                   onViewableItemsChanged={props.onViewRef.current}
                   viewabilityConfig={props.viewConfigRef.current}
-                  data={props.hatArray.length > 0 ? props?.hatArray : [{}]}
+                  data={props?.hatArray?.length > 0 ? props?.hatArray : [{}]}
                   renderItem={({ item, index }) => props.renderItem(item, index)}
                   keyExtractor={(item, index) => index.toString()}
                   horizontal

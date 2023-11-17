@@ -51,7 +51,7 @@ const PayoutScreen = (props: any) => {
         <RNTextInput
             editable={true}
             placeholder="Enter withdrawn amount"
-            keyboardType="number-pad"
+            keyboardType="decimal-pad"
             showLeftImage={true}
             autoCapitalize="none"
             maxLength={25}

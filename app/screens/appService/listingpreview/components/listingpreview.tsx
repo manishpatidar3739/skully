@@ -21,6 +21,7 @@ interface ListingPreviewInterface {
   onViewRef: any;
   viewConfigRef: any;
   sellerHatDetail: any;
+  saleHatDetail: any;
   imageArray: any;
   params: any;
   handleFullFillItem: any;
@@ -39,107 +40,204 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
       </View>
       <View style={styles.secondContainer}>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
-          <View style={styles.container}>
-            {props?.params?.navType == 'Listings' ?
-              <View>
-                <View style={styles.imageSliderContainer}>
-                {props?.sellerHatDetail?.attributes?.publish_status == 'sold' || props?.sellerHatDetail?.attributes?.publish_status == 'fullfilled' &&  <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: 0, bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
-                   <View style={styles.statusTextViewStyle}>
-                      <Text style={styles.statusTextStyle}>{'Sold'}</Text>
-                    </View>
-                  </View>}
-                  <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: props?.sellerHatDetail?.attributes?.picture_url }} />
-                </View>
-              </View>
-              :
-              <><FlatList
-                ref={props.flatListRef}
-                onViewableItemsChanged={props.onViewRef.current}
-                viewabilityConfig={props.viewConfigRef.current}
-                data={props.imageArray.length > 0 ? props?.imageArray : [{}]}
-                renderItem={({ item, index }) => props.renderItem(item, index)}
-                keyExtractor={(item, index) => index.toString()}
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                pagingEnabled
-                onScroll={Animated.event(
-                  [
-                    {
-                      nativeEvent: {
-                        contentOffset: {
-                          x: props.scrollX,
+          {props.params.isSales ?
+            <>
+              <View style={styles.container}>
+               <FlatList
+                    ref={props.flatListRef}
+                    onViewableItemsChanged={props.onViewRef.current}
+                    viewabilityConfig={props.viewConfigRef.current}
+                    data={props?.imageArray?.length > 0 ? props?.imageArray : [{}]}
+                    renderItem={({ item, index }) => props.renderItem(item, index)}
+                    keyExtractor={(item, index) => index.toString()}
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    pagingEnabled
+                    onScroll={Animated.event(
+                      [
+                        {
+                          nativeEvent: {
+                            contentOffset: {
+                              x: props.scrollX,
+                            },
+                          },
                         },
-                      },
-                    },
-                  ],
-                  { useNativeDriver: false }
-                )} /><View style={styles.indicatorContainer}>
-                  <View style={styles.currentIndexView}>
-                    <Text style={styles.currentIndexLabel}>{props?.currentIndex + 1}/{props?.imageArray?.length}</Text>
-                  </View>
-                </View></>}
-          </View>
-          <View style={styles.mainContentContainer}>
-            <View style={styles.priceNameView}>
-              <Text style={[styles.capNameText,{width:verticalScale(230)}]}>{props?.sellerHatDetail?.attributes?.title}</Text>
-              <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.sellerHatDetail?.attributes?.price}</Text>
-            </View>
-            <View style={{ paddingVertical: verticalScale(10) }}>
-              <Text style={[styles.currentIndexLabel, { color: colors.secondaryTabColor }]} >
-                {props?.sellerHatDetail?.attributes?.description}
-              </Text>
-            </View>
-            <FlatList
-              data={props?.hatDetail}
-              numColumns={2}
-              showsHorizontalScrollIndicator={false}
-              scrollEnabled={false}
-              keyExtractor={(_item, index) => `_key${index.toString()}`}
-              columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
-              renderItem={({ item }: any) => {
-                return (
-                  <View style={styles.sizeViewContainer}>
-                    <Text style={styles.sizeTextStyle}>
-                      {item?.keyname}
-                    </Text>
-                    <Text style={styles.largeTextStyle}>
-                      {item?.detail}
-                    </Text>
-                  </View>
-                )
-              }}
-            />
-            <Image style={styles.borderStyles} source={LINE_IMAGE} />
-            {props?.params?.navType == 'Listings' ?
-             props?.sellerHatDetail?.attributes?.fullfillment_status == 'fullfilled' ? 
-             <Button
-                buttonText={'Sales Receipt'}
-                style={styles.buttonStyle}
-                isButtonDisabled={true}
-                onPress={props.handleSalesReceipt}
-                loading={false}
-              />
-              :
-              <Button
-              buttonText={strings.fullfillItemLabel}
-              style={styles.buttonStyle}
-              isButtonDisabled={true}
-              onPress={props.handleFullFillItem}
-              loading={false}
-            />
-              :
-              <>
-                <View style={{ paddingHorizontal: verticalScale(30) }}>
-                  <Text style={styles.descrptionStyles}>In publishing this listing, you agree to our Terms & Condition and Privacy Policy</Text>
+                      ],
+                      { useNativeDriver: false }
+                    )} /><View style={styles.indicatorContainer}>
+                      <View style={styles.currentIndexView}>
+                        <Text style={styles.currentIndexLabel}>{props?.currentIndex + 1}/{props?.imageArray?.length}</Text>
+                      </View>
+                    </View>
+              </View>
+              <View style={styles.mainContentContainer}>
+                <View style={styles.priceNameView}>
+                  <Text style={[styles.capNameText, { width: verticalScale(230) }]}>{props?.saleHatDetail?.attributes?.item_title}</Text>
+                  <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.saleHatDetail?.attributes?.total_sell_price}</Text>
                 </View>
-                <Button
-                  buttonText={strings.confirmPublishLabel}
-                  style={styles.buttonStyle}
-                  onPress={props.handleConfirmPublish}
+                <View style={{ paddingVertical: verticalScale(10) }}>
+                  <Text style={[styles.currentIndexLabel, { color: colors.secondaryTabColor }]} >
+                    {props?.saleHatDetail?.attributes?.item_description}
+                  </Text>
+                </View>
+                <FlatList
+                  data={props?.hatDetail}
+                  numColumns={2}
+                  showsHorizontalScrollIndicator={false}
+                  scrollEnabled={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
+                  renderItem={({ item }: any) => {
+                    return (
+                      <View style={styles.sizeViewContainer}>
+                        <Text style={styles.sizeTextStyle}>
+                          {item?.keyname}
+                        </Text>
+                        <Text style={styles.largeTextStyle}>
+                          {item?.detail}
+                        </Text>
+                      </View>
+                    )
+                  }}
                 />
-              </>
-            }
-          </View>
+                <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                {props?.params?.navType == 'Listings' ?
+                  props?.saleHatDetail?.attributes?.fullfillment_status == 'fullfilled' ?
+                    <Button
+                      buttonText={'Sales Receipt'}
+                      style={styles.buttonStyle}
+                      isButtonDisabled={true}
+                      onPress={props.handleSalesReceipt}
+                      loading={false}
+                    />
+                    :
+                    <Button
+                      buttonText={strings.fullfillItemLabel}
+                      style={styles.buttonStyle}
+                      isButtonDisabled={true}
+                      onPress={props.handleFullFillItem}
+                      loading={false}
+                    />
+                  :
+                  <>
+                    <View style={{ paddingHorizontal: verticalScale(30) }}>
+                      <Text style={styles.descrptionStyles}>In publishing this listing, you agree to our Terms & Condition and Privacy Policy</Text>
+                    </View>
+                    <Button
+                      buttonText={strings.confirmPublishLabel}
+                      style={styles.buttonStyle}
+                      onPress={props.handleConfirmPublish}
+                    />
+                  </>
+                }
+              </View>
+            </>
+            :
+            <>
+              <View style={styles.container}>
+                {props?.params?.navType == 'Listings' ?
+                  <View>
+                    <View style={styles.imageSliderContainer}>
+                      {props?.sellerHatDetail?.attributes?.publish_status == 'sold' || props?.sellerHatDetail?.attributes?.publish_status == 'fullfilled' && <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: 0, bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
+                        <View style={styles.statusTextViewStyle}>
+                          <Text style={styles.statusTextStyle}>{'Sold'}</Text>
+                        </View>
+                      </View>}
+                      <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: props?.sellerHatDetail?.attributes?.picture_url }} />
+                    </View>
+                  </View>
+                  :
+                  <>
+                    <FlatList
+                      ref={props.flatListRef}
+                      onViewableItemsChanged={props.onViewRef.current}
+                      viewabilityConfig={props.viewConfigRef.current}
+                      data={props.imageArray.length > 0 ? props?.imageArray : [{}]}
+                      renderItem={({ item, index }) => props.renderItem(item, index)}
+                      keyExtractor={(item, index) => index.toString()}
+                      horizontal
+                      showsHorizontalScrollIndicator={false}
+                      pagingEnabled
+                      onScroll={Animated.event(
+                        [
+                          {
+                            nativeEvent: {
+                              contentOffset: {
+                                x: props.scrollX,
+                              },
+                            },
+                          },
+                        ],
+                        { useNativeDriver: false }
+                      )} /><View style={styles.indicatorContainer}>
+                      <View style={styles.currentIndexView}>
+                        <Text style={styles.currentIndexLabel}>{props?.currentIndex + 1}/{props?.imageArray?.length}</Text>
+                      </View>
+                    </View></>}
+              </View>
+              <View style={styles.mainContentContainer}>
+                <View style={styles.priceNameView}>
+                  <Text style={[styles.capNameText, { width: verticalScale(230) }]}>{props?.sellerHatDetail?.attributes?.title}</Text>
+                  <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.sellerHatDetail?.attributes?.price}</Text>
+                </View>
+                <View style={{ paddingVertical: verticalScale(10) }}>
+                  <Text style={[styles.currentIndexLabel, { color: colors.secondaryTabColor }]} >
+                    {props?.sellerHatDetail?.attributes?.description}
+                  </Text>
+                </View>
+                <FlatList
+                  data={props?.hatDetail}
+                  numColumns={2}
+                  showsHorizontalScrollIndicator={false}
+                  scrollEnabled={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  columnWrapperStyle={{ justifyContent: 'center', alignItems: 'center' }}
+                  renderItem={({ item }: any) => {
+                    return (
+                      <View style={styles.sizeViewContainer}>
+                        <Text style={styles.sizeTextStyle}>
+                          {item?.keyname}
+                        </Text>
+                        <Text style={styles.largeTextStyle}>
+                          {item?.detail}
+                        </Text>
+                      </View>
+                    )
+                  }}
+                />
+                <Image style={styles.borderStyles} source={LINE_IMAGE} />
+                {props?.params?.navType == 'Listings' ?
+                  props?.sellerHatDetail?.attributes?.fullfillment_status == 'fullfilled' ?
+                    <Button
+                      buttonText={'Sales Receipt'}
+                      style={styles.buttonStyle}
+                      isButtonDisabled={true}
+                      onPress={props.handleSalesReceipt}
+                      loading={false}
+                    />
+                    :
+                    <Button
+                      buttonText={strings.fullfillItemLabel}
+                      style={styles.buttonStyle}
+                      isButtonDisabled={true}
+                      onPress={props.handleFullFillItem}
+                      loading={false}
+                    />
+                  :
+                  <>
+                    <View style={{ paddingHorizontal: verticalScale(30) }}>
+                      <Text style={styles.descrptionStyles}>In publishing this listing, you agree to our Terms & Condition and Privacy Policy</Text>
+                    </View>
+                    <Button
+                      buttonText={strings.confirmPublishLabel}
+                      style={styles.buttonStyle}
+                      onPress={props.handleConfirmPublish}
+                    />
+                  </>
+                }
+              </View>
+            </>
+          }
         </ScrollView>
       </View>
     </View>

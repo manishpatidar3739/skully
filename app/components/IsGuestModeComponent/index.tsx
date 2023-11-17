@@ -7,10 +7,12 @@ import { verticalScale } from '../../utils/scale';
 import Button from '../Button';
 import { useNavigation } from '@react-navigation/core';
 import { CROSS_MODAL_ICON, GUEST_POSTER } from '../../theme/constantImages';
+import { useAuth } from '../../contexts/Auth';
 
 const IsGuestModeComponent = () => {
     const { setIsGuest }: any = useContext(UserContext);
     const navigation: any = useNavigation();
+  const { authData } = useAuth();
    
     function onClose() {
     // setIsGuest(false)
@@ -31,6 +33,11 @@ const IsGuestModeComponent = () => {
             useNativeDriver: false, // Make sure to set useNativeDriver to false for Android
         }).start();
     }, []);
+    // useEffect(() => {
+    //     if (authData) {
+    //         navigation.goBack(null);
+    //     }
+    // }, [authData]);
 
     return (
         <Animated.View

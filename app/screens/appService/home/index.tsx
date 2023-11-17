@@ -49,6 +49,7 @@ const Home = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.HOME_LIST, null, header);
+        console.log("HOME_LIST handleList ~ res:", res)
         if (res.status == 200) {
           setIsLoading(false);
           setHatWeeks(res?.data?.data?.hats_of_the_week);
@@ -66,7 +67,6 @@ const Home = () => {
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
-      console.log("🚀 ~ file: index.tsx:70 ~ handleList ~ error:", error)
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };

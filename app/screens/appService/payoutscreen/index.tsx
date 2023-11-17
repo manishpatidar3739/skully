@@ -93,7 +93,7 @@ const isFocused = useIsFocused()
       try {
         const res = await apiCall('GET', apiEndPoints.WITHDRAWL_REQUEST_LIST, null, header);
         const paymentres = await apiCall('GET', apiEndPoints.PAYMENT_DATASOURCE, null, header);
-        console.log("🚀 ~ file: index.tsx:96 ~ handleList ~ paymentres:", paymentres)
+        console.log("PAYMENT_DATASOURCE ~ paymentres:", paymentres)
         if (res.status == 200) {
           setIsLoading(false);
           Keyboard.dismiss();
@@ -141,7 +141,6 @@ const isFocused = useIsFocused()
       }
       try {
         const res = await apiCall('POST', apiEndPoints.WITHDRAWL_REQUEST, data, header);
-        console.log("WITHDRAWL_REQUEST~ res:", res)
         if (res?.data?.success == true) {
           setWithdrawalAmt('');
           handleList(0);

@@ -4,7 +4,7 @@ import { useNavigation } from "@react-navigation/native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
 import { colors } from "../../../../theme/colors";
-import { ABOUT_ICON, ACCOUNT_SETTING_ICON, LOGOUT_SETTING_ICON, FEEDBACK_SETTING_ICON, HELP_SETTING_ICON, INVITE_FRIENDS_ICON, NOTIFICATION_SETTING_ICON, PAYMENTS_SETTING_ICON, RIGHT_ARROW_SETTING_ICON, SETTING_BACK_ICON, BACK_ICON, SELLER_POLCIY_ICON } from "../../../../theme/constantImages";
+import { ABOUT_ICON, ACCOUNT_SETTING_ICON, LOGOUT_SETTING_ICON, FEEDBACK_SETTING_ICON, HELP_SETTING_ICON, INVITE_FRIENDS_ICON, NOTIFICATION_SETTING_ICON, PAYMENTS_SETTING_ICON, RIGHT_ARROW_SETTING_ICON, SETTING_BACK_ICON, BACK_ICON, SELLER_POLCIY_ICON, LOGIN_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
 import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
@@ -12,6 +12,7 @@ import { DimensionsScale } from "../../../../theme/Dimensions";
 import { useAuth } from "../../../../contexts/Auth";
 
 interface settingScreenInterface {
+  handlelogin: ((event: GestureResponderEvent) => void) | undefined;
   handleSellerPolicy: ((event: GestureResponderEvent) => void) | undefined;
   handleAppFeedback: ((event: GestureResponderEvent) => void) | undefined;
   handleAboutUs: ((event: GestureResponderEvent) => void) | undefined;
@@ -58,7 +59,7 @@ const SettingScreenView = (props: settingScreenInterface) => {
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
           </TouchableOpacity>}
-          {authData && <TouchableOpacity onPress={props.handleInviteFrnds} style={styles.optionContainer}>
+          {/* {authData && <TouchableOpacity onPress={props.handleInviteFrnds} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={INVITE_FRIENDS_ICON} />
               <Text style={styles.optionTextStyle}>{strings.inviteFriendsLabel}</Text>
@@ -66,7 +67,7 @@ const SettingScreenView = (props: settingScreenInterface) => {
             <View style={styles.optionSecondContain}>
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
-          </TouchableOpacity>}
+          </TouchableOpacity>} */}
           {authData && <TouchableOpacity onPress={props.handleSellerPolicy} style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={SELLER_POLCIY_ICON} />
@@ -94,6 +95,15 @@ const SettingScreenView = (props: settingScreenInterface) => {
               <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
             </View>
           </TouchableOpacity>
+         {!authData && <TouchableOpacity onPress={props.handlelogin} style={styles.optionContainer}>
+            <View style={styles.optionFirstContainer}>
+              <Image style={[styles.optionImage,{tintColor:colors.commonWhiteColor}]} source={LOGIN_ICON} />
+              <Text style={styles.optionTextStyle}>{'Login'}</Text>
+            </View>
+            <View style={styles.optionSecondContain}>
+              <Image style={styles.optionImage} source={RIGHT_ARROW_SETTING_ICON} />
+            </View>
+          </TouchableOpacity>}
           {/* <View style={styles.optionContainer}>
             <View style={styles.optionFirstContainer}>
               <Image style={styles.optionImage} source={PAYMENTS_SETTING_ICON} />

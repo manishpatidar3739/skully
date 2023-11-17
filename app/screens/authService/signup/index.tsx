@@ -195,17 +195,17 @@ const SignUp = (props: any) => {
                     "id_token": userInfo?.identityToken,
                     "provider": "apple",
                 }
-                console.log("🚀 ~ file: index.tsx:184 ~ handleContinue ~ apple_data:", apple_data)
 
                let res: any;
                if (params?.isGooleProvider) {
                    res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
                    if (res.status == 200) {
-                        setLoading(false);
+                       setLoading(false);
                        await auth.signIn(res.headers.authorization);
                        await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
                        await AsyncStorage.setItem('userData', JSON.stringify(res));
                        await setUserData(res);
+                       navigation.push("HomeTab")
                    };
                } else if (params?.isAppleProvider) {
                    res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, apple_data, header);
@@ -215,6 +215,7 @@ const SignUp = (props: any) => {
                        await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
                        await AsyncStorage.setItem('userData', JSON.stringify(res));
                        await setUserData(res);
+                       navigation.push("HomeTab")
                    };
                }
                else {

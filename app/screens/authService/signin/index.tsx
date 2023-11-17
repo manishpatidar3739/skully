@@ -61,7 +61,8 @@ const SignInLogin = ({ navigation }: any) => {
           if (res.status == 200) {
             if (res.data.data.attributes.confirmed) {
               setLoading(false);
-              navigation.popToTop();
+              // navigation.goBack(null);
+              navigation.push('HomeTab')
               await auth.signIn(res.headers.authorization);
               await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
               await AsyncStorage.setItem('userData', JSON.stringify(res));
@@ -108,7 +109,8 @@ const SignInLogin = ({ navigation }: any) => {
           if (res_google.status == 200) {
             setLoading(false);
             if (res_google?.data?.data?.attributes?.user_signed_in) {
-              navigation.popToTop();
+              // navigation.goBack(null);
+              navigation.push('HomeTab')
               await auth.signIn(res_google.headers.authorization);
               await AsyncStorage.setItem('userToken', JSON.stringify(res_google.headers.authorization));
               await AsyncStorage.setItem('userData', JSON.stringify(res_google));
@@ -157,7 +159,8 @@ const SignInLogin = ({ navigation }: any) => {
           if (res_apple.status == 200) {
             setLoading(false);
             if (res_apple?.data?.data?.attributes?.user_signed_in) {
-              navigation.popToTop();
+              // navigation.goBack(null);
+              navigation.push('HomeTab')
               await auth.signIn(res_apple.headers.authorization);
               await AsyncStorage.setItem('userToken', JSON.stringify(res_apple.headers.authorization));
               await AsyncStorage.setItem('userData', JSON.stringify(res_apple));

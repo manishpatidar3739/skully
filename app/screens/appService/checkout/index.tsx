@@ -16,6 +16,7 @@ import AnimatedLottieView from "lottie-react-native";
 import { ORDER_SUCCESS } from "../../../theme/lottiejson";
 import { DimensionsScale } from "../../../theme/Dimensions";
 import { fonts } from "../../../theme/Fonts";
+import Dropdownquantity from "../../../components/dropdownquantity";
 
 const CheckoutScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
@@ -86,6 +87,7 @@ const CheckoutScreenView = (props: any) => {
         }
         if (res.status == 200) {
           setCheckoutDetail(res?.data?.data)
+          console.log("checkoutDetail-- ----- ~ res?.data?.data:", res?.data?.data)
           setHatArray(res?.data?.data?.attributes?.cart_items)
           setShippingAddress(res?.data?.data?.attributes?.default_address)
           // setIsLoading(false)
@@ -171,8 +173,16 @@ const CheckoutScreenView = (props: any) => {
     }
   };
 
+
+
+
   // CHECKOUT_DETAIL
   function handleHatListRenderItem(item: any, index: any) {
+    const array = Array.from({ length: item?.attributes?.available_quantity }, (_, i) => i + 1);
+    const quantityOptions = array; // You can customize the options
+    const transformedArray = quantityOptions.map((number) => ({ name: String(number) }));
+
+
     return (
       <View style={styles.listDataView}>
         <View style={styles.sliderContainer}>
@@ -208,7 +218,7 @@ const CheckoutScreenView = (props: any) => {
                   },
                   {
                     keyname: 'Color',
-                    detail: item?.attributes?.hat_color_name ? item?.attributes?.hat_color_name: 'N/A',
+                    detail: item?.attributes?.hat_color_name ? item?.attributes?.hat_color_name : 'N/A',
                   },
                 ]}
                 numColumns={2}
@@ -237,6 +247,18 @@ const CheckoutScreenView = (props: any) => {
                 availableQty={item?.attributes?.available_quantity}
                 quantityCount={item?.attributes?.item_quantity_in_cart}
                 handleQuantityCount={(val: any) => handleQuantityUpdate(val, item)}
+              /> */}
+              {/* <Dropdownquantity
+                dropDownLabelText={''}
+                currentValued={item?.attributes?.item_quantity_in_cart ? item?.attributes?.item_quantity_in_cart : 1}
+                labelField={"name"}
+                isDropDownText={true}
+                placeHolderMainStyle={{ fontSize: verticalScale(9) }}
+                data_list={transformedArray}
+                isMultiple={false}
+                item={item}
+                handleCartListing={handleCheckoutDetail}
+                dropDownImageStyle={{ width: verticalScale(12), height: verticalScale(12) }}
               /> */}
               <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
             </View>
@@ -296,19 +318,19 @@ const CheckoutScreenView = (props: any) => {
   };
 
   const fetchPaymentSheetParams = async (params: any) => {
-    const amount = params?.attributes?.raw_total_price*100;
-    // const amount = convertToInteger(params?.attributes?.total_price);
+    const amount = params?.attributes?.raw_total_price * 100;
+    const roundedNumberString = amount.toFixed(2);
+    const roundedNumber = parseFloat(roundedNumberString);
     const hatIDArray = params?.attributes.cart_items.map((item: any) => item.id);
     const result = params?.attributes.cart_items.map((value: any) => {
-      // Remove the dollar sign and any leading/trailing white spaces
-      const strippedString = value.attributes.price.replace(/\$/g, '').trim();
-      // Convert the stripped string to an integer
-      const intValue = parseInt(strippedString, 10);
+      const amountString = value.attributes.price;
+      const numericString = amountString.replace(/[^0-9.]/g, '');
+      const numericValue = parseFloat(numericString);
       return (
         {
           item_id: value.id,
           quantity: value.attributes.item_quantity_in_cart,
-          amount: intValue
+          amount: numericValue
         }
       )
     });
@@ -320,7 +342,7 @@ const CheckoutScreenView = (props: any) => {
         'uid': userData?.headers?.uid
       }
       const data = {
-        "amount": amount,
+        "amount": roundedNumber,
         "hat_ids": hatIDArray,
         "shipping_address": params?.attributes?.default_address,
         "buyer_email": userData.data.data.attributes.email,
@@ -384,19 +406,19 @@ const CheckoutScreenView = (props: any) => {
   };
 
   function handlePurchase() {
-      if (checkoutDetail?.attributes?.default_address) {
-        Alert.alert(
-          '',
-          'Are you sure you want to purchase this item?',
-          [
-            { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
-            { text: 'Yes', onPress: () => handleConfirmPurchase() },
-          ],
-          { cancelable: false }
-        )
-      } else {
-        showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
-      }
+    if (checkoutDetail?.attributes?.default_address) {
+      Alert.alert(
+        '',
+        'Are you sure you want to purchase this item?',
+        [
+          { text: 'Cancel', onPress: () => console.log('Cancel Pressed'), style: 'cancel' },
+          { text: 'Yes', onPress: () => handleConfirmPurchase() },
+        ],
+        { cancelable: false }
+      )
+    } else {
+      showCustomAlertMessage('Warning', 'Select shipping address', 'warning');
+    }
   };
 
   return (

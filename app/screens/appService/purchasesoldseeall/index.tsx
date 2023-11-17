@@ -58,19 +58,19 @@ const PurchaseSoldSeeAllView = (props: any) => {
       <>
         <TouchableOpacity onPress={() => handlePurchaseItem(item, index)} style={styles.recentItemView}>
           <View style={styles.hatRecentSaleView}>
-            <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.picture_url }} />
+            <ImageLoader mainImageStyle={styles.hatImageStyles} source={{ uri: item?.attributes?.item_picture_url }} />
           </View>
           <View style={styles.recentSaleTextContainer}>
             <View style={styles.recentSalesUserView}>
               <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>{data.status == 'isPurchase' ? 'Buyer' : 'Saler'} - </Text> {item?.attributes?.seller_username}</Text>
               <View style={styles.seeAllTextView}>
-                <Text style={styles.paymentSuccessText}>{item?.attributes?.price}</Text>
+                <Text style={styles.paymentSuccessText}>{item?.attributes?.total_sell_price}</Text>
                 <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
               </View>
             </View>
             <View style={styles.statusContainer}>
               <View>
-                <Text style={styles.dateGreyTextStyle}>{item?.attributes?.title}</Text>
+                <Text style={styles.dateGreyTextStyle}>{item?.attributes?.item_title}</Text>
                 <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
               </View>
               {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
