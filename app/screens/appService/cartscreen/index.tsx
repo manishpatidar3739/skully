@@ -227,7 +227,15 @@ const CartScreenView = (props: any) => {
 
   function handleCheckout(item: any) {
     navigation.navigate("Checkout", { data: item })
-  }
+  };
+
+  function handleBackButtonAction() {
+    if(cartData?.length > 0) {
+      navigation.goBack(null)
+    } else {
+      navigation.navigate("HomeTab");
+    }
+  };
 
   return (
     <View style={{ flex: 1 }}>
@@ -237,6 +245,7 @@ const CartScreenView = (props: any) => {
         isLoading={isLoading}
         handleCartData={handleCartData}
         cartData={cartData}
+        handleBackButtonAction={handleBackButtonAction}
       />
 
     </View>

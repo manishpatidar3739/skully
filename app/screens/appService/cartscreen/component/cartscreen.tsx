@@ -17,6 +17,7 @@ interface CartScreenInterface {
   handleCartData: ListRenderItem<any> | null | undefined;
   cartItems: any;
   handleCartItem: any;
+  handleBackButtonAction: any;
   isLoading: any;
 }
 
@@ -29,7 +30,8 @@ const CartScreen = (props: CartScreenInterface) => {
           HeaderText={strings.cartLabel}
           leftImg={BACK_ICON}
           isRightHeaderText={true}
-          isGoBack={true}
+          isGoBack={false}
+          handleBackButton={props.handleBackButtonAction}
         />
       </View>
       <View style={styles.secondContainer}>
