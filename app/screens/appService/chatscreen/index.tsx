@@ -142,18 +142,18 @@ const ChatScreen = () => {
     const formattedDate = formatDateForChatList(dateString);
     return (
       <TouchableOpacity onPress={() => handleUser(item, index)}>
-        <View style={[styles.followerItemContainer,{backgroundColor: item?.attributes?.last_message_read?  '#FBF9F1' : '#F5F3E7'}]}>
+        <View style={[styles.followerItemContainer,{backgroundColor: !item?.attributes?.any_unread_chat_message_by_me ?  '#FBF9F1' : '#F5F3E7'}]}>
           <View style={styles.firstContainer}>
             <View style={styles.imageContainer}>
               <ImageLoader mainImageStyle={styles.userImageStyle} source={{ uri: item?.attributes?.profile_picture_url }} />
               <View style={styles.userDetailContain}>
                 <Text style={styles.userNameText}>{item?.attributes?.name}</Text>
-                <Text numberOfLines={1} style={[styles.followTextStyle, { width: verticalScale(220),fontFamily: item?.attributes?.last_message_read ? fonts.light :  fonts.heavy }]}>{item?.attributes?.last_chat_message}</Text>
+                <Text numberOfLines={1} style={[styles.followTextStyle, { width: verticalScale(220),fontFamily: !item?.attributes?.any_unread_chat_message_by_me ? fonts.light :  fonts.heavy }]}>{item?.attributes?.last_chat_message}</Text>
               </View>
             </View>
           </View>
           <View style={{ flex: 1, alignItems: 'flex-end' }}>
-            <Text style={{ fontFamily: item?.attributes?.last_message_read ? fonts.light :  fonts.heavy , fontSize: verticalScale(10), color: colors.blackCommonColor }}>{formattedDate}</Text>
+            <Text style={{ fontFamily: !item?.attributes?.any_unread_chat_message_by_me ? fonts.light :  fonts.heavy , fontSize: verticalScale(10), color: colors.blackCommonColor }}>{formattedDate}</Text>
           </View>
         </View>
         <Image style={styles.borderStyles} source={LINE_IMAGE} />

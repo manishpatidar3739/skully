@@ -20,7 +20,6 @@ const styles = StyleSheet.create({
   secondContainer: {
     flex: 5.3,
     backgroundColor: colors.primaryThemeGradient,
-    paddingHorizontal: verticalScale(20)
   },
   borderStyles: {
     width: '95%',
@@ -28,7 +27,8 @@ const styles = StyleSheet.create({
     marginVertical: verticalScale(10)
   },
   mainNotificationContain: {
-    paddingVertical: verticalScale(5)
+    paddingVertical: verticalScale(5),
+    paddingHorizontal: verticalScale(20)
   },
   notificationContainer: {
     flexDirection: 'row',

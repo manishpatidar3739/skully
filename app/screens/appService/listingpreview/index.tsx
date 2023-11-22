@@ -118,7 +118,25 @@ const ListingPreview = (props: any) => {
             });
             setHatDetail(filteredArray);
           }
-        } 
+        } else {
+          const res = await apiCall('GET', apiEndPoints.SELLER_HAT_SHOW + params?.data?.id, null, header);
+          if (res.status == 200) {
+            setIsLoading(false);
+            setImageArray(res?.data?.data?.attributes?.pictures)
+            setSellerHatDetail(res?.data?.data);
+            const outputArray = [
+              res?.data?.data?.attributes?.hat_color_name && { keyname: "Color", detail: res?.data?.data?.attributes?.hat_color_name },
+              res?.data?.data?.attributes?.hat_size_name && { keyname: "Size", detail: res?.data?.data?.attributes?.hat_size_name },
+              res?.data?.data?.attributes?.hat_condition_name && { keyname: "Condition", detail: res?.data?.data?.attributes?.hat_condition_name },
+              res?.data?.data?.attributes?.hat_type_name && { keyname: "Style", detail: res?.data?.data?.attributes?.hat_type_name },
+              res?.data?.data?.attributes?.item_brand_name && { keyname: "Brand", detail: res?.data?.data?.attributes?.item_brand_name },
+            ];
+            const filteredArray = outputArray.filter(item => {
+              return item !== false && item !== undefined && item !== null;
+            });
+            setHatDetail(filteredArray);
+        }
+      }
       } catch (error: any) {
         setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');

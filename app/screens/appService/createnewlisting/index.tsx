@@ -184,6 +184,8 @@ const CreateNewListingScreen = (props: any) => {
           }
 
           if (value === 'update') {
+            console.log("🚀 ~ file: index.tsx:188 ~ handleCreateNewListing ~ formdata:", formdata)
+
             const resupdate = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
             if (resupdate.status == 200) {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
@@ -275,11 +277,11 @@ const CreateNewListingScreen = (props: any) => {
           setBrand(modifiedBrandArray)
           const matchedBrandItem = modifiedBrandArray.find((item: any) => item?.name.toLowerCase() === params?.data?.attributes?.hat_brand_name?.toLowerCase());
           setHatDetail({
-            hat_brand_id: matchedColorItem?.value,
-            hat_type_id: matchedSizeItem?.value,
-            hat_color_id: matchedConditionItem?.value,
-            hat_size_id: matchedStyleItem?.value,
-            hat_condition_id: matchedBrandItem?.value,
+            hat_brand_id: matchedBrandItem?.value,
+            hat_type_id: matchedStyleItem?.value,
+            hat_color_id: matchedColorItem ?.value,
+            hat_size_id: matchedSizeItem?.value,
+            hat_condition_id: matchedConditionItem?.value,
             quantity: matchedQuantityItem ? matchedQuantityItem?.value : 1,
           });
         }

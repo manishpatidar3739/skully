@@ -99,6 +99,14 @@ const SearchingHats = (props: SearchingHatsInterface) => {
       </View>
       <View style={{}}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} style={{ height: DimensionsScale.height / 1.5 }} >
+        {/* <View style={{flexDirection:'row'}}>
+        <TouchableOpacity style={{paddingHorizontal:20,paddingBottom:10}}>
+          <Text style={{fontFamily:fonts.light}}>People</Text>
+         </TouchableOpacity>
+         <TouchableOpacity style={{paddingHorizontal:20,paddingBottom:10}}>
+          <Text>Hats</Text>
+         </TouchableOpacity>
+        </View> */}
           <Image style={[styles.borderStyles, { marginVertical: verticalScale(0), marginHorizontal: verticalScale(20), }]} source={LINE_IMAGE} />
           {props?.filteredData ?
             <View style={{ width: '100%', alignItems: props.filterData.length > 2 ? 'center' : 'flex-start' }}>

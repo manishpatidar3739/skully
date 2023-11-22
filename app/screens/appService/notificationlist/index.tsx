@@ -49,15 +49,14 @@ const NotificationList = () => {
       <>
         <TouchableOpacity onPress={() => handleProfile(item)} style={[styles.mainNotificationContain, { backgroundColor: item?.attributes?.read ? '#FBF9F1' : '#F5F3E7' }]}>
           <View style={styles.notificationContainer}>
-            <View style={[styles.notificationContainer, { flex: 5.5 }]}>
-              <ImageLoader mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.notification_sender_profile_picture_url }} />
-             <View>
-             <Text numberOfLines={1} style={[styles.notificationDecrptn,{fontFamily:fonts.heavy}]}>{item?.attributes?.sender_username}</Text>
-             <Text numberOfLines={2} style={styles.notificationDecrptn}>{item?.attributes?.message}</Text>
-             </View>
-            </View>
-            <View style={{ flex: 0.5 }}>
-              {/* <Image style={styles.menuIconStyle} source={NOTIFICATION_MENU_ICON} /> */}
+            <View style={[styles.notificationContainer]}>
+              <View style={{ flex: 0.7 }}>
+                <ImageLoader mainImageStyle={styles.userProfileStyle} source={{ uri: item?.attributes?.notification_sender_profile_picture_url }} />
+              </View>
+              <View style={{ flex: 5.3 }}>
+                <Text numberOfLines={1} style={[styles.notificationDecrptn, { fontFamily: fonts.heavy }]}>{item?.attributes?.sender_username}</Text>
+                <Text numberOfLines={2} style={styles.notificationDecrptn}>{item?.attributes?.message}</Text>
+              </View>
             </View>
           </View>
         </TouchableOpacity>
