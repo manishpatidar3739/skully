@@ -25,14 +25,14 @@ export async function apiCall(method: string, url: string, data: any = null, hea
             },
         };
         const result = removeNullUndefinedKeys(config);
-        console.log("🚀 ~ file: httpClient.tsx:27 ~ apiCall ~ result:", result)
+        // console.log("🚀 ~ file: httpClient.tsx:27 ~ apiCall ~ result:", result)
         return new Promise((resolve, reject) => {
             axios(result)
                 .then(async (response) => {
                     resolve(response);
                 })
                 .catch(async (error) => {
-                    console.log("🚀 ~ file: httpClient.tsx:34 ~ returnnewPromise ~ error:", error)
+                    // console.log("🚀 ~ file: httpClient.tsx:34 ~ returnnewPromise ~ error:", error)
                     if (error.response) {
                         reject(error.response.data);
                         // // Handle errors based on status codes here

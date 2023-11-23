@@ -99,7 +99,7 @@ const SignUp = (props: any) => {
     const registrationSSOValidationSchema = yup.object().shape({
         email: yup
             .string()
-            .matches(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please enter valid email')
+            .matches(/^\s*\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+\s*$/, 'Please enter valid email')
             .required(strings.emailIsRequired),
         username: yup.string()
             .matches(/^\S*$/, strings.noWhiteSpaceAllowed)
