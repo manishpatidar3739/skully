@@ -106,20 +106,26 @@ const SignInLogin = ({ navigation }: any) => {
         }
         try {
           const res_google = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
+          console.log(" res_google GOOGLE_APPLE_SIGNIN:", res_google)
+
           if (res_google.status == 200) {
-            setLoading(false);
-            if (res_google?.data?.data?.attributes?.user_signed_in) {
-              // navigation.goBack(null);
-              navigation.push('HomeTab')
-              await auth.signIn(res_google.headers.authorization);
-              await AsyncStorage.setItem('userToken', JSON.stringify(res_google.headers.authorization));
-              await AsyncStorage.setItem('userData', JSON.stringify(res_google));
-              await setUserData(res_google);
+            if (res_google?.data?.data?.attributes?.user_persisted_with_different_provider) {
+              showCustomAlertMessage('Error', res_google?.data.errors[0], 'danger');
             } else {
-              navigation.navigate('Signup', { data: userInfo, isGooleProvider: true, isFromProvider: true })
+              if (res_google?.data?.data?.attributes?.user_signed_in) {
+                navigation.push('HomeTab')
+                await auth.signIn(res_google.headers.authorization);
+                await AsyncStorage.setItem('userToken', JSON.stringify(res_google.headers.authorization));
+                await AsyncStorage.setItem('userData', JSON.stringify(res_google));
+                await setUserData(res_google);
+              } else {
+                navigation.push('Signup', { data: userInfo, isGooleProvider: true, isFromProvider: true })
+              }
             }
-          };
-          setLoading(false);
+          } else {
+            showCustomAlertMessage('Error', res_google?.data.errors[0], 'danger');
+          }
+
         } catch (error: any) {
           setLoading(false);
           showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -157,18 +163,22 @@ const SignInLogin = ({ navigation }: any) => {
         try {
           const res_apple = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, apple_data, header);
           if (res_apple.status == 200) {
-            setLoading(false);
-            if (res_apple?.data?.data?.attributes?.user_signed_in) {
-              // navigation.goBack(null);
-              navigation.push('HomeTab')
-              await auth.signIn(res_apple.headers.authorization);
-              await AsyncStorage.setItem('userToken', JSON.stringify(res_apple.headers.authorization));
-              await AsyncStorage.setItem('userData', JSON.stringify(res_apple));
-              await setUserData(res_apple);
+            if (res_apple?.data?.data?.attributes?.user_persisted_with_different_provider) {
+              showCustomAlertMessage('Error', res_apple?.data.errors[0], 'danger');
             } else {
-              navigation.navigate('Signup', { data: userInfo, isAppleProvider: true, isFromProvider: true })
+              if (res_apple?.data?.data?.attributes?.user_signed_in) {
+                navigation.push('HomeTab')
+                await auth.signIn(res_apple.headers.authorization);
+                await AsyncStorage.setItem('userToken', JSON.stringify(res_apple.headers.authorization));
+                await AsyncStorage.setItem('userData', JSON.stringify(res_apple));
+                await setUserData(res_apple);
+              } else {
+                navigation.push('Signup', { data: userInfo, isAppleProvider: true, isFromProvider: true })
+              }
             }
-          };
+          } else {
+            showCustomAlertMessage('Error', res_apple?.data.errors[0], 'danger');
+          }
           setLoading(false);
         } catch (error: any) {
           setLoading(false);
@@ -267,7 +277,7 @@ const SignInLogin = ({ navigation }: any) => {
     }
   }
   function handleSignUp(params: any) {
-    navigation.navigate('Signup')
+    navigation.push('Signup')
   }
 
   return (

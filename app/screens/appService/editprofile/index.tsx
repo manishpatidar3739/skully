@@ -316,6 +316,7 @@ const EditProfile = () => {
           setDeleteConfirmationModal(false);
           await AsyncStorage.removeItem('userData');
           await AsyncStorage.removeItem('userToken');
+          navigation.push("HomeTab")
           showCustomAlertMessage('Success', 'Account Deleted successfully', 'success')
         }
       } catch (error: any) {

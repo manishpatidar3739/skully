@@ -118,6 +118,17 @@ const SignUp = (props: any) => {
     useEffect(() => {
         handleHatTypes()
     }, [])
+    useEffect(() => {
+        setRegistrationData({
+            email: email,
+            password: "",
+            confirmPassword: "",
+            username: trimmedEmail,
+            name: name,
+            date: "",
+            mobileNumber: "",
+        })
+    }, [interestList])
 
     async function handleHatTypes() {
         try {
@@ -126,7 +137,6 @@ const SignUp = (props: any) => {
             }
             try {
                 const res = await apiCall('GET', apiEndPoints.HAT_TYPES, null, header);
-                console.log("🚀 ~ file: index.tsx:129 ~ handleHatTypes ~ res:", res)
                 if (res.status == 200) {
                     setInterestList(res?.data?.data)
                 }
@@ -197,36 +207,66 @@ const SignUp = (props: any) => {
                     "provider": "apple",
                 }
 
-               let res: any;
-               if (params?.isGooleProvider) {
-                   res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
-                   if (res.status == 200) {
-                       setLoading(false);
-                       await auth.signIn(res.headers.authorization);
-                       await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
-                       await AsyncStorage.setItem('userData', JSON.stringify(res));
-                       await setUserData(res);
-                       navigation.push("HomeTab")
-                   };
-               } else if (params?.isAppleProvider) {
-                   res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, apple_data, header);
-                   if (res.status == 200) {
-                       setLoading(false);
-                       await auth.signIn(res.headers.authorization);
-                       await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
-                       await AsyncStorage.setItem('userData', JSON.stringify(res));
-                       await setUserData(res);
-                       navigation.push("HomeTab")
-                   };
-               }
-               else {
-                   res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
-                   if (res.status == 200) {
-                       setLoading(false);
-                       showCustomAlertMessage('Success', 'Email successfully send to your email address', 'success');
-                       navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
-                   }
-               }
+                let res: any;
+                if (params?.isGooleProvider) {
+                    res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
+                    if (res.status == 200) {
+                        setLoading(false);
+                        await auth.signIn(res.headers.authorization);
+                        await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+                        await AsyncStorage.setItem('userData', JSON.stringify(res));
+                        await setUserData(res);
+                        navigation.push("HomeTab")
+                        setIsHatSelected(0);
+                        setRegistrationData({
+                            email: email,
+                            password: "",
+                            confirmPassword: "",
+                            username: trimmedEmail,
+                            name: name,
+                            date: "",
+                            mobileNumber: "",
+                        })
+                    };
+                } else if (params?.isAppleProvider) {
+                    res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, apple_data, header);
+                    if (res.status == 200) {
+                        setLoading(false);
+                        await auth.signIn(res.headers.authorization);
+                        await AsyncStorage.setItem('userToken', JSON.stringify(res.headers.authorization));
+                        await AsyncStorage.setItem('userData', JSON.stringify(res));
+                        await setUserData(res);
+                        navigation.push("HomeTab")
+                        setIsHatSelected(0);
+                        setRegistrationData({
+                            email: email,
+                            password: "",
+                            confirmPassword: "",
+                            username: trimmedEmail,
+                            name: name,
+                            date: "",
+                            mobileNumber: "",
+                        })
+                    };
+                }
+                else {
+                    res = await apiCall('POST', apiEndPoints.USER_SIGNUP, data, header);
+                    if (res.status == 200) {
+                        setLoading(false);
+                        setIsHatSelected(0);
+                        setRegistrationData({
+                            email: email,
+                            password: "",
+                            confirmPassword: "",
+                            username: trimmedEmail,
+                            name: name,
+                            date: "",
+                            mobileNumber: "",
+                        })
+                        showCustomAlertMessage('Success', 'Email successfully send to your email address', 'success');
+                        navigation.navigate("OtpVerification", { confirmation_token: res?.headers?.confirmation_token });
+                    }
+                }
             } catch (error: any) {
                 setLoading(false);
                 console.log("error:", error)
