@@ -1,9 +1,8 @@
 import React from "react";
 import { View, ScrollView, TouchableOpacity, ListRenderItem, FlatList, GestureResponderEvent, Text, Platform, ActivityIndicator } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 import styles from "./styles";
 import { fonts } from "../../../../theme/Fonts";
-import { SEARCH_ICON_HEADER, SEARCH_BACK_ICON, FILTER_ICON, LINE_IMAGE, SEE_ALL_ARROW, FILTER_CROSS_ICON } from "../../../../theme/constantImages";
+import { SEARCH_ICON_HEADER, SEARCH_BACK_ICON, FILTER_ICON, LINE_IMAGE, SEE_ALL_ARROW, FILTER_CROSS_ICON, FILTER_BUTTON, HEADER_BACK_ICON, BACK_ICON_BTN } from "../../../../theme/constantImages";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import Header from "../../../../components/Header";
 import strings from "../../../../components/locales";
@@ -14,6 +13,8 @@ import Button from "../../../../components/Button";
 import { DimensionsScale } from "../../../../theme/Dimensions";
 
 interface SearchingHatsInterface {
+  handleFilterTabs(arg0: number): void;
+  filterTabs: number;
   handleSeeAll(recentData: any, arg1: string): void;
   handleSearchKey(e: string): void;
   handleRemoveFilterItem(item: any, index: number, val: any): void;
@@ -32,12 +33,17 @@ interface SearchingHatsInterface {
   filteredData: boolean;
 }
 const SearchingHats = (props: SearchingHatsInterface) => {
-  const navigation: any = useNavigation();
   return (
     <View style={[styles.mainContainer, { backgroundColor: colors.primaryThemeGradient }]}>
       <View style={{}}>
-        <View style={{ paddingHorizontal: verticalScale(20), flexDirection: 'row', alignItems: 'center', paddingVertical: verticalScale(30) }}>
-          <View style={{ flex: 5.2 }}>
+        <View style={{ paddingHorizontal: verticalScale(20), flexDirection: 'row', alignItems: 'center', paddingTop: verticalScale(30) }}>
+
+          <View style={{ flex: 0.5, alignItems: 'center', justifyContent: 'center' }}>
+            <TouchableOpacity onPress={props.handleBack}>
+              <Image resizeMode="contain" style={{ width: verticalScale(30), height: verticalScale(30), right: 5 }} source={BACK_ICON_BTN} />
+            </TouchableOpacity>
+          </View>
+          <View style={{ flex: 4.2, justifyContent: 'center' }}>
             <RNTextInput
               mainContainerInput={[styles.mainInputContainer, { width: '100%' }]}
               editable={true}
@@ -58,79 +64,72 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               notValidWithFormik={true}
               rightIconStyle={styles.rightIconStylesInput}
             />
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Button
-                buttonText={strings.filterLabel}
-                buttonType={'primary'}
-                leftBtnImage={true}
-                onPress={props.handleFilterModal}
-                leftIconStyle={{ width: verticalScale(20), height: verticalScale(20), top: verticalScale(1) }}
-                leftIconImage={FILTER_ICON}
-                style={styles.filterButtonMain}
-              />
-              <ScrollView horizontal={true} style={{ width: '100%' }} contentContainerStyle={{ flexDirection: 'row' }}>
-                {props?.sections.length > 0 && props?.sections?.map((val: any, index: number) => {
-                  return (
-                    <View style={{ flexDirection: 'row' }}>
-                      {val.data.map((item: any) => {
-                        if (item.checked) {
-                          return (
-                            <TouchableOpacity onPress={() => props.handleRemoveFilterItem(item, index, val?.title)} style={styles.filterSelectedItemContainer}>
-                              <Image style={styles.filterCrossImage} source={FILTER_CROSS_ICON} />
-                              <Text style={styles.filterSelectedText}>{item.name}</Text>
-                            </TouchableOpacity>
-                          )
-                        }
-                      })}
-                    </View>
-                  )
-                })}
-              </ScrollView>
-            </View>
           </View>
 
-          <View style={{ flex: 0.8, alignItems: 'center', justifyContent: 'flex-start', paddingVertical: 40 }}>
-            <TouchableOpacity onPress={props.handleBack}>
-              <Image resizeMode="contain" style={{ width: verticalScale(18), height: verticalScale(18), bottom: verticalScale(15) }} source={SEARCH_BACK_ICON} />
+          <View style={{ flex: 0.8, alignItems: 'center', justifyContent: 'center' }}>
+            <TouchableOpacity onPress={props.handleFilterModal}>
+              <Image resizeMode="contain" style={{ width: verticalScale(40), height: verticalScale(40), top: 5 }} source={FILTER_BUTTON} />
             </TouchableOpacity>
           </View>
         </View>
-
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: verticalScale(20), paddingVertical: verticalScale(10) }}>
+        <ScrollView horizontal={true} style={{ width: '100%' }} contentContainerStyle={{ flexDirection: 'row' }}>
+          {props?.sections.length > 0 && props?.sections?.map((val: any, index: number) => {
+            return (
+              <View style={{ flexDirection: 'row' }}>
+                {val.data.map((item: any) => {
+                  if (item.checked) {
+                    return (
+                      <TouchableOpacity onPress={() => props.handleRemoveFilterItem(item, index, val?.title)} style={styles.filterSelectedItemContainer}>
+                        <Image style={styles.filterCrossImage} source={FILTER_CROSS_ICON} />
+                        <Text style={styles.filterSelectedText}>{item.name}</Text>
+                      </TouchableOpacity>
+                    )
+                  }
+                })}
+              </View>
+            )
+          })}
+        </ScrollView>
       </View>
       <View style={{}}>
+        <Image style={[styles.borderStyles, { marginVertical: verticalScale(0), marginHorizontal: verticalScale(20), }]} source={LINE_IMAGE} />
+        {props?.filteredData &&
+          <View style={{ flexDirection: 'row', paddingHorizontal: verticalScale(20), paddingVertical: verticalScale(10) }}>
+            <TouchableOpacity onPress={() => props.handleFilterTabs(2)} style={{ borderWidth: 1, marginBottom: 5, backgroundColor: props.filterTabs == 1 ? colors.commonWhiteColor : colors.secondaryThemeColor, borderRadius: verticalScale(20), width: DimensionsScale.width * 0.2, alignItems: 'center', justifyContent: 'center', paddingVertical: verticalScale(8), marginHorizontal: 10 }}>
+              <Text style={{ fontFamily: fonts.light, color: props.filterTabs == 2 ? colors.commonWhiteColor : colors.secondaryThemeColor }}>Hats</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => props.handleFilterTabs(1)} style={{ borderWidth: 1, marginBottom: 5, backgroundColor: props.filterTabs == 1 ? colors.secondaryThemeColor : colors.commonWhiteColor, borderRadius: verticalScale(20), width: DimensionsScale.width * 0.2, alignItems: 'center', justifyContent: 'center', paddingVertical: verticalScale(8) }}>
+              <Text style={{ fontFamily: fonts.light, color: props.filterTabs == 1 ? colors.commonWhiteColor : colors.secondaryThemeColor }}>People</Text>
+            </TouchableOpacity>
+          </View>}
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} style={{ height: DimensionsScale.height / 1.5 }} >
-        {/* <View style={{flexDirection:'row'}}>
-        <TouchableOpacity style={{paddingHorizontal:20,paddingBottom:10}}>
-          <Text style={{fontFamily:fonts.light}}>People</Text>
-         </TouchableOpacity>
-         <TouchableOpacity style={{paddingHorizontal:20,paddingBottom:10}}>
-          <Text>Hats</Text>
-         </TouchableOpacity>
-        </View> */}
-          <Image style={[styles.borderStyles, { marginVertical: verticalScale(0), marginHorizontal: verticalScale(20), }]} source={LINE_IMAGE} />
           {props?.filteredData ?
-            <View style={{ width: '100%', alignItems: props.filterData.length > 2 ? 'center' : 'flex-start' }}>
-              <FlatList
-                data={props.filterData}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={(_item, index) => `_key${index.toString()}`}
-                columnWrapperStyle={styles.filterFlatListContentStyle}
-                contentContainerStyle={{ paddingTop: verticalScale(15), alignSelf: props.filterData.length > 2 ? 'center' : 'flex-start' }}
-                numColumns={3}
-                ListEmptyComponent={() => {
-                  return (
-                    props.isLoading ? (
-                      <View style={{ alignItems: 'center', paddingVertical: 10, justifyContent: 'center', width: DimensionsScale.width / 1 }}>
-                        <ActivityIndicator size="large" color={colors.primaryRedColor} />
+            <>
+              <Image style={[styles.borderStyles, { marginVertical: verticalScale(0), marginHorizontal: verticalScale(20), }]} source={LINE_IMAGE} />
+              <View style={{ width: '100%', alignItems: props.filterData.length > 2 ? 'center' : 'flex-start' }}>
+                <FlatList
+                  data={props.filterData}
+                  showsHorizontalScrollIndicator={false}
+                  keyExtractor={(_item, index) => `_key${index.toString()}`}
+                  columnWrapperStyle={styles.filterFlatListContentStyle}
+                  contentContainerStyle={{ paddingTop: verticalScale(15), alignSelf: props.filterData.length > 2 ? 'center' : 'flex-start' }}
+                  numColumns={3}
+                  ListEmptyComponent={() => {
+                    return (
+                      props.isLoading ? (
+                        <View style={{ alignItems: 'center', paddingVertical: 10, justifyContent: 'center', width: DimensionsScale.width / 1 }}>
+                          <ActivityIndicator size="large" color={colors.primaryRedColor} />
+                        </View>
+                      ) : <View style={{ width: DimensionsScale.width / 1, height: 300 }}>
+                        <Text style={styles.nofilterData}>No data found</Text>
                       </View>
-                    ) : <View style={{ width: DimensionsScale.width / 1, height: 300 }}>
-                      <Text style={styles.nofilterData}>No data found</Text>
-                    </View>
-                  )
-                }}
-                renderItem={props.handlefilterData}
-              />
-            </View>
+                    );
+                  }}
+                  renderItem={props.handlefilterData} />
+              </View>
+            </>
             :
             <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
               {props?.recentData?.length > 0 &&
@@ -170,6 +169,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
                 data={props.popularList}
                 showsHorizontalScrollIndicator={false}
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
+                //@ts-ignore
                 renderItem={props.handlePopularList}
               />
 

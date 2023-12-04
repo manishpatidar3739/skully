@@ -102,7 +102,6 @@ const styles = StyleSheet.create({
   secondContainer: {
     flex: 5.6,
     width: "100%",
-    alignItems: "center",
     backgroundColor: colors.primaryThemeGradient
   },
   mainContainList: {
@@ -110,9 +109,8 @@ const styles = StyleSheet.create({
     marginRight: verticalScale(15),
   },
   scrollContainer: {
-    flex: 1,
-    width: '100%',
     alignItems: "center",
+    flex: 1,
     backgroundColor: colors.secondaryThemeColor,
     paddingBottom: verticalScale(30),
     paddingHorizontal: verticalScale(20),

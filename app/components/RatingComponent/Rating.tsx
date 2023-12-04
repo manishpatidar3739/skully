@@ -8,6 +8,7 @@ interface StarRatingInterface {
   onRate(newRating: number): void;
   totalStars: number;
   starStyle?: any;
+  resizeMode?: any;
   disable?: boolean;
 }
 
@@ -28,7 +29,7 @@ const StarRating = (props: StarRatingInterface) => {
     for (let index = 0; index < props.totalStars; index++) {
       const isHalfStar = index + 0.5 === rating;
       const isFilledStar = index < Math.floor(rating);
-      
+
       stars.push(
         <TouchableOpacity
           key={index}
@@ -37,6 +38,7 @@ const StarRating = (props: StarRatingInterface) => {
         >
           <Image
             style={[styles.star, props.starStyle]}
+            resizeMode={props.resizeMode}
             source={isFilledStar ? RATING_STAR : isHalfStar ? RATING_HALF_STAR : RATING_STAR_2}
           />
         </TouchableOpacity>

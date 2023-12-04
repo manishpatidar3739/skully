@@ -44,7 +44,7 @@ const EditProfile = () => {
     email: userData?.data?.data?.attributes?.email,
     username: userData?.data?.data?.attributes?.username,
     name: userData?.data?.data?.attributes?.name,
-    date: userData?.data?.data?.attributes?.birthday,
+    // date: userData?.data?.data?.attributes?.birthday,
     mobileNumber: userData?.data?.data?.attributes?.phone_number,
     profile_picture_url: userData?.data?.data?.attributes?.profile_picture_url,
     banner_picture_url: userData?.data?.data?.attributes?.banner_picture_url,
@@ -76,7 +76,7 @@ const EditProfile = () => {
             email: res?.data?.data?.attributes?.email,
             username: res?.data?.data?.attributes?.username,
             name: res?.data?.data?.attributes?.name,
-            date: res?.data?.data?.attributes?.birthday,
+            // date: res?.data?.data?.attributes?.birthday,
             mobileNumber: res?.data?.data?.attributes?.phone_number,
             profile_picture_url: res?.data?.data?.attributes?.profile_picture_url,
             banner_picture_url: res?.data?.data?.attributes?.banner_picture_url,
@@ -125,7 +125,7 @@ const EditProfile = () => {
       let formdata = new FormData();
       formdata.append("name", name)
       formdata.append("email", email)
-      formdata.append("birthday", moment(date).format('DD/MM/YYYY'))
+      // formdata.append("birthday", moment(date).format('DD/MM/YYYY'))
       formdata.append("username", username)
       formdata.append("isd", selectedCountryCode)
       formdata.append("bio", bioData ? bioData : '')
@@ -147,7 +147,7 @@ const EditProfile = () => {
             email: res?.data?.data?.attributes?.email,
             username: res?.data?.data?.attributes?.username,
             name: res?.data?.data?.attributes?.name,
-            date: res?.data?.data?.attributes?.birthday,
+            // date: res?.data?.data?.attributes?.birthday,
             mobileNumber: res?.data?.data?.attributes?.phone_number,
             profile_picture_url: res?.data?.data?.attributes?.profile_picture_url,
             banner_picture_url: res?.data?.data?.attributes?.banner_picture_url,
@@ -254,7 +254,7 @@ const EditProfile = () => {
               email: res?.data?.data?.attributes?.email,
               username: res?.data?.data?.attributes?.username,
               name: res?.data?.data?.attributes?.name,
-              date: res?.data?.data?.attributes?.birthday,
+              // date: res?.data?.data?.attributes?.birthday,
               mobileNumber: res?.data?.data?.attributes?.phone_number,
               profile_picture_url: res?.data?.data?.attributes?.profile_picture_url,
               banner_picture_url: res?.data?.data?.attributes?.banner_picture_url,

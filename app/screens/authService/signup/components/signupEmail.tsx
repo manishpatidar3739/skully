@@ -131,7 +131,7 @@ const SignUpView = (props: signUpInterface) => {
                      isError={touched.username && errors.username}
                      textInputContainer={{ color: colors.commonWhiteColor }}
                    />
-                    <DateTimePicker
+                    {/* <DateTimePicker
                        error={touched.date ? String(errors.date || '') : ""}
                        selectedDateStyle={{ color: values?.date ? colors.commonWhiteColor : colors.darkGreyColor }}
                        renderDate={(date: any) => {
@@ -153,7 +153,7 @@ const SignUpView = (props: signUpInterface) => {
                        pickerContainer={{
                          width: '100%',
                        }}
-                     />
+                     /> */}
                    <RNTextInput
                      textName={strings.Email}
                      editable={true}
@@ -204,7 +204,8 @@ const SignUpView = (props: signUpInterface) => {
                  </>
                )}
              </Formik>
-               : <Formik
+               : 
+               <Formik
                   enableReinitialize
                   initialValues={{
                     email: props.registrationData.email,
@@ -271,7 +272,7 @@ const SignUpView = (props: signUpInterface) => {
                         isError={touched.username && errors.username}
                         textInputContainer={{ color: colors.commonWhiteColor }}
                       />
-                       <DateTimePicker
+                       {/* <DateTimePicker
                           error={touched.date ? String(errors.date || '') : ""}
                           selectedDateStyle={{ color: values?.date ? colors.commonWhiteColor : colors.darkGreyColor }}
                           renderDate={(date: any) => {
@@ -293,7 +294,7 @@ const SignUpView = (props: signUpInterface) => {
                           pickerContainer={{
                             width: '100%',
                           }}
-                        />
+                        /> */}
                       <RNTextInput
                         textName={strings.Email}
                         editable={true}

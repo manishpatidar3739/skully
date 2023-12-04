@@ -18,6 +18,7 @@ import { UserContext } from "../../../utils/UserContext";
 import { BASEURL } from "../../../services/config";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import { useAuth } from "../../../contexts/Auth";
+import StarRating from "../../../components/RatingComponent/Rating";
 
 const SearchScreen = (props: any) => {
   const { userData, setProductData, setIsGuest }: any = useContext(UserContext);
@@ -36,6 +37,7 @@ const SearchScreen = (props: any) => {
   const [filterData, setfilterData] = useState([]);
   const isFocused = useIsFocused();
   const [sections, setSections] = useState<any>([]);
+  const [filterTabs, setFilterTabs] = useState(1);
   const [cartItemCount, setCartItemCount] = useState(0);
   const [hatTypesLabel, setHatTypesLabel] = useState('');
   const [recentViewedLabel, setRecentViewedLabel] = useState('');
@@ -408,21 +410,45 @@ const SearchScreen = (props: any) => {
     }
   };
 
+
+  function handleProfile(params: any) {
+    if (authData) {
+      const contentData = params;
+      contentData.id = params?.attributes.uploaded_by?.id;
+      navigation.navigate("OtherUserProfile", { data: contentData })
+    } else {
+      navigation.navigate("Guest")
+    }
+  };
+  
   function handlefilterData({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-        <View style={styles.imageMainContain}>
-          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
-            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
-          </TouchableOpacity> :
-            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
-              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </TouchableOpacity>}
-        </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
-        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
-      </TouchableOpacity>
+      filterTabs == 1 ?
+        <>
+          <TouchableOpacity onPress={() => handleProfile(item)} style={styles.listContain}>
+            <View style={styles.imageMainContain}>
+              <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes.uploaded_by?.profile_picture_url }} />
+            </View>
+            <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes.uploaded_by?.name}</Text>
+          <StarRating resizeMode={'contain'} starStyle={{width:15,height:15,marginRight:5}} disable={true} totalStars={5} selectedStars={item?.attributes.uploaded_by?.rating} onRate={(e: any) => { }} />
+          </TouchableOpacity>
+        </>
+        :
+        <>
+          <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
+            <View style={styles.imageMainContain}>
+              <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+              {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
+                <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+              </TouchableOpacity> :
+                <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
+                  <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+                </TouchableOpacity>}
+            </View>
+            <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+            <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+          </TouchableOpacity>
+        </>
     )
   };
   function handleCart() {
@@ -559,11 +585,17 @@ const SearchScreen = (props: any) => {
     setSections(updatedOption);
   }
 
+  function handleFilterTabs(params: any) {
+    setFilterTabs(params)
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       {showSearch === 1 &&
         <SearchingHats
           searchInput={searchInput}
+          filterTabs={filterTabs}
+          handleFilterTabs={handleFilterTabs}
           handleInputSearchKey={handleInputSearchKey}
           recentData={recentData}
           handleBack={handleBack}

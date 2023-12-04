@@ -65,6 +65,8 @@ const SignUp = (props: any) => {
         date: "",
         mobileNumber: "",
     });
+    console.log("🚀 ~ file: index.tsx:202 ~ handleContinue ~ registrationData:", registrationData)
+
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [countryModal, setCountryModal] = useState(false);
@@ -118,17 +120,17 @@ const SignUp = (props: any) => {
     useEffect(() => {
         handleHatTypes()
     }, [])
-    useEffect(() => {
-        setRegistrationData({
-            email: email,
-            password: "",
-            confirmPassword: "",
-            username: trimmedEmail,
-            name: name,
-            date: "",
-            mobileNumber: "",
-        })
-    }, [interestList])
+    // useEffect(() => {
+    //     setRegistrationData({
+    //         email: email,
+    //         password: "",
+    //         confirmPassword: "",
+    //         username: trimmedEmail,
+    //         name: name,
+    //         date: "",
+    //         mobileNumber: "",
+    //     })
+    // }, [interestList])
 
     async function handleHatTypes() {
         try {
@@ -166,7 +168,7 @@ const SignUp = (props: any) => {
                     "email": registrationData.email,
                     "name": registrationData.name,
                     "username": registrationData.username,
-                    "birthday": moment(registrationData.date).format('DD/MM/YYYY'),
+                    // "birthday": moment(registrationData.date).format('DD/MM/YYYY'),
                     "password": registrationData.password,
                     "phone_number": registrationData.mobileNumber,
                     "user_favorite_hat_types_attributes": arrayOfObjects,
@@ -183,7 +185,7 @@ const SignUp = (props: any) => {
                         "profile_picture_url": userInfo?.user.photo,
                         "username": registrationData?.username,
                         "name": userInfo?.user.name ? userInfo?.user.name : registrationData?.name,
-                        "birthday": moment(registrationData?.date).format('DD/MM/YYYY'),
+                        // "birthday": moment(registrationData?.date).format('DD/MM/YYYY'),
                         "phone_number": registrationData?.mobileNumber,
                         "isd": selectedCountryCode,
                         "user_favorite_hat_types_attributes": arrayOfObjects,
@@ -197,7 +199,7 @@ const SignUp = (props: any) => {
                         "email": userInfo?.email ? userInfo?.email : email,
                         "profile_picture_url": null,
                         "username": registrationData?.username,
-                        "birthday": moment(registrationData?.date).format('DD/MM/YYYY'),
+                        // "birthday": moment(registrationData?.date).format('DD/MM/YYYY'),
                         "name": userInfo?.fullName?.givenName ? userInfo?.fullName?.givenName + ' ' + userInfo?.fullName?.familyName : registrationData?.name,
                         "phone_number": registrationData?.mobileNumber,
                         "isd": selectedCountryCode,
@@ -219,17 +221,19 @@ const SignUp = (props: any) => {
                         navigation.push("HomeTab")
                         setIsHatSelected(0);
                         setRegistrationData({
-                            email: email,
+                            email: "",
                             password: "",
                             confirmPassword: "",
-                            username: trimmedEmail,
-                            name: name,
+                            username: "",
+                            name: "",
                             date: "",
                             mobileNumber: "",
                         })
                     };
                 } else if (params?.isAppleProvider) {
+                    console.log("apple_data:", apple_data)
                     res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, apple_data, header);
+                    console.log("GOOGLE_APPLE_SIGNIN ~ res:", res)
                     if (res.status == 200) {
                         setLoading(false);
                         await auth.signIn(res.headers.authorization);
@@ -239,11 +243,11 @@ const SignUp = (props: any) => {
                         navigation.push("HomeTab")
                         setIsHatSelected(0);
                         setRegistrationData({
-                            email: email,
+                            email: "",
                             password: "",
                             confirmPassword: "",
-                            username: trimmedEmail,
-                            name: name,
+                            username: "",
+                            name: "",
                             date: "",
                             mobileNumber: "",
                         })
@@ -255,11 +259,11 @@ const SignUp = (props: any) => {
                         setLoading(false);
                         setIsHatSelected(0);
                         setRegistrationData({
-                            email: email,
+                            email: "",
                             password: "",
                             confirmPassword: "",
-                            username: trimmedEmail,
-                            name: name,
+                            username: "",
+                            name: "",
                             date: "",
                             mobileNumber: "",
                         })

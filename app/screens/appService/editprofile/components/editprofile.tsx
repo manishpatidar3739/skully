@@ -228,7 +228,7 @@ const EditProfileView = (props: editProfileInterface) => {
                           isError={touched.email && errors.email}
                           textStylelabel={{ color: colors.commonGreyColor }}
                         />
-                        <DateTimePicker
+                        {/* <DateTimePicker
                           error={touched.date ? String(errors.date || '') : ""}
                           renderDate={(date: any) => {
                             setFieldValue('date', date);
@@ -252,7 +252,7 @@ const EditProfileView = (props: editProfileInterface) => {
                           pickerContainer={{
                             width: '100%',
                           }}
-                        />
+                        /> */}
                         <View style={styles.mobileMainContainer}>
                           <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
                           <View style={[styles.mainMobileContain, { borderColor: touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.darkGreyColor }]}>

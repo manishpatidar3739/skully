@@ -84,6 +84,8 @@ export const SEARCH_BACK_ICON = require('../assets/Search/searchback.png');
 export const FILTER_ICON = require('../assets/Search/filter.png');
 export const FILTER_CROSS_ICON = require('../assets/Search/filtercross.png');
 export const HAT_TYPES_OVERLAY = require('../assets/Search/Overlay.png');
+export const FILTER_BUTTON = require('../assets/Search/Button.png');
+export const BACK_ICON_BTN = require('../assets/Search/Icon.png');
 
 // Chatting
 export const CHAT_EDIT_ICON = require('../assets/Chat/editchat.png');

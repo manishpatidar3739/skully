@@ -77,8 +77,8 @@ const SellerPolicyScreen = (props: any) => {
 
           <Button
             buttonText={strings.saveLabel}
-            loading={props.sellerPolicy ? false : true}
-            isButtonDisabled={props.sellerPolicy ? false : true}
+            loading={props.sellerPolicy || props.shippingPrice ? false : true}
+            isButtonDisabled={props.sellerPolicy|| props.shippingPrice ? false : true}
             onPress={props.handleSavePolicy}
             style={{ marginTop: verticalScale(20) }}
           />
