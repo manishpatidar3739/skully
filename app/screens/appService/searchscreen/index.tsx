@@ -420,7 +420,6 @@ const SearchScreen = (props: any) => {
   function handleProfile(params: any) {
     if (authData) {
       const contentData = params;
-      contentData.id = params?.attributes.uploaded_by?.id;
       navigation.navigate("OtherUserProfile", { data: contentData })
     } else {
       navigation.navigate("Guest")
