@@ -64,4 +64,5 @@ export default {
 
     SALE_HAT_SHOW: '/api/v1/seller/hats/',
     PURCHASE_RECEIPT_LIST: '/api/v1/hats/',
+    PEOPLE_SEARCHING: '/api/v1/users',
 }

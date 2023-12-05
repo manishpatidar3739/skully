@@ -2,7 +2,7 @@ import React from "react";
 import { View, ScrollView, TouchableOpacity, ListRenderItem, FlatList, GestureResponderEvent, Text, Platform, ActivityIndicator } from "react-native";
 import styles from "./styles";
 import { fonts } from "../../../../theme/Fonts";
-import { SEARCH_ICON_HEADER, SEARCH_BACK_ICON, FILTER_ICON, LINE_IMAGE, SEE_ALL_ARROW, FILTER_CROSS_ICON, FILTER_BUTTON, HEADER_BACK_ICON, BACK_ICON_BTN } from "../../../../theme/constantImages";
+import { SEARCH_ICON_HEADER, SEARCH_BACK_ICON, FILTER_ICON, LINE_IMAGE, SEE_ALL_ARROW, FILTER_CROSS_ICON, FILTER_BUTTON, HEADER_BACK_ICON, BACK_ICON_BTN, CROSS_MODAL_ICON } from "../../../../theme/constantImages";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import Header from "../../../../components/Header";
 import strings from "../../../../components/locales";
@@ -19,6 +19,9 @@ interface SearchingHatsInterface {
   handleSearchKey(e: string): void;
   handleRemoveFilterItem(item: any, index: number, val: any): void;
   handlePopularList(item: any, index: number): void;
+  handleClearValue: any;
+  handlePeopleFilterData: any;
+  peopleFilterData: any;
   sections: any;
   isLoading: any;
   handleFilterModal: ((event: GestureResponderEvent) => void) | undefined;
@@ -47,7 +50,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
             <RNTextInput
               mainContainerInput={[styles.mainInputContainer, { width: '100%' }]}
               editable={true}
-              rightImage={SEARCH_ICON_HEADER}
+              rightImage={props?.searchInput?.length > 0 ? CROSS_MODAL_ICON : SEARCH_ICON_HEADER}
               placeholder="Search by name"
               keyboardType="default"
               onChangeText={(e) => props.handleInputSearchKey(e)}
@@ -60,7 +63,7 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               }}
               value={props.searchInput}
               onSubmitEditing={props.handleSearchKey}
-              handleRightImage={props.handleSearchKey}
+              handleRightImage={props?.searchInput?.length > 0 ? props.handleClearValue : props.handleSearchKey}
               notValidWithFormik={true}
               rightIconStyle={styles.rightIconStylesInput}
             />
@@ -97,38 +100,62 @@ const SearchingHats = (props: SearchingHatsInterface) => {
         <Image style={[styles.borderStyles, { marginVertical: verticalScale(0), marginHorizontal: verticalScale(20), }]} source={LINE_IMAGE} />
         {props?.filteredData &&
           <View style={{ flexDirection: 'row', paddingHorizontal: verticalScale(20), paddingVertical: verticalScale(10) }}>
-            <TouchableOpacity onPress={() => props.handleFilterTabs(2)} style={{ borderWidth: 1, marginBottom: 5, backgroundColor: props.filterTabs == 1 ? colors.commonWhiteColor : colors.secondaryThemeColor, borderRadius: verticalScale(20), width: DimensionsScale.width * 0.2, alignItems: 'center', justifyContent: 'center', paddingVertical: verticalScale(8), marginHorizontal: 10 }}>
-              <Text style={{ fontFamily: fonts.light, color: props.filterTabs == 2 ? colors.commonWhiteColor : colors.secondaryThemeColor }}>Hats</Text>
+            <TouchableOpacity onPress={() => props.handleFilterTabs(1)} style={{ borderWidth: 1, marginBottom: 5, backgroundColor: props.filterTabs == 2 ? colors.commonWhiteColor : colors.secondaryThemeColor, borderRadius: verticalScale(20), width: DimensionsScale.width * 0.2, alignItems: 'center', justifyContent: 'center', paddingVertical: verticalScale(8), marginHorizontal: 10 }}>
+              <Text style={{ fontFamily: fonts.light, color: props.filterTabs == 1 ? colors.commonWhiteColor : colors.secondaryThemeColor }}>Hats</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => props.handleFilterTabs(1)} style={{ borderWidth: 1, marginBottom: 5, backgroundColor: props.filterTabs == 1 ? colors.secondaryThemeColor : colors.commonWhiteColor, borderRadius: verticalScale(20), width: DimensionsScale.width * 0.2, alignItems: 'center', justifyContent: 'center', paddingVertical: verticalScale(8) }}>
-              <Text style={{ fontFamily: fonts.light, color: props.filterTabs == 1 ? colors.commonWhiteColor : colors.secondaryThemeColor }}>People</Text>
+            <TouchableOpacity onPress={() => props.handleFilterTabs(2)} style={{ borderWidth: 1, marginBottom: 5, backgroundColor: props.filterTabs == 2 ? colors.secondaryThemeColor : colors.commonWhiteColor, borderRadius: verticalScale(20), width: DimensionsScale.width * 0.2, alignItems: 'center', justifyContent: 'center', paddingVertical: verticalScale(8) }}>
+              <Text style={{ fontFamily: fonts.light, color: props.filterTabs == 2 ? colors.commonWhiteColor : colors.secondaryThemeColor }}>People</Text>
             </TouchableOpacity>
           </View>}
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} style={{ height: DimensionsScale.height / 1.5 }} >
           {props?.filteredData ?
             <>
               <Image style={[styles.borderStyles, { marginVertical: verticalScale(0), marginHorizontal: verticalScale(20), }]} source={LINE_IMAGE} />
-              <View style={{ width: '100%', alignItems: props.filterData.length > 2 ? 'center' : 'flex-start' }}>
-                <FlatList
-                  data={props.filterData}
-                  showsHorizontalScrollIndicator={false}
-                  keyExtractor={(_item, index) => `_key${index.toString()}`}
-                  columnWrapperStyle={styles.filterFlatListContentStyle}
-                  contentContainerStyle={{ paddingTop: verticalScale(15), alignSelf: props.filterData.length > 2 ? 'center' : 'flex-start' }}
-                  numColumns={3}
-                  ListEmptyComponent={() => {
-                    return (
-                      props.isLoading ? (
-                        <View style={{ alignItems: 'center', paddingVertical: 10, justifyContent: 'center', width: DimensionsScale.width / 1 }}>
-                          <ActivityIndicator size="large" color={colors.primaryRedColor} />
+                {props?.filterTabs == 1 ?
+              <View style={{ width: '100%', alignItems: props?.filterData?.length > 2 ? 'center' : 'flex-start' }}>
+                  <FlatList
+                    data={props.filterData}
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={(_item, index) => `_key${index.toString()}`}
+                    columnWrapperStyle={styles.filterFlatListContentStyle}
+                    contentContainerStyle={{ paddingTop: verticalScale(15), alignSelf: props?.filterData?.length > 2 ? 'center' : 'flex-start' }}
+                    numColumns={3}
+                    ListEmptyComponent={() => {
+                      return (
+                        props.isLoading ? (
+                          <View style={{ alignItems: 'center', paddingVertical: 10, justifyContent: 'center', width: DimensionsScale.width / 1 }}>
+                            <ActivityIndicator size="large" color={colors.primaryRedColor} />
+                          </View>
+                        ) : <View style={{ width: DimensionsScale.width / 1, height: 300 }}>
+                          <Text style={styles.nofilterData}>No data found</Text>
                         </View>
-                      ) : <View style={{ width: DimensionsScale.width / 1, height: 300 }}>
-                        <Text style={styles.nofilterData}>No data found</Text>
-                      </View>
-                    );
-                  }}
-                  renderItem={props.handlefilterData} />
+                      );
+                    }}
+                    renderItem={props.handlefilterData} /> 
               </View>
+                    :
+              <View style={{ width: '100%', alignItems: props?.peopleFilterData?.length > 2 ? 'center' : 'flex-start' }}>
+                  <FlatList
+                    data={props.peopleFilterData}
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={(_item, index) => `_key${index.toString()}`}
+                    columnWrapperStyle={styles.filterFlatListContentStyle}
+                    contentContainerStyle={{ paddingTop: verticalScale(15), alignSelf: props.peopleFilterData.length > 2 ? 'center' : 'flex-start' }}
+                    numColumns={3}
+                    ListEmptyComponent={() => {
+                      return (
+                        props.isLoading ? (
+                          <View style={{ alignItems: 'center', paddingVertical: 10, justifyContent: 'center', width: DimensionsScale.width / 1 }}>
+                            <ActivityIndicator size="large" color={colors.primaryRedColor} />
+                          </View>
+                        ) : <View style={{ width: DimensionsScale.width / 1, height: 300 }}>
+                          <Text style={styles.nofilterData}>No data found</Text>
+                        </View>
+                      );
+                    }}
+                    renderItem={props.handlePeopleFilterData} />
+                    </View>
+                }
             </>
             :
             <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>

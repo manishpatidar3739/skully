@@ -54,8 +54,6 @@ const ListingPreview = (props: any) => {
   });
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 });
 
-  console.log("=======~ saleHatDetail?.attributes:", saleHatDetail?.attributes)
-
   const renderItem = (item: any, index: any) => {
     return (
       isLoading ?

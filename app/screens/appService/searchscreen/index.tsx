@@ -37,6 +37,7 @@ const SearchScreen = (props: any) => {
   const [filterData, setfilterData] = useState([]);
   const isFocused = useIsFocused();
   const [sections, setSections] = useState<any>([]);
+  const [peopleFilterData, setPeopleFilterData] = useState<any>([]);
   const [filterTabs, setFilterTabs] = useState(1);
   const [cartItemCount, setCartItemCount] = useState(0);
   const [hatTypesLabel, setHatTypesLabel] = useState('');
@@ -410,6 +411,11 @@ const SearchScreen = (props: any) => {
     }
   };
 
+  function handleClearValue() {
+    setSearchInput('');
+    setFilterTabs(1);
+    setFilteredData(false);
+  };
 
   function handleProfile(params: any) {
     if (authData) {
@@ -420,35 +426,34 @@ const SearchScreen = (props: any) => {
       navigation.navigate("Guest")
     }
   };
-  
+
   function handlefilterData({ item, index }: any) {
     return (
-      filterTabs == 1 ?
-        <>
-          <TouchableOpacity onPress={() => handleProfile(item)} style={styles.listContain}>
-            <View style={styles.imageMainContain}>
-              <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes.uploaded_by?.profile_picture_url }} />
-            </View>
-            <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes.uploaded_by?.name}</Text>
-          <StarRating resizeMode={'contain'} starStyle={{width:15,height:15,marginRight:5}} disable={true} totalStars={5} selectedStars={item?.attributes.uploaded_by?.rating} onRate={(e: any) => { }} />
-          </TouchableOpacity>
-        </>
-        :
-        <>
-          <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
-            <View style={styles.imageMainContain}>
-              <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-              {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
-                <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
-              </TouchableOpacity> :
-                <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
-                  <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-                </TouchableOpacity>}
-            </View>
-            <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
-            <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
-          </TouchableOpacity>
-        </>
+      <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
+        <View style={styles.imageMainContain}>
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
+        </View>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
+      </TouchableOpacity>
+    )
+  };
+
+  function handlePeopleFilterData({ item, index }: any) {
+    return (
+      <TouchableOpacity onPress={() => handleProfile(item)} style={styles.listContain}>
+        <View style={styles.imageMainContain}>
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes.profile_picture_url }} />
+        </View>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes.name}</Text>
+        <StarRating resizeMode={'contain'} starStyle={{ width: 15, height: 15, marginRight: 5 }} disable={true} totalStars={5} selectedStars={item?.attributes?.rating} onRate={(e: any) => { }} />
+      </TouchableOpacity>
     )
   };
   function handleCart() {
@@ -461,6 +466,7 @@ const SearchScreen = (props: any) => {
   }
 
   async function handleRecentPopularSearch(query: any) {
+    setIsLoading(true);
     setSearchInput(query)
     const formattedData: any = {
       filters: {}
@@ -485,17 +491,21 @@ const SearchScreen = (props: any) => {
         };
         const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
         if (res.status == 200) {
+          setIsLoading(false);
           // setSearchInput('')
           setfilterData(res.data.data)
         }
       } catch (error: any) {
+        setIsLoading(false);
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
+      setIsLoading(false);
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
   async function handleSearchKey(funType: any) {
+    setIsLoading(true);
     if (searchInput.length > 0) {
       const formattedData: any = {
         filters: {}
@@ -520,13 +530,17 @@ const SearchScreen = (props: any) => {
           };
           const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
           if (res.status == 200) {
+            setIsLoading(false);
             // setSearchInput('')
+            setFilterTabs(1)
             setfilterData(res?.data?.data)
           }
         } catch (error: any) {
+          setIsLoading(false);
           // showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
+        setIsLoading(false);
         // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
     } else if (funType === 'isFilter') {
@@ -552,13 +566,17 @@ const SearchScreen = (props: any) => {
           };
           const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
           if (res.status == 200) {
+            setFilterTabs(1)
+            setIsLoading(false);
             // setSearchInput('')
             setfilterData(res?.data?.data)
           }
         } catch (error: any) {
+          setIsLoading(false);
           showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
+        setIsLoading(false);
         // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
     }
@@ -585,8 +603,58 @@ const SearchScreen = (props: any) => {
     setSections(updatedOption);
   }
 
-  function handleFilterTabs(params: any) {
-    setFilterTabs(params)
+  async function handleFilterTabs(params: any) {
+    if (params == 2) {
+      setFilterTabs(params)
+      setIsLoading(true)
+      try {
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
+        }
+        try {
+          const res = await apiCall('GET', apiEndPoints.PEOPLE_SEARCHING + "?query=" + searchInput, null, header);
+          if (res.status == 200) {
+            setIsLoading(false)
+            setPeopleFilterData(res?.data?.data)
+          }
+        } catch (error: any) {
+          setIsLoading(false)
+          // showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
+    } else {
+      setFilterTabs(params)
+      try {
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
+        }
+        try {
+          const params = {
+            "q": searchInput ? searchInput : '',
+          };
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+          if (res.status == 200) {
+            setIsLoading(false);
+            setfilterData(res?.data?.data)
+          }
+        } catch (error: any) {
+          setIsLoading(false);
+          // showCustomAlertMessage('Error', error.errors[0], 'danger');
+        }
+      } catch (error: any) {
+        setIsLoading(false);
+        // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+      }
+    }
   }
 
   return (
@@ -599,11 +667,14 @@ const SearchScreen = (props: any) => {
           handleInputSearchKey={handleInputSearchKey}
           recentData={recentData}
           handleBack={handleBack}
+          handleClearValue={handleClearValue}
           handleFilterModal={handleFilterModal}
           handleRecentData={handleRecentData}
           sections={sections}
+          peopleFilterData={peopleFilterData}
           filterData={filterData}
           handlefilterData={handlefilterData}
+          handlePeopleFilterData={handlePeopleFilterData}
           handleRemoveFilterItem={handleRemoveFilterItem}
           filteredData={filteredData}
           handleSearchKey={handleSearchKey}

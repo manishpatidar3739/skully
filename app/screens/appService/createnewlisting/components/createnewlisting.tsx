@@ -11,6 +11,7 @@ import Button from "../../../../components/Button";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
 import Dropdown from "../../../../components/dropdown";
+import moment from 'moment';
 
 interface CreateNewListingInterface {
   handleOtherFeild(e: string): void;
@@ -24,7 +25,7 @@ interface CreateNewListingInterface {
   sizeData: any;
   listingData: any;
   setListingData(arg0: any): unknown;
-  handleCreateNewListing(titleName: any, productDescription: any, buyPrice:any, value: any): unknown;
+  handleCreateNewListing(titleName: any, productDescription: any, buyPrice: any, value: any): unknown;
   newListingSchema: any;
   handleUpload: any;
   styleData: any;
@@ -37,6 +38,22 @@ interface CreateNewListingInterface {
 }
 
 const CreateNewListing = (props: CreateNewListingInterface) => {
+  //@ts-ignore
+  const sortedList: any = props.uploadImageList.slice().sort((a: any, b: any) => new Date(b.date) - new Date(a.date));
+  const compareDates = (obj1:any, obj2:any) => {
+    const moment1 = moment(obj1.date, 'HH:mm:ss.SSS');
+    const moment2 = moment(obj2.date, 'HH:mm:ss.SSS');
+
+    if (moment1.isAfter(moment2)) {
+      return -1;
+    } else if (moment1.isBefore(moment2)) {
+      return 1;
+    } else {
+      return 0;
+    }
+  };
+  const sortedTimeArray = sortedList.sort((a: any, b: any) => compareDates(b, a));
+
   const [showImageRequiredError, setShowImageRequiredError] = useState(false);
   return (
     <TouchableOpacity
@@ -78,7 +95,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                         const floatBuyNowValue = parseFloat(stringBuyNowValue);
                         // 2. Round the number to two decimal places
                         const roundedBuyNowValue = floatBuyNowValue.toFixed(2);
-                        
+
                         // const stringshippingPriceValue = values.shippingPrice; // Replace this with your string value
                         // // 1. Parse the string into a floating-point number
                         // const floatShippingValue = parseFloat(stringshippingPriceValue);
@@ -113,7 +130,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                           (
                             <View style={[styles.imageUploadView, { paddingHorizontal: verticalScale(20), paddingRight: 0 }]}>
                               <FlatList
-                                data={props.uploadImageList}
+                                data={sortedTimeArray}
                                 horizontal={true}
                                 showsHorizontalScrollIndicator={false}
                                 keyExtractor={(_item, index) => `_key${index.toString()}`}
@@ -127,7 +144,8 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             <View style={styles.imageUploadView}>
                               <View style={styles.uploadSquareContainer}>
                                 <Image resizeMode="contain" style={styles.imageUploadStyle} source={NO_IMAGE_SELECTED} />
-                                <Text style={styles.imageUploadDescripton}>Hint: Please upload your Image in size 360x240</Text>
+                                <Text style={styles.imageUploadDescripton}>Hint: Please upload your image in 1:1 format</Text>
+                                {/* <Text style={styles.imageUploadDescripton}>Hint: Please upload your Image in size 480x480</Text> */}
                               </View>
                             </View>
                           )
@@ -190,7 +208,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                             <View style={styles.textInputMobileView}>
                               <TextInput
                                 editable={true}
-                                placeholder="00:00"
+                                placeholder="00.00"
                                 autoCapitalize="none"
                                 keyboardType="decimal-pad"
                                 value={values.buyPrice}
@@ -306,38 +324,38 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                         </View>
                         <View style={styles.boxContainer}>
                           <View style={{ flex: 3 }}>
-                          <Dropdown
-                            dropDownMainStyle={styles.dropdownContainer}
-                            dropDownLabelText={'Brand'}
-                            placeholder={props?.selectedPlaceholder?.brand}
-                            renderSelectedItem={(value: any) => {
-                              props.setHatDetail({
-                                ...props.hatDetail,
-                                hat_brand_id: value?.value,
-                              })
-                            }}
-                            labelField={"name"}
-                            isDropDownText={false}
-                            data_list={props.brand}
-                            isMultiple={false}
-                          />
+                            <Dropdown
+                              dropDownMainStyle={styles.dropdownContainer}
+                              dropDownLabelText={'Brand'}
+                              placeholder={props?.selectedPlaceholder?.brand}
+                              renderSelectedItem={(value: any) => {
+                                props.setHatDetail({
+                                  ...props.hatDetail,
+                                  hat_brand_id: value?.value,
+                                })
+                              }}
+                              labelField={"name"}
+                              isDropDownText={false}
+                              data_list={props.brand}
+                              isMultiple={false}
+                            />
                           </View>
                           <View style={{ flex: 3 }}>
-                          <Dropdown
-                            dropDownMainStyle={styles.dropdownContainer}
-                            dropDownLabelText={'Quantity'}
-                            placeholder={props?.selectedPlaceholder?.quantity}
-                            renderSelectedItem={(value: any) => {
-                              props.setHatDetail({
-                                ...props.hatDetail,
-                                quantity: value?.value,
-                              })
-                            }}
-                            labelField={"name"}
-                            isDropDownText={false}
-                            data_list={props.quantity}
-                            isMultiple={false}
-                          />
+                            <Dropdown
+                              dropDownMainStyle={styles.dropdownContainer}
+                              dropDownLabelText={'Quantity'}
+                              placeholder={props?.selectedPlaceholder?.quantity}
+                              renderSelectedItem={(value: any) => {
+                                props.setHatDetail({
+                                  ...props.hatDetail,
+                                  quantity: value?.value,
+                                })
+                              }}
+                              labelField={"name"}
+                              isDropDownText={false}
+                              data_list={props.quantity}
+                              isMultiple={false}
+                            />
                           </View>
                         </View>
                         <RNTextInput
@@ -353,7 +371,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                           textStylelabel={{ color: colors.commonGreyColor }}
                           textInputContainer={{ color: colors.blackCommonColor }}
                         />
-                        
+
                         <View style={styles.boxContainer}>
                           {props?.params?.navType == "UpdateList" ?
                             <>

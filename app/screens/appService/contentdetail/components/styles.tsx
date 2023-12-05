@@ -22,11 +22,13 @@ const styles = StyleSheet.create({
   secondContainer: {
     flex: 5.2,
     backgroundColor: colors.primaryThemeGradient,
-    paddingHorizontal: verticalScale(20)
   },
   imageSliderContainer: {
     height: verticalScale(350),
     width: DimensionsScale.width
+  },
+  mainContentContainer: {
+    paddingHorizontal: verticalScale(20),
   },
   overlay: {
     position: 'absolute',
@@ -35,9 +37,9 @@ const styles = StyleSheet.create({
     left: 0,
   },
   container: {
-    height: verticalScale(350),
-    width: DimensionsScale.width,
     backgroundColor: colors.secondaryThemeColor,
+    width: DimensionsScale.width,
+    // marginHorizontal:20
   },
   contentTxt: {
     fontSize: verticalScale(18),
@@ -57,15 +59,15 @@ const styles = StyleSheet.create({
     bottom: verticalScale(10),
     alignItems: 'flex-end',
     justifyContent: 'center',
-    right: verticalScale(20)
+    right: verticalScale(0)
   },
   heartContainer: {
     height: 10,
     width: '100%',
     position: 'absolute',
     flexDirection: 'row',
-    top: verticalScale(20),
-    right: verticalScale(50),
+    top: verticalScale(30),
+    right: verticalScale(30),
     alignItems: 'center',
     justifyContent: 'flex-end',
   },
@@ -94,9 +96,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.light,
     fontSize: verticalScale(14),
     color: colors.blackCommonColor
-  },
-  mainContentContainer: {
-    paddingHorizontal: verticalScale(0)
   },
   priceNameView: {
     flexDirection: 'row',
@@ -213,7 +212,6 @@ const styles = StyleSheet.create({
   addToCartContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: verticalScale(30)
   },
   sellerProfileButton: {
     width: verticalScale(120),

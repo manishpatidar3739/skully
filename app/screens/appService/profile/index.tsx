@@ -285,7 +285,6 @@ const Profile = () => {
   }, [isFocused, authData]);
 
   async function handleList() {
-    console.log(" ---------------------------------------- handle lsit -------------------------------")
     try {
       const header = {
         'Content-Type': 'application/json',

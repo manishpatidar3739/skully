@@ -69,7 +69,7 @@ const ContentDetail = (props: any) => {
         <TouchableOpacity>
           {contentData?.attributes?.available ? 
             <></>:
-            <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: verticalScale(30), bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
+            <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: 0, bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
               <View style={styles.statusTextViewStyle}>
                 <Text style={styles.statusTextStyle}>{'Sold'}</Text>
               </View>
@@ -157,8 +157,6 @@ const ContentDetail = (props: any) => {
           setIsLoading(false);
         }
         const purchaseReceiptRes = await apiCall('GET', apiEndPoints.PURCHASE_RECEIPT_LIST  + `${params?.id}/sales` , null, header);
-        console.log("PURCHASE_RECEIPT_LIST purchaseReceiptRes:", purchaseReceiptRes)
-
         if (purchaseReceiptRes.status == 200) {
           setIsLoading(false)
           setPurchaseReceiptList(purchaseReceiptRes?.data?.data)

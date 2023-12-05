@@ -57,11 +57,10 @@ const OtherUserProfile = (props: any) => {
   };
   const isFocused = useIsFocused();
   const ID = params?.navigation_type == 'fromContentDetail' ? params?.data?.attributes?.uploaded_by?.id : params?.data?.id;
-  console.log("🚀 ~ file: index.tsx:60 ~ OtherUserProfile ~ ID:", ID)
 
   useEffect(() => {
     handleOtherUserData()
-  }, [isFocused]);
+  }, [isFocused,params]);
 
   async function handleOtherUserData() {
     try {

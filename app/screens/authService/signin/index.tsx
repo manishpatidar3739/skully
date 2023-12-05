@@ -88,6 +88,7 @@ const SignInLogin = ({ navigation }: any) => {
   };
 
   async function handleGoogleLoginApi(userInfo: any) {
+    const deviceToken: any = await AsyncStorage.getItem('DeviceToken');
     // setLoading(true);
     try {
       try {
@@ -100,6 +101,7 @@ const SignInLogin = ({ navigation }: any) => {
           },
           "id_token": userInfo?.idToken,
           "provider": "google",
+          "device_id": JSON.parse(deviceToken)
         }
         const header = {
           'Content-Type': 'application/json',
@@ -141,6 +143,7 @@ const SignInLogin = ({ navigation }: any) => {
   };
 
   async function handleAppleLoginApi(userInfo: any) {
+    const deviceToken: any = await AsyncStorage.getItem('DeviceToken');
     const decodedToken: any = jwt_decode(userInfo?.identityToken);
     // Access user information from the decoded token
     const email = decodedToken.email; // Email
@@ -154,6 +157,7 @@ const SignInLogin = ({ navigation }: any) => {
             "profile_picture_url": null,
             "name": userInfo?.fullName?.givenName ? userInfo?.fullName?.givenName + ' ' + userInfo?.fullName?.familyName : null,
           },
+          "device_id": JSON.parse(deviceToken),
           "id_token": userInfo?.identityToken,
           "provider": "apple",
         }

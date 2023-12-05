@@ -151,10 +151,10 @@ const ContentDetailView = (props: ContentDetailInterface) => {
               />
             </View> */}
             <Image style={styles.borderStyles} source={LINE_IMAGE} />
-            {
-              props.isLoading ?
+
+            {props.isLoading ?
                 <></> :
-                props?.contentData?.attributes?.available ? <>
+                props?.contentData?.attributes?.available && <>
                   <View style={styles.addToCartContainer}>
                     {props?.isAddedToCart ?
                       <Button
@@ -178,14 +178,17 @@ const ContentDetailView = (props: ContentDetailInterface) => {
                       onPress={props.handleBuyNow}
                     />
                   </View>
-                </> :
-                props.purchaseReceiptList.length > 0 &&
-                  <Button
-                    buttonText={'Purchase Receipt'}
-                    style={styles.buttonStyle}
-                    onPress={props.handlePurchaseReceipt}
-                  />
+                </>
             }
+            {props.isLoading ?
+              <></> :
+              props?.contentData?.attributes?.my_purchased_quantity > 0 &&
+              <Button
+                buttonText={'Purchase Receipt'}
+                style={[styles.buttonStyle, { alignSelf: 'center' }]}
+                onPress={props.handlePurchaseReceipt}
+              />}
+
           </View>
         </ScrollView>
       </View>

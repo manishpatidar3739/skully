@@ -24,6 +24,7 @@ interface ImageGridInterface {
 }
 
 const ImageGridView = (props: ImageGridInterface) => {
+
   return (
     <View style={styles.mainContainer}>
       <View style={styles.imageHeaderContainer}>
@@ -44,29 +45,29 @@ const ImageGridView = (props: ImageGridInterface) => {
         </TouchableOpacity>
       </View>
       <View style={styles.imageSecondContainer}>
-      {props?.fetchLoader ?
-                  <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-                    <AnimatedLottieView
-                      style={{ width: 120, height: 120 }}
-                      source={IMAGE_GRID_LOADER} autoPlay loop />
-                  </View>
-                  :  <FlatList
-          data={props.formatData(props.photosList, 3)}
-          style={styles.containerImageGrid}
-          renderItem={props.renderImageGridItem}
-          numColumns={3}
-          onEndReached={props.handleFetchPhotos}
-          ListFooterComponent={props.renderFooter}
-          ListEmptyComponent={() => {
-            return (
-              <View>
-               
+        {props?.fetchLoader ?
+          <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+            <AnimatedLottieView
+              style={{ width: 120, height: 120 }}
+              source={IMAGE_GRID_LOADER} autoPlay loop />
+          </View>
+          : <FlatList
+            data={props.formatData(props.photosList, 3)}
+            style={styles.containerImageGrid}
+            renderItem={props.renderImageGridItem}
+            numColumns={3}
+            onEndReached={props.handleFetchPhotos}
+            ListFooterComponent={props.renderFooter}
+            ListEmptyComponent={() => {
+              return (
+                <View>
+
                   <Text style={{ fontFamily: fonts.light, textAlign: 'center', paddingTop: verticalScale(30) }}>There is no image in gallery</Text>
-                
-              </View>
-            )
-          }}
-        />}
+
+                </View>
+              )
+            }}
+          />}
       </View>
       <View style={styles.footerContainer}>
         <View style={{ flex: 3.5 }}>

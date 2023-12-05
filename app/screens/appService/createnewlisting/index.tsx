@@ -27,6 +27,7 @@ import Modal from "react-native-modal";
 import Button from "../../../components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
+import moment from 'moment';
 
 const CreateNewListingScreen = (props: any) => {
   const params = props?.route?.params
@@ -108,11 +109,6 @@ const CreateNewListingScreen = (props: any) => {
   }, [])
 
   async function handleCreateNewListing(title: any, description: any, price: any, value: any) {
-    const newPictureArray = uploadImageList?.map((item: any) => ({
-      uri: item.node?.image?.uri,
-      name: 'profile_image.jpg',
-      type: item.node?.type,
-    }));
     try {
       const header = {
         accept: 'application/json',
@@ -135,14 +131,29 @@ const CreateNewListingScreen = (props: any) => {
       formdata.append("hat[title]", title)
       formdata.append("hat[available_quantity]", hatDetail?.quantity)
       otherOptionValue && formdata.append("hat[other]", otherOptionValue)
+      //@ts-ignore
+      const sortedList: any = uploadImageList.slice().sort((a: any, b: any) => new Date(b.date) - new Date(a.date));
+      const compareDates = (obj1: any, obj2: any) => {
+        const moment1 = moment(obj1.date, 'HH:mm:ss.SSS');
+        const moment2 = moment(obj2.date, 'HH:mm:ss.SSS');
 
+        if (moment1.isAfter(moment2)) {
+          return -1;
+        } else if (moment1.isBefore(moment2)) {
+          return 1;
+        } else {
+          return 0;
+        }
+      };
+      //@ts-ignore
+      const sortedTimeArray = sortedList.sort((a, b) => compareDates(b, a));
       params?.navType == 'UpdateList' ?
         value == 'update' ? '' : formdata.append("hat[publish_status]", value == 'save' ? 'drafted' : 'published')
         :
         formdata.append("hat[publish_status]", 'drafted')
-      for (let i = 0; i < uploadImageList.length; i++) {
+      for (let i = 0; i < sortedTimeArray.length; i++) {
         formdata.append("hat[pictures][]", {
-          uri: uploadImageList[i].node?.image?.uri,
+          uri: sortedTimeArray[i].node?.image?.uri,
           name: 'profile_image.jpg',
           type: Platform.OS == 'android' ? 'image/jpeg' : 'image',
         })
@@ -184,8 +195,6 @@ const CreateNewListingScreen = (props: any) => {
           }
 
           if (value === 'update') {
-            console.log("🚀 ~ file: index.tsx:188 ~ handleCreateNewListing ~ formdata:", formdata)
-
             const resupdate = await apiCall('PUT', apiEndPoints.UPDATE_HAT + params?.data?.id, formdata, header);
             if (resupdate.status == 200) {
               showCustomAlertMessage('Success', 'Listing Updated Successfully', 'success')
@@ -279,7 +288,7 @@ const CreateNewListingScreen = (props: any) => {
           setHatDetail({
             hat_brand_id: matchedBrandItem?.value,
             hat_type_id: matchedStyleItem?.value,
-            hat_color_id: matchedColorItem ?.value,
+            hat_color_id: matchedColorItem?.value,
             hat_size_id: matchedSizeItem?.value,
             hat_condition_id: matchedConditionItem?.value,
             quantity: matchedQuantityItem ? matchedQuantityItem?.value : 1,
@@ -407,6 +416,7 @@ const CreateNewListingScreen = (props: any) => {
   function handleImageSelector(item: any, index: number) {
     const itemsArray: any = [...photosList];
     itemsArray[index].isSelected = !itemsArray[index].isSelected;
+    itemsArray[index].date = moment().format('HH:mm:ss.SSS');
     setPhotosList(itemsArray);
     const data = itemsArray?.filter((val: any) => val.isSelected == true)
     setIsSelectedImages(data);
@@ -508,7 +518,6 @@ const CreateNewListingScreen = (props: any) => {
         setUploadImageList(isSelectedImages);
         setIsImageGrid(false);
       }
-
     }
   };
 

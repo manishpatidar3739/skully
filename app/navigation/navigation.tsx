@@ -351,12 +351,15 @@ const Route = () => {
 
   useEffect(() => {
     // Assume a message-notification contains a "type" property in the data payload of the screen to open
-    messaging().onNotificationOpenedApp(remoteMessage => {
-      console.log(
-        'Notification caused app to open from background state:',
-        remoteMessage.notification,
-      );
-      // navigate("Chat")
+    messaging().onNotificationOpenedApp((remoteMessage:any) => {
+      const result = JSON.parse(remoteMessage?.data?.payload)
+      if (result?.redirect_to == 'sender_profile') {
+        const contentData:any = result;
+        contentData.id = result?.sender_id;
+        navigate("OtherUserProfile", { data: contentData })
+      } else {
+        // navigate("Chat")
+      }
     });
     // Check whether an initial notification is available
     messaging()
@@ -398,14 +401,19 @@ const Route = () => {
 
     // (required) Called when a remote is received or opened, or local notification is opened
     onNotification: function (notification: any) {
-      console.log("NOTIFICATION:", notification);
-      console.log("!notification.userInteraction:", notification.userInteraction)
       if (!notification.userInteraction) {
         // This means the notification was received without being tapped by the user
         // Implement your custom logic for received notifications here
         handleDisplayNotification(notification)
       } else {
-        // navigate("Chat")
+        const result = JSON.parse(notification?.data?.payload)
+        if (result?.redirect_to == 'sender_profile') {
+          const contentData:any = result;
+          contentData.id = result?.sender_id;
+          navigate("OtherUserProfile", { data: contentData })
+        } else {
+          // navigate("Chat")
+        }
       }
 
     },
