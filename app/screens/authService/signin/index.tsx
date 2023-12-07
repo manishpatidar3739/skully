@@ -121,7 +121,7 @@ const SignInLogin = ({ navigation }: any) => {
                 await AsyncStorage.setItem('userData', JSON.stringify(res_google));
                 await setUserData(res_google);
               } else {
-                navigation.push('Signup', { data: userInfo, isGooleProvider: true, isFromProvider: true })
+                navigation.push('Signup', { data: userInfo, isGoogleProvider: true, isFromProvider: true })
               }
             }
           } else {

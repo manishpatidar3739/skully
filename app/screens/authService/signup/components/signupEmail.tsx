@@ -103,9 +103,12 @@ const SignUpView = (props: signUpInterface) => {
                  setFieldTouched,
                }) => (
                  <>
-                   <RNTextInput
+               <View>
+
+               </View>
+               <RNTextInput
                      textName={strings.nameLabel}
-                     editable={true}
+                     editable={props?.params?.isAppleProvider ? false : true}
                      placeholder="Name"
                      keyboardType="default"
                      showLeftImage={true}
@@ -114,9 +117,25 @@ const SignUpView = (props: signUpInterface) => {
                      onChangeText={handleChange('name')}
                      onBlur={handleBlur('name')}
                      error={String(errors.name || undefined)}
+                     mainContainerInput={{ backgroundColor: props?.params?.isAppleProvider ? '#c9c9c725': 'transparent' }}
                      isError={touched.name && errors.name}
                      textInputContainer={{ color: colors.commonWhiteColor }}
                    />
+                 {props?.params?.isAppleProvider && <RNTextInput
+                     textName={strings.Email}
+                     editable={props?.params?.isAppleProvider ? false : true}
+                     placeholder="name@school.edu"
+                     keyboardType="default"
+                     showLeftImage={true}
+                     autoCapitalize="none"
+                     textInputContainer={{ color: colors.commonWhiteColor }}
+                     value={values.email}
+                     onChangeText={handleChange('email')}
+                     onBlur={handleBlur('email')}
+                     mainContainerInput={{ backgroundColor:'#c9c9c725' }}
+                     error={String(errors.email || undefined)}
+                     isError={touched.email && errors.email}
+                   />}
                    <RNTextInput
                      textName={strings.userNameLabel}
                      editable={true}
@@ -154,7 +173,7 @@ const SignUpView = (props: signUpInterface) => {
                          width: '100%',
                        }}
                      /> */}
-                   <RNTextInput
+                 {props?.params?.isGoogleProvider &&  <RNTextInput
                      textName={strings.Email}
                      editable={true}
                      placeholder="name@school.edu"
@@ -165,9 +184,10 @@ const SignUpView = (props: signUpInterface) => {
                      value={values.email}
                      onChangeText={handleChange('email')}
                      onBlur={handleBlur('email')}
+                     mainContainerInput={{ }}
                      error={String(errors.email || undefined)}
                      isError={touched.email && errors.email}
-                   />
+                   />}
                    <View style={styles.mobileMainContainer}>
                      <Text style={styles.mobileNumberlabel}>{strings.mobileNumberLabel}</Text>
                      <View style={[styles.mainMobileContain,{borderColor:touched.mobileNumber && errors.mobileNumber ? colors.commonRedColor : colors.commonWhiteColor}]}>

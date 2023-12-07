@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   descriptionTextStyle: {
     color: colors.commonWhiteColor,
     fontSize: verticalScale(13),
-    fontFamily: fonts.normal,
+    fontFamily: fonts.light,
     textAlign: 'center',
     paddingVertical: verticalScale(20),
     paddingTop: verticalScale(5)

@@ -47,10 +47,10 @@ const SignUp = (props: any) => {
     if (params?.isAppleProvider) {
         decodedToken = jwt_decode(params?.data?.identityToken ? params?.data?.identityToken : '');
         email = decodedToken?.email; // Email
-        name = params?.data?.fullName?.givenName ? params?.data?.fullName?.givenName + ' ' + params?.data?.fullName?.familyName : ""; // Email
+        name = params?.data?.fullName?.givenName ? params?.data?.fullName?.givenName + ' ' + params?.data?.fullName?.familyName : email.split('@')[0]; // Email
         trimmedEmail = email ? email.split('@')[0] : "";
     }
-    if (params?.isGooleProvider) {
+    if (params?.isGoogleProvider) {
         email = params?.data?.user?.email; // Email
         name = params?.data?.user?.name; // Email
         trimmedEmail = params?.data?.user?.email ? params?.data?.user?.email.split('@')[0] : null;
@@ -210,7 +210,7 @@ const SignUp = (props: any) => {
                 }
 
                 let res: any;
-                if (params?.isGooleProvider) {
+                if (params?.isGoogleProvider) {
                     res = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
                     if (res.status == 200) {
                         setLoading(false);

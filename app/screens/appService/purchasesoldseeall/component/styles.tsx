@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   },
   tabTextStyle: {
     fontSize: verticalScale(17),
-    fontFamily: fonts.normal
+    fontFamily: fonts.light
   },
   imageMainContain: {
     height: DimensionsScale.width * 0.3 - verticalScale(10),
