@@ -121,6 +121,7 @@ const styles = StyleSheet.create({
     height: 1.2,
     marginHorizontal: verticalScale(20),
     marginVertical: verticalScale(20),
+    marginTop: 10,
     top: 10
   },
   priceDetailContainer: {
@@ -240,7 +241,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(14),
     color: colors.blackCommonColor,
     width: verticalScale(120),
-    textTransform:'capitalize'
+    textTransform: 'capitalize'
   },
   chatTextStyle: {
     fontSize: verticalScale(14),
@@ -260,7 +261,7 @@ const styles = StyleSheet.create({
     width: '90%',
     height: verticalScale(120),
     marginVertical: verticalScale(20),
-    marginHorizontal:verticalScale(20),
+    marginHorizontal: verticalScale(20),
     alignSelf: 'center'
   },
   buttonContainer: {
@@ -303,7 +304,7 @@ const styles = StyleSheet.create({
   qtyTextStyle: {
     fontFamily: fonts.light,
     fontSize: verticalScale(11),
-    color:colors.blackCommonColor
+    color: colors.blackCommonColor
   },
   dropDownArrow: {
     width: verticalScale(7),
@@ -313,7 +314,7 @@ const styles = StyleSheet.create({
   invoiceTextStyle: {
     fontFamily: fonts.light,
     fontSize: verticalScale(13),
-    color:colors.primaryRedColor
+    color: colors.primaryRedColor
   }
 
 });

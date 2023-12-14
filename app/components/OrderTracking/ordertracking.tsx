@@ -23,7 +23,7 @@ export default function TrackingStatus(props: any) {
     return (
         <View style={styles.container}>
             <View style={styles.statusContainer}>
-                <View style={styles.line}>
+                <View style={[styles.line, { height: props?.hatArray?.length > 0 && props?.hatArray[0]?.attributes?.shipping_provider_name ? '70%' : '90%' }]}>
                     <View style={[styles.activeLine, {}]} />
                 </View>
                 {status.map((status, index) => (
@@ -36,8 +36,29 @@ export default function TrackingStatus(props: any) {
                                         { backgroundColor: index <= ordertrackstatus ? colors.greenLabelColor : colors.primaryThemeGradient, borderRadius: 20 },
                                     ]} />
                             </View>
-                            <View style={{ left: verticalScale(30), width: '29%' }}>
-                                <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.blackCommonColor }}>{status.title}</Text>
+                            <View style={{ left: verticalScale(30), width: '32%' }}>
+                                {status.title == 'Shipped' ?
+                                    <>
+                                        <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.blackCommonColor }}>{'Shipped'}</Text>
+                                        {props?.hatArray?.length > 0 && props?.hatArray[0]?.attributes?.shipping_provider_name ?
+                                            <><Text style={{
+                                                fontSize: verticalScale(11),
+                                                color: colors.blackCommonColor,
+                                                textTransform: 'capitalize',
+                                                paddingVertical: 2,
+                                                fontFamily: fonts.light
+                                            }}>Shipping Provider:<Text style={{ fontFamily: fonts.heavy }}> {props?.hatArray?.length > 0 && props?.hatArray[0]?.attributes?.shipping_provider_name}</Text></Text><Text style={{
+                                                fontSize: verticalScale(11),
+                                                color: colors.blackCommonColor,
+                                                textTransform: 'capitalize',
+                                                fontFamily: fonts.light
+                                            }}>Tracking#:<Text style={{ fontFamily: fonts.heavy }}> {props?.hatArray?.length > 0 && props?.hatArray[0]?.attributes?.tracking_number}</Text></Text></> : null
+
+                                        }
+                                    </>
+                                    :
+                                    <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.blackCommonColor }}>{'Ordered & Approved'}</Text>
+                                }
                                 {/* <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), width: DimensionsScale.width / 0.1, color: colors.darkGreyColor }}>23 Nov, 23</Text> */}
                             </View>
                         </View>
@@ -75,7 +96,7 @@ const styles = StyleSheet.create({
     },
     line: {
         width: 4, // Change width to the desired value
-        height: '95%', // Change height to 100%
+        height: '70%', // Change height to 100%
         backgroundColor: colors.secondaryGreyColor,
         position: 'absolute',
         borderRadius: 5,

@@ -316,7 +316,7 @@ const OtherUserProfile = (props: any) => {
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -333,7 +333,7 @@ const OtherUserProfile = (props: any) => {
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -349,7 +349,7 @@ const OtherUserProfile = (props: any) => {
           <TouchableOpacity onPress={() => handleSoldFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
             <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
           </TouchableOpacity>}
-        <Text numberOfLines={1} style={styles.contentMainTitle}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )

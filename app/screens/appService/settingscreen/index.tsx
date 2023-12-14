@@ -27,6 +27,7 @@ const Setting = () => {
     setLogutModal(false)
     setLoading(true);
     setTimeout(async() => {
+      setLoading(false);
       auth.signOut()
       await setUserData(null);
       await setProductData([]);

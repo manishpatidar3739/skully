@@ -107,7 +107,7 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
 
           </View>
           {!props.isLoading && <View style={{ alignItems: 'flex-start', width: '100%', paddingTop: verticalScale(30) }}>
-            <OrderTracking orderstatus={props?.orderDetails?.attributes?.status} />
+            <OrderTracking hatArray={props.hatArray} orderstatus={props?.orderDetails?.attributes?.status} />
           </View>}
 
 

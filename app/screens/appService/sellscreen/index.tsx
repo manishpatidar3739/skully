@@ -343,8 +343,8 @@ const SellScreen = (props: any) => {
             </View>}
           </View>
         </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.item_title}</Text>
-        <Text style={styles.hatPriceStyle} >{item?.attributes?.total_sell_price}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.item_title}</Text>
+        <Text style={styles.hatPriceStyle} >{item?.attributes?.amount}</Text>
       </TouchableOpacity>
     )
   };
@@ -353,7 +353,7 @@ const SellScreen = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -368,7 +368,7 @@ const SellScreen = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -377,7 +377,7 @@ const SellScreen = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(90) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -608,6 +608,7 @@ const SellScreen = (props: any) => {
             setStripeOnBoard(res?.data?.url)
           }
         } catch (error: any) {
+          console.log("🚀 ~ file: index.tsx:613 ~ handleWithdraw ~ error:", error)
           setIsLoadingWebView(false)
           setTermsAndConfitionModal(false)
           showCustomAlertMessage('Error', error.errors[0], 'danger');
