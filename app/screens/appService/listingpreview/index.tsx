@@ -99,6 +99,7 @@ const ListingPreview = (props: any) => {
       try {
         if(params?.isSales){
           const res = await apiCall('GET', apiEndPoints.SALE_HAT_SHOW + `${params?.data?.attributes?.item_id}/sales/${params?.data?.id}`, null, header);
+          console.log("SALE_HAT_SHOW ~ res:", res)
           if (res.status == 200) {
             setIsLoading(false);
             setImageArray(res?.data?.data?.attributes?.item_picture_urls)

@@ -62,7 +62,7 @@ const PurchaseSoldSeeAllView = (props: any) => {
           </View>
           <View style={styles.recentSaleTextContainer}>
             <View style={styles.recentSalesUserView}>
-              <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>{data.status == 'isPurchase' ? 'Buyer' : 'Saler'} - </Text> {item?.attributes?.seller_username}</Text>
+              <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>{data.status == 'isPurchase' ? 'Buyer' : 'Seller'} - </Text> {item?.attributes?.seller_username}</Text>
               <View style={styles.seeAllTextView}>
                 <Text style={styles.paymentSuccessText}>{item?.attributes?.total_sell_price}</Text>
                 <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />

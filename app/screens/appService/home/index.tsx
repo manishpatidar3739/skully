@@ -62,7 +62,6 @@ const Home = () => {
           setYourLikesLabel(res?.data?.metadata?.section_names?.home_page_your_likes);
         }
       } catch (error: any) {
-        // console.log("🚀 ~ file: index.tsx:64 ~ handleList ~ error:", error)
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
@@ -183,7 +182,7 @@ const Home = () => {
             <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handlePopularFvrt(index, item.id, true)}>
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -201,7 +200,7 @@ const Home = () => {
               <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
             </TouchableOpacity>}
         </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )

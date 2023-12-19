@@ -45,7 +45,7 @@ const ReportProblemScreen = (props: any) => {
             onChangeText={(e) => props.handleReportUserComment(e)}
             value={props.reportUserText}
             multiline={true}
-            placeholder="Briefly explain what happened or what’s not working not working"
+            placeholder="Briefly explain what happened or what’s not working"
             keyboardType="default"
             notValidWithFormik={true}
           />

@@ -43,37 +43,42 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
           {props.params.isSales ?
             <>
               <View style={styles.container}>
-               <FlatList
-                    ref={props.flatListRef}
-                    onViewableItemsChanged={props.onViewRef.current}
-                    viewabilityConfig={props.viewConfigRef.current}
-                    data={props?.imageArray?.length > 0 ? props?.imageArray : [{}]}
-                    renderItem={({ item, index }) => props.renderItem(item, index)}
-                    keyExtractor={(item, index) => index.toString()}
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    pagingEnabled
-                    onScroll={Animated.event(
-                      [
-                        {
-                          nativeEvent: {
-                            contentOffset: {
-                              x: props.scrollX,
-                            },
+                <FlatList
+                  ref={props.flatListRef}
+                  onViewableItemsChanged={props.onViewRef.current}
+                  viewabilityConfig={props.viewConfigRef.current}
+                  data={props?.imageArray?.length > 0 ? props?.imageArray : [{}]}
+                  renderItem={({ item, index }) => props.renderItem(item, index)}
+                  keyExtractor={(item, index) => index.toString()}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  pagingEnabled
+                  onScroll={Animated.event(
+                    [
+                      {
+                        nativeEvent: {
+                          contentOffset: {
+                            x: props.scrollX,
                           },
                         },
-                      ],
-                      { useNativeDriver: false }
-                    )} /><View style={styles.indicatorContainer}>
-                      <View style={styles.currentIndexView}>
-                        <Text style={styles.currentIndexLabel}>{props?.currentIndex + 1}/{props?.imageArray?.length}</Text>
-                      </View>
-                    </View>
+                      },
+                    ],
+                    { useNativeDriver: false }
+                  )} /><View style={styles.indicatorContainer}>
+                  <View style={styles.currentIndexView}>
+                    <Text style={styles.currentIndexLabel}>{props?.currentIndex + 1}/{props?.imageArray?.length}</Text>
+                  </View>
+                </View>
               </View>
               <View style={styles.mainContentContainer}>
                 <View style={styles.priceNameView}>
-                  <Text style={[styles.capNameText, { width: verticalScale(230) }]}>{props?.saleHatDetail?.attributes?.item_title}</Text>
-                  <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.saleHatDetail?.attributes?.total_sell_price}</Text>
+                  <View>
+                    <Text style={[styles.capNameText, { width: verticalScale(230) }]}>{props?.saleHatDetail?.attributes?.item_title}</Text>
+                    {props?.saleHatDetail?.attributes?.shipping_amount ? <Text style={[styles.sizeTextStyle, { paddingTop: 10 }]}>Shipping Price: {props?.saleHatDetail?.attributes?.shipping_amount}</Text>:null}
+                  </View>
+                  <View>
+                    <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.saleHatDetail?.attributes?.amount}</Text>
+                  </View>
                 </View>
                 <View style={{ paddingVertical: verticalScale(10) }}>
                   <Text style={[styles.currentIndexLabel, { color: colors.secondaryTabColor }]} >

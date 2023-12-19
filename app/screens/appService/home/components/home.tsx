@@ -99,7 +99,7 @@ const HomeView = (props: HomeViewInterface) => {
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               {props?.mostPopular?.length > 0 && <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>{props?.mostPopularLabel}</Text>
-                <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular,props?.mostPopularLabel)} style={styles.seeAllContainer}>
+                <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular, props?.mostPopularLabel)} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                 </TouchableOpacity>
@@ -126,13 +126,14 @@ const HomeView = (props: HomeViewInterface) => {
 
                 </View>
                 :
-                <View style={{ alignItems: props?.mostPopular.length > 2 ? 'center' : 'flex-start', paddingHorizontal: verticalScale(20) }}>
+                <View style={{ alignItems: props?.mostPopular.length > 2 ? 'center' : 'flex-start',paddingHorizontal: Platform.OS === 'ios' ? verticalScale(0) : verticalScale(20) }}>
                   <FlatList
                     data={props?.mostPopular?.slice(0, 6)}
                     extraData={props?.mostPopular}
                     showsHorizontalScrollIndicator={false}
                     keyExtractor={(_item, index) => `_key${index.toString()}`}
                     renderItem={props.handleMostPopularHats}
+                    contentContainerStyle={{ paddingHorizontal: Platform.OS === 'ios' ?  verticalScale(20): 0 }}
                     numColumns={3}
                   />
                 </View>

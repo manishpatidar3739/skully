@@ -108,7 +108,6 @@ const SignInLogin = ({ navigation }: any) => {
         }
         try {
           const res_google = await apiCall('POST', apiEndPoints.GOOGLE_APPLE_SIGNIN, google_data, header);
-          console.log(" res_google GOOGLE_APPLE_SIGNIN:", res_google)
 
           if (res_google.status == 200) {
             if (res_google?.data?.data?.attributes?.user_persisted_with_different_provider) {

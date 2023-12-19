@@ -46,7 +46,6 @@ const AddBankAccountScreen = (props: any) => {
     //         accountHolderType: 'Individual'
     //     })
     //         .then(result => {
-    //             console.log("createBankAccountToken ~ result:", result)
     //         })
     //         .catch(error => {
     //             console.error(error);
@@ -80,8 +79,6 @@ const AddBankAccountScreen = (props: any) => {
     };
 
     async function handleBankData(bankholdername: any, bankname: any, accountnumber: any, ifsccode: any) {
-        console.log("bankholdername:", bankholdername, bankname, accountnumber, ifsccode)
-        console.log("accountType", getAccountName(accountType))
         setIsLoading(true);
         try {
             try {

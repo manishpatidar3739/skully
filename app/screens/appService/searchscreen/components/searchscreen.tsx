@@ -48,7 +48,7 @@ const SearchView = (props: SearchViewInterface) => {
       </View>
       <View style={styles.secondContainer}>
         <View style={{ paddingHorizontal: verticalScale(20) }}>
-          {props?.isLoading ? ( <SkeletonPlaceholder borderRadius={4}>
+          {props?.isLoading ? (<SkeletonPlaceholder borderRadius={4}>
             <View style={[styles.mainInputContainer, { marginTop: verticalScale(20), marginBottom: verticalScale(10), marginHorizontal: 5 }]} />
           </SkeletonPlaceholder>)
             : <TouchableOpacity style={{}} onPress={props.handleSearchBar}>
@@ -88,7 +88,7 @@ const SearchView = (props: SearchViewInterface) => {
                 contentContainerStyle={styles.flatListContentStyle}
                 renderItem={() => {
                   return (
-                     <SkeletonPlaceholder borderRadius={4}>
+                    <SkeletonPlaceholder borderRadius={4}>
                       <TouchableOpacity style={styles.listContain}>
                         <View style={styles.imageMainContain}>
                           <View style={styles.mainHatImageStyle} />
@@ -107,7 +107,7 @@ const SearchView = (props: SearchViewInterface) => {
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
                   renderItem={props.handleSuggestedForYou}
                   numColumns={3}
-                  contentContainerStyle={styles.flatListContentStyle}
+                  contentContainerStyle={[styles.flatListContentStyle, { paddingHorizontal: Platform.OS === 'ios' ? 0 : verticalScale(20) }]}
                 />
               </View>
             }
@@ -128,7 +128,7 @@ const SearchView = (props: SearchViewInterface) => {
                 columnWrapperStyle={{ justifyContent: 'space-between', paddingHorizontal: verticalScale(20) }}
                 renderItem={() => {
                   return (
-                     <SkeletonPlaceholder borderRadius={4}>
+                    <SkeletonPlaceholder borderRadius={4}>
                       <TouchableOpacity style={styles.lookinForNewMainContain}>
                         <View style={styles.hatImageLookingFor} />
                         <View style={styles.mainContainerLookingOffer} />
@@ -167,7 +167,7 @@ const SearchView = (props: SearchViewInterface) => {
                 contentContainerStyle={styles.flatListContentStyle}
                 renderItem={() => {
                   return (
-                     <SkeletonPlaceholder borderRadius={4}>
+                    <SkeletonPlaceholder borderRadius={4}>
                       <TouchableOpacity style={styles.listContain}>
                         <View style={styles.imageMainContain}>
                           <View style={styles.mainHatImageStyle} />

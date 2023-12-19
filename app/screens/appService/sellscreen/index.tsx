@@ -20,15 +20,18 @@ import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { WebView } from 'react-native-webview';
 import { useAuth } from "../../../contexts/Auth";
+import { showMessage } from "react-native-flash-message";
 
 const SellScreen = (props: any) => {
   const params = props?.route?.params;
   const navigation: any = useNavigation();
   const [selectedTab, setSelectedTab] = useState(1);
+  const [isWithdraw, setWithDrawWarning] = useState(false);
   const [isTermsAndCondition, setIsTermsAndCondition] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [soldItemLabel, setSoldItemLabel] = useState('');
   const [activeLisitingLabel, setActiveLisitingLabel] = useState('');
+  const [withdrawMessage, setWithdrawMessage] = useState('');
   const [draftListingLabel, setDraftListingLabel] = useState('');
   const { userData, setUserData, setIsGuest }: any = useContext(UserContext);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
@@ -343,7 +346,7 @@ const SellScreen = (props: any) => {
             </View>}
           </View>
         </View>
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.item_title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.item_title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.amount}</Text>
       </TouchableOpacity>
     )
@@ -353,7 +356,7 @@ const SellScreen = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -368,7 +371,7 @@ const SellScreen = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -377,7 +380,7 @@ const SellScreen = (props: any) => {
     return (
       <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(120) }]}>{item?.attributes?.title}</Text>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
       </TouchableOpacity>
     )
@@ -477,7 +480,7 @@ const SellScreen = (props: any) => {
         </View>
         <View style={styles.recentSaleTextContainer}>
           <View style={styles.recentSalesUserView}>
-            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Saler - </Text> {item?.attributes?.seller_username}</Text>
+            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Seller - </Text> {item?.attributes?.seller_username}</Text>
             <View style={styles.seeAllTextView}>
               <Text style={styles.paymentSuccessText}>{item?.attributes?.total_sell_price}</Text>
               <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
@@ -603,17 +606,42 @@ const SellScreen = (props: any) => {
         }
         try {
           const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);
-          if (res.status == 200) {
+          if (res?.data?.success === true) {
             setIsLoadingWebView(false)
             setStripeOnBoard(res?.data?.url)
+          } else {
+            setWebViewModal(false);
+            // showCustomAlertMessage('Error', res?.data.errors[0], 'danger',"bottom");
+
+            // showMessage({
+            //   message: 'Warning',
+            //   description: res?.data.errors[0],
+            //   type: 'warning',
+            //   position: 'bottom',
+            //   duration: 4500,
+            //   textStyle: { textAlign: 'left' },
+            //   titleStyle: { textAlign: 'left' },
+            //   color: '#FFFFFF',
+            //   animated: true,
+            //   style: [{
+            //     height: verticalScale(150)
+            //   }]
+            // });
+
+            setTimeout(() => {
+              setWithDrawWarning(true);
+              setWithdrawMessage(res?.data.errors[0]);
+            }, 1500);
+            setIsLoading(false)
           }
         } catch (error: any) {
-          console.log("🚀 ~ file: index.tsx:613 ~ handleWithdraw ~ error:", error)
+          setWebViewModal(false);
           setIsLoadingWebView(false)
           setTermsAndConfitionModal(false)
           showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
+        setWebViewModal(false);
         setIsLoadingWebView(false)
         setTermsAndConfitionModal(false)
         console.log("error:", error)
@@ -677,6 +705,10 @@ const SellScreen = (props: any) => {
       console.log("error", error);
     }
   }
+
+  const handleLinkPress = (url:any) => {
+    Linking.openURL(url);
+  };
 
   return (
     <View style={{ flex: 1 }}>
@@ -804,6 +836,35 @@ const SellScreen = (props: any) => {
               source={{ uri: stripeOnBoard }} style={{ flex: 1 }} />}
         </View>
       </Modal>
+
+      <Modal
+      isVisible={isWithdraw}
+      onBackdropPress={() => setWithDrawWarning(false)}
+      style={{ margin: 0, justifyContent: 'flex-end' }}
+    >
+      <View style={{ height: 140, width: '100%', justifyContent: 'flex-end' }}>
+        <View style={{ height: '100%', backgroundColor: '#FF5733', paddingHorizontal: 20, paddingTop: 10 }}>
+          <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(15), color: 'white' }}>
+            {withdrawMessage.split(' ').map((word, index, array) => {
+              const isLink = word.startsWith('https://') || word.startsWith('http://');
+              return (
+                <React.Fragment key={index}>
+                  {isLink ? (
+                    <TouchableOpacity onPress={() => handleLinkPress(word)} activeOpacity={0.7}>
+                      <Text style={{ color: '#d4ca48', textDecorationLine: 'underline' }}>{word}</Text>
+                    </TouchableOpacity>
+                  ) : (
+                    <Text>{word}</Text>
+                  )}
+                  {index < array.length - 1 && <Text> </Text>}
+                </React.Fragment>
+              );
+            })}
+          </Text>
+        </View>
+      </View>
+    </Modal>
+
 
     </View>
   );

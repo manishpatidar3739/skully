@@ -65,7 +65,6 @@ const SignUp = (props: any) => {
         date: "",
         mobileNumber: "",
     });
-    console.log("🚀 ~ file: index.tsx:202 ~ handleContinue ~ registrationData:", registrationData)
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
