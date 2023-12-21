@@ -141,6 +141,7 @@ const isFocused = useIsFocused()
       }
       try {
         const res = await apiCall('POST', apiEndPoints.WITHDRAWL_REQUEST, data, header);
+        console.log("WITHDRAWL_REQUEST handleWithdrawAmount ~ res:", res)
         if (res?.data?.success == true) {
           setWithdrawalAmt('');
           handleList(0);

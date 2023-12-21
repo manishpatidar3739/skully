@@ -608,7 +608,7 @@ const SellScreen = (props: any) => {
           const res = await apiCall('POST', apiEndPoints.STRIPE_WITHDRAW, null, header);
           if (res?.data?.success === true) {
             setIsLoadingWebView(false)
-            setStripeOnBoard(res?.data?.url)
+            setStripeOnBoard(res?.data?.data?.url)
           } else {
             setWebViewModal(false);
             // showCustomAlertMessage('Error', res?.data.errors[0], 'danger',"bottom");
@@ -627,10 +627,9 @@ const SellScreen = (props: any) => {
             //     height: verticalScale(150)
             //   }]
             // });
-
             setTimeout(() => {
               setWithDrawWarning(true);
-              setWithdrawMessage(res?.data.errors[0]);
+              setWithdrawMessage(res?.data?.errors[0]);
             }, 1500);
             setIsLoading(false)
           }
@@ -638,7 +637,7 @@ const SellScreen = (props: any) => {
           setWebViewModal(false);
           setIsLoadingWebView(false)
           setTermsAndConfitionModal(false)
-          showCustomAlertMessage('Error', error.errors[0], 'danger');
+          showCustomAlertMessage('Error', error?.errors[0], 'danger');
         }
       } catch (error: any) {
         setWebViewModal(false);
@@ -679,6 +678,38 @@ const SellScreen = (props: any) => {
     }
   };
 
+  async function handleOnBoardingProcess() {
+    try {
+      const header = {
+        "Content-Type": "multipart/form-data",
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
+      }
+      const res = await apiCall('POST', apiEndPoints.ONBOARDING_PROCESS, null, header);
+      console.log("ONBOARDING_PROCESS handleOnBoardingProcess ~ res:", res)
+      if (res.status == 200) {
+        if (res.data.has_stripe_onboarding_completed) {
+          setWebViewModal(false);
+          navigation.navigate("PayoutScreen")
+        } else {
+          setWebViewModal(false);
+          setTimeout(() => {
+            setTimeout(() => {
+              setWithDrawWarning(true);
+              setWithdrawMessage('First complete onboarding process by signing into https://dashboard.stripe.com/login');
+            }, 1500);
+          }, 1000);
+        }
+      }
+    } catch (error: any) {
+      setWebViewModal(false);
+      setIsLoadingWebView(false)
+      setTermsAndConfitionModal(false)
+      showCustomAlertMessage('Error', error?.errors[0], 'danger');
+    }
+  }
+
   async function handleStripeResponse(params: any) {
     // Regular expression to match the 'status' parameter
     try {
@@ -689,8 +720,9 @@ const SellScreen = (props: any) => {
           const status = match[1];
           if (status) {
             if (status == "return") {
-              setWebViewModal(false);
-              navigation.navigate("PayoutScreen")
+              handleOnBoardingProcess();
+
+
             } else {
               setWebViewModal(false);
               showCustomAlertMessage('Error', 'Link has been expired, Please restart the process', 'danger');
@@ -706,7 +738,7 @@ const SellScreen = (props: any) => {
     }
   }
 
-  const handleLinkPress = (url:any) => {
+  const handleLinkPress = (url: any) => {
     Linking.openURL(url);
   };
 
@@ -838,32 +870,32 @@ const SellScreen = (props: any) => {
       </Modal>
 
       <Modal
-      isVisible={isWithdraw}
-      onBackdropPress={() => setWithDrawWarning(false)}
-      style={{ margin: 0, justifyContent: 'flex-end' }}
-    >
-      <View style={{ height: 140, width: '100%', justifyContent: 'flex-end' }}>
-        <View style={{ height: '100%', backgroundColor: '#FF5733', paddingHorizontal: 20, paddingTop: 10 }}>
-          <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(15), color: 'white' }}>
-            {withdrawMessage.split(' ').map((word, index, array) => {
-              const isLink = word.startsWith('https://') || word.startsWith('http://');
-              return (
-                <React.Fragment key={index}>
-                  {isLink ? (
-                    <TouchableOpacity onPress={() => handleLinkPress(word)} activeOpacity={0.7}>
-                      <Text style={{ color: '#d4ca48', textDecorationLine: 'underline' }}>{word}</Text>
-                    </TouchableOpacity>
-                  ) : (
-                    <Text>{word}</Text>
-                  )}
-                  {index < array.length - 1 && <Text> </Text>}
-                </React.Fragment>
-              );
-            })}
-          </Text>
+        isVisible={isWithdraw}
+        onBackdropPress={() => setWithDrawWarning(false)}
+        style={{ margin: 0, justifyContent: 'flex-end' }}
+      >
+        <View style={{ height: 140, width: '100%', justifyContent: 'flex-end' }}>
+          <View style={{ height: '100%', backgroundColor: '#FF5733', paddingHorizontal: 20, paddingTop: 10 }}>
+            <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(15), color: 'white' }}>
+              {withdrawMessage.split(' ').map((word, index, array) => {
+                const isLink = word.startsWith('https://') || word.startsWith('http://');
+                return (
+                  <React.Fragment key={index}>
+                    {isLink ? (
+                      <TouchableOpacity onPress={() => handleLinkPress(word)} activeOpacity={0.7}>
+                        <Text style={{ color: '#d4ca48', textDecorationLine: 'underline' }}>{word}</Text>
+                      </TouchableOpacity>
+                    ) : (
+                      <Text>{word}</Text>
+                    )}
+                    {index < array.length - 1 && <Text> </Text>}
+                  </React.Fragment>
+                );
+              })}
+            </Text>
+          </View>
         </View>
-      </View>
-    </Modal>
+      </Modal>
 
 
     </View>

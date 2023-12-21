@@ -59,6 +59,7 @@ export default {
     REPORT_PROBLEM: '/api/v1/report_a_problems',
     CHECK_USER_AGREEMENT: '/api/v1/seller/hats/check_seller_agreement',
     STRIPE_WITHDRAW: '/api/v1/payments/initiate_seller_onboarding',
+    ONBOARDING_PROCESS: '/api/v1/payments/onboarding_response',
     WITHDRAWL_REQUEST: '/api/v1/payments/withdrawl_request',
     WITHDRAWL_REQUEST_LIST: '/api/v1/seller/withdrawls/withdrawl_requests',
 
