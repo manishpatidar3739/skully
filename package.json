@@ -16,6 +16,7 @@
     "@kesha-antonov/react-native-action-cable": "^1.1.4",
     "@react-native-async-storage/async-storage": "^1.18.1",
     "@react-native-camera-roll/camera-roll": "5.4.0",
+    "@react-native-clipboard/clipboard": "^1.13.1",
     "@react-native-community/cli": "^11.3.7",
     "@react-native-community/clipboard": "^1.5.1",
     "@react-native-community/datetimepicker": "^7.0.1",

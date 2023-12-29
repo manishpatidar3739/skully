@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Button, LayoutAnimation, Platform, StyleSheet, Text, UIManager, View } from 'react-native';
+import { Alert, Button, LayoutAnimation, Platform, StyleSheet, Text, TouchableOpacity, UIManager, View } from 'react-native';
 import { colors } from '../../theme/colors';
 import { verticalScale } from '../../utils/scale';
 import { fonts } from '../../theme/Fonts';
 import { DimensionsScale } from '../../theme/Dimensions';
+import Clipboard from '@react-native-clipboard/clipboard';
+import { showCustomAlertMessage } from '../showAlertMessage';
 
 if (Platform.OS === 'android') {
     if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -19,6 +21,16 @@ export default function TrackingStatus(props: any) {
 
     useEffect(() => {
     }, [props])
+
+    const handleCopyText = async (data: any) => {
+        const textToCopy = data;
+        try {
+            await Clipboard.setString(textToCopy);
+            showCustomAlertMessage('Success', "Copied to Clipboard", 'success');
+        } catch (error) {
+            showCustomAlertMessage('Error', `Error copying text to clipboard: ${error} `, 'danger');
+        }
+    };
 
     return (
         <View style={styles.container}>
@@ -47,13 +59,16 @@ export default function TrackingStatus(props: any) {
                                                 textTransform: 'capitalize',
                                                 paddingVertical: 2,
                                                 fontFamily: fonts.light
-                                            }}>Shipping Provider:<Text style={{ fontFamily: fonts.heavy }}> {props?.hatArray?.length > 0 && props?.hatArray[0]?.attributes?.shipping_provider_name}</Text></Text><Text style={{
-                                                fontSize: verticalScale(11),
-                                                color: colors.blackCommonColor,
-                                                textTransform: 'capitalize',
-                                                fontFamily: fonts.light
-                                            }}>Tracking#:<Text style={{ fontFamily: fonts.heavy }}> {props?.hatArray?.length > 0 && props?.hatArray[0]?.attributes?.tracking_number}</Text></Text></> : null
-
+                                            }}>Shipping Provider:<Text style={{ fontFamily: fonts.heavy }}> {props?.hatArray?.length > 0 && props?.hatArray[0]?.attributes?.shipping_provider_name}</Text></Text>
+                                                <TouchableOpacity onPress={() => handleCopyText(props?.hatArray[0]?.attributes?.tracking_number)}>
+                                                    <Text style={{
+                                                        fontSize: verticalScale(11),
+                                                        color: colors.blackCommonColor,
+                                                        textTransform: 'capitalize',
+                                                        fontFamily: fonts.light
+                                                    }}>Tracking#:<Text style={{ fontFamily: fonts.heavy }}> {props?.hatArray?.length > 0 && props?.hatArray[0]?.attributes?.tracking_number}</Text></Text>
+                                                </TouchableOpacity>
+                                            </> : null
                                         }
                                     </>
                                     :

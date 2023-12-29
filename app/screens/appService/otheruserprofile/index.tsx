@@ -766,20 +766,20 @@ const OtherUserProfile = (props: any) => {
                 </View>
               </View>
               <View style={styles.modalReviewSecondContainer}>
-                <StarRating disable={false} starStyle={{ width: verticalScale(35), height: verticalScale(35), top: verticalScale(20) }} totalStars={5} selectedStars={0} onRate={(e: any) => { setRatingStar(e) }} />
+                <StarRating disable={false} starStyle={{ width: verticalScale(35), height: verticalScale(35), top: verticalScale(45) }} totalStars={5} selectedStars={0} onRate={(e: any) => { setRatingStar(e) }} />
                 <RNTextInput
                   mainContainerInput={[styles.mainInputContainer, { marginTop: verticalScale(30) }]}
                   editable={true}
                   style={[styles.textInputStyle, { height: verticalScale(180), }]}
                   multiline={true}
-                  placeholder="What is comment here....."
+                  placeholder="How was your experience with the seller?"
                   keyboardType="default"
                   textAlignVertical="top"
                   notValidWithFormik={true}
                   onChangeText={(e) => setReviewComment(e)}
                 />
                 <Button
-                  buttonText={strings.sentLabel}
+                  buttonText={"Send"}
                   onPress={handleReviewSent}
                   isButtonDisabled={ratingStar > 0 && reviewComment.length > 0 ? false : true}
                   loading={ratingStar > 0 && reviewComment.length > 0 ? false : true}

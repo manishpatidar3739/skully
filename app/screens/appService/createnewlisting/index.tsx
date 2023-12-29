@@ -246,6 +246,15 @@ const CreateNewListingScreen = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
+  function generateArray(num:any) {
+    const result = [];
+    for (let i = 1; i <= num; i++) {
+      result.push({ name: i });
+    }
+    return result;
+  }
+  
+  // Example usage:
 
 
   async function handleFetchFilterList() {
@@ -264,7 +273,9 @@ const CreateNewListingScreen = (props: any) => {
           const Conditions = res?.data?.filter((val: any) => val.title == 'conditions')
           const Styles = res?.data?.filter((val: any) => val.title == 'types')
           const Brands = res?.data?.filter((val: any) => val.title == 'brands')
-          const QuantityDummyData = [{ name: 1 }, { name: 2 }, { name: 3 }, { name: 4 }, { name: 5 }, { name: 6 }, { name: 7 }, { name: 8 }, { name: 9 }, { name: 10 }]
+          const generatedArray = generateArray(100);
+          const QuantityDummyData = generatedArray;
+          // const QuantityDummyData = [{ name: 1 }, { name: 2 }, { name: 3 }, { name: 4 }, { name: 5 }, { name: 6 }, { name: 7 }, { name: 8 }, { name: 9 }, { name: 10 }]
           const modifiedColorArray = Colors[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedSizesArray = Sizes[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedConditionArray = Conditions[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));

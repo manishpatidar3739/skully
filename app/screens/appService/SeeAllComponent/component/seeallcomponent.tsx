@@ -33,7 +33,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           MainHeadStyle={{textTransform:'none',fontSize:verticalScale(17)}}
           isRightHeaderText={true}
           isGoBack={true}
-          RightImage={props.data.isFilter ? null : ICON_FILTER_ICON}
+          RightImage={null}
           RightImage2={ICON_LIST_ICON}
           RightImage3={ICON_GRID_ICON}
           // onPressRightImage={props.handleFilterModal}
@@ -53,7 +53,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
             marginRight: verticalScale(0),
             tintColor: props.isGridView ? colors.primaryRedColor : colors.blackCommonColor
           }}
-          rightHeaderContainer={{ flex: props.data.isFilter ? 1.5: 2.5 }}
+          rightHeaderContainer={{ flex: 1.5 }}
           HeaderMiddleTxt={{ flex: 3.5 }}
           leftHeaderContainer={{ flex: 1.5 }}
         />
