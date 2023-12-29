@@ -5,7 +5,7 @@ import * as yup from 'yup';
 import strings from "../../../components/locales";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import ImageGridView from "./components/imagegrid";
-import { HAT2_IMAGE, HAT3_IMAGE, HAT6_IMAGE, IMAGE_BG_BLACK, HAT1_IMAGE, HAT5_IMAGE, HAT4_IMAGE, CLOSE_ICON, LINE_IMAGE, CHECKED_TERMS_ICON, UN_CHECKED_TERMS_ICON } from "../../../theme/constantImages";
+import { HAT2_IMAGE, HAT3_IMAGE, HAT6_IMAGE, IMAGE_BG_BLACK, HAT1_IMAGE, HAT5_IMAGE, HAT4_IMAGE, CLOSE_ICON, LINE_IMAGE, CHECKED_TERMS_ICON, UN_CHECKED_TERMS_ICON, CROP_IMAGE } from "../../../theme/constantImages";
 import styles from "./components/styles";
 import { CameraRoll } from "@react-native-camera-roll/camera-roll";
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
@@ -28,6 +28,8 @@ import Button from "../../../components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
 import moment from 'moment';
+import CropSlider from "../../../components/CropSlider/CropSlider";
+// import { CropView } from 'react-native-image-crop-tools';
 
 const CreateNewListingScreen = (props: any) => {
   const params = props?.route?.params
@@ -45,6 +47,7 @@ const CreateNewListingScreen = (props: any) => {
   const [otherOptionValue, setOtherOptionValue] = useState(params?.data?.attributes?.other ? params?.data?.attributes?.other : "");
   const [isTermsAndCondition, setIsTermsAndCondition] = useState(false);
   const [showAttention, setShowAttention] = useState(false);
+  const [cropModal, setCropModal] = useState(false);
 
   const [colorsData, setColorsData] = useState([]);
   const [sizeData, setSizeData] = useState([]);
@@ -246,14 +249,14 @@ const CreateNewListingScreen = (props: any) => {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
-  function generateArray(num:any) {
+  function generateArray(num: any) {
     const result = [];
     for (let i = 1; i <= num; i++) {
       result.push({ name: i });
     }
     return result;
   }
-  
+
   // Example usage:
 
 
@@ -508,27 +511,30 @@ const CreateNewListingScreen = (props: any) => {
       Linking.openSettings();
     }
   };
+  console.log("🚀 ~ file: index.tsx:516 ~ handleImageData ~ isSelectedImages:", isSelectedImages)
 
   function handleImageData() {
     if (isSelectedImages.length > 4) {
       showCustomAlertMessage('Warning', 'Please select up to 4 images ', 'warning', '', 'top', '', 2500, { height: 110 });
     } else {
-      if (params?.data?.attributes?.pictures) {
-        const transformedArray = params?.data?.attributes?.pictures.map((item: any) => ({
-          isSelected: true,
-          node: {
-            image: {
-              uri: item.url,
-            },
-          },
-        }));
-        const combinedArray = isSelectedImages.concat(transformedArray);
-        setUploadImageList(combinedArray);
-        setIsImageGrid(false);
-      } else {
-        setUploadImageList(isSelectedImages);
-        setIsImageGrid(false);
-      }
+      setCropModal(true)
+      // if (params?.data?.attributes?.pictures) {
+      //   const transformedArray = params?.data?.attributes?.pictures.map((item: any) => ({
+      //     isSelected: true,
+      //     node: {
+      //       image: {
+      //         uri: item.url,
+      //       },
+      //     },
+      //   }));
+      //   const combinedArray = isSelectedImages.concat(transformedArray);
+      //   setUploadImageList(combinedArray);
+      //   setIsImageGrid(false);
+      // } else {
+      //   setUploadImageList(isSelectedImages);
+      //   setIsImageGrid(false);
+      // }
+
     }
   };
 
@@ -740,6 +746,55 @@ const CreateNewListingScreen = (props: any) => {
                 </View>
               </>
             }
+          </View>
+        </View>
+      </Modal>
+
+
+      <Modal
+        isVisible={cropModal}
+        style={{ margin: 0 }}
+        onBackdropPress={() => { setCropModal(false) }}
+      >
+        <View style={[styles.deletModalMainContainer, { height: '100%', backgroundColor: colors.blackCommonColor }]}>
+          <View style={{
+            top: verticalScale(20),
+            flex: 0.5,
+            padding: 20,
+            alignItems: 'flex-end',
+          }}>
+            <View style={{ flexDirection: 'row',alignItems:'center' }}>
+              <TouchableOpacity onPress={() => { setCropModal(false) }}>
+                <Image style={{
+                  tintColor: 'white', right: 20, width: verticalScale(25),
+                  height: verticalScale(25)
+                }} source={CROP_IMAGE} />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => { setCropModal(false) }} style={{}}>
+                <Image style={[styles.crossImageStyle, { tintColor: 'white' }]} source={CLOSE_ICON} />
+              </TouchableOpacity>
+            </View>
+
+          </View>
+          <View style={{
+            flex: 5.5,
+            alignItems: 'center',
+            paddingBottom: verticalScale(30),
+            // backgroundColor:'grey'
+          }}>
+
+{/* <CropView
+          sourceUrl={"https://image.shutterstock.com/image-vector/crop-vector-icon-260nw-252711025.jpg"}
+          style={{height:200,width:200}}
+          // ref={cropViewRef}
+          onImageCrop={(res) => console.warn(res)}
+          keepAspectRatio
+          aspectRatio={{width: 16, height: 9}}
+        /> */}
+
+            <CropSlider
+              imageArray={isSelectedImages}
+            />
           </View>
         </View>
       </Modal>

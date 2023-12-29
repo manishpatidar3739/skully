@@ -173,6 +173,7 @@ export const CAMERA_PICKER_ICON = require('../assets/ImagePicker/photo-camera-in
 export const NO_IMAGE_SELECTED = require('../assets/CreateNewListing/noimage.png');
 export const IMAGE_BG_BLACK = require('../assets/CreateNewListing/imagelistfooter.png');
 export const ROCKET_IMAGE = require('../assets/CreateNewListing/rocket.png');
+export const CROP_IMAGE = require('../assets/CreateNewListing/crop.png');
 
 // see all 
 export const ICON_GRID_ICON = require('../assets/SeeAll/Icon-grid.png');

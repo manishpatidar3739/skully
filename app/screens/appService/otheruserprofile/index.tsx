@@ -734,7 +734,7 @@ const OtherUserProfile = (props: any) => {
                 editable={true}
                 style={styles.textInputStyle}
                 multiline={true}
-                placeholder="What is your reason for report?"
+                placeholder="What is your reason for the report?"
                 keyboardType="default"
                 notValidWithFormik={true}
                 onChangeText={(e) => handleReportUserComment(e)}
