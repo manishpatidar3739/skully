@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
 import { RIGHT_ARROW, UN_LIKE_IMAGE, LINE_IMAGE, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
@@ -41,6 +41,8 @@ const SearchScreen = (props: any) => {
   const [filterTabs, setFilterTabs] = useState(1);
   const [cartItemCount, setCartItemCount] = useState(0);
   const [hatTypesLabel, setHatTypesLabel] = useState('');
+  const [currentFilterItem, setCurrentFilterItem] = useState();
+  const [currentFilterIndex, setCurrentFilterIndex] = useState<any>();
   const [recentViewedLabel, setRecentViewedLabel] = useState('');
   const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
   const { authData } = useAuth();
@@ -93,6 +95,8 @@ const SearchScreen = (props: any) => {
         const res = await apiCall('GET', apiEndPoints.FILTER_LIST, null, header);
         if (res.status == 200) {
           setSections(res.data);
+          setCurrentFilterItem(res?.data[0]?.title)
+
         }
       } catch (error: any) {
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -314,7 +318,7 @@ const SearchScreen = (props: any) => {
 
   const handleCheckboxToggle = (sectionIndex: string | number, itemIndex: string | number) => {
     const updatedOptions: any = [...sections];
-    updatedOptions[sectionIndex].data[itemIndex].checked = !updatedOptions[sectionIndex].data[itemIndex].checked;
+    updatedOptions[currentFilterIndex].data[itemIndex].checked = !updatedOptions[currentFilterIndex].data[itemIndex].checked;
     setSections(updatedOptions);
   };
 
@@ -323,7 +327,7 @@ const SearchScreen = (props: any) => {
       <TouchableOpacity activeOpacity={1} onPress={() => handleCheckboxToggle(sectionIndex, index)}>
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: verticalScale(10) }}>
           <Image resizeMode="contain" style={{ width: verticalScale(24), height: verticalScale(24) }} source={item.checked ? CHECKED_BOX : UN_CHECKED_BOX} />
-          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.light, paddingLeft: verticalScale(5), textTransform: 'capitalize' }}>{item.name}</Text>
+          <Text numberOfLines={1} style={{ color: colors.commonWhiteColor, fontFamily: fonts.light, paddingLeft: verticalScale(5), textTransform: 'capitalize' }}>{item.name}</Text>
         </View>
       </TouchableOpacity>
     )
@@ -656,6 +660,11 @@ const SearchScreen = (props: any) => {
     }
   }
 
+  function handleFilterIndex(index: any, item: any) {
+    setCurrentFilterItem(item);
+    setCurrentFilterIndex(index);
+  };
+  const dataArr = sections.filter((value: any) => value?.title === currentFilterItem);
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       {showSearch === 1 &&
@@ -722,7 +731,7 @@ const SearchScreen = (props: any) => {
               </TouchableOpacity>
             </View>
             <View style={styles.modalSecondContainer}>
-              <FlatList
+              {/* <FlatList
                 data={sections}
                 horizontal={false}
                 numColumns={2}
@@ -739,7 +748,31 @@ const SearchScreen = (props: any) => {
                     </View>
                   )
                 }}
-              />
+              /> */}
+              <View style={{ flexDirection: 'row', paddingHorizontal: verticalScale(20) }}>
+                <View style={{ alignItems: 'flex-end' }}>
+                  {sections?.length > 0 && sections?.map((item: any, index: any) => {
+                    const data = item?.data?.filter((value: any) => value.checked === true)
+                    return (
+                      <TouchableOpacity onPress={() => handleFilterIndex(index, item?.title)} style={{ backgroundColor: colors.inputLabelColor, borderWidth: 0.5, paddingVertical: 20, paddingHorizontal: 30, width: '100%' }}>
+                        {renderSectionHeader(item?.title)}
+                        {data?.length > 0 && <View style={{ backgroundColor: colors.primaryRedColor, height: 20, width: 20, alignItems: 'center', justifyContent: 'center', borderRadius: 20, position: 'absolute', top: 20, right: 5 }} >
+                          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(13) }}>{data?.length}</Text>
+                        </View>}
+                      </TouchableOpacity>
+                    )
+                  })}
+                </View>
+                <ScrollView>
+                  {dataArr?.length > 0 && dataArr?.map((item: any, index: any) => {
+                    return (
+                      <View style={{ paddingHorizontal: 20 }}>
+                        {item?.data?.map((val: any, index: any) => handleRenderItem(val, item?.index, index))}
+                      </View>
+                    )
+                  })}
+                </ScrollView>
+              </View>
             </View>
             <View style={styles.buttonContainer}>
               <Button

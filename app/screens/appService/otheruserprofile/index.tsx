@@ -766,11 +766,13 @@ const OtherUserProfile = (props: any) => {
                 </View>
               </View>
               <View style={styles.modalReviewSecondContainer}>
-                <StarRating disable={false} starStyle={{ width: verticalScale(35), height: verticalScale(35), top: verticalScale(45) }} totalStars={5} selectedStars={0} onRate={(e: any) => { setRatingStar(e) }} />
+                <View style={{paddingTop:verticalScale(40)}}>
+                <StarRating disable={false} starStyle={{ width: verticalScale(35), height: verticalScale(35) }} totalStars={5} selectedStars={0} onRate={(e: any) => { setRatingStar(e) }} />
+               </View>
                 <RNTextInput
-                  mainContainerInput={[styles.mainInputContainer, { marginTop: verticalScale(30) }]}
+                  mainContainerInput={[styles.mainInputContainer, { marginTop: verticalScale(0) }]}
                   editable={true}
-                  style={[styles.textInputStyle, { height: verticalScale(180), }]}
+                  style={[styles.textInputStyle, { height: verticalScale(180) }]}
                   multiline={true}
                   placeholder="How was your experience with the seller?"
                   keyboardType="default"
