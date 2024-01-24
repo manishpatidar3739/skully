@@ -66,4 +66,10 @@ export default {
     SALE_HAT_SHOW: '/api/v1/seller/hats/',
     PURCHASE_RECEIPT_LIST: '/api/v1/hats/',
     PEOPLE_SEARCHING: '/api/v1/users',
+
+
+    RECENT_VIEWED_FILTER: '/api/v1/hats/recently_viewed',
+    MOST_LIKED_FILTER: '/api/v1/hats/most_liked_hats',
+    SUGGESTED_FOR_YOU_FILTER: '/api/v1/hats/suggested_for_you',
+    MY_LIKED_FILTER: '/api/v1/hats/my_liked_hats',
 }

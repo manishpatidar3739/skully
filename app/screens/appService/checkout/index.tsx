@@ -322,6 +322,7 @@ const CheckoutScreenView = (props: any) => {
     const roundedNumberString = amount.toFixed(2);
     const roundedNumber = parseFloat(roundedNumberString);
     const hatIDArray = params?.attributes.cart_items.map((item: any) => item.id);
+   
     const result = params?.attributes.cart_items.map((value: any) => {
       const amountString = value.attributes.price;
       const numericString = amountString.replace(/[^0-9.]/g, '');
@@ -334,6 +335,7 @@ const CheckoutScreenView = (props: any) => {
         }
       )
     });
+    
     try {
       const header = {
         'Content-Type': 'application/json',

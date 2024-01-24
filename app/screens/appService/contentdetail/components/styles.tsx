@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primaryThemeGradient,
   },
   imageSliderContainer: {
-    height: verticalScale(350),
+    height: DimensionsScale.width,
     width: DimensionsScale.width
   },
   mainContentContainer: {

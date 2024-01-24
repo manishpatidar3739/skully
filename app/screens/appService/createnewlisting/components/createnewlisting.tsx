@@ -40,6 +40,7 @@ interface CreateNewListingInterface {
 const CreateNewListing = (props: CreateNewListingInterface) => {
   //@ts-ignore
   const sortedList: any = props.uploadImageList.slice().sort((a: any, b: any) => new Date(b.date) - new Date(a.date));
+
   const compareDates = (obj1:any, obj2:any) => {
     const moment1 = moment(obj1.date, 'HH:mm:ss.SSS');
     const moment2 = moment(obj2.date, 'HH:mm:ss.SSS');
@@ -55,6 +56,7 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
   const sortedTimeArray = sortedList.sort((a: any, b: any) => compareDates(b, a));
 
   const [showImageRequiredError, setShowImageRequiredError] = useState(false);
+
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -145,7 +147,6 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                               <View style={styles.uploadSquareContainer}>
                                 <Image resizeMode="contain" style={styles.imageUploadStyle} source={NO_IMAGE_SELECTED} />
                                 <Text style={styles.imageUploadDescripton}>Hint: Please upload your image in 1:1 format</Text>
-                                {/* <Text style={styles.imageUploadDescripton}>Hint: Please upload your Image in size 480x480</Text> */}
                               </View>
                             </View>
                           )

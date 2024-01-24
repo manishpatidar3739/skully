@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingTop: verticalScale(5),
     width: verticalScale(100),
-    textTransform:'capitalize',
+    textTransform: 'capitalize',
   },
   hatPriceStyle: {
     fontSize: verticalScale(15),
@@ -165,7 +165,38 @@ const styles = StyleSheet.create({
     fontFamily: fonts.heavy,
     fontSize: verticalScale(10),
     color: colors.blackCommonColor
-  }
+  },
+  filterSelectedItemContainer: {
+    borderRadius: verticalScale(24),
+    flexDirection: 'row',
+    marginLeft: 5,
+    borderWidth: 1,
+    alignItems: 'center',
+    borderColor: colors.inputLabelColor,
+    height: verticalScale(24),
+    paddingHorizontal: verticalScale(5),
+  },
+  filterSelectedText: {
+    fontFamily: fonts.light,
+    paddingLeft: 4,
+    fontSize: verticalScale(12),
+    color: colors.blackCommonColor
+  },
+  filterFlatListContentStyle: {
+    paddingHorizontal: verticalScale(15),
+  },
+  filterCrossImage: {
+    width: verticalScale(16),
+    height: verticalScale(16)
+  },
+  filterButtonMain: {
+    marginVertical: 0,
+    width: '35%',
+    alignSelf: 'flex-start',
+    paddingVertical: verticalScale(10),
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
 });
 
 export default styles;

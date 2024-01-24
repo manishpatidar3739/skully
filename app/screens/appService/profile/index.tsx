@@ -275,10 +275,11 @@ const Profile = () => {
     navigation.navigate("FollowFollowing", { data: userData?.data?.data, navType: params })
   };
   function handleSeeAll(data: any, title: any) {
-    navigation.navigate("SeeAllScreen", { data: data, title: title })
+    navigation.navigate("SeeAllScreen", { data: data, title: title, notFilteredIcon: true })
   };
 
   const { authData } = useAuth();
+  console.log("🚀 ~ Profile ~ authData:", authData)
 
   useEffect(() => {
     handleList();
@@ -294,6 +295,7 @@ const Profile = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.PROFILE_DATA, null, header);
+        console.log("🚀 ~ handleList ~ res:", res)
         if (res.status == 200) {
           setYourPurchase(res?.data?.data?.attributes?.purchased_hats)
           setSuggestedList(res?.data?.data?.attributes?.suggested_for_you)
@@ -308,9 +310,11 @@ const Profile = () => {
           setPurchasedHatsLabel(res?.data?.metadata?.section_names?.current_user_profile_page_your_purchase)
         }
       } catch (error: any) {
+        console.log("🚀 ~ handleList ~ error:", error)
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
+      console.log("🚀 ~ handleList ~ error:", error)
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };

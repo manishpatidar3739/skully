@@ -418,7 +418,7 @@ const OtherUserProfile = (props: any) => {
   };
 
   function handleSeeAll(data: any, title: any) {
-    navigation.push("SeeAllScreen", { data: data, title: title })
+    navigation.push("SeeAllScreen", { data: data, title: title, notFilteredIcon: true })
   };
 
   function handleReviewNavigation() {

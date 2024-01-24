@@ -14,7 +14,7 @@ import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface SearchViewInterface {
   handleCart: any;
-  handleSeeAll(suggestedForYou: readonly any[] | null | undefined, arg1: string): void;
+  handleSeeAll:any;
   handleSearchBar: ((event: GestureResponderEvent) => void) | undefined;
   recentViewed: any;
   handleRecentViewed: ListRenderItem<any> | null | undefined;
@@ -74,7 +74,7 @@ const SearchView = (props: SearchViewInterface) => {
           <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(0) }]}>
             {props.suggestedForYou.length > 0 && <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>{props?.suggestedForYouLabel}</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, props?.suggestedForYouLabel)} style={styles.seeAllContainer}>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, props?.suggestedForYouLabel, 1)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
               </TouchableOpacity>
@@ -151,7 +151,7 @@ const SearchView = (props: SearchViewInterface) => {
                 <Image style={styles.borderStyles} source={LINE_IMAGE} />
                 <View style={styles.contentTextContainer}>
                   <Text style={styles.contentTitleStyle}>{props?.recentViewedLabel}</Text>
-                  <TouchableOpacity onPress={() => props.handleSeeAll(props.recentViewed, props?.recentViewedLabel)} style={styles.seeAllContainer}>
+                  <TouchableOpacity onPress={() => props.handleSeeAll(props.recentViewed, props?.recentViewedLabel, 2)} style={styles.seeAllContainer}>
                     <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                     <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                   </TouchableOpacity>

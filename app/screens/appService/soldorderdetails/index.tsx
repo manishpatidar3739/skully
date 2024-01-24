@@ -14,6 +14,7 @@ import { BASEURL } from "../../../services/config";
 
 const SoldOrderDetailsScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
+  console.log("🚀 ~ SoldOrderDetailsScreenView ~ userData:", userData)
   const params = props?.route?.params?.data;
   const [hatArray, setHatArray] = useState([]);
   const [orderDetails, setOrderDetails] = useState<any>(null);
@@ -167,14 +168,11 @@ const SoldOrderDetailsScreenView = (props: any) => {
   function handleChangeAddress() {
     navigation.navigate("MyAddressScreen")
   }
-  function handleCheckoutEdit() {
-    navigation.navigate("OtherUserProfile", { data: params?.data })
-  };
   function handleBankDetails() {
     navigation.navigate("BankAccountList")
   };
   function handleUser() {
-    navigation.navigate("Profile")
+    navigation.navigate("OtherUserProfile", { data: orderDetails?.attributes?.purchased_by })
   };
   return (
     <View style={{ flex: 1 }}>
@@ -187,7 +185,6 @@ const SoldOrderDetailsScreenView = (props: any) => {
         isLoading={isLoading}
         shippingAddress={shippingAddress}
         viewConfigRef={viewConfigRef}
-        handleCheckoutEdit={handleCheckoutEdit}
         hatArray={hatArray}
         renderItem={handleHatListRenderItem}
         scrollX={scrollX}

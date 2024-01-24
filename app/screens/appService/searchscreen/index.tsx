@@ -15,13 +15,12 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import { showCustomAlertMessage } from "../../../components/showAlertMessage";
 import { UserContext } from "../../../utils/UserContext";
-import { BASEURL } from "../../../services/config";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import { useAuth } from "../../../contexts/Auth";
 import StarRating from "../../../components/RatingComponent/Rating";
 
 const SearchScreen = (props: any) => {
-  const { userData, setProductData, setIsGuest }: any = useContext(UserContext);
+  const { userData, setProductData }: any = useContext(UserContext);
   const navigation: any = useNavigation();
   const [isLoading, setIsLoading] = useState(true);
   const [searchInput, setSearchInput] = useState('');
@@ -96,7 +95,7 @@ const SearchScreen = (props: any) => {
         if (res.status == 200) {
           setSections(res.data);
           setCurrentFilterItem(res?.data[0]?.title)
-
+          setCurrentFilterIndex(0);
         }
       } catch (error: any) {
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -591,8 +590,8 @@ const SearchScreen = (props: any) => {
       setFilteredData(false);
     }
   };
-  function handleSeeAll(data: any, title: any) {
-    navigation.navigate("SeeAllScreen", { data: data, title: title })
+  function handleSeeAll(data: any, title: any, status:any) {
+    navigation.navigate("SeeAllScreen", { title: title, status: status })
   };
 
   function handleClearFilter() {
@@ -687,7 +686,6 @@ const SearchScreen = (props: any) => {
           filteredData={filteredData}
           handleSearchKey={handleSearchKey}
           isLoading={isLoading}
-          handleSeeAll={handleSeeAll}
           popularList={popularList}
           handlePopularList={handlePopularList}
         />

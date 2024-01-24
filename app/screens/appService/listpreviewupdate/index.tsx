@@ -31,6 +31,7 @@ import ListPreviewUpdateView from "./components/listpreviewupdate";
 
 const ListPreviewUpdate = (props: any) => {
   const params = props?.route?.params
+  console.log("🚀 ~ ListPreviewUpdate ~ params:", params)
   const navigation: any = useNavigation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(false);

@@ -32,26 +32,6 @@ const AddBankAccountScreen = (props: any) => {
         ifsccode: params?.data.attributes?.ifsc,
     });
 
-    // useEffect(() => {
-    //     handleID()
-    // }, [])
-    // function handleID() {
-    //     createToken({
-    //         type: 'BankAccount',
-    //         routingNumber: "021000021",
-    //         accountNumber: "000123456789",
-    //         currency: 'usd',
-    //         accountHolderName: "Deepak",
-    //         country: 'US',
-    //         accountHolderType: 'Individual'
-    //     })
-    //         .then(result => {
-    //         })
-    //         .catch(error => {
-    //             console.error(error);
-    //         });
-
-    // }
     const bankDataValidationSchema = yup.object().shape({
         bankholdername: yup.string()
             .matches(/^[A-Za-z\s]+$/, 'Invalid bank holder name')

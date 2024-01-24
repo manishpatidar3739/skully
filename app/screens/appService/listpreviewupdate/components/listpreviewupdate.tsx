@@ -10,7 +10,6 @@ import { fonts } from "../../../../theme/Fonts";
 import Button from "../../../../components/Button";
 import ImageLoader from "../../../../components/ImageLoader/imageloader";
 
-
 interface ListPreviewUpdateViewInterface {
   handleEditButton: any;
   hatDetail: readonly any[] | null | undefined;
@@ -28,7 +27,6 @@ interface ListPreviewUpdateViewInterface {
   handleConfirmPublish: any;
 }
 const ListPreviewUpdateView = (props: ListPreviewUpdateViewInterface) => {
-
   return (
     <View style={styles.mainContainer}>
       <View style={styles.headerContainer}>
@@ -36,9 +34,9 @@ const ListPreviewUpdateView = (props: ListPreviewUpdateViewInterface) => {
           HeaderText={strings.listingPreviewLabel}
           leftImg={BACK_ICON}
           isGoBack={true}
-          RightImage={BIN_IMAGE}
+          RightImage={!props?.params?.isDraft && BIN_IMAGE}
           RightImage2={EDIT_ICON_PREVIEW}
-          rightHeaderContainer={{flex:1.3}}
+          rightHeaderContainer={{flex:1.}}
           onPressRightImage={props.handleDeleteListing}
           onPressRightImage2={props.handleEditButton}
         />

@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primaryThemeGradient,
   },
   imageSliderContainer: {
-    height: verticalScale(350),
+    height: DimensionsScale.width,
     width: DimensionsScale.width
   },
   overlay: {
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     left: 0,
   },
   container: {
-    height: verticalScale(350),
+    height: DimensionsScale.width,
     width: DimensionsScale.width,
     backgroundColor: colors.secondaryThemeColor
   },

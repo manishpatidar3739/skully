@@ -31,11 +31,13 @@ export async function apiCall(method: string, url: string, data: any = null, hea
                     resolve(response);
                 })
                 .catch(async (error) => {
-                    // console.log("🚀 ~ file: httpClient.tsx:34 ~ returnnewPromise ~ error:", error)
+                    console.log("🚀 ~ file: httpClient.tsx:34 ~ returnnewPromise ~ error:", error)
                     if (error.response) {
                         reject(error.response.data);
                         // // Handle errors based on status codes here
                         if (error.response.status === 401) {
+                            console.log("401 ----- returnnewPromise ~ error.response.status:", error.response.status)
+                            
                             // Handle 404 error
                             // reject(error.response.data);
                         } else if (error.response.status === 500) {

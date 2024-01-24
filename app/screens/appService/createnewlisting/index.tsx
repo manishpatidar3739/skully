@@ -638,7 +638,17 @@ const CreateNewListingScreen = (props: any) => {
           },
         },
       }));
-      const combinedArray = imageArr.concat(transformedArray);
+
+      const transformedArrayImageArr = imageArr.map((item: any) => ({
+        isSelected: true,
+        node: {
+          image: {
+            uri: item.image,
+          },
+        },
+      }));
+
+      const combinedArray = transformedArrayImageArr.concat(transformedArray);
       setUploadImageList(combinedArray);
       setIsImageGrid(false);
       setCropModal(false);

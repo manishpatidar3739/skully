@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { FlatList, Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, Image, ImageBackground, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { BACK_ICON, CHECKED_BOX, LIKE_IMAGE, UN_CHECKED_BOX, UN_LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import { colors } from "../../../theme/colors";
@@ -25,20 +25,28 @@ const SeeAllView = (props: any) => {
   const navigation: any = useNavigation();
   const [isGridView, setIsGridView] = useState(false);
   const [filterModal, setFilterModal] = useState(false);
+  const [isFiltered, setIsFiltered] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [renderdata, setRenderdata] = useState(data?.data);
+  const [renderdata, setRenderdata] = useState([]);
   const { userData, setIsGuest }: any = useContext(UserContext);
   const [sections, setSections] = useState<any>([]);
   const { authData } = useAuth();
+  const [currentFilterItem, setCurrentFilterItem] = useState();
+  const [currentFilterIndex, setCurrentFilterIndex] = useState<any>();
 
   useEffect(() => {
     handleFilterList()
     if (data?.isFilter) {
       handleList()
     }
-    // return () => {
-    //   // setRenderdata([])
-    // };
+    if (data.status) {
+      handleSeeAllContent()
+    } else {
+      setRenderdata(data?.data)
+    }
+    return () => {
+      setIsFiltered(false)
+    };
   }, [userData, isFocused])
 
   async function handleList() {
@@ -73,6 +81,51 @@ const SeeAllView = (props: any) => {
     }
   }
 
+  async function handleSeeAllContent() {
+    setIsLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
+      }
+      try {
+        if (data?.status == 1) {
+          const res = await apiCall('POST', apiEndPoints.SUGGESTED_FOR_YOU_FILTER, null, header);
+          if (res.status == 200) {
+            setIsLoading(false)
+            setRenderdata(res?.data?.data)
+          }
+        } else if (data?.status == 2) {
+          const res = await apiCall('POST', apiEndPoints.RECENT_VIEWED_FILTER, null, header);
+          if (res.status == 200) {
+            setIsLoading(false)
+            setRenderdata(res?.data?.data)
+          }
+        } else if (data?.status == 3) {
+          const res = await apiCall('POST', apiEndPoints.MOST_LIKED_FILTER, null, header);
+          if (res.status == 200) {
+            setIsLoading(false)
+            setRenderdata(res?.data?.data)
+          }
+        } else if (data?.status == 4) {
+          const res = await apiCall('POST', apiEndPoints.MY_LIKED_FILTER, null, header);
+          if (res.status == 200) {
+            setIsLoading(false)
+            setRenderdata(res?.data?.data)
+          }
+        }
+
+      } catch (error: any) {
+        setIsLoading(false)
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      setIsLoading(false)
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  }
   async function handleFilterList() {
     try {
       const header = {
@@ -85,6 +138,8 @@ const SeeAllView = (props: any) => {
         const res = await apiCall('GET', apiEndPoints.FILTER_LIST, null, header);
         if (res.status == 200) {
           setSections(res.data);
+          setCurrentFilterItem(res?.data[0]?.title)
+          setCurrentFilterIndex(0);
         }
       } catch (error: any) {
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -159,33 +214,33 @@ const SeeAllView = (props: any) => {
 
   async function handleAddToCart(params: any, index: number) {
     if (authData) {
-    try {
-      const header = {
-        'Content-Type': 'application/json',
-        'access-token': userData?.headers['access-token'],
-        'client': userData?.headers?.client,
-        'uid': userData?.headers?.uid
-      }
       try {
-        const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + params?.id, null, header);
-        if (res.status == 200) {
-          const renderData = renderdata;
-          let data: any = [...renderData];
-          data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
-          setRenderdata(data);
-          showCustomAlertMessage('Success', 'Item has been added to your cart', 'success')
+        const header = {
+          'Content-Type': 'application/json',
+          'access-token': userData?.headers['access-token'],
+          'client': userData?.headers?.client,
+          'uid': userData?.headers?.uid
+        }
+        try {
+          const res = await apiCall('POST', apiEndPoints.ADD_TO_CART + params?.id, null, header);
+          if (res.status == 200) {
+            const renderData = renderdata;
+            let data: any = [...renderData];
+            data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
+            setRenderdata(data);
+            showCustomAlertMessage('Success', 'Item has been added to your cart', 'success')
+          }
+        } catch (error: any) {
+          showCustomAlertMessage('Error', error.errors[0], 'danger');
         }
       } catch (error: any) {
-        showCustomAlertMessage('Error', error.errors[0], 'danger');
+        showCustomAlertMessage('Error', 'Something went wrong', 'danger');
       }
-    } catch (error: any) {
-      showCustomAlertMessage('Error', 'Something went wrong', 'danger');
-    } 
-  } else {
-    // setIsGuest(true);
-    navigation.navigate("Guest")
+    } else {
+      // setIsGuest(true);
+      navigation.navigate("Guest")
 
-  }
+    }
   }
   async function handleBuyNow(params: any, index: number) {
     if (authData) {
@@ -238,25 +293,18 @@ const SeeAllView = (props: any) => {
           <Text numberOfLines={1} style={[styles.contentTitle]}>{item?.attributes?.title}</Text>
           <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
           <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
-          {isUploadedByCurrentUser(item, userData) ? null : <View style={styles.addToCarytMainView}>
-            <TouchableOpacity onPress={() => handleBuyNow(item, index)} disabled={item?.attributes?.in_cart ? true : false} style={[styles.buyNowView, { opacity: item?.attributes?.in_cart ? 0.7 : 1 }]}>
-              <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item, index)} style={styles.addToCartView}>
-              <Text style={styles.addToCartText}>{item?.attributes?.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
-            </TouchableOpacity>
-          </View>}
-          {/* <Text numberOfLines={1} style={[styles.contentTitle,{width:'60%'}]}>{item?.attributes?.title}</Text>
-          <Text numberOfLines={1} style={styles.contentDescription}>{item?.attributes?.description}</Text>
-          <Text style={styles.priceTextStyle}>{item?.attributes?.price}</Text>
-          <View style={styles.addToCarytMainView}>
-            <TouchableOpacity   onPress={() => handleBuyNow(item,index)} disabled={item?.attributes?.in_cart ? true: false} style={[styles.buyNowView,{ opacity: item?.attributes?.in_cart ? 0.7 : 1 }]}>
-              <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item,index)} style={styles.addToCartView}>
-              <Text style={styles.addToCartText}>{item?.attributes?.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
-            </TouchableOpacity>
-          </View> */}
+          {!item?.attributes?.available ?
+            <></>
+            :
+            isUploadedByCurrentUser(item, userData) ? null :
+              <View style={styles.addToCarytMainView}>
+                <TouchableOpacity onPress={() => handleBuyNow(item, index)} disabled={item?.attributes?.in_cart ? true : false} style={[styles.buyNowView, { opacity: item?.attributes?.in_cart ? 0.7 : 1 }]}>
+                  <Text style={styles.buyNowText}>{strings.buyNowLabel}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => item?.attributes?.in_cart ? handleGoToCart() : handleAddToCart(item, index)} style={styles.addToCartView}>
+                  <Text style={styles.addToCartText}>{item?.attributes?.in_cart ? strings.goToCartLabel : strings.addToCartLabel}</Text>
+                </TouchableOpacity>
+              </View>}
         </View>
       </TouchableOpacity>
     )
@@ -277,7 +325,7 @@ const SeeAllView = (props: any) => {
 
   const handleCheckboxToggle = (sectionIndex: string | number, itemIndex: string | number) => {
     const updatedOptions: any = [...sections];
-    updatedOptions[sectionIndex].data[itemIndex].checked = !updatedOptions[sectionIndex].data[itemIndex].checked;
+    updatedOptions[currentFilterIndex].data[itemIndex].checked = !updatedOptions[currentFilterIndex].data[itemIndex].checked;
     setSections(updatedOptions);
   };
 
@@ -301,6 +349,20 @@ const SeeAllView = (props: any) => {
       formattedData.filters[option.title.toLowerCase()] = checkedItems;
     });
     const filtersValue = formattedData.filters;
+
+    let hasNonEmptyArray = false;
+
+    for (const key in filtersValue) {
+      if (filtersValue.hasOwnProperty(key) && Array.isArray(filtersValue[key]) && filtersValue[key].length > 0) {
+        hasNonEmptyArray = true;
+        break;
+      }
+    }
+
+    if (!hasNonEmptyArray) {
+      setIsFiltered(false)
+    }
+
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -313,12 +375,41 @@ const SeeAllView = (props: any) => {
           "q": '',
           "filters": filtersValue
         };
-        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
-        if (res?.status == 200) {
-          if (res?.data?.data?.length > 0) {
-            setRenderdata(res?.data?.data)
-          } else {
-            setRenderdata(data?.data)
+        if (data?.status == 1) {
+          const res = await apiCall('POST', apiEndPoints.SUGGESTED_FOR_YOU_FILTER, params, header);
+          if (res?.status == 200) {
+            if (res?.data?.data?.length > 0) {
+              setRenderdata(res?.data?.data)
+            } else {
+              setRenderdata(data?.data)
+            }
+          }
+        } else if (data?.status == 2) {
+          const res = await apiCall('POST', apiEndPoints.RECENT_VIEWED_FILTER, params, header);
+          if (res?.status == 200) {
+            if (res?.data?.data?.length > 0) {
+              setRenderdata(res?.data?.data)
+            } else {
+              setRenderdata(data?.data)
+            }
+          }
+        } else if (data?.status == 3) {
+          const res = await apiCall('POST', apiEndPoints.MOST_LIKED_FILTER, params, header);
+          if (res?.status == 200) {
+            if (res?.data?.data?.length > 0) {
+              setRenderdata(res?.data?.data)
+            } else {
+              setRenderdata(data?.data)
+            }
+          }
+        } else if (data?.status == 4) {
+          const res = await apiCall('POST', apiEndPoints.MY_LIKED_FILTER, params, header);
+          if (res?.status == 200) {
+            if (res?.data?.data?.length > 0) {
+              setRenderdata(res?.data?.data)
+            } else {
+              setRenderdata(data?.data)
+            }
           }
         }
       } catch (error: any) {
@@ -330,6 +421,7 @@ const SeeAllView = (props: any) => {
   };
 
   function handleFilter() {
+    setIsFiltered(true);
     handleSearchKey();
     setFilterModal(false);
   };
@@ -337,10 +429,133 @@ const SeeAllView = (props: any) => {
     setFilterModal(true);
   };
 
+  function handleClearFilter() {
+    const updatedOption = sections.map((option: any) => ({
+      ...option,
+      data: option?.data?.map((item: any) => ({
+        ...item,
+        checked: false,
+      })),
+    }));
+    setSections(updatedOption);
+  }
+
+  const dataArr = sections.filter((value: any) => value?.title === currentFilterItem);
+
+  function handleFilterIndex(index: any, item: any) {
+    setCurrentFilterItem(item);
+    setCurrentFilterIndex(index);
+  };
+
+  async function handleRemoveFilterItem(item: any, index: number, val: any) {
+
+    let updatedOptionsArray = sections.map((value: any, i: any) => {
+      let res = value.data;
+      const updatedOptionData = res.map((el: any) => {
+        if (el.name == item.name && value.title === val) {
+          el.checked = false;
+        }
+        return el;
+      }
+      )
+      return { ...value, data: updatedOptionData };
+    })
+    let checkedCount = 0;
+    updatedOptionsArray.forEach((optionGroup: { data: any[]; }) => {
+      optionGroup.data.forEach((option: { checked: any; }) => {
+        if (option.checked) {
+          checkedCount++;
+        }
+      });
+    });
+
+    setSections(updatedOptionsArray);
+
+    const formattedData: any = {
+      filters: {}
+    };
+    updatedOptionsArray.forEach((option: { data: any[]; title: string; }) => {
+      const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+      formattedData.filters[option.title.toLowerCase()] = checkedItems;
+    });
+    const filtersValue = formattedData.filters;
+
+    if (checkedCount == 0) {
+      setIsFiltered(false)
+    }
+
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
+      }
+      try {
+        const params = {
+          "q": '',
+          "filters": filtersValue
+        };
+        console.log("🚀 ~ file: index.tsx:526 ~ handleRemoveFilterItem ~ params:", params)
+        if (data?.status == 1) {
+          const res = await apiCall('POST', apiEndPoints.SUGGESTED_FOR_YOU_FILTER, params, header);
+          console.log("SUGGESTED_FOR_YOU_FILTER ~ res:", res)
+          if (res?.status == 200) {
+            if (res?.data?.data?.length > 0) {
+              setRenderdata(res?.data?.data)
+            } else {
+              setRenderdata(data?.data)
+            }
+          }
+        } else if (data?.status == 2) {
+          const res = await apiCall('POST', apiEndPoints.RECENT_VIEWED_FILTER, params, header);
+          console.log("RECENT_VIEWED_FILTER ~ res:", res)
+
+          if (res?.status == 200) {
+            if (res?.data?.data?.length > 0) {
+              setRenderdata(res?.data?.data)
+            } else {
+              setRenderdata(data?.data)
+            }
+          }
+        } else if (data?.status == 3) {
+
+          const res = await apiCall('POST', apiEndPoints.MOST_LIKED_FILTER, params, header);
+          console.log("MOST_LIKED_FILTER ~ res:", res)
+
+          if (res?.status == 200) {
+            if (res?.data?.data?.length > 0) {
+              setRenderdata(res?.data?.data)
+            } else {
+              setRenderdata(data?.data)
+            }
+          }
+        } else if (data?.status == 4) {
+          const res = await apiCall('POST', apiEndPoints.MY_LIKED_FILTER, params, header);
+          console.log("MY_LIKED_FILTER ~ res:", res)
+
+          if (res?.status == 200) {
+            if (res?.data?.data?.length > 0) {
+              setRenderdata(res?.data?.data)
+            } else {
+              setRenderdata(data?.data)
+            }
+          }
+        }
+      } catch (error: any) {
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
+
   return (
     <View style={{ flex: 1 }}>
       <SeeAllComponent
         isGridView={isGridView}
+        handleRemoveFilterItem={handleRemoveFilterItem}
+        sections={sections}
         data={data}
         isLoading={isLoading}
         handleListGridView={handleListGridView}
@@ -349,6 +564,8 @@ const SeeAllView = (props: any) => {
         handleListData={handleListData}
         handleFilterModal={handleFilterModal}
         renderdata={renderdata}
+        isFiltered={isFiltered}
+        isFilter={data?.isFilter}
       />
 
       <Modal
@@ -367,9 +584,12 @@ const SeeAllView = (props: any) => {
               <View style={{ flex: 4 }}>
                 <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(20) }}>Search by filter</Text>
               </View>
+              <TouchableOpacity onPress={() => handleClearFilter()} style={{ flex: 1, alignItems: 'flex-end', justifyContent: 'center', height: verticalScale(30) }}>
+                <Text style={{ color: colors.primaryRedColor, fontFamily: fonts.heavy, fontSize: verticalScale(12) }}>Clear All</Text>
+              </TouchableOpacity>
             </View>
             <View style={styles.modalSecondContainer}>
-              <FlatList
+              {/* <FlatList
                 data={sections}
                 horizontal={false}
                 numColumns={2}
@@ -386,7 +606,31 @@ const SeeAllView = (props: any) => {
                     </View>
                   )
                 }}
-              />
+              /> */}
+              <View style={{ flexDirection: 'row', paddingHorizontal: verticalScale(20) }}>
+                <View style={{ alignItems: 'flex-end' }}>
+                  {sections?.length > 0 && sections?.map((item: any, index: any) => {
+                    const data = item?.data?.filter((value: any) => value.checked === true)
+                    return (
+                      <TouchableOpacity onPress={() => handleFilterIndex(index, item?.title)} style={{ backgroundColor: colors.inputLabelColor, borderWidth: 0.5, paddingVertical: 20, paddingHorizontal: 30, width: '100%' }}>
+                        {renderSectionHeader(item?.title)}
+                        {data?.length > 0 && <View style={{ backgroundColor: colors.primaryRedColor, height: 20, width: 20, alignItems: 'center', justifyContent: 'center', borderRadius: 20, position: 'absolute', top: 20, right: 5 }} >
+                          <Text style={{ color: colors.commonWhiteColor, fontFamily: fonts.heavy, fontSize: verticalScale(13) }}>{data?.length}</Text>
+                        </View>}
+                      </TouchableOpacity>
+                    )
+                  })}
+                </View>
+                <ScrollView>
+                  {dataArr?.length > 0 && dataArr?.map((item: any, index: any) => {
+                    return (
+                      <View style={{ paddingHorizontal: 20 }}>
+                        {item?.data?.map((val: any, index: any) => handleRenderItem(val, item?.index, index))}
+                      </View>
+                    )
+                  })}
+                </ScrollView>
+              </View>
             </View>
             <View style={styles.buttonContainer}>
               <Button

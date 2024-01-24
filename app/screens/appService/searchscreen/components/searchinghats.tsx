@@ -15,7 +15,6 @@ import { DimensionsScale } from "../../../../theme/Dimensions";
 interface SearchingHatsInterface {
   handleFilterTabs(arg0: number): void;
   filterTabs: number;
-  handleSeeAll(recentData: any, arg1: string): void;
   handleSearchKey(e: string): void;
   handleRemoveFilterItem(item: any, index: number, val: any): void;
   handlePopularList(item: any, index: number): void;
@@ -163,10 +162,6 @@ const SearchingHats = (props: SearchingHatsInterface) => {
                 <>
                   <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
                     <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Recent</Text>
-                    {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.recentData,'Recent')} style={styles.seeAllContainer}>
-                  <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-                  <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </TouchableOpacity> */}
                   </View>
 
                   <FlatList
@@ -186,10 +181,6 @@ const SearchingHats = (props: SearchingHatsInterface) => {
               }
               <View style={[styles.contentTextContainer, { paddingVertical: 10 }]}>
                 <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.blackCommonColor }}>Popular</Text>
-                {/* <TouchableOpacity onPress={() => props.handleSeeAll(props?.recentData,'Popular')} style={styles.seeAllContainer}>
-                  <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
-                  <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
-                </TouchableOpacity> */}
               </View>
 
               <FlatList

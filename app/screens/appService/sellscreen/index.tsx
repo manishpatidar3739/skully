@@ -354,7 +354,7 @@ const SellScreen = (props: any) => {
 
   function handledraftListing({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleActiveListing(item)} style={styles.listContain}>
+      <TouchableOpacity onPress={() => handleDraftListing(item)} style={styles.listContain}>
         <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
         <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
@@ -365,6 +365,9 @@ const SellScreen = (props: any) => {
 
   function handleActiveListing(params: any) {
     navigation.navigate("ListPreviewUpdate", { data: params, navType: 'Listings' })
+  }
+  function handleDraftListing(params: any) {
+    navigation.navigate("ListPreviewUpdate", { data: params, navType: 'Listings', isDraft: true })
   }
 
   function handleactiveListings({ item, index }: any) {
@@ -404,9 +407,9 @@ const SellScreen = (props: any) => {
         }
         return item;
       });
-      navigation.navigate("SeeAllScreen", { data: transformedArray, title: title })
+      navigation.navigate("SeeAllScreen", { data: transformedArray, title: title, notFilteredIcon: true })
     } else {
-      navigation.navigate("SeeAllScreen", { data: data, title: title })
+      navigation.navigate("SeeAllScreen", { data: data, title: title, notFilteredIcon: true })
     }
   };
 

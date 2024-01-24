@@ -251,8 +251,8 @@ const Home = () => {
     }
   };
 
-  function handleSeeAll(data: any, title: any) {
-    navigation.navigate("SeeAllScreen", { data: data, title: title })
+  function handleSeeAll(data: any, title: any,status:any) {
+    navigation.navigate("SeeAllScreen", { title: title, status: status })
   };
 
   return (

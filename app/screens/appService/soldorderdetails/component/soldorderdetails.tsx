@@ -19,7 +19,6 @@ interface SoldOrderDetailsScreenInterface {
   isLoading: any;
   handleUser(): void;
   handleChat(): void;
-  handleCheckoutEdit: any;
   handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
   flatListRef: LegacyRef<FlatList<any>> | undefined;
   onViewRef: any;
@@ -168,10 +167,10 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
               <View style={{ paddingHorizontal: verticalScale(20) }}>
                 <View style={styles.purcehaseByView}>
                   <TouchableOpacity onPress={() => props.handleUser()} style={{ flexDirection: 'row' }}>
-                    <ImageLoader mainImageStyle={[styles.userImageStyle]} source={{ uri: props?.orderDetails?.attributes?.sold_by?.attributes?.profile_picture_url }} />
+                    <ImageLoader mainImageStyle={[styles.userImageStyle]} source={{ uri: props?.orderDetails?.attributes?.purchased_by?.attributes?.profile_picture_url }} />
                     <View style={{ paddingLeft: verticalScale(5) }}>
-                      <Text numberOfLines={1} style={styles.userNameTextStyle}>{props?.orderDetails?.attributes?.sold_by?.attributes?.name}</Text>
-                      <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.orderDetails?.attributes?.sold_by?.attributes?.rating} onRate={(e: any) => { }} />
+                      <Text numberOfLines={1} style={styles.userNameTextStyle}>{props?.orderDetails?.attributes?.purchased_by?.attributes?.name}</Text>
+                      <StarRating disable={true} starStyle={styles.starRatingStyle} totalStars={5} selectedStars={props?.orderDetails?.attributes?.purchased_by?.attributes?.rating} onRate={(e: any) => { }} />
                     </View>
                   </TouchableOpacity>
                   <TouchableOpacity onPress={() => props.handleChat()} style={styles.chatButtonStyle}>

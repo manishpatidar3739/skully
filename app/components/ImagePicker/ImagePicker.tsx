@@ -44,7 +44,7 @@ const FormImagePicker = ({
     try {
       setTimeout(() => {
         ImageCropPicker.openCamera({
-          cropping: true,
+          cropping: isBackgroundImage ? false : true,
           mediaType: "photo",
         }).then((image: any) => {
           onImageChange({

@@ -13,7 +13,7 @@ import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 interface HomeViewInterface {
   cartItemCount: any;
   handleDetail: any;
-  handleSeeAll(mostPopular: readonly any[] | null | undefined, arg1: string): void;
+  handleSeeAll: any;
   isSearching: any;
   hatWeeks: any;
   handleSearch: any;
@@ -99,7 +99,7 @@ const HomeView = (props: HomeViewInterface) => {
             <View onStartShouldSetResponder={() => true} style={[styles.homeContain, { marginTop: verticalScale(15) }]}>
               {props?.mostPopular?.length > 0 && <View style={styles.contentTextContainer}>
                 <Text style={styles.contentTitleStyle}>{props?.mostPopularLabel}</Text>
-                <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular, props?.mostPopularLabel)} style={styles.seeAllContainer}>
+                <TouchableOpacity onPress={() => props.handleSeeAll(props.mostPopular, props?.mostPopularLabel, 3)} style={styles.seeAllContainer}>
                   <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                   <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                 </TouchableOpacity>
@@ -183,7 +183,7 @@ const HomeView = (props: HomeViewInterface) => {
                   <Image style={styles.borderStyles} source={LINE_IMAGE} />
                   <View style={styles.contentTextContainer}>
                     <Text style={styles.contentTitleStyle}>{props?.yourLikesLabel}</Text>
-                    <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, props?.yourLikesLabel)} style={styles.seeAllContainer}>
+                    <TouchableOpacity onPress={() => props.handleSeeAll(props.yourLikes, props?.yourLikesLabel, 4)} style={styles.seeAllContainer}>
                       <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                       <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
                     </TouchableOpacity>
