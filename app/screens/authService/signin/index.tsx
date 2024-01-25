@@ -1,6 +1,6 @@
 
 import React, { useContext, useEffect, useState } from "react";
-import { Alert, View } from 'react-native';
+import { Alert, Linking, View } from 'react-native';
 import SignInView from "./components/signin";
 import * as yup from 'yup';
 import { useAuth } from "../../../contexts/Auth";
@@ -18,6 +18,7 @@ import {
 import { colors } from "../../../theme/colors";
 import { appleAuth } from '@invertase/react-native-apple-authentication';
 import jwt_decode from 'jwt-decode';
+import { CONTACT_US } from "../../../services/config";
 
 const SignInLogin = ({ navigation }: any) => {
   const auth = useAuth();
@@ -283,6 +284,17 @@ const SignInLogin = ({ navigation }: any) => {
     navigation.push('Signup')
   }
 
+  function handleContactUs() {
+    const url = CONTACT_US; // Replace with your desired URL
+    Linking.openURL(url)
+      .then(() => {
+        // Link opened successfully
+      })
+      .catch((error:any) => {
+        console.error('Failed to open link: ', error);
+      });
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
       <SignInView
@@ -296,6 +308,7 @@ const SignInLogin = ({ navigation }: any) => {
         handleForgotPassword={handleForgotPassword}
         handleGoogleLogin={handleGoogleLogin}
         handleSignUp={handleSignUp}
+        handleContactUs={handleContactUs}
         handleApplelogin={handleApplelogin}
       />
     </View>

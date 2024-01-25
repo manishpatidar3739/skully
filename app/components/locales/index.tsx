@@ -22,7 +22,7 @@ const strings = new LocalizedStrings({
         sentLabel: 'Sent',
         uploadLabel: 'Upload',
         ForgetPassword: "Forgot Password",
-        otpVerification: "OTP Verification",
+        otpVerification: "OTP VERIFICATION",
         verifyLabel: "Verify",
         applyFilterLabel: "Apply Filter",
         invalidOTPLabel: "Please enter OTP",

@@ -114,7 +114,12 @@ const OtpverificationView = (props: otpverificationInerface) => {
                     <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline', opacity: props.isTimerRunning ? 0.4 : 1 }]}> {strings.resendOtpLabel}</Text>
                   </TouchableOpacity>
                 </View>
-
+                <Text style={{
+                  paddingVertical: 0, 
+                  color: colors.commonWhiteColor,
+                  fontSize: verticalScale(13),
+                  paddingTop:verticalScale(20)
+                }}>{'If you do not see our email in your inbox, Please check your "junk mail" folder or "spam" folder'}</Text>
               </View>
             </>
           )}

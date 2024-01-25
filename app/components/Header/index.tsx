@@ -1,5 +1,5 @@
 import React, { ReactNode } from 'react';
-import { Text, StyleSheet, Image, View, StatusBar, TouchableOpacity, Falsy, ImageStyle, RegisteredStyle, TextStyle, ViewStyle, RecursiveArray } from 'react-native';
+import { Text, StyleSheet, Image, View, StatusBar, TouchableOpacity, Falsy, ImageStyle, RegisteredStyle, TextStyle, ViewStyle, RecursiveArray, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { verticalScale } from '../../utils/scale';
 import { APP_ICON_HEADER, HAT_ICON, HEADER_BACK_ICON } from '../../theme/constantImages';
@@ -138,7 +138,8 @@ const styles = StyleSheet.create({
     HeaderMiddleView: {
         flex: 4,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
+        marginTop:Platform.OS == 'ios' ? verticalScale(4) : 0
     },
     MainHeadTxt: {
         fontSize: verticalScale(19),

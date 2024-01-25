@@ -16,6 +16,7 @@ export interface loginDataOb {
   password: string
 }
 interface SignInInterface {
+  handleContactUs(): void;
   setShowPassword(arg0: boolean): unknown;
   showPassword: any;
   loading: any;
@@ -139,6 +140,9 @@ const SignInView = (props: SignInInterface) => {
               <TouchableOpacity style={{ marginTop: '7%', flexDirection: 'row', alignItems: 'center' }} onPress={props.handleSignUp}>
                 <Text style={[styles.alreadySignInText, { paddingVertical: 0 }]}>{strings.DontHaveAccount}</Text>
                 <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline', bottom: Platform.OS == 'ios' ? verticalScale(3) : verticalScale(0) }]}> {strings.SignUp}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => props.handleContactUs()}>
+                <Text style={[styles.alreadySignInText, { paddingVertical: 0, paddingTop: verticalScale(10) }]}>{'Need help signing up?'}</Text>
               </TouchableOpacity>
             </View>
           </View>

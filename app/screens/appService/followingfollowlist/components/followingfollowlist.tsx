@@ -50,7 +50,7 @@ const Followingfollowlist = (props: FollowingfollowlistInterface) => {
             isGoBack={true}
             isHeaderWithBackBtn={true}
             leftHeaderText={props?.selectedUserData?.username ? props?.selectedUserData?.username : ''}
-            RightImage={SEARCH_ICON_HEADER}
+            // RightImage={SEARCH_ICON_HEADER}
             handleBackButton={props.handleSearch}
             onPressRightImage={props.handleSearch}
             rightHeaderContainer={{ flex: 1 }}

@@ -276,7 +276,7 @@ const ListingPreview = (props: any) => {
                 textName={strings.trackingIDLabel}
                 editable={true}
                 placeholder="Tracking ID"
-                keyboardType="number-pad"
+                // keyboardType="number-pad"
                 showLeftImage={true}
                 autoCapitalize="none"
                 notValidWithFormik={true}
