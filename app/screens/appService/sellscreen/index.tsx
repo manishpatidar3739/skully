@@ -445,6 +445,7 @@ const SellScreen = (props: any) => {
   };
 
   function handleRecentSales({ item, index }: any) {
+    console.log("🚀 ~ handleRecentSales ~ item:", item)
     return (
       <TouchableOpacity onPress={() => handleSalesData(item, index)} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>
@@ -452,7 +453,7 @@ const SellScreen = (props: any) => {
         </View>
         <View style={styles.recentSaleTextContainer}>
           <View style={styles.recentSalesUserView}>
-            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Buyer - </Text>  {item?.attributes?.seller_username}</Text>
+            <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>Buyer - </Text>  {item?.attributes?.buyer_username}</Text>
             <View style={styles.seeAllTextView}>
               <Text style={styles.paymentSuccessText}>{item?.attributes?.total_sell_price}</Text>
               <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
