@@ -34,9 +34,9 @@ const ListPreviewUpdateView = (props: ListPreviewUpdateViewInterface) => {
           HeaderText={strings.listingPreviewLabel}
           leftImg={BACK_ICON}
           isGoBack={true}
-          RightImage={!props?.params?.isDraft && BIN_IMAGE}
+          RightImage={props?.sellerHatDetail?.attributes?.['any_sale?'] ? null : BIN_IMAGE}
           RightImage2={EDIT_ICON_PREVIEW}
-          rightHeaderContainer={{flex:1.}}
+          rightHeaderContainer={{ flex: props?.sellerHatDetail?.attributes?.['any_sale?'] ? 1 : 1.5 }}
           onPressRightImage={props.handleDeleteListing}
           onPressRightImage2={props.handleEditButton}
         />
@@ -44,44 +44,50 @@ const ListPreviewUpdateView = (props: ListPreviewUpdateViewInterface) => {
       <View style={styles.secondContainer}>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
           <View style={styles.container}>
-              <FlatList
-                ref={props.flatListRef}
-                onViewableItemsChanged={props.onViewRef.current}
-                viewabilityConfig={props.viewConfigRef.current}
-                data={props?.imageArray?.length > 0 ? props?.imageArray : [{}]}
-                renderItem={({ item, index }) => props.renderItem(item, index)}
-                keyExtractor={(item, index) => index.toString()}
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                pagingEnabled
-                onScroll={Animated.event(
-                  [
-                    {
-                      nativeEvent: {
-                        contentOffset: {
-                          x: props.scrollX,
-                        },
+            <FlatList
+              ref={props.flatListRef}
+              onViewableItemsChanged={props.onViewRef.current}
+              viewabilityConfig={props.viewConfigRef.current}
+              data={props?.imageArray?.length > 0 ? props?.imageArray : [{}]}
+              renderItem={({ item, index }) => props.renderItem(item, index)}
+              keyExtractor={(item, index) => index.toString()}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              pagingEnabled
+              onScroll={Animated.event(
+                [
+                  {
+                    nativeEvent: {
+                      contentOffset: {
+                        x: props.scrollX,
                       },
                     },
-                  ],
-                  { useNativeDriver: false }
-                )} />
-                <View style={styles.indicatorContainer}>
-                  <View style={styles.currentIndexView}>
-                    <Text style={styles.currentIndexLabel}>{props?.currentIndex + 1}/{props?.imageArray?.length}</Text>
-                  </View>
-                </View>
+                  },
+                ],
+                { useNativeDriver: false }
+              )} />
+            <View style={styles.indicatorContainer}>
+              <View style={styles.currentIndexView}>
+                <Text style={styles.currentIndexLabel}>{props?.currentIndex + 1}/{props?.imageArray?.length}</Text>
+              </View>
+            </View>
           </View>
           <View style={styles.mainContentContainer}>
             <View style={styles.priceNameView}>
-              <Text numberOfLines={1} style={[styles.capNameText,{width:verticalScale(230)}]}>{props?.sellerHatDetail?.attributes?.title}</Text>
+              <Text numberOfLines={1} style={[styles.capNameText, { width: verticalScale(230) }]}>{props?.sellerHatDetail?.attributes?.title}</Text>
               <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.sellerHatDetail?.attributes?.price}</Text>
             </View>
             <View style={{ paddingVertical: verticalScale(10) }}>
               <Text style={[styles.currentIndexLabel, { color: colors.secondaryTabColor }]} >
                 {props?.sellerHatDetail?.attributes?.description}
+
               </Text>
             </View>
+            {props?.params?.isDraft &&
+              props?.sellerHatDetail?.attributes?.['any_sale?'] ?
+              <Text style={[styles.currentIndexLabel, { color: colors.secondaryTabColor }]} >
+                {"Note: This item has been purchased by a buyer and cannot be deleted"}
+              </Text> : null}
             <FlatList
               data={props?.hatDetail}
               numColumns={2}

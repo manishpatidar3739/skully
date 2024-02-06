@@ -92,7 +92,14 @@ const CropSlider = (props: sliderInterface) => {
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 });
 
   useEffect(() => {
-    const transformedArray = props?.imageArray?.length > 0 && props?.imageArray.map((item: any, index: any) =>
+    // Sort the array in ascending order based on the 'date' property
+    const sortedArray = props?.imageArray?.sort((a: any, b: any) => {
+      const dateA: any = new Date(`1970-01-01T${a.date}`);
+      const dateB: any = new Date(`1970-01-01T${b.date}`);
+
+      return dateA - dateB;
+    });
+    const transformedArray = sortedArray?.length > 0 && sortedArray.map((item: any, index: any) =>
       ({ image: item?.node?.image?.uri, id: index + 1 })
     );
     setImageArr(transformedArray)
