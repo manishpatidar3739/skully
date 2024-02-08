@@ -363,6 +363,22 @@ menuOptionItem: {
 menuOptionText: {
     fontFamily: fonts.light,
     color: colors.blackCommonColor
+},
+
+
+
+box: {
+  height: verticalScale(110),
+  width: verticalScale(110),
+  borderWidth: 0.5,
+  borderRadius: 5,
+  justifyContent: 'center',
+  alignItems: 'center',
+  borderColor:colors.blackCommonColor
+},
+itemText: {
+  color: 'white',
+  fontSize: 20,
 }
 });
 

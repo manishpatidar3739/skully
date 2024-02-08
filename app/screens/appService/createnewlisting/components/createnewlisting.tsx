@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Image, ListRenderItem, Text, TouchableOpacity, View, ScrollView, KeyboardAvoidingView, Keyboard, Platform, TextInput, GestureResponderEvent, FlatList, Alert } from "react-native";
 import styles from "./styles";
 import strings from "../../../../components/locales";
-import { BACK_ICON, NO_IMAGE_SELECTED } from "../../../../theme/constantImages";
+import { BACK_ICON, CHAT_EDIT_ICON, EDIT_ICON, EDIT_ICON_PREVIEW, NO_IMAGE_SELECTED } from "../../../../theme/constantImages";
 import Header from "../../../../components/Header";
 import { verticalScale } from "../../../../utils/scale";
 import { colors } from "../../../../theme/colors";
@@ -35,13 +35,14 @@ interface CreateNewListingInterface {
   brand: any;
   hatDetail: any;
   params: any;
+  handleOpenEditorGrid: any;
 }
 
 const CreateNewListing = (props: CreateNewListingInterface) => {
   //@ts-ignore
   const sortedList: any = props.uploadImageList.slice().sort((a: any, b: any) => new Date(b.date) - new Date(a.date));
 
-  const compareDates = (obj1:any, obj2:any) => {
+  const compareDates = (obj1: any, obj2: any) => {
     const moment1 = moment(obj1.date, 'HH:mm:ss.SSS');
     const moment2 = moment(obj2.date, 'HH:mm:ss.SSS');
 
@@ -130,7 +131,15 @@ const CreateNewListing = (props: CreateNewListingInterface) => {
                       <>
                         {props.uploadImageList.length > 0 ?
                           (
-                            <View style={[styles.imageUploadView, { paddingHorizontal: verticalScale(20), paddingRight: 0 }]}>
+                            <View style={[styles.imageUploadView, { paddingHorizontal: verticalScale(20), paddingRight: 0, paddingTop: verticalScale(10) }]}>
+
+                             {sortedTimeArray?.length > 1 && <View style={{ width: '100%', alignItems: 'center', flexDirection: 'row', justifyContent: 'flex-end', paddingBottom: verticalScale(20) }}>
+                                <TouchableOpacity onPress={props.handleOpenEditorGrid} style={{flexDirection:'row'}}>
+                                  <Text style={{ fontSize: verticalScale(15), fontFamily: fonts.heavy,color:colors.blackCommonColor }}>{strings.editLabel} </Text>
+                                  <Image style={{ width: verticalScale(20), height: verticalScale(20) }} source={EDIT_ICON_PREVIEW} />
+                                </TouchableOpacity>
+                              </View>}
+
                               <FlatList
                                 data={sortedTimeArray}
                                 horizontal={true}

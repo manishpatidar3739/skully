@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { ActivityIndicator, Alert, Dimensions, Image, Linking, PermissionsAndroid, Platform, Text, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, Image, Linking, PermissionsAndroid, Platform, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import CreateNewListingScreenView from "./components/createnewlisting";
 import * as yup from 'yup';
 import strings from "../../../components/locales";
@@ -22,7 +22,7 @@ import apiEndPoints from "../../../utils/apiEndPoints";
 import { apiCall } from "../../../utils/httpClient";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import AnimatedLottieView from "lottie-react-native";
-import { BUTTON_LOADER, IMAGE_GRID_LOADER } from "../../../theme/lottiejson";
+import { BUTTON_LOADER, IMAGE_GRID_LOADER, DRAG_AND_DROP } from "../../../theme/lottiejson";
 import Modal from "react-native-modal";
 import Button from "../../../components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -30,6 +30,8 @@ import { PRIVACY_POLICY, TERMS_OF_SERVICES } from "../../../services/config";
 import moment from 'moment';
 import CropSlider from "../../../components/CropSlider/CropSlider";
 import ImageCropPicker from "react-native-image-crop-picker";
+import DraggableGrid from "../../../components/DragComponent/src";
+import { DimensionsScale } from "../../../theme/Dimensions";
 // import { CropView } from 'react-native-image-crop-tools';
 
 const CreateNewListingScreen = (props: any) => {
@@ -40,6 +42,7 @@ const CreateNewListingScreen = (props: any) => {
   const [isSellerPolicy, setIsSellerPolicy] = useState(false);
   const [isImageGrid, setIsImageGrid] = useState(false);
   const [isLoadingPublish, setIsLoadingPublish] = useState(false);
+  const [gridEditor, setGridEditor] = useState(false);
   const [selectedImages, setSelectedImages] = useState<any>([]);
   const [termsAndConfitionModal, setTermsAndConfitionModal] = useState(false);
   const [isSelectedImages, setIsSelectedImages] = useState<any>([]);
@@ -627,7 +630,7 @@ const CreateNewListingScreen = (props: any) => {
   };
 
 
-  function handleSelectImage(imageArr:any) {
+  function handleSelectImage(imageArr: any) {
 
     if (params?.data?.attributes?.pictures) {
       const transformedArray = params?.data?.attributes?.pictures.map((item: any) => ({
@@ -671,6 +674,89 @@ const CreateNewListingScreen = (props: any) => {
     setCropModal(false);
   }
 
+
+  //@ts-ignore
+  const sortedList: any = uploadImageList.slice().sort((a: any, b: any) => new Date(b.date) - new Date(a.date));
+
+  const compareDates = (obj1: any, obj2: any) => {
+    const moment1 = moment(obj1.date, 'HH:mm:ss.SSS');
+    const moment2 = moment(obj2.date, 'HH:mm:ss.SSS');
+
+    if (moment1.isAfter(moment2)) {
+      return -1;
+    } else if (moment1.isBefore(moment2)) {
+      return 1;
+    } else {
+      return 0;
+    }
+  };
+  const sortedTimeArray = sortedList.sort((a: any, b: any) => compareDates(b, a));
+
+  const [boxes, setBoxes] = useState([]);
+
+  function handleOpenEditorGrid() {
+    const dataArr: any = generateEditorArray(sortedTimeArray);
+    setBoxes(dataArr);
+    setGridEditor(true)
+  };
+
+  const generateEditorArray = (inputArray: any) => {
+    // Function to convert number to word
+    const numberToWord: any = (num: any) => {
+      const ones = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+      const tens = ['eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+      const twenties = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+      if (num === 0) return 'zero';
+      if (num <= 10) return ones[num - 1];
+      if (num < 20) return tens[num - 11];
+      if (num < 100) return twenties[Math.floor(num / 10) - 2] + (num % 10 !== 0 ? '-' + ones[num % 10 - 1] : '');
+      if (num < 1000) return numberToWord(Math.floor(num / 100)) + ' hundred' + (num % 100 !== 0 ? ' ' + numberToWord(num % 100) : '');
+      if (num < 1000000) return numberToWord(Math.floor(num / 1000)) + ' thousand' + (num % 1000 !== 0 ? ' ' + numberToWord(num % 1000) : '');
+      // Add more conditions as needed for larger numbers
+      return 'unknown';
+    };
+
+    // Generate words dynamically based on array length
+    const generateWords = (length: any) => {
+      const units = [];
+      for (let i = 0; i < length; i++) {
+        units.push(numberToWord(i + 1));
+      }
+      return units;
+    };
+
+    const length = inputArray.length;
+    const words = generateWords(length);
+
+    // Modify the input array with objects having name and key properties
+    const modifiedArray = inputArray.map((item: any, index: any) => {
+      return {
+        ...item,
+        name: (index + 1).toString(),
+        key: words[index] || ''
+      };
+    });
+
+    return modifiedArray;
+  };
+
+
+  // const [boxes, setBoxes] = useState([
+  //   { name: '1', key: 'one' },
+  //   { name: '2', key: 'two' },
+  //   { name: '3', key: 'three' },
+  //   { name: '4', key: 'four' },
+  // ]);
+
+  const onDragRelease = (data: any) => {
+    setBoxes(data);
+    setUploadImageList(data)
+  };
+
+
+
+
   return (
     <View style={{ flex: 1 }}>
       {isImageGrid ?
@@ -683,9 +769,12 @@ const CreateNewListingScreen = (props: any) => {
           selectedCount={selectedCount}
           fetchLoader={fetchLoader}
           renderImageGridItem={renderImageGridItem}
-          formatData={formatData} /> :
+          formatData={formatData}
+
+        /> :
         <CreateNewListingScreenView
           newListingSchema={newListingSchema}
+          handleOpenEditorGrid={handleOpenEditorGrid}
           listingData={listingData}
           uploadImageList={uploadImageList}
           handleSelectedImages={handleSelectedImages}
@@ -790,36 +879,67 @@ const CreateNewListingScreen = (props: any) => {
             padding: 20,
             alignItems: 'flex-end',
           }}>
-            {/* <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-
-              <TouchableOpacity onPress={() => { setCropModal(false) }} style={{}}>
-                <Image style={[styles.crossImageStyle, { tintColor: 'white' }]} source={CLOSE_ICON} />
-              </TouchableOpacity>
-            </View> */}
-
           </View>
           <View style={{
             flex: 5.5,
             alignItems: 'center',
             paddingBottom: verticalScale(30),
-            // backgroundColor:'grey'
           }}>
-
-            {/* <CropView
-          sourceUrl={"https://image.shutterstock.com/image-vector/crop-vector-icon-260nw-252711025.jpg"}
-          style={{height:200,width:200}}
-          // ref={cropViewRef}
-          onImageCrop={(res) => console.warn(res)}
-          keepAspectRatio
-          aspectRatio={{width: 16, height: 9}}
-        /> */}
-
             <CropSlider
               imageArray={isSelectedImages}
               handleCloseCropModal={handleCloseCropModal}
               handleSelectImage={handleSelectImage}
             />
           </View>
+        </View>
+      </Modal>
+
+
+      <Modal
+        isVisible={gridEditor}
+        style={{ margin: 0 }}
+        onBackdropPress={() => { setGridEditor(false) }}
+      >
+        <View style={[styles.deletModalMainContainer, { height: '100%', backgroundColor: colors.commonWhiteColor }]}>
+          <View style={{
+            top: verticalScale(30),
+            flex: 0.5,
+            padding: 20,
+            alignItems: 'flex-end',
+          }}>
+            <TouchableOpacity style={{ height: 60, width: 60, justifyContent: 'center', alignItems: 'center' }} onPress={() => { setGridEditor(false) }}>
+              <Image style={styles.crossImageStyle} source={CLOSE_ICON} />
+            </TouchableOpacity>
+          </View>
+
+          <AnimatedLottieView
+            style={{ width: verticalScale(80), height: verticalScale(80) }}
+            source={DRAG_AND_DROP}
+            autoPlay
+            loop={false}
+          />
+
+          <View style={{ paddingHorizontal: 20, paddingTop: verticalScale(30) }}>
+            <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.inputLabelColor }}>Note: You can drag and drop the images to rearrange the hat orders</Text>
+            <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
+          </View>
+
+          <ScrollView bounces={false} style={{ height: DimensionsScale.height / 1.5 }} contentContainerStyle={{ flexGrow: 1 }}>
+            <DraggableGrid
+              numColumns={3} // Set numColumns to the number of items
+              data={boxes}
+              style={{ flexDirection: 'row' }}
+              renderItem={(item: any) => {
+                return (
+                  <View key={item.key} style={[styles.listContain, { marginHorizontal: 10 }]}>
+                    <Image style={[styles.box]} source={{ uri: item?.node?.image?.uri }} />
+                  </View>
+                )
+              }}
+              onDragRelease={onDragRelease}
+            />
+          </ScrollView>
+
         </View>
       </Modal>
 
