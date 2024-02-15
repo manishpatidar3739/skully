@@ -49,7 +49,7 @@ import BankAccountList from '../screens/appService/bankaccountlist';
 import CartScreenView from '../screens/appService/cartscreen';
 import SellerPolicyScreen from '../screens/appService/sellerpolicy';
 import ContentDetail from '../screens/appService/contentdetail';
-import SeeAllView from '../screens/appService/seeallcomponent';
+import SeeAllView from '../screens/appService/SeeAllComponent';
 import CheckoutScreen from '../screens/appService/checkout';
 import SoldOrderDetailsScreenView from '../screens/appService/soldorderdetails';
 import { PERMISSIONS, request } from 'react-native-permissions';

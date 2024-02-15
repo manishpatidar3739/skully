@@ -6,6 +6,7 @@ import { APP_ICON_HEADER, HAT_ICON, HEADER_BACK_ICON } from '../../theme/constan
 import { colors } from '../../theme/colors';
 import { fonts } from '../../theme/Fonts';
 import { DimensionsScale } from '../../theme/Dimensions';
+import DeviceInfo from 'react-native-device-info';
 
 
 interface HeaderInterface {
@@ -127,7 +128,8 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         flexDirection: 'row',
         width: '100%',
-        backgroundColor: colors.primaryThemeGradient
+        backgroundColor: colors.primaryThemeGradient,
+        top: DeviceInfo.hasDynamicIsland() ? 6 : 0
     },
     HeaderView: {
         flex: 1,
@@ -138,8 +140,7 @@ const styles = StyleSheet.create({
     HeaderMiddleView: {
         flex: 4,
         justifyContent: 'center',
-        alignItems: 'center',
-        marginTop:Platform.OS == 'ios' ? verticalScale(15) : 0
+        alignItems: 'center'
     },
     MainHeadTxt: {
         fontSize: verticalScale(19),
