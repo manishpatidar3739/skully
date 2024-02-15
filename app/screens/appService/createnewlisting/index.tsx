@@ -920,7 +920,7 @@ const CreateNewListingScreen = (props: any) => {
           />
 
           <View style={{ paddingHorizontal: 20, paddingTop: verticalScale(30) }}>
-            <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.inputLabelColor }}>Note: You can drag and drop the images to rearrange the hat orders</Text>
+            <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(14), color: colors.inputLabelColor }}>Note: Drag & drop the images to customize your listing display.</Text>
             <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
           </View>
 
