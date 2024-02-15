@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
         flex: 4,
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop:Platform.OS == 'ios' ? verticalScale(4) : 0
+        marginTop:Platform.OS == 'ios' ? verticalScale(15) : 0
     },
     MainHeadTxt: {
         fontSize: verticalScale(19),
