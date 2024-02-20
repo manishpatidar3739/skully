@@ -40,22 +40,6 @@ const HomeView = (props: HomeViewInterface) => {
       style={styles.homeContain}>
       <View style={styles.homeContain}>
         <View style={styles.mainHeaderContainer}>
-          {/* {props.isSearching ?
-            <RNTextInput
-              mainContainerInput={styles.mainInputContainer}
-              editable={true}
-              rightImage={CLOSE_ICON}
-              placeholder="Search Hat"
-              keyboardType="default"
-              showRightImage={true}
-              style={{
-                width: '82%',
-                fontFamily: fonts.light
-              }}
-              handleRightImage={props.handleSearch}
-              notValidWithFormik={true}
-              rightIconStyle={styles.rightIconStylesInput}
-            /> : */}
           <Header
             leftImg={SEARCH_ICON_HEADER}
             isLeftHeaderText={false}
@@ -64,11 +48,11 @@ const HomeView = (props: HomeViewInterface) => {
             onPressRightImage={props.handleCart}
             handleBackButton={props.handleSearch}
             leftHeaderContainer={{ flex: 1.5 }}
+            headerMainLogo={{bottom:verticalScale(1)}}
             rightHeaderContainer={{ flex: 1.5 }}
             MainHeadStyle={{ flex: 3 }}
             isCartCount={props?.cartItemCount > 0 ? props.cartItemCount : false}
           />
-          {/* } */}
         </View>
         <View style={styles.mainBodyContainer}>
           <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>

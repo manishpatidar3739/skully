@@ -798,7 +798,7 @@ const SellScreen = (props: any) => {
         isVisible={termsAndConfitionModal}
         onBackdropPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}
       >
-        <View style={[styles.deletModalMainContainer, { height: showAttention ? verticalScale(260) : verticalScale(390) }]}>
+        <View style={[styles.deletModalMainContainer, { height: showAttention ? verticalScale(280) : verticalScale(390) }]}>
           <View style={styles.firstModalContainer}>
             <TouchableOpacity onPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}>
               <Image style={styles.crossImageStyle} source={CLOSE_ICON} />
@@ -806,7 +806,11 @@ const SellScreen = (props: any) => {
           </View>
           <View style={styles.modalSecondContainer}>
             {showAttention ?
-              <Text style={[styles.termsandconditiontext, { fontSize: verticalScale(16) }]}><Text style={{ fontFamily: fonts.heavy }}>Attention Sellers! </Text>{'Please add your shipping cost in your Seller Policy, which can be accessed through your Profile in Settings. Your shipping rate will automatically be applied to all of your listings and can be adjusted or removed at any time.'}</Text>
+            <>
+              <Text style={[styles.termsandconditiontext, { fontSize: verticalScale(16) }]}><Text style={{ fontFamily: fonts.heavy }}>Attention Sellers! </Text>{`Please add your shipping cost in your Seller Policy, which can be accessed through your Profile in Settings. Your shipping rate will automatically be applied to all of your listings and can be adjusted or removed at any time.`}</Text>
+              <Text style={[styles.termsandconditiontext, { fontSize: verticalScale(16),paddingVertical: verticalScale(0) }]}>{`Funds will not be available for withdrawal until orders are fulfilled & confirmed.`}</Text>
+            </>
+            
               :
               <>
                 <Text style={styles.welcomeTextStyle}>{strings.welcomeLabel}</Text>

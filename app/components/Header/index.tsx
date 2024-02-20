@@ -37,6 +37,7 @@ interface HeaderInterface {
     RightImage3?: any;
     onPressRightImage3?: any;
     isCartCount?: any;
+    headerMainLogo?: any;
 
 }
 const Header = (props: HeaderInterface) => {
@@ -73,7 +74,7 @@ const Header = (props: HeaderInterface) => {
                         {props.HeaderText}
                     </Text> :
                     <TouchableOpacity onPress={() => navigation.navigate("Home")}>
-                        <Image resizeMode='contain' style={MainHeaderLogo} source={APP_ICON_HEADER} />
+                        <Image resizeMode='contain' style={[MainHeaderLogo,props.headerMainLogo]} source={APP_ICON_HEADER} />
                     </TouchableOpacity>
                     }
                 </View>
@@ -129,7 +130,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         width: '100%',
         backgroundColor: colors.primaryThemeGradient,
-        top: DeviceInfo.hasDynamicIsland() ? 6 : 0
+        top: DeviceInfo.hasDynamicIsland() ? verticalScale(7) : 0
     },
     HeaderView: {
         flex: 1,
@@ -150,7 +151,7 @@ const styles = StyleSheet.create({
     },
     MainHeaderLogo: {
         height: verticalScale(33),
-        width: verticalScale(79),
+        width: verticalScale(85),
     },
     leftRightImage: {
         height: verticalScale(28),

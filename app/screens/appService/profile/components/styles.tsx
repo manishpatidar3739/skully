@@ -15,7 +15,8 @@ const styles = StyleSheet.create({
     flex: 0.6,
     justifyContent: 'flex-end',
     backgroundColor: colors.primaryThemeGradient,
-    paddingHorizontal: verticalScale(20),
+    paddingBottom: verticalScale(8),
+    // paddingHorizontal: verticalScale(10),
   },
   secondContainer: {
     flex: 5.4,

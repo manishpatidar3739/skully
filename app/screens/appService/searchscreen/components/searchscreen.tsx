@@ -14,7 +14,7 @@ import SkeletonPlaceholder from "react-native-skeleton-placeholder";
 
 interface SearchViewInterface {
   handleCart: any;
-  handleSeeAll:any;
+  handleSeeAll: any;
   handleSearchBar: ((event: GestureResponderEvent) => void) | undefined;
   recentViewed: any;
   handleRecentViewed: ListRenderItem<any> | null | undefined;
@@ -99,15 +99,15 @@ const SearchView = (props: SearchViewInterface) => {
                 }}
               />
               :
-              <View style={{ alignItems: props?.suggestedForYou.length > 2 ? 'center' : 'flex-start' }}>
+              <View style={{ alignItems: props?.suggestedForYou.length > 2 ? 'center' : 'flex-start', paddingHorizontal: Platform.OS === 'ios' ? verticalScale(0) : verticalScale(20) }}>
                 <FlatList
                   data={props?.suggestedForYou?.slice(0, 6)}
                   extraData={props?.suggestedForYou}
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={(_item, index) => `_key${index.toString()}`}
                   renderItem={props.handleSuggestedForYou}
+                  contentContainerStyle={{ paddingHorizontal: Platform.OS === 'ios' ? verticalScale(20) : 0 }}
                   numColumns={3}
-                  contentContainerStyle={[styles.flatListContentStyle, { paddingHorizontal: Platform.OS === 'ios' ? 0 : verticalScale(20) }]}
                 />
               </View>
             }

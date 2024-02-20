@@ -16,6 +16,9 @@ const styles = StyleSheet.create({
         justifyContent: 'flex-end',
         backgroundColor: colors.primaryThemeGradient,
         // paddingHorizontal: verticalScale(10),
+        // paddingHorizontal: verticalScale(10),
+        paddingBottom: verticalScale(8),
+
     },
     secondContainer: {
         flex: 5.4,
@@ -53,7 +56,7 @@ const styles = StyleSheet.create({
         color: colors.blackCommonColor,
     },
     imageMainContain: {
-    height: DimensionsScale.width * 0.3 - verticalScale(10),
+        height: DimensionsScale.width * 0.3 - verticalScale(10),
     },
     mainHatImageStyle: {
         width: DimensionsScale.width * 0.3 - 10,

@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     backgroundColor: colors.primaryThemeGradient,
     // paddingHorizontal: verticalScale(10),
-    paddingBottom: verticalScale(10),
+    paddingBottom: verticalScale(11),
   },
   secondContainer: {
     flex: 5.4,
