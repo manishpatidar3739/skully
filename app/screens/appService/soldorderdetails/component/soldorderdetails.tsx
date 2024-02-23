@@ -139,13 +139,21 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
                   <Text style={styles.priceDetailTextStyle}>Subtotal</Text>
                   <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.subtotal_amount}</Text>
                 </View>
+                 {props?.orderDetails?.attributes?.tax_breakdown ? props?.orderDetails?.attributes?.tax_breakdown?.map((value: any) => {
+                  return (
+                    <View style={styles.deliveryChargesContain}>
+                      <Text style={styles.priceDetailTextStyle}>{value?.display_name}</Text>
+                      <Text style={styles.priceDetailTextStyle}>$ {value?.amount / 100}</Text>
+                    </View>
+                  )
+                }) : null}
                 <View style={styles.deliveryChargesContain}>
                   <Text style={styles.priceDetailTextStyle}>Transcation fee</Text>
-                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.transaction_fee}</Text>
+                  <Text style={styles.priceDetailTextStyle}>− {props?.orderDetails?.attributes?.transaction_fee}</Text>
                 </View>
                 <View style={styles.deliveryChargesContain}>
                   <Text style={styles.priceDetailTextStyle}>Skully fee</Text>
-                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.application_fee}</Text>
+                  <Text style={styles.priceDetailTextStyle}>− {props?.orderDetails?.attributes?.application_fee}</Text>
                 </View>
                 <Image style={styles.lineStyles} source={LINE_IMAGE} />
                 <View style={styles.deliveryChargesContain}>

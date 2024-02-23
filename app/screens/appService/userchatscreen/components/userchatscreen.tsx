@@ -60,7 +60,7 @@ const UserChatScreenView = (props: UserChatScreenViewInterface) => {
                 }} source={{ uri: props?.otherUserProfile?.attributes?.profile_picture_url }} />
 
                 <View style={{ paddingLeft: verticalScale(10) }}>
-                  <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{props?.otherUserProfile?.attributes?.name}</Text>
+                  <Text style={{ fontFamily: fonts.heavy, fontSize: verticalScale(16), color: colors.blackCommonColor }}>{props?.otherUserProfile?.attributes?.username}</Text>
                   <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(12), color: colors.blackCommonColor }}>{props?.seenLastTime}</Text>
                 </View>
               </TouchableOpacity>

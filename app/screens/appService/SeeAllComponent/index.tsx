@@ -105,6 +105,7 @@ const SeeAllView = (props: any) => {
           }
         } else if (data?.status == 3) {
           const res = await apiCall('POST', apiEndPoints.MOST_LIKED_FILTER, null, header);
+          console.log("🚀 ~ MOST_LIKED_FILTER ~ res:", res)
           if (res.status == 200) {
             setIsLoading(false)
             setRenderdata(res?.data?.data)

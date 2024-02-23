@@ -156,6 +156,16 @@ const PurchaseOrderDetails = (props: PurchaseOrderDetailsInterface) => {
                   <Text style={styles.priceDetailTextStyle}>Shipping Cost</Text>
                   <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.shipping_amount}</Text>
                 </View>
+
+                {props?.orderDetails?.attributes?.tax_breakdown ? props?.orderDetails?.attributes?.tax_breakdown?.map((value: any) => {
+                  return (
+                    <View style={styles.deliveryChargesContain}>
+                      <Text style={styles.priceDetailTextStyle}>{value?.display_name}</Text>
+                      <Text style={styles.priceDetailTextStyle}>$ {value?.amount / 100}</Text>
+                    </View>
+                  )
+                }) : null}
+
                 <Image style={styles.lineStyles} source={LINE_IMAGE} />
                 <View style={styles.deliveryChargesContain}>
                   <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalAmountLabel}</Text>

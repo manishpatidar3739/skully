@@ -12,6 +12,8 @@ import { TouchableOpacity } from "react-native";
 import Button from "../../../../components/Button";
 import AnimatedLottieView from "lottie-react-native";
 import { NO_SHIPPING } from "../../../../theme/lottiejson";
+import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import { DimensionsScale } from "../../../../theme/Dimensions";
 
 interface CheckoutScreenInterface {
   defaultCardLabelData: any;
@@ -20,14 +22,17 @@ interface CheckoutScreenInterface {
   handleChangeAddress: ((event: GestureResponderEvent) => void) | undefined;
   flatListRef: LegacyRef<FlatList<any>> | undefined;
   onViewRef: any;
+  taxDetails: any;
   viewConfigRef: any;
   hatArray: any;
   checkoutDetail: any;
   renderItem(item: any, index: number): React.ReactElement<any, string | React.JSXElementConstructor<any>> | null;
   scrollX: any;
+  isTaxLoading: any;
   currentIndex: any;
   defaultBankLabelData: any;
   shippingAddress: any;
+  isPurchaseEnable: any;
   handleBankDetails: ((event: GestureResponderEvent) => void) | undefined;
   handleDefaultCard: ((event: GestureResponderEvent) => void) | undefined;
 }
@@ -42,6 +47,7 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
       return convertedValue;
     }
   }
+
   return (
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
@@ -111,19 +117,52 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
             <Text style={styles.priceDetailHeadingText}>{strings.priceLabel}</Text>
           </View>
           <View style={styles.priceDetailContainer}>
-            <View style={styles.priceDetailSecondContainer}>
-              <Text style={styles.priceDetailTextStyle}>Price ({props?.checkoutDetail?.attributes?.item_count} Items)</Text>
-              <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.items_total_price ? convertToCurrencyFormat(props?.checkoutDetail?.attributes?.items_total_price):""}</Text>
-            </View>
-            <View style={styles.deliveryChargesContain}>
-              <Text style={styles.priceDetailTextStyle}>Shipping</Text>
-              <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.shipping_price}</Text>
-            </View>
+            {props?.checkoutDetail?.attributes ?
+              <>
+                <View style={styles.priceDetailSecondContainer}>
+                  <Text style={styles.priceDetailTextStyle}>Price ({props?.checkoutDetail?.attributes?.item_count} Items)</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.items_total_price ? convertToCurrencyFormat(props?.checkoutDetail?.attributes?.items_total_price) : ""}</Text>
+                </View>
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={styles.priceDetailTextStyle}>Shipping</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.checkoutDetail?.attributes?.shipping_price}</Text>
+                </View>
+              </>
+              :
+              <SkeletonPlaceholder borderRadius={4}>
+                <View style={{ width: DimensionsScale.width / 1.1, height: verticalScale(20), marginTop: 20 }} />
+              </SkeletonPlaceholder>}
+
+            {props?.isTaxLoading ?
+             <SkeletonPlaceholder borderRadius={4}>
+             <View style={{ width: DimensionsScale.width / 1.1, height: verticalScale(20), marginTop: 20 }} />
+           </SkeletonPlaceholder>:
+              props?.taxDetails?.tax_breakdown?.map((value: any) => {
+                return (
+                  <View style={styles.deliveryChargesContain}>
+                    <Text style={styles.priceDetailTextStyle}>{value?.tax_rate_details?.display_name}</Text>
+                    <Text style={styles.priceDetailTextStyle}>$ {value?.amount / 100}</Text>
+                  </View>
+                )
+              }) 
+            }
+
             <Image style={styles.lineStyles} source={LINE_IMAGE} />
-            <View style={styles.deliveryChargesContain}>
-              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalLabel}</Text>
-              <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.checkoutDetail?.attributes?.total_price ? convertToCurrencyFormat(props?.checkoutDetail?.attributes?.total_price): ""}</Text>
-            </View>
+
+            {props?.isTaxLoading ?
+              <SkeletonPlaceholder borderRadius={4}>
+                <View style={{ width: DimensionsScale.width / 1.1, height: verticalScale(20), marginTop: 20 }} />
+              </SkeletonPlaceholder> :
+              props?.taxDetails?.display_total_amount ?
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalLabel}</Text>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.taxDetails?.display_total_amount}</Text>
+                </View> :
+                <View style={styles.deliveryChargesContain}>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy }]}>{strings.totalLabel}</Text>
+                  <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, color: colors.greenLabelColor }]}>{props?.checkoutDetail?.attributes?.total_price ? convertToCurrencyFormat(props?.checkoutDetail?.attributes?.total_price) : ""}</Text>
+                </View>
+            }
           </View>
           <Image style={styles.borderStyles} source={LINE_IMAGE} />
           <View style={styles.priceDetailHeadingView}>
@@ -193,6 +232,8 @@ const CheckoutScreen = (props: CheckoutScreenInterface) => {
           <Button
             buttonText={strings.purchaseLabel}
             onPress={props.handlePurchase}
+            loading={props?.isPurchaseEnable}
+            isButtonDisabled={props?.isPurchaseEnable}
             style={{ width: '90%', alignSelf: 'center', marginVertical: verticalScale(20) }}
           />
         </ScrollView>

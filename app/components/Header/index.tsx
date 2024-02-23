@@ -55,7 +55,7 @@ const Header = (props: HeaderInterface) => {
                 barStyle="dark-content"
             />
             <View style={[container, props.mncontainer]}>
-                <View style={[HeaderView, props.leftHeaderContainer]}>
+                <View style={[HeaderView, props.leftHeaderContainer,{top: props.noMiddleLabel && DeviceInfo.hasDynamicIsland() ? verticalScale(6) : 0}]}>
                     <TouchableOpacity disabled={props.isHeaderWithBackBtn ? false : props.isLeftHeaderText ? true : false} onPress={() => props.isGoBack ? navigation.goBack() : props.handleBackButton()}>
                         {props.leftImg &&
                             <Image
@@ -78,7 +78,7 @@ const Header = (props: HeaderInterface) => {
                     </TouchableOpacity>
                     }
                 </View>
-                <View style={[HeaderView, props.rightHeaderContainer]}>
+                <View style={[HeaderView, props.rightHeaderContainer,{top: props.noMiddleLabel && DeviceInfo.hasDynamicIsland() ? verticalScale(6) : 0}]}>
                     <TouchableOpacity onPress={props.onPressRightImage} style={{ flexDirection: 'row', alignItems: 'center' }}>
                         {props.RightImage &&
                             <>
@@ -130,7 +130,6 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         width: '100%',
         backgroundColor: colors.primaryThemeGradient,
-        top: DeviceInfo.hasDynamicIsland() ? verticalScale(7) : 0
     },
     HeaderView: {
         flex: 1,
@@ -141,7 +140,7 @@ const styles = StyleSheet.create({
     HeaderMiddleView: {
         flex: 4,
         justifyContent: 'center',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     MainHeadTxt: {
         fontSize: verticalScale(19),
@@ -152,6 +151,7 @@ const styles = StyleSheet.create({
     MainHeaderLogo: {
         height: verticalScale(33),
         width: verticalScale(85),
+        top: DeviceInfo.hasDynamicIsland() ? verticalScale(6) : 0
     },
     leftRightImage: {
         height: verticalScale(28),

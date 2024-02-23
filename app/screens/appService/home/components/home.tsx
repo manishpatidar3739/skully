@@ -9,6 +9,7 @@ import RNTextInput from "../../../../components/Input/RNTextInput";
 import { fonts } from "../../../../theme/Fonts";
 import { verticalScale } from "../../../../utils/scale";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import DeviceInfo from "react-native-device-info";
 
 interface HomeViewInterface {
   cartItemCount: any;
@@ -48,9 +49,9 @@ const HomeView = (props: HomeViewInterface) => {
             onPressRightImage={props.handleCart}
             handleBackButton={props.handleSearch}
             leftHeaderContainer={{ flex: 1.5 }}
-            headerMainLogo={{bottom:verticalScale(1)}}
-            rightHeaderContainer={{ flex: 1.5 }}
+            mncontainer={{bottom:verticalScale(1)}}
             MainHeadStyle={{ flex: 3 }}
+            rightHeaderContainer={{ flex: 1.5,left: verticalScale(10) }}
             isCartCount={props?.cartItemCount > 0 ? props.cartItemCount : false}
           />
         </View>

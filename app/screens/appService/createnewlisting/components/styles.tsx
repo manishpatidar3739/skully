@@ -221,7 +221,6 @@ const styles = StyleSheet.create({
   },
 
   deletModalMainContainer: {
-    height: verticalScale(390),
     backgroundColor: colors.commonWhiteColor,
   },
   firstModalContainer: {

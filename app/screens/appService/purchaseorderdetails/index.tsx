@@ -49,7 +49,6 @@ const PurchaseOrderDetailsView = (props: any) => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.ORDER_DETAILS+ `${params?.attributes?.order_id}` , null, header);
-
         if (res.status == 200) {
           setIsLoading(false)
           setOrderDetails(res.data.data)

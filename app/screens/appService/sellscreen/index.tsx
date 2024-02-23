@@ -21,6 +21,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { WebView } from 'react-native-webview';
 import { useAuth } from "../../../contexts/Auth";
 import { showMessage } from "react-native-flash-message";
+import { DimensionsScale } from "../../../theme/Dimensions";
 
 const SellScreen = (props: any) => {
   const params = props?.route?.params;
@@ -798,7 +799,7 @@ const SellScreen = (props: any) => {
         isVisible={termsAndConfitionModal}
         onBackdropPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}
       >
-        <View style={[styles.deletModalMainContainer, { height: showAttention ? verticalScale(280) : verticalScale(390) }]}>
+        <View style={[styles.deletModalMainContainer, { height: showAttention ? DimensionsScale.height / 3 : DimensionsScale.height / 2.2 }]}>
           <View style={styles.firstModalContainer}>
             <TouchableOpacity onPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}>
               <Image style={styles.crossImageStyle} source={CLOSE_ICON} />

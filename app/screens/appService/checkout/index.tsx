@@ -29,6 +29,9 @@ const CheckoutScreenView = (props: any) => {
   const [defaultCardLabelData, setdefaultCardLabelData] = useState('');
   const [defaultBankLabelData, setdefaultBankLabelData] = useState('');
   const [orderConfirmModal, setOrderConfirmModal] = useState(false);
+  const [isTaxLoading, setIsTaxLoading] = useState(true);
+  const [isPurchaseEnable, setIsPurchaseEnable] = useState<any>();
+  const [taxDetails, setTaxDetails] = useState<any>([]);
   const scrollX = new Animated.Value(0);
   const navigation: any = useNavigation();
   const flatListRef: any = useRef();
@@ -42,7 +45,12 @@ const CheckoutScreenView = (props: any) => {
 
   useEffect(() => {
     handleCheckoutDetail();
+    return () => {
+      setTaxDetails([]);
+    };
   }, [isFocused])
+
+
   async function handleDetail() {
     try {
       const header = {
@@ -87,7 +95,6 @@ const CheckoutScreenView = (props: any) => {
         }
         if (res.status == 200) {
           setCheckoutDetail(res?.data?.data)
-          console.log("checkoutDetail-- ----- ~ res?.data?.data:", res?.data?.data)
           setHatArray(res?.data?.data?.attributes?.cart_items)
           setShippingAddress(res?.data?.data?.attributes?.default_address)
           // setIsLoading(false)
@@ -102,10 +109,16 @@ const CheckoutScreenView = (props: any) => {
 
   useEffect(() => {
     handleDetail();
-  }, [])
+    return () => {
+      setTaxDetails([]);
+    };
+  }, [shippingAddress])
 
   useEffect(() => {
     handleList()
+    return () => {
+      setTaxDetails([]);
+    };
   }, [isFocused]);
 
   function formatLastFourDigits(number: any) {
@@ -356,9 +369,22 @@ const CheckoutScreenView = (props: any) => {
       }
       try {
         const res = await apiCall('POST', apiEndPoints.PAYMENT_SHEET, data, header);
+        console.log("🚀 ~ fetchPaymentSheetParams ~ res:", res)
         if (res?.data?.success === false) {
-          showCustomAlertMessage('Error', res?.data.errors[0], 'danger');
+          console.log("🚀 ~ fetchPaymentSheetParams ~ res.data.data.code:", res.data.data.code)
+          if (res?.data?.data?.code == "customer_tax_location_invalid") {
+            setIsPurchaseEnable(true);
+            setIsTaxLoading(false);
+            showCustomAlertMessage('Warning', res?.data?.data?.message, 'warning', '', 'top', '', 4500, { height: 130 });
+          }
+          setIsPurchaseEnable(true);
+          setIsTaxLoading(false);
+
+
         } else {
+          setIsTaxLoading(false)
+          setTaxDetails(res?.data?.tax_details)
+          setIsPurchaseEnable(false);
           return res;
         }
       } catch (error: any) {
@@ -436,11 +462,14 @@ const CheckoutScreenView = (props: any) => {
         hatArray={hatArray}
         renderItem={handleHatListRenderItem}
         scrollX={scrollX}
+        taxDetails={taxDetails}
         defaultBankLabelData={defaultBankLabelData}
         defaultCardLabelData={defaultCardLabelData}
         currentIndex={currentIndex}
         checkoutDetail={checkoutDetail}
         shippingAddress={shippingAddress}
+        isTaxLoading={isTaxLoading}
+        isPurchaseEnable={isPurchaseEnable}
         handleChangeAddress={handleChangeAddress}
       />
       <Modal

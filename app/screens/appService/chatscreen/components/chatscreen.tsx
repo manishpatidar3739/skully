@@ -50,11 +50,11 @@ const ChatScreenView = (props: ChatScreenViewInterface) => {
           isLeftHeaderText={true}
           leftHeaderText={'Chat'}
           noMiddleLabel={true}
-          RightImage={authData && CART_IMAGE}
+          RightImage={CART_IMAGE}
           onPressRightImage={props.handleCart}
           leftHeaderContainer={{ flex: 1.5 }}
-          rightHeaderContainer={{ flex: 1.5 }}
           MainHeadStyle={{ flex: 3 }}
+          rightHeaderContainer={{ flex: 1.5,left: verticalScale(10) }}
           isCartCount={props?.cartItemCount > 0 ? props.cartItemCount : false}
         />
       </View>

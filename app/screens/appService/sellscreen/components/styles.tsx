@@ -242,7 +242,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: verticalScale(20)
   },
   deletModalMainContainer: {
-    height: verticalScale(390),
     backgroundColor: colors.commonWhiteColor,
   },
   firstContainPayment: {

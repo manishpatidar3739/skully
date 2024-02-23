@@ -79,9 +79,15 @@ const Slider = (props: sliderInterface) => {
   });
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 });
 
+
+  const isEmpty = (obj:any) => {
+    return Object.entries(obj).length === 0;
+  };
+  
   const renderItem = (item: any, index: any) => {
+    const myObject = item;
     return (
-        <TouchableOpacity onPress={() => props.handleDetails(item, index)}>
+        <TouchableOpacity disabled={isEmpty(myObject)} onPress={() => props.handleDetails(item, index)}>
           <View key={index} style={styles.imageSliderContainer}>
               <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: item?.attributes?.picture_url  }} />
             <View style={styles.overlay}>
