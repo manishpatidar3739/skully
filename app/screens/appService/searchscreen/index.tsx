@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { FlatList, Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, Image, Keyboard, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
 import { RIGHT_ARROW, UN_LIKE_IMAGE, LINE_IMAGE, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
@@ -401,7 +401,7 @@ const SearchScreen = (props: any) => {
             if (searchInput.length > 0) {
               setFilteredData(true)
             } else {
-              setFilteredData(false)
+              // setFilteredData(false)
             }
             setfilterData(res.data.data)
           }
@@ -606,6 +606,7 @@ const SearchScreen = (props: any) => {
   }
 
   async function handleFilterTabs(params: any) {
+    Keyboard.dismiss();
     if (params == 2) {
       setFilterTabs(params)
       setIsLoading(true)

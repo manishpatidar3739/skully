@@ -8,7 +8,7 @@ import CountryCode from "../../../components/CountryCode";
 import { Modalize } from "react-native-modalize";
 import styles from "./components/styles";
 import RNTextInput from "../../../components/Input/RNTextInput";
-import { CLOSE_ICON, CROSS_MODAL_ICON, LINE_IMAGE, SEARCH_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
+import { CHECKED_TERMS_ICON, CLOSE_ICON, CROSS_MODAL_ICON, LINE_IMAGE, SEARCH_ICON, UN_CHECKED_TERMS_ICON, USER_ICON_TAB_BAR } from "../../../theme/constantImages";
 import { verticalScale } from "../../../utils/scale";
 import Modal from "react-native-modal";
 import { colors } from "../../../theme/colors";
@@ -33,6 +33,8 @@ const EditProfile = () => {
   const [filterCountryData, setFilterCountryData] = useState<any>(CountryCode);
   const [countryCodeSearch, setCountryCodeSearch] = useState('');
   const [deleteConfirmationModal, setDeleteConfirmationModal] = useState(false);
+  const [firstPolicyChecked, setIsFirstPolicyChecked] = useState(false);
+  const [secondPolicyChecked, setIsSecondPolicyChecked] = useState(false);
   const [selectedCountryCode, setSelectedCountryCode] = useState(userData?.data?.data?.attributes?.isd);
   const [imagePickerData, setImagePickerData] = useState<any>();
   const [bannerPickerData, setBannerPickerData] = useState<any>();
@@ -332,6 +334,15 @@ const EditProfile = () => {
   // Example usage:
   const formattedNumber = formatPhoneNumber(userData?.data?.data?.attributes?.phone_number);
 
+
+  function handlePolicyChecked(params: any) {
+    if (params == 1) {
+      setIsFirstPolicyChecked(!firstPolicyChecked)
+    } else {
+      setIsSecondPolicyChecked(!secondPolicyChecked)
+    }
+  };
+
   return (
     <View style={{ flex: 1 }}>
       <EditProfileView
@@ -371,13 +382,31 @@ const EditProfile = () => {
           </View>
           <View style={styles.modalSecondContainer}>
             <Text style={styles.deleteConfirmationText}>{strings.deleteConfirmation}</Text>
+
+            <View style={{ flexDirection: 'row', paddingTop: verticalScale(10) }}>
+              <TouchableOpacity onPress={() => handlePolicyChecked(1)}>
+                <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={firstPolicyChecked ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+              </TouchableOpacity>
+              <Text style={[styles.deleteConfirmationText, { fontSize: verticalScale(12), color: colors.darkGreyColor, textAlign: 'auto', width: '80%', paddingLeft: verticalScale(5) }]}>{'Data to be kept (All NOT-personal data): Listings & associated data, Username, Shipping price, Liked Hats, App Commission, etc.'}</Text>
+            </View>
+
+            <View style={{ flexDirection: 'row',paddingTop:verticalScale(10) }}>
+              <TouchableOpacity onPress={() => handlePolicyChecked(2)} >
+                <Image style={{ width: verticalScale(15), height: verticalScale(15), top: 2 }} source={secondPolicyChecked ? CHECKED_TERMS_ICON : UN_CHECKED_TERMS_ICON} />
+              </TouchableOpacity>
+              <Text style={[styles.deleteConfirmationText, { fontSize: verticalScale(12), color: colors.darkGreyColor, textAlign: 'auto', width: '80%', paddingLeft: verticalScale(5) }]}>{'If an account is deleted before withdrawing funds, the funds will be lost. Data to be deleted (All personally identifiable data): Email, Name, Phone Number, DOB, Bio, etc.'}</Text>
+            </View>
+
+
             <View style={{ width: '100%', alignItems: 'center', marginVertical: verticalScale(20) }}>
               <Button
                 buttonText={strings.yesDeleteAccountLabel}
                 buttonType={'primary'}
                 style={{ width: '70%' }}
                 onPress={() => handleDeleteConfirmAccount()}
-                loading={isLoading}
+                // loading={isLoading}
+                isButtonDisabled={firstPolicyChecked && secondPolicyChecked ? false : true}
+                loading={firstPolicyChecked && secondPolicyChecked ? false : true}
               />
               <Button
                 buttonText={strings.cancelLabel}

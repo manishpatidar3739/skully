@@ -137,7 +137,7 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
                 </View>
                 <View style={styles.deliveryChargesContain}>
                   <Text style={styles.priceDetailTextStyle}>Subtotal</Text>
-                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.subtotal_amount}</Text>
+                  <Text style={styles.priceDetailTextStyle}>{props?.orderDetails?.attributes?.total_amount_with_shipping}</Text>
                 </View>
                  {props?.orderDetails?.attributes?.tax_breakdown ? props?.orderDetails?.attributes?.tax_breakdown?.map((value: any) => {
                   return (
