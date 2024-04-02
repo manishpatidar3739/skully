@@ -27,7 +27,7 @@ const PurchaseSoldSeeAll = (props: PurchaseSoldSeeAllInterface) => {
     <View style={styles.mainContainer}>
       <View style={styles.firstContainerStyle}>
         <Header
-          HeaderText={props.data.title}
+          HeaderText={props?.data?.title}
           leftImg={BACK_ICON}
           isRightHeaderText={true}
           isGoBack={true}

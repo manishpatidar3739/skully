@@ -99,8 +99,14 @@ const CropSlider = (props: sliderInterface) => {
 
       return dateA - dateB;
     });
-    const transformedArray = sortedArray?.length > 0 && sortedArray.map((item: any, index: any) =>
-      ({ image: item?.node?.image?.uri, id: index + 1 })
+
+    const transformedArray = sortedArray?.length > 0 && sortedArray.map((item: any, index: any) => (
+      {
+        image: item?.node?.image?.uri,
+        type: item?.node?.image?.extension,
+        id: index + 1,
+      }
+    )
     );
     setImageArr(transformedArray)
   }, [props])

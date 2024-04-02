@@ -352,14 +352,14 @@ const Route = () => {
   useEffect(() => {
     // Assume a message-notification contains a "type" property in the data payload of the screen to open
     messaging().onNotificationOpenedApp((remoteMessage:any) => {
-      const result = JSON.parse(remoteMessage?.data?.payload)
-      if (result?.redirect_to == 'sender_profile') {
-        const contentData:any = result;
-        contentData.id = result?.sender_id;
-        navigate("OtherUserProfile", { data: contentData })
-      } else {
-        // navigate("Chat")
-      }
+      // const result = JSON.parse(remoteMessage?.data?.payload)
+      // if (result?.redirect_to == 'sender_profile') {
+      //   const contentData:any = result;
+      //   contentData.id = result?.sender_id;
+      //   navigate("OtherUserProfile", { data: contentData })
+      // } else {
+        navigate("HomeTab",{data:''})
+      // }
     });
     // Check whether an initial notification is available
     messaging()
@@ -406,14 +406,14 @@ const Route = () => {
         // Implement your custom logic for received notifications here
         handleDisplayNotification(notification)
       } else {
-        const result = JSON.parse(notification?.data?.payload)
-        if (result?.redirect_to == 'sender_profile') {
-          const contentData:any = result;
-          contentData.id = result?.sender_id;
-          navigate("OtherUserProfile", { data: contentData })
-        } else {
-          // navigate("Chat")
-        }
+        // const result = JSON.parse(notification?.data?.payload)
+        // if (result?.redirect_to == 'sender_profile') {
+        //   const contentData:any = result;
+        //   contentData.id = result?.sender_id;
+        //   navigate("OtherUserProfile", { data: contentData })
+        // } else {
+          navigate("HomeTab",{data:''})
+        // }
       }
 
     },

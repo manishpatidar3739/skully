@@ -10,7 +10,7 @@ import { colors } from "../../../../theme/colors";
 interface AccountViewInterface {
   publishedHat: any;
   userData: any;
-  handleSeeAll(activeListing: readonly any[] | null | undefined, arg1: string): void;
+  handleSeeAll:any;
   longText: any;
   maxLength: any;
   toggleExpand: ((event: GestureResponderEvent) => void) | undefined;
@@ -35,7 +35,7 @@ const AccountView = (props: AccountViewInterface) => {
           <>
             <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>{props?.activeLisitngLabel}</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props.activeListing, props?.activeLisitngLabel)} style={styles.seeAllContainer}>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.activeListing, props?.activeLisitngLabel,6)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
               </TouchableOpacity>

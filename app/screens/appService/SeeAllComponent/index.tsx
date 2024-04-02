@@ -27,12 +27,17 @@ const SeeAllView = (props: any) => {
   const [filterModal, setFilterModal] = useState(false);
   const [isFiltered, setIsFiltered] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [renderdata, setRenderdata] = useState([]);
+  const [renderdata, setRenderdata] = useState<any>([]);
   const { userData, setIsGuest }: any = useContext(UserContext);
   const [sections, setSections] = useState<any>([]);
   const { authData } = useAuth();
   const [currentFilterItem, setCurrentFilterItem] = useState();
   const [currentFilterIndex, setCurrentFilterIndex] = useState<any>();
+
+  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);
+  const pageSize = 10; // Number of items to fetch per page
 
   useEffect(() => {
     handleFilterList()
@@ -79,10 +84,11 @@ const SeeAllView = (props: any) => {
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
-  }
+  };
 
   async function handleSeeAllContent() {
     setIsLoading(true);
+    setLoading(true);
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -96,6 +102,8 @@ const SeeAllView = (props: any) => {
           if (res.status == 200) {
             setIsLoading(false)
             setRenderdata(res?.data?.data)
+            // setRenderdata([...renderdata, ...res?.data?.data]); // Append new data to existing data
+            // setTotalItems(res?.data?.data?.length);
           }
         } else if (data?.status == 2) {
           const res = await apiCall('POST', apiEndPoints.RECENT_VIEWED_FILTER, null, header);
@@ -105,7 +113,6 @@ const SeeAllView = (props: any) => {
           }
         } else if (data?.status == 3) {
           const res = await apiCall('POST', apiEndPoints.MOST_LIKED_FILTER, null, header);
-          console.log("🚀 ~ MOST_LIKED_FILTER ~ res:", res)
           if (res.status == 200) {
             setIsLoading(false)
             setRenderdata(res?.data?.data)
@@ -116,17 +123,48 @@ const SeeAllView = (props: any) => {
             setIsLoading(false)
             setRenderdata(res?.data?.data)
           }
+        } 
+        // else if (data?.status == 5) {
+        //   const res = await apiCall('GET', apiEndPoints.FOLLOWING_ACTIVE_LISTING, null, header);
+        //   if (res.status == 200) {
+        //     setIsLoading(false)
+        //     setRenderdata(res?.data?.data)
+        //   } else{
+        //     setIsLoading(false)
+        //   }
+        // }
+        else if (data?.status == 6) {
+          const res = await apiCall('GET', apiEndPoints.OTHER_USER_ACTIVE_LISTING + data?.otheruserID +'/active_listings', null, header);
+          console.log("🚀 ~ OTHER_USER_ACTIVE_LISTING ~ res:", res)
+          if (res.status == 200) {
+            setIsLoading(false)
+            setRenderdata(res?.data?.data)
+          } else{
+            setIsLoading(false)
+          }
         }
-
+        
       } catch (error: any) {
         setIsLoading(false)
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
+      } finally {
+        setLoading(false);
       }
     } catch (error: any) {
       setIsLoading(false)
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    } finally {
+      setLoading(false);
     }
   }
+
+  const handleLoadMore = () => {
+    if (renderdata.length < totalItems) {
+      setPage(page + 1); // Increment page number
+      handleSeeAllContent(); // Fetch more data
+    }
+  };
+
   async function handleFilterList() {
     try {
       const header = {
@@ -242,7 +280,7 @@ const SeeAllView = (props: any) => {
       navigation.navigate("Guest")
 
     }
-  }
+  };
   async function handleBuyNow(params: any, index: number) {
     if (authData) {
       try {
@@ -272,12 +310,13 @@ const SeeAllView = (props: any) => {
       navigation.navigate("Guest")
 
     }
-  }
+  };
 
   function handleGoToCart() {
     navigation.navigate("CartScreen")
   };
   function handleListData({ item, index }: any) {
+    console.log("🚀 ~ handleListData ~ item:", item)
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listDataView}>
         <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: item?.attributes?.picture_url }} >
@@ -564,6 +603,8 @@ const SeeAllView = (props: any) => {
         handleRenderData={handleRenderData}
         handleListData={handleListData}
         handleFilterModal={handleFilterModal}
+        handleLoadMore={handleLoadMore}
+        loading={loading}
         renderdata={renderdata}
         isFiltered={isFiltered}
         isFilter={data?.isFilter}

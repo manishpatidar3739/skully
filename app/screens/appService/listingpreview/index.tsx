@@ -26,6 +26,7 @@ import { colors } from "../../../theme/colors";
 import Dropdown from "../../../components/dropdown";
 import RNTextInput from "../../../components/Input/RNTextInput";
 import { fonts } from "../../../theme/Fonts";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
 const ListingPreview = (props: any) => {
@@ -34,12 +35,13 @@ const ListingPreview = (props: any) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [showShippingModal, setShowShippingModal] = useState(false);
+  const [bestPracticesModal, setBestPracticesModal] = useState(false);
   const [modalItemFullFilled, setModalItemFullFilled] = useState(false);
   const [sellerHatDetail, setSellerHatDetail] = useState<any>({});
   const [saleHatDetail, setSaleHatDetail] = useState<any>({});
   const [shippingID, setShippingID] = useState<any>({});
   const [trackingID, setTrackingID] = useState<any>('');
-  const { userData }: any = useContext(UserContext);
+  const { userData, setUserData }: any = useContext(UserContext);
   const isFocused = useIsFocused();
   const [hatDetail, setHatDetail] = useState<any>([]);
 
@@ -57,7 +59,7 @@ const ListingPreview = (props: any) => {
   const renderItem = (item: any, index: any) => {
     return (
       isLoading ?
-       <SkeletonPlaceholder borderRadius={0}>
+        <SkeletonPlaceholder borderRadius={0}>
           <TouchableOpacity>
             <View key={index} style={styles.imageSliderContainer}>
               <View style={styles.imageSliderContainer} />
@@ -68,18 +70,18 @@ const ListingPreview = (props: any) => {
         </SkeletonPlaceholder>
         :
         <TouchableOpacity>
-        {saleHatDetail?.attributes?.fullfillment_status == 'fullfilled' ?
-          <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: verticalScale(0), bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
-            <View style={styles.statusTextViewStyle}>
-              <Text style={styles.statusTextStyle}>{'Sold'}</Text>
-            </View>
-          </View>:
-          <></>
-        }
-        <View key={index} style={styles.imageSliderContainer}>
-          <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: item?.url }} />
-        </View>
-      </TouchableOpacity>
+          {saleHatDetail?.attributes?.fullfillment_status == 'fullfilled' ?
+            <View style={{ backgroundColor: '#FDA9A94D', zIndex: 9999, position: 'absolute', left: 0, right: verticalScale(0), bottom: 0, top: 0, alignItems: 'center', justifyContent: 'center' }} >
+              <View style={styles.statusTextViewStyle}>
+                <Text style={styles.statusTextStyle}>{'Sold'}</Text>
+              </View>
+            </View> :
+            <></>
+          }
+          <View key={index} style={styles.imageSliderContainer}>
+            <ImageLoader mainImageStyle={styles.imageSliderContainer} source={{ uri: item?.url }} />
+          </View>
+        </TouchableOpacity>
     );
   };
 
@@ -97,9 +99,8 @@ const ListingPreview = (props: any) => {
         'uid': userData?.headers?.uid
       }
       try {
-        if(params?.isSales){
+        if (params?.isSales) {
           const res = await apiCall('GET', apiEndPoints.SALE_HAT_SHOW + `${params?.data?.attributes?.item_id}/sales/${params?.data?.id}`, null, header);
-          console.log("SALE_HAT_SHOW ~ res:", res)
           if (res.status == 200) {
             setIsLoading(false);
             setImageArray(res?.data?.data?.attributes?.item_picture_urls)
@@ -122,6 +123,7 @@ const ListingPreview = (props: any) => {
           if (res.status == 200) {
             setIsLoading(false);
             setImageArray(res?.data?.data?.attributes?.pictures)
+            setBestPracticesModal(res?.data?.data?.attributes?.uploaded_by?.read_shipping_best_practices)
             setSellerHatDetail(res?.data?.data);
             const outputArray = [
               res?.data?.data?.attributes?.hat_color_name && { keyname: "Color", detail: res?.data?.data?.attributes?.hat_color_name },
@@ -134,8 +136,8 @@ const ListingPreview = (props: any) => {
               return item !== false && item !== undefined && item !== null;
             });
             setHatDetail(filteredArray);
+          }
         }
-      }
       } catch (error: any) {
         setIsLoading(false);
         showCustomAlertMessage('Error', error.errors[0], 'danger');
@@ -179,7 +181,7 @@ const ListingPreview = (props: any) => {
   };
 
   function handleSalesReceipt() {
-    navigation.navigate("SoldOrderDetails",{ data: saleHatDetail })
+    navigation.navigate("SoldOrderDetails", { data: saleHatDetail })
   };
 
   async function handleConfirmPublish() {
@@ -199,7 +201,12 @@ const ListingPreview = (props: any) => {
       const res = await apiCall('PUT', apiEndPoints.UPDATE_PUBLISH_HAT + params?.data?.id, data, header);
       if (res.status == 200) {
         setIsLoading(false);
-        setShowShippingModal(true);
+        if (bestPracticesModal) {
+          navigation.navigate("Sell")
+          setShowShippingModal(false);
+        } else {
+          setShowShippingModal(true);
+        }
       }
     } catch (error: any) {
       setIsLoading(false);
@@ -212,20 +219,40 @@ const ListingPreview = (props: any) => {
     setShowShippingModal(false)
     navigation.navigate("Sell")
   };
+  async function handleBestShippingClose() {
+    const header = {
+      "Content-Type": "multipart/form-data",
+      'access-token': userData?.headers['access-token'],
+      'client': userData?.headers?.client,
+      'uid': userData?.headers?.uid
+    }
+    const params = { read_shipping_best_practices: true }
+    try {
+      const res = await apiCall('PUT', apiEndPoints.USER_SIGNUP, params, header);
+      if (res.status == 200) {
+        await AsyncStorage.setItem('userData', JSON.stringify(res));
+        await setUserData(res);
+        setShowShippingModal(false)
+        navigation.navigate("Sell");
+      }
+    } catch (error: any) {
+      showCustomAlertMessage('Error', error.errors[0], 'danger');
+    }
+  };
 
   const transformedArray = saleHatDetail?.attributes?.shipping_providers.map((item: any) => ({
     value: item?.id,
     name: item?.attributes?.name,
   }));
 
-  function handleShippingProvider(value:any){
-    const result = saleHatDetail?.attributes?.shipping_providers.filter((item:any) => {
+  function handleShippingProvider(value: any) {
+    const result = saleHatDetail?.attributes?.shipping_providers.filter((item: any) => {
       return item.attributes.name === value?.name && item.id === value?.value;
     });
     setShippingID(result[0])
   }
 
-  function handleTrackingID(params:any) {
+  function handleTrackingID(params: any) {
     setTrackingID(params)
   }
 
@@ -254,7 +281,7 @@ const ListingPreview = (props: any) => {
         <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
           <View style={styles.modalMainContainer}>
             <View style={styles.firstModalContainer}>
-              <TouchableOpacity onPress={() => {setModalItemFullFilled(false), setShippingID({}),setTrackingID('')}}>
+              <TouchableOpacity onPress={() => { setModalItemFullFilled(false), setShippingID({}), setTrackingID('') }}>
                 <Image style={styles.crossImageStyle} source={CLOSE_ICON} />
               </TouchableOpacity>
             </View>
@@ -290,8 +317,8 @@ const ListingPreview = (props: any) => {
                 <Button
                   buttonText={strings.confirmLabel}
                   buttonType={'primary'}
-                  loading={shippingID && trackingID ? false: true}
-                  isButtonDisabled={shippingID && trackingID ? false: true}
+                  loading={shippingID && trackingID ? false : true}
+                  isButtonDisabled={shippingID && trackingID ? false : true}
                   onPress={() => handleConfirmFullFillment()}
                   style={{ width: verticalScale(250) }}
                 />
@@ -317,12 +344,12 @@ const ListingPreview = (props: any) => {
               <Image style={styles.rocketImageStyle} source={SKULLY_LOGO} />
               <Text style={styles.bestShippingText}>Best Shipping Practices</Text>
               <Text style={styles.shppingDecription}>
-              Use a small box when shipping your hat to ensure safe and secure travel.
+                Use a small box when shipping your hat to ensure safe and secure travel.
               </Text>
               <Text style={styles.shppingDecription}>
-              Fill the hat with packing material to maintain its shape during transit.
+                Fill the hat with packing material to maintain its shape during transit.
               </Text>
-              <TouchableOpacity onPress={() => handleModalClose()}>
+              <TouchableOpacity onPress={() => handleBestShippingClose()}>
                 <Text style={styles.dontShowAgainText}>Don't show again</Text>
               </TouchableOpacity>
             </View>

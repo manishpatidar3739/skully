@@ -20,12 +20,14 @@ interface ProfileViewInterface {
   userData: any;
   isExpanded: any;
   maxLength: any;
+  activeLisitngLabel: any;
   longText: any;
   displayedContent: any;
   toggleExpand: any;
   handleFollowFollowing(e: number): void;
   handleNotification: any;
   handleLogout: any;
+  activeListing: any;
   handleSelectTab(arg0: number): void;
   selectedTab: number;
   yourPurchase: any;
@@ -35,6 +37,7 @@ interface ProfileViewInterface {
   handleSuggestedList: any;
   reviewListing: any;
   likesData: any;
+  handleactiveListing: any;
   isLoading: any;
   handleLikesData: any;
   handleReviewList: any;
@@ -104,10 +107,13 @@ const ProfileView = (props: ProfileViewInterface) => {
                 longText={props.longText}
                 handleSeeAll={props.handleSeeAll}
                 maxLength={props.maxLength}
+                activeLisitngLabel={props.activeLisitngLabel}
                 displayedContent={props.displayedContent}
                 toggleExpand={props.toggleExpand}
                 isExpanded={props.isExpanded}
                 userData={props.userData}
+                activeListing={props.activeListing}
+                handleactiveListing={props.handleactiveListing}
                 isLoading={props.isLoading}
                 followingCount={props.followingCount}
                 followerCount={props.followerCount}

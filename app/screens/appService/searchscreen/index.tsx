@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { FlatList, Image, Keyboard, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Alert, FlatList, Image, Keyboard, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import SearchScreenView from "./components/searchscreen";
 import { colors } from "../../../theme/colors";
 import { RIGHT_ARROW, UN_LIKE_IMAGE, LINE_IMAGE, BACK_ICON, CHECKED_BOX, UN_CHECKED_BOX, LIKE_IMAGE, HAT_TYPES_OVERLAY } from "../../../theme/constantImages";
@@ -18,6 +18,7 @@ import { UserContext } from "../../../utils/UserContext";
 import ImageLoader from "../../../components/ImageLoader/imageloader";
 import { useAuth } from "../../../contexts/Auth";
 import StarRating from "../../../components/RatingComponent/Rating";
+import { isUploadedByCurrentUser } from "../../../utils/httpClient";
 
 const SearchScreen = (props: any) => {
   const { userData, setProductData }: any = useContext(UserContext);
@@ -218,7 +219,16 @@ const SearchScreen = (props: any) => {
   }
 
   function handleDetail(item: any) {
-    navigation.push("ContentDetail", { data: item })
+    if (authData) {
+      if (isUploadedByCurrentUser(item, userData)) {
+        navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
+      } else {
+        navigation.push("ContentDetail", { data: item })
+      }
+    } else {
+      navigation.navigate("Guest")
+    }
+
   }
 
   function handleRecentViewed({ item, index }: any) {
@@ -226,12 +236,14 @@ const SearchScreen = (props: any) => {
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
-            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
-          </TouchableOpacity> :
-            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, true)}>
-              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </TouchableOpacity>}
+          {isUploadedByCurrentUser(item, userData) ? null :
+            item?.attributes?.is_liked ?
+              <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, false)}>
+                <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+              </TouchableOpacity> :
+              <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleRecentFvrt(index, item.id, true)}>
+                <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+              </TouchableOpacity>}
         </View>
         <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
@@ -422,8 +434,12 @@ const SearchScreen = (props: any) => {
 
   function handleProfile(params: any) {
     if (authData) {
-      const contentData = params;
-      navigation.navigate("OtherUserProfile", { data: contentData })
+      if (params?.id == userData?.data?.data?.id) {
+        navigation.navigate("Profile")
+      } else {
+        const contentData = params;
+        navigation.navigate("OtherUserProfile", { data: contentData })
+      }
     } else {
       navigation.navigate("Guest")
     }
@@ -434,12 +450,13 @@ const SearchScreen = (props: any) => {
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listContain}>
         <View style={styles.imageMainContain}>
           <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
-          {item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
-            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
-          </TouchableOpacity> :
-            <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
-              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
-            </TouchableOpacity>}
+          {isUploadedByCurrentUser(item, userData) ? null :
+            item?.attributes?.is_liked ? <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, false)}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+            </TouchableOpacity> :
+              <TouchableOpacity style={styles.touchlikeIconStyle} onPress={() => handleFilterFvrt(index, item.id, true)}>
+                <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+              </TouchableOpacity>}
         </View>
         <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
         <Text style={styles.hatPriceStyle} >{item?.attributes?.price}</Text>
@@ -634,6 +651,14 @@ const SearchScreen = (props: any) => {
     } else {
       setFilterTabs(params)
       try {
+        const formattedData: any = {
+          filters: {}
+        };
+        sections.forEach((option: { data: any[]; title: string; }) => {
+          const checkedItems = option.data.filter((item: { checked: any; }) => item.checked).map((item: { name: any; }) => item.name);
+          formattedData.filters[option.title.toLowerCase()] = checkedItems;
+        });
+        const filtersValue = formattedData.filters;
         const header = {
           'Content-Type': 'application/json',
           'access-token': userData?.headers['access-token'],
@@ -643,6 +668,7 @@ const SearchScreen = (props: any) => {
         try {
           const params = {
             "q": searchInput ? searchInput : '',
+            "filters": filtersValue
           };
           const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
           if (res.status == 200) {

@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     fontSize: verticalScale(14)
   },
   deletModalMainContainer: {
-    height: '50%',
+    height: Platform.OS == 'ios' ? '50%' : '65%',
     backgroundColor: colors.commonWhiteColor,
     borderRadius: verticalScale(10)
   },

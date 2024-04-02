@@ -33,6 +33,7 @@ import ImageCropPicker from "react-native-image-crop-picker";
 import DraggableGrid from "../../../components/DragComponent/src";
 import { DimensionsScale } from "../../../theme/Dimensions";
 // import { CropView } from 'react-native-image-crop-tools';
+import RNFS from 'react-native-fs';
 
 const CreateNewListingScreen = (props: any) => {
   const params = props?.route?.params
@@ -161,7 +162,7 @@ const CreateNewListingScreen = (props: any) => {
         formdata.append("hat[pictures][]", {
           uri: sortedTimeArray[i].node?.image?.uri,
           name: 'profile_image.jpg',
-          type: Platform.OS == 'android' ? 'image/jpeg' : 'image',
+          type: Platform.OS == 'android' ? 'image/jpeg' : sortedTimeArray[i].node?.image?.type,
         })
       }
       try {
@@ -281,7 +282,6 @@ const CreateNewListingScreen = (props: any) => {
           const Brands = res?.data?.filter((val: any) => val.title == 'brands')
           const generatedArray = generateArray(100);
           const QuantityDummyData = generatedArray;
-          // const QuantityDummyData = [{ name: 1 }, { name: 2 }, { name: 3 }, { name: 4 }, { name: 5 }, { name: 6 }, { name: 7 }, { name: 8 }, { name: 9 }, { name: 10 }]
           const modifiedColorArray = Colors[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedSizesArray = Sizes[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
           const modifiedConditionArray = Conditions[0].data.map(({ id, name }: any) => ({ value: id, name: name.charAt(0).toUpperCase() + name.slice(1) }));
@@ -535,7 +535,8 @@ const CreateNewListingScreen = (props: any) => {
         isSelected: true,
         node: {
           image: {
-            uri: item.url,
+            uri: item?.url,
+            type: item?.type,
           },
         },
       }));
@@ -638,6 +639,7 @@ const CreateNewListingScreen = (props: any) => {
         node: {
           image: {
             uri: item.url,
+            type: item?.type,
           },
         },
       }));
@@ -647,6 +649,7 @@ const CreateNewListingScreen = (props: any) => {
         node: {
           image: {
             uri: item.image,
+            type: item?.type,
           },
         },
       }));
@@ -661,6 +664,7 @@ const CreateNewListingScreen = (props: any) => {
         node: {
           image: {
             uri: item.image,
+            type: item?.type,
           },
         },
       }));
@@ -741,14 +745,6 @@ const CreateNewListingScreen = (props: any) => {
     return modifiedArray;
   };
 
-
-  // const [boxes, setBoxes] = useState([
-  //   { name: '1', key: 'one' },
-  //   { name: '2', key: 'two' },
-  //   { name: '3', key: 'three' },
-  //   { name: '4', key: 'four' },
-  // ]);
-
   const onDragRelease = (data: any) => {
     setBoxes(data);
     setUploadImageList(data)
@@ -809,7 +805,7 @@ const CreateNewListingScreen = (props: any) => {
         onBackdropPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}
 
       >
-        <View style={[styles.deletModalMainContainer, { height: showAttention ? DimensionsScale.height / 3 : DimensionsScale.height / 2.2  }]}>
+        <View style={[styles.deletModalMainContainer, { height: showAttention ? Platform.OS == 'ios' ? '40%' : '45%' : Platform.OS == 'ios' ? '50%' : '60%'   }]}>
           <View style={styles.firstModalContainer}>
             <TouchableOpacity onPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}>
               <Image style={styles.crossImageStyle} source={CLOSE_ICON} />

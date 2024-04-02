@@ -72,4 +72,6 @@ export default {
     MOST_LIKED_FILTER: '/api/v1/hats/most_liked_hats',
     SUGGESTED_FOR_YOU_FILTER: '/api/v1/hats/suggested_for_you',
     MY_LIKED_FILTER: '/api/v1/hats/my_liked_hats',
+    FOLLOWING_ACTIVE_LISTING: 'api/v1/users/my_following_users_active_listing',
+    OTHER_USER_ACTIVE_LISTING: '/api/v1/seller/',
 }

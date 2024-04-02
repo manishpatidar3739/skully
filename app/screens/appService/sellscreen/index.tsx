@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { FlatList, Image, TouchableOpacity, Text, View, Linking, ActivityIndicator } from 'react-native';
+import { FlatList, Image, TouchableOpacity, Text, View, Linking, ActivityIndicator, Platform } from 'react-native';
 import SellScreenView from "./components/sellscreen";
 import styles from "./components/styles";
 import { CHECKED_TERMS_ICON, CLOSE_ICON, HAT1_IMAGE, LINE_IMAGE, PAYMENT_SUCCESS, SEE_ALL_ARROW, UN_CHECKED_TERMS_ICON } from "../../../theme/constantImages";
@@ -390,10 +390,10 @@ const SellScreen = (props: any) => {
     )
   };
 
-  function handleSeeAll(data: any, title: any) {
+  function handleSeeAll(data: any, title: any,status:any) {
     if (data[0]?.attributes?.uploaded_by_id == userData?.data?.data?.id) {
       const transformedArray = data.map((item: any) => {
-        if (item.attributes.uploaded_by_id !== undefined) {
+        if (item?.attributes?.uploaded_by_id !== undefined) {
           const { uploaded_by_id, ...restOfAttributes } = item.attributes;
           return {
             attributes: {
@@ -408,9 +408,9 @@ const SellScreen = (props: any) => {
         }
         return item;
       });
-      navigation.navigate("SeeAllScreen", { data: transformedArray, title: title, notFilteredIcon: true })
+      navigation.navigate("SeeAllScreen", { data: transformedArray, title: title, notFilteredIcon: true,status:status, otheruserID:userData?.data?.data.id })
     } else {
-      navigation.navigate("SeeAllScreen", { data: data, title: title, notFilteredIcon: true })
+      navigation.navigate("SeeAllScreen", { data: data, title: title, notFilteredIcon: true,status:status, otheruserID:userData?.data?.data.id })
     }
   };
 
@@ -463,7 +463,7 @@ const SellScreen = (props: any) => {
           <View style={styles.statusContainer}>
             <View>
               <Text style={styles.dateGreyTextStyle}>{item?.attributes?.item_title}</Text>
-              <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
+              <Text style={styles.cardLastDigitNumberStyle}>{moment(item?.attributes?.sold_at).format('MM/DD/YYYY')}</Text>
             </View>
             {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
               <Text style={styles.statusTextStyle}>Fullfilled</Text>
@@ -494,7 +494,7 @@ const SellScreen = (props: any) => {
           <View style={styles.statusContainer}>
             <View>
               <Text style={styles.dateGreyTextStyle}>{item?.attributes?.item_title}</Text>
-              <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
+              <Text style={styles.cardLastDigitNumberStyle}>{moment(item?.attributes?.sold_at).format('MM/DD/YYYY')}</Text>
             </View>
             {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
               <Text style={styles.statusTextStyle}>Fullfilled</Text>
@@ -799,7 +799,7 @@ const SellScreen = (props: any) => {
         isVisible={termsAndConfitionModal}
         onBackdropPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}
       >
-        <View style={[styles.deletModalMainContainer, { height: showAttention ? '40%' :  '50%' }]}>
+        <View style={[styles.deletModalMainContainer, { height: showAttention ? Platform.OS == 'ios' ? '40%' : '45%' : Platform.OS == 'ios' ? '50%' : '60%'  }]}>
           <View style={styles.firstModalContainer}>
             <TouchableOpacity onPress={() => { setTermsAndConfitionModal(false), setShowAttention(false) }}>
               <Image style={styles.crossImageStyle} source={CLOSE_ICON} />

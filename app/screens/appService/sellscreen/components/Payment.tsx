@@ -60,11 +60,14 @@ const PaymentView = (props: PaymentInterface) => {
                 <Text style={[styles.skullyBalanceText, { fontSize: verticalScale(16) }]}>Your Balance</Text>
                 <Text style={{ marginVertical: verticalScale(8), fontFamily: fonts.heavy, color: colors.commonWhiteColor, fontSize: verticalScale(25) }}>{props?.walletBalanceSpending?.walletBalance}</Text>
                 {/* <Text style={styles.skullyBalanceText}>Your growth increases by <Text style={{ fontFamily: fonts.heavy }}>24%</Text>from last month</Text> */}
-                <TouchableOpacity onPress={props.handleWithdraw} style={{backgroundColor:colors.primaryRedColor,paddingHorizontal:verticalScale(7),paddingVertical:verticalScale(4), borderRadius:3,marginVertical:10,bottom:5}}>
+                {/* <TouchableOpacity onPress={props.handleWithdraw} style={{backgroundColor:colors.primaryRedColor,paddingHorizontal:verticalScale(7),paddingVertical:verticalScale(4), borderRadius:3,marginVertical:10,bottom:5}}>
                   <Text style={{ fontFamily:fonts.light, fontSize:verticalScale(10), color:colors.commonWhiteColor }}>Withdraw</Text>
+                </TouchableOpacity> */}
+                <TouchableOpacity onPress={props.handleWithdraw} style={{backgroundColor:colors.primaryRedColor,paddingHorizontal:verticalScale(30),paddingVertical:verticalScale(10), borderRadius:3,marginVertical:10,bottom:5}}>
+                  <Text style={{ fontFamily:fonts.light, fontSize:verticalScale(16), color:colors.commonWhiteColor }}>Withdraw</Text>
                 </TouchableOpacity>
               </View>
-              <View style={styles.cardContainer}>
+              {/* <View style={styles.cardContainer}>
                 <View style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>
                   <Text style={[styles.priceTextStyle, { color: '#6DC8E4' }]}>{props?.walletBalanceSpending?.income}</Text>
                   <Text style={styles.priceTextIncomeStyle}>Income</Text>
@@ -79,12 +82,12 @@ const PaymentView = (props: PaymentInterface) => {
                   <Text style={[styles.priceTextStyle, { color: props?.walletBalanceSpending.isProfitNegative ? 'red' : '#6BC874' }]}>{props?.walletBalanceSpending?.profit}</Text>
                   <Text style={styles.priceTextIncomeStyle}>Profit</Text>
                 </View>
-                {/* <Image resizeMode="contain" style={styles.lineStraightStyle} source={STRAIGHT_LINE_IMAGE} />
+                <Image resizeMode="contain" style={styles.lineStraightStyle} source={STRAIGHT_LINE_IMAGE} />
                 <TouchableOpacity style={{ paddingHorizontal: verticalScale(5), alignItems: 'center' }}>
                   <Image resizeMode="contain" style={{ width: 20, height: 20 }} source={WITHDRAW_IMAGE} />
                   <Text style={styles.priceTextIncomeStyle}>Withdraw</Text>
-                </TouchableOpacity> */}
-              </View>
+                </TouchableOpacity>
+              </View> */}
             </View>
             <View style={styles.secondContainPayment}>
               <View>

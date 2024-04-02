@@ -19,7 +19,7 @@ interface ListingsInterface {
   handlepublishedHat: any;
   isLoading: any;
   publishedHatsLabel: any;
-  handleSeeAll(soldItems: readonly any[] | null | undefined, arg1: string): void;
+  handleSeeAll:any;
   soldItems: any;
   handlesoldItems: ListRenderItem<any> | null | undefined;
   activeListings: any;
@@ -84,7 +84,7 @@ const Listings = (props: ListingsInterface) => {
             <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
             <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>{props?.activeLisitingLabel}</Text>
-              <TouchableOpacity onPress={() => props.handleSeeAll(props?.activeListings, props?.activeLisitingLabel)} style={styles.seeAllContainer}>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props?.activeListings, props?.activeLisitingLabel,6)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
                 <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
               </TouchableOpacity>

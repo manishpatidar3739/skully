@@ -16,8 +16,9 @@ import { DimensionsScale } from "../../../../theme/Dimensions";
 interface AccountViewInterface {
   isLoading: any;
   userData: any;
-  handleSeeAll(yourPurchase: readonly any[] | null | undefined, arg1: string): void;
+  handleSeeAll:any;
   longText: any;
+  handleactiveListing: ListRenderItem<any> | null | undefined;
   maxLength: any;
   toggleExpand: ((event: GestureResponderEvent) => void) | undefined;
   isExpanded: any;
@@ -27,7 +28,9 @@ interface AccountViewInterface {
   handleYourPurchase: ListRenderItem<any> | null | undefined;
   suggestedList: any;
   followerCount: any;
+  activeListing: any;
   followingCount: any;
+  activeLisitngLabel: any;
   purchasedHatsLabel: any;
   suggestedForYouLabel: any;
   handleSuggestedList: ListRenderItem<any> | null | undefined;
@@ -138,6 +141,50 @@ const AccountView = (props: AccountViewInterface) => {
               contentContainerStyle={styles.flatListContentStyle}
               renderItem={props.handleYourPurchase}
             />}
+{/* 
+      {props?.activeListing?.length > 0 &&
+          <>
+            <View style={styles.contentTextContainer}>
+              <Text style={styles.contentTitleStyle}>{props?.activeLisitngLabel}</Text>
+              <TouchableOpacity onPress={() => props.handleSeeAll(props.activeListing, props?.activeLisitngLabel,5)} style={styles.seeAllContainer}>
+                <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
+                <Image resizeMode="contain" style={styles.seeAllIconStyle} source={SEE_ALL_ARROW} />
+              </TouchableOpacity>
+            </View>
+          </>
+        }
+
+          {props?.isLoading ?
+            <View style={{ alignItems: 'center' }}>
+              <FlatList
+                data={[{}, {}, {}]}
+                numColumns={3}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={(_item, index) => `_key${index.toString()}`}
+                renderItem={() => {
+                  return (
+                    <SkeletonPlaceholder borderRadius={4}>
+                      <TouchableOpacity style={styles.listContain}>
+                        <View style={styles.imageMainContain}>
+                          <View style={styles.mainHatImageStyle} />
+                        </View>
+                      </TouchableOpacity>
+                    </SkeletonPlaceholder>
+                  )
+                }}
+              />
+            </View>
+            :
+            <View style={{ alignItems: props?.activeListing?.length > 2 ? 'center' : 'flex-start' }}>
+              <FlatList
+                data={props?.activeListing?.slice(0, 6)}
+                extraData={props?.activeListing}
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(_item, index) => `_key${index.toString()}`}
+                renderItem={props.handleactiveListing}
+                numColumns={3}
+              />
+            </View>} */}
 
           {props.suggestedList.length > 0 &&
             <><Image style={styles.borderStyles} source={LINE_IMAGE} /><View style={styles.contentTextContainer}>

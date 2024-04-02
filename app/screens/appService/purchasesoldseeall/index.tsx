@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { FlatList, Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
-import { BACK_ICON, CHECKED_BOX, LIKE_IMAGE, LINE_IMAGE, SEE_ALL_ARROW, UN_CHECKED_BOX, UN_LIKE_IMAGE } from "../../../theme/constantImages";
+import { BACK_ICON, CHECKED_BOX, HAT1_IMAGE, LIKE_IMAGE, LINE_IMAGE, SEE_ALL_ARROW, UN_CHECKED_BOX, UN_LIKE_IMAGE } from "../../../theme/constantImages";
 import styles from "./component/styles";
 import { colors } from "../../../theme/colors";
 import { verticalScale } from "../../../utils/scale";
@@ -70,7 +70,7 @@ const PurchaseSoldSeeAllView = (props: any) => {
             </View>
             <View style={styles.statusContainer}>
               <View>
-                <Text style={styles.dateGreyTextStyle}>{item?.attributes?.item_title}</Text>
+              <Text numberOfLines={1} style={[styles.dateGreyTextStyle,{width:verticalScale(150)}]}>{item?.attributes?.item_title}</Text>
                 <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
               </View>
               {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert, Image, ListRenderItem, ScrollView, TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, Alert, Image, ListRenderItem, ScrollView, TouchableOpacity, View } from "react-native";
 import { FlatList } from "react-native";
 import { verticalScale } from "../../../../utils/scale";
 import Header from "../../../../components/Header";
@@ -19,7 +19,9 @@ interface SeeAllComponentInterface {
   handleListGridView: any;
   handleIsListGridView: any;
   sections: any;
+  handleLoadMore: any;
   isGridView: any;
+  loading: boolean;
   data: any;
   isFiltered: any;
   handleRemoveFilterItem: any;
@@ -125,6 +127,13 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
               showsVerticalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               renderItem={props.handleListData}
+              // ListFooterComponent={()=>{
+              //   return props.loading ? (
+              //     <ActivityIndicator size="large" color="#0000ff" />
+              //   ) : null;
+              // }}
+              // onEndReached={props.handleLoadMore}
+              // onEndReachedThreshold={0.5}
               ListEmptyComponent={() => {
                 return (
                   <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center', width: DimensionsScale.width / 1.2 }}>

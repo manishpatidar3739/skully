@@ -29,10 +29,12 @@ const Profile = () => {
   const [yourPurchase, setYourPurchase] = useState([]);
   const [suggestedList, setSuggestedList] = useState([]);
   const [reviewListing, setReviewListing] = useState([]);
+  const [activeListing, setActiveListing] = useState([]);
   const [followerCount, setUserFollowerCount] = useState(0);
   const [followingCount, setUserFollowingCount] = useState(0);
   const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
   const [purchasedHatsLabel, setPurchasedHatsLabel] = useState('');
+  const [activeLisitngLabel, setActiveLisitngLabel] = useState('');
   const [isNotificationDot, setIsNotificationDot] = useState(false);
   const longText = userData?.data?.data?.attributes?.bio;
   const maxLength = 95;
@@ -164,6 +166,17 @@ const Profile = () => {
         }
       });
       setYourPurchase(arr);
+      let publish: any = [...activeListing];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(publisharr);
     } else {
       let suggest: any = [...yourPurchase];
       let arr = suggest.filter((item: any) => {
@@ -176,6 +189,17 @@ const Profile = () => {
         }
       });
       setYourPurchase(arr);
+      let publish: any = [...activeListing];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(publisharr);
     }
     setSuggestedList(data);
     handleLikeDislike(id, isLiked)
@@ -196,6 +220,17 @@ const Profile = () => {
         }
       });
       setSuggestedList(arr);
+      let publish: any = [...activeListing];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(publisharr);
     } else {
       let suggest: any = [...suggestedList];
       let arr = suggest.filter((item: any) => {
@@ -208,6 +243,17 @@ const Profile = () => {
         }
       });
       setSuggestedList(arr);
+      let publish: any = [...activeListing];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setActiveListing(publisharr);
     }
     setYourPurchase(data);
     handleLikeDislike(id, isLiked)
@@ -274,8 +320,8 @@ const Profile = () => {
   function handleFollowFollowing(params: any) {
     navigation.navigate("FollowFollowing", { data: userData?.data?.data, navType: params })
   };
-  function handleSeeAll(data: any, title: any) {
-    navigation.navigate("SeeAllScreen", { data: data, title: title, notFilteredIcon: true })
+  function handleSeeAll(data: any, title: any,status:any) {
+    navigation.navigate("SeeAllScreen", { data: data, title: title, notFilteredIcon: true, status: status })
   };
 
   const { authData } = useAuth();
@@ -295,9 +341,9 @@ const Profile = () => {
       }
       try {
         const res = await apiCall('GET', apiEndPoints.PROFILE_DATA, null, header);
-        console.log("🚀 ~ handleList ~ res:", res)
         if (res.status == 200) {
-          setYourPurchase(res?.data?.data?.attributes?.purchased_hats)
+          setYourPurchase(res?.data?.data?.attributes?.purchased_hats);
+          // setActiveListing(res?.data?.data?.attributes?.my_following_users_active_listing);
           setSuggestedList(res?.data?.data?.attributes?.suggested_for_you)
           setLikesData(res?.data?.data?.attributes?.liked_hats)
           setUserFollowerCount(res?.data?.data?.attributes?.followers_count);
@@ -306,6 +352,7 @@ const Profile = () => {
           handleReviewListData(res?.data?.data?.id)
           await AsyncStorage.setItem('userData', JSON.stringify(res));
           await setUserData(res);
+          setActiveLisitngLabel(res?.data?.metadata?.section_names?.other_user_profile_page_active_listing)
           setSuggestedForYouLabel(res?.data?.metadata?.section_names?.current_user_profile_page_suggested_for_you)
           setPurchasedHatsLabel(res?.data?.metadata?.section_names?.current_user_profile_page_your_purchase)
         }
@@ -341,12 +388,85 @@ const Profile = () => {
     } catch (error: any) {
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
-  }
+  };
+  function handleActiveFvrt(index: any, id: any, isLiked: any) {
+    let data: any = [...activeListing];
+    data[index]["attributes"]['is_liked'] = !data[index]["attributes"]['is_liked']
+    if (isLiked) {
+      let suggest: any = [...suggestedList];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setSuggestedList(arr);
+      let publish: any = [...yourPurchase];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = true
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setYourPurchase(publisharr);
+    } else {
+      let suggest: any = [...suggestedList];
+      let arr = suggest.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setSuggestedList(arr);
+      let publish: any = [...yourPurchase];
+      let publisharr = publish.filter((item: any) => {
+        if (item.id == id) {
+          let arr = item;
+          arr.attributes.is_liked = false
+          return { ...arr }
+        } else {
+          return item
+        }
+      });
+      setYourPurchase(publisharr);
+    }
+    setActiveListing(data);
+    handleLikeDislike(id, isLiked)
+  };
+
+    function handleactiveListing({ item, index }: any) {
+    return (
+      <TouchableOpacity onPress={() => handleDetail(item)} style={[styles.listContain]}>
+        <View style={styles.imageMainContain}>
+          <ImageLoader mainImageStyle={styles.mainHatImageStyle} source={{ uri: item?.attributes?.picture_url }} />
+          {item?.attributes?.is_liked ? <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, false)} style={styles.touchlikeIconStyle} >
+            <Image resizeMode="contain" style={styles.likeIconStyle} source={LIKE_IMAGE} />
+          </TouchableOpacity> :
+            <TouchableOpacity onPress={() => handleActiveFvrt(index, item.id, true)} style={styles.touchlikeIconStyle}>
+              <Image resizeMode="contain" style={styles.likeIconStyle} source={UN_LIKE_IMAGE} />
+            </TouchableOpacity>}
+        </View>
+        <Text numberOfLines={1} style={[styles.contentMainTitle, { width: verticalScale(100) }]}>{item?.attributes?.title}</Text>
+        <Text style={styles.hatPriceStyle}>{item?.attributes?.price}</Text>
+      </TouchableOpacity>
+    )
+  };
 
   return (
     <View style={{ flex: 1 }}>
       <ProfileView
         handleReviewNavigation={handleReviewNavigation}
+        activeListing={activeListing}
+        handleactiveListing={handleactiveListing}
         handleLogout={handleLogout}
         handleSelectTab={handleSelectTab}
         selectedTab={selectedTab}
@@ -360,6 +480,7 @@ const Profile = () => {
         handleNotification={handleNotification}
         isNotificationDot={isNotificationDot}
         purchasedHatsLabel={purchasedHatsLabel}
+        activeLisitngLabel={activeLisitngLabel}
         maxLength={maxLength}
         longText={longText}
         displayedContent={displayedContent}

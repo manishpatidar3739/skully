@@ -16,7 +16,7 @@ interface ImageGridInterface {
   fetchLoader: any;
   renderFooter: any;
   handleImageData(): void;
-  selectedCount: ReactNode;
+  selectedCount: any;
   photosList: any;
   renderImageGridItem: ListRenderItem<any> | null | undefined;
   formatData(data: any, numColumns: any): readonly any[] | null | undefined;
@@ -79,6 +79,8 @@ const ImageGridView = (props: ImageGridInterface) => {
           <Button
             buttonText={strings.selectLabel}
             style={styles.buttonStyle}
+            loading={props?.selectedCount > 0  ? false : true}
+            isButtonDisabled={props?.selectedCount > 0 ? false : true}
             onPress={() => props.handleImageData()}
           />
         </View>

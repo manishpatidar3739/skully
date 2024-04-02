@@ -417,8 +417,8 @@ const OtherUserProfile = (props: any) => {
     navigation.navigate("FollowFollowing", { data: otherUserProfile, navType: params })
   };
 
-  function handleSeeAll(data: any, title: any) {
-    navigation.push("SeeAllScreen", { data: data, title: title, notFilteredIcon: true })
+  function handleSeeAll(data: any, title: any,status:any) {
+    navigation.push("SeeAllScreen", { data: data, title: title, notFilteredIcon: true, otheruserID:ID,status:status })
   };
 
   function handleReviewNavigation() {
