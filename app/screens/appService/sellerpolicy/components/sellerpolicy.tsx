@@ -45,6 +45,7 @@ const SellerPolicyScreen = (props: any) => {
             style={{
               fontFamily: fonts.light,
               paddingRight: verticalScale(10),
+              color:colors.blackCommonColor
             }}
             multiline={true}
             placeholder="Please share your store policies and guidelines for buyers"
