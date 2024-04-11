@@ -1,13 +1,13 @@
 
-// local server
-export const ACTION_CABLE_URL = 'wss://fdd0-122-168-72-84.ngrok-free.app/cable';
-// local server
-export const BASEURL = 'https://tangy-comics-bake.loca.lt';
+// // local server
+// export const ACTION_CABLE_URL = 'wss://fdd0-122-168-72-84.ngrok-free.app/cable';
+// // local server
+// export const BASEURL = 'https://tangy-comics-bake.loca.lt';
 
-// // s3 server
-// export const ACTION_CABLE_URL = 'wss://www.skullyadmin.com/cable';
-// // s3 server
-// export const BASEURL = 'https://www.skullyadmin.com';
+// s3 server
+export const ACTION_CABLE_URL = 'wss://www.skullyadmin.com/cable';
+// s3 server
+export const BASEURL = 'https://www.skullyadmin.com';
 
 
 // ------------------------------------------------
