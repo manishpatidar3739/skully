@@ -117,7 +117,7 @@ const Slider = (props: sliderInterface) => {
         ref={flatListRef}
         onViewableItemsChanged={onViewRef.current}
         viewabilityConfig={viewConfigRef.current}
-        data={props.imageArray.length > 0 ? props?.imageArray : [{}]}
+        data={props?.imageArray?.length > 0 ? props?.imageArray : [{}]}
         renderItem={({ item, index }) => renderItem(item, index)}
         keyExtractor={(item, index) => index.toString()}
         horizontal

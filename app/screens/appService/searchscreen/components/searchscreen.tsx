@@ -72,7 +72,7 @@ const SearchView = (props: SearchViewInterface) => {
         </View>
         <ScrollView bounces={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: verticalScale(30) }} showsVerticalScrollIndicator={false}>
           <View onStartShouldSetResponder={() => true} style={[styles.mainContainer, { marginTop: verticalScale(0) }]}>
-            {props.suggestedForYou.length > 0 && <View style={styles.contentTextContainer}>
+            {props?.suggestedForYou?.length > 0 && <View style={styles.contentTextContainer}>
               <Text style={styles.contentTitleStyle}>{props?.suggestedForYouLabel}</Text>
               <TouchableOpacity onPress={() => props.handleSeeAll(props.suggestedForYou, props?.suggestedForYouLabel, 1)} style={styles.seeAllContainer}>
                 <Text style={styles.seeAllTextStyle}>{strings.seeAllText}</Text>
@@ -146,7 +146,7 @@ const SearchView = (props: SearchViewInterface) => {
                 keyExtractor={(_item, index) => `_key${index.toString()}`}
                 renderItem={props.handleHatTypes}
               />}
-            {props.recentViewed.length > 0 &&
+            {props?.recentViewed?.length > 0 &&
               <>
                 <Image style={styles.borderStyles} source={LINE_IMAGE} />
                 <View style={styles.contentTextContainer}>

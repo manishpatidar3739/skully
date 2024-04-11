@@ -10,6 +10,9 @@ import { Text } from "react-native";
 import { DimensionsScale } from "../../../../theme/Dimensions";
 import { fonts } from "../../../../theme/Fonts";
 import SkeletonPlaceholder from "react-native-skeleton-placeholder";
+import AnimatedLottieView from "lottie-react-native";
+import { IMAGE_GRID_LOADER } from "../../../../theme/lottiejson";
+import AnimatedFooterLoader from "./animatedFooterLoader";
 
 interface SeeAllComponentInterface {
   isLoading: any;
@@ -63,7 +66,7 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
           // rightHeaderContainer={{ flex: 2 }}
           // HeaderMiddleTxt={{ flex: 3.5 }}
           // leftHeaderContainer={{ flex: 1 }}
-          rightHeaderContainer={{ flex: props?.isFilter || props?.data?.notFilteredIcon  ? 1.5 : 2 }}
+          rightHeaderContainer={{ flex: props?.isFilter || props?.data?.notFilteredIcon ? 1.5 : 2 }}
           HeaderMiddleTxt={{ flex: 3.5 }}
           leftHeaderContainer={{ flex: 1 }}
         />
@@ -112,6 +115,13 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
               showsHorizontalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               renderItem={props.handleRenderData}
+              onEndReached={props.handleLoadMore}
+              ListFooterComponent={() => {
+                return props.loading ? (
+                  <AnimatedFooterLoader />
+                ) : null;
+              }}
+              onEndReachedThreshold={0.2}
               ListEmptyComponent={() => {
                 return (
                   <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center', width: DimensionsScale.width / 1.2 }}>
@@ -122,18 +132,19 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
               contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', alignSelf: props.renderdata.length > 2 ? 'center' : 'flex-start' }}
             />
             :
+            <>
             <FlatList
               data={props.renderdata}
               showsVerticalScrollIndicator={false}
               keyExtractor={(_item, index) => `_key${index.toString()}`}
               renderItem={props.handleListData}
-              // ListFooterComponent={()=>{
-              //   return props.loading ? (
-              //     <ActivityIndicator size="large" color="#0000ff" />
-              //   ) : null;
-              // }}
-              // onEndReached={props.handleLoadMore}
-              // onEndReachedThreshold={0.5}
+              ListFooterComponent={() => {
+                return props.loading ? (
+                 <AnimatedFooterLoader />
+                ) : null;
+              }}
+              onEndReached={props.handleLoadMore}
+              onEndReachedThreshold={0.2}
               ListEmptyComponent={() => {
                 return (
                   <View style={{ height: verticalScale(110), alignItems: 'center', justifyContent: 'center', width: DimensionsScale.width / 1.2 }}>
@@ -141,7 +152,11 @@ const SeeAllComponent = (props: SeeAllComponentInterface) => {
                   </View>
                 )
               }}
-            />}
+            />
+            
+            </>
+            
+        }
       </View>
 
     </View>

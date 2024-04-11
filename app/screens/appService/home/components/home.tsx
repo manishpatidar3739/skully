@@ -111,7 +111,7 @@ const HomeView = (props: HomeViewInterface) => {
 
                 </View>
                 :
-                <View style={{ alignItems: props?.mostPopular.length > 2 ? 'center' : 'flex-start',paddingHorizontal: Platform.OS === 'ios' ? verticalScale(0) : verticalScale(20) }}>
+                <View style={{ alignItems: props?.mostPopular?.length > 2 ? 'center' : 'flex-start',paddingHorizontal: Platform.OS === 'ios' ? verticalScale(0) : verticalScale(20) }}>
                   <FlatList
                     data={props?.mostPopular?.slice(0, 6)}
                     extraData={props?.mostPopular}

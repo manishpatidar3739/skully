@@ -157,7 +157,7 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
                       ref={props.flatListRef}
                       onViewableItemsChanged={props.onViewRef.current}
                       viewabilityConfig={props.viewConfigRef.current}
-                      data={props.imageArray.length > 0 ? props?.imageArray : [{}]}
+                      data={props?.imageArray?.length > 0 ? props?.imageArray : [{}]}
                       renderItem={({ item, index }) => props.renderItem(item, index)}
                       keyExtractor={(item, index) => index.toString()}
                       horizontal

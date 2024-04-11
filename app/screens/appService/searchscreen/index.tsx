@@ -45,6 +45,11 @@ const SearchScreen = (props: any) => {
   const [currentFilterIndex, setCurrentFilterIndex] = useState<any>();
   const [recentViewedLabel, setRecentViewedLabel] = useState('');
   const [suggestedForYouLabel, setSuggestedForYouLabel] = useState('');
+  const [loadingNextPage, setLoadingNextPage] = useState(false);
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
+
+
   const { authData } = useAuth();
 
   useEffect(() => {
@@ -288,7 +293,7 @@ const SearchScreen = (props: any) => {
 
   function handleRecentData({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
+      <TouchableOpacity onPress={() => handleRecentPopularSearch(item,1)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
         <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
@@ -296,7 +301,7 @@ const SearchScreen = (props: any) => {
   }
   function handlePopularList({ item, index }: any) {
     return (
-      <TouchableOpacity onPress={() => handleRecentPopularSearch(item)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
+      <TouchableOpacity onPress={() => handleRecentPopularSearch(item,1)} style={{ paddingHorizontal: verticalScale(20), paddingTop: verticalScale(20) }}>
         <Text style={{ fontFamily: fonts.light, fontSize: verticalScale(14), color: colors.blackCommonColor, textTransform: 'capitalize' }}>{item}</Text>
         <Image style={[styles.borderStyles, { width: '100%' }]} source={LINE_IMAGE} />
       </TouchableOpacity>
@@ -308,6 +313,7 @@ const SearchScreen = (props: any) => {
     setShowSearch(1);
   };
   function handleBack() {
+    setfilterData([])
     setSearchInput('');
     setShowSearch(0);
     // Loop through the initialOption array and reset the 'checked' property to false
@@ -354,6 +360,7 @@ const SearchScreen = (props: any) => {
     handleSearchKey('isFilter');
     setFilteredData(true);
     setFilterModal(false);
+    setfilterData([])
   };
 
   async function handleRemoveFilterItem(item: any, index: number, val: any) {
@@ -404,18 +411,37 @@ const SearchScreen = (props: any) => {
           "q": searchInput ? searchInput : '',
           "filters": filtersValue
         };
-        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY+ '?page=' + `${page}`, params, header);
         if (res.status == 200) {
           // setSearchInput('')
           if (res.data.data.length > 0) {
-            setfilterData(res.data.data)
+
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr:any = [...filterData, ...res?.data?.data];
+            setfilterData(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
+            setIsLoading(false);
+
           } else {
             if (searchInput.length > 0) {
               setFilteredData(true)
             } else {
               // setFilteredData(false)
             }
-            setfilterData(res.data.data)
+            // setfilterData(res.data.data)
+
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr:any = [...filterData, ...res?.data?.data];
+            setfilterData(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
+            setIsLoading(false);
+
           }
         }
       } catch (error: any) {
@@ -430,6 +456,7 @@ const SearchScreen = (props: any) => {
     setSearchInput('');
     setFilterTabs(1);
     setFilteredData(false);
+    setfilterData([])
   };
 
   function handleProfile(params: any) {
@@ -484,8 +511,8 @@ const SearchScreen = (props: any) => {
     }
   }
 
-  async function handleRecentPopularSearch(query: any) {
-    setIsLoading(true);
+  async function handleRecentPopularSearch(query: any,page = 1) {
+    page == 1 ? setIsLoading(true) : setLoading(false);
     setSearchInput(query)
     const formattedData: any = {
       filters: {}
@@ -508,11 +535,18 @@ const SearchScreen = (props: any) => {
           "q": query,
           "filters": filtersValue
         };
-        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY + '?page=' + `${page}`, params, header);
         if (res.status == 200) {
-          setIsLoading(false);
-          // setSearchInput('')
-          setfilterData(res.data.data)
+
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr:any = [...filterData, ...res?.data?.data];
+            setfilterData(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
+            setIsLoading(false);
+
         }
       } catch (error: any) {
         setIsLoading(false);
@@ -524,6 +558,7 @@ const SearchScreen = (props: any) => {
     }
   };
   async function handleSearchKey(funType: any) {
+    setfilterData([])
     setIsLoading(true);
     if (searchInput.length > 0) {
       const formattedData: any = {
@@ -547,12 +582,17 @@ const SearchScreen = (props: any) => {
             "q": searchInput ? searchInput : '',
             "filters": filtersValue
           };
-          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY+ '?page=' + `${page}`, params, header);
           if (res.status == 200) {
-            setIsLoading(false);
-            // setSearchInput('')
             setFilterTabs(1)
-            setfilterData(res?.data?.data)
+            setIsLoading(false);
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr:any = [...filterData, ...res?.data?.data];
+            setfilterData(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
           }
         } catch (error: any) {
           setIsLoading(false);
@@ -583,12 +623,18 @@ const SearchScreen = (props: any) => {
           const params = {
             "filters": filtersValue
           };
-          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY + '?page=' + `${page}`, params, header);
           if (res.status == 200) {
             setFilterTabs(1)
             setIsLoading(false);
-            // setSearchInput('')
-            setfilterData(res?.data?.data)
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr:any = [...filterData, ...res?.data?.data];
+            setfilterData(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
+
           }
         } catch (error: any) {
           setIsLoading(false);
@@ -623,6 +669,7 @@ const SearchScreen = (props: any) => {
   }
 
   async function handleFilterTabs(params: any) {
+    console.log("🚀 ~ handleFilterTabs ~ params:", params)
     Keyboard.dismiss();
     if (params == 2) {
       setFilterTabs(params)
@@ -670,10 +717,16 @@ const SearchScreen = (props: any) => {
             "q": searchInput ? searchInput : '',
             "filters": filtersValue
           };
-          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY + '?page=' + `${page}`, params, header);
           if (res.status == 200) {
             setIsLoading(false);
-            setfilterData(res?.data?.data)
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr:any = [...filterData, ...res?.data?.data];
+            setfilterData(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
           }
         } catch (error: any) {
           setIsLoading(false);
@@ -690,6 +743,15 @@ const SearchScreen = (props: any) => {
     setCurrentFilterItem(item);
     setCurrentFilterIndex(index);
   };
+
+  function handleLoadMore() {
+    if (loadingNextPage) {
+      handleRecentPopularSearch(searchInput,page)
+    } else {
+      setPage(1)
+    };
+  }
+
   const dataArr = sections.filter((value: any) => value?.title === currentFilterItem);
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
@@ -714,6 +776,8 @@ const SearchScreen = (props: any) => {
           handleSearchKey={handleSearchKey}
           isLoading={isLoading}
           popularList={popularList}
+          loading={loading}
+          handleLoadMore={handleLoadMore}
           handlePopularList={handlePopularList}
         />
       }

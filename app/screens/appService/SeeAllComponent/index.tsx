@@ -27,6 +27,11 @@ const SeeAllView = (props: any) => {
   const [filterModal, setFilterModal] = useState(false);
   const [isFiltered, setIsFiltered] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  const [loadingNextPage, setLoadingNextPage] = useState(false);
+
+  const [hasNextPage, setHasNextPage] = useState(false);
+
   const [renderdata, setRenderdata] = useState<any>([]);
   const { userData, setIsGuest }: any = useContext(UserContext);
   const [sections, setSections] = useState<any>([]);
@@ -36,15 +41,13 @@ const SeeAllView = (props: any) => {
 
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
-  const [totalItems, setTotalItems] = useState(0);
-  const pageSize = 10; // Number of items to fetch per page
 
   useEffect(() => {
     handleFilterList()
     if (data?.isFilter) {
       handleList()
     }
-    if (data.status) {
+    if (data?.status) {
       handleSeeAllContent()
     } else {
       setRenderdata(data?.data)
@@ -54,8 +57,9 @@ const SeeAllView = (props: any) => {
     };
   }, [userData, isFocused])
 
-  async function handleList() {
-    setIsLoading(true)
+  async function handleList(page = 1) {
+    page == 1 ? setIsLoading(true) : setLoading(false);
+    setLoading(true);
     try {
       const header = {
         'Content-Type': 'application/json',
@@ -67,27 +71,52 @@ const SeeAllView = (props: any) => {
         const params = {
           "q": data?.title,
         };
-        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY + '?page=' + `${page}`, params, header);
         if (res?.status == 200) {
           setIsLoading(false)
           if (res?.data?.data?.length > 0) {
-            setRenderdata(res.data.data)
+
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr = [...renderdata, ...res?.data?.data];
+            setRenderdata(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
+            
           } else {
+            setLoading(false);
             setIsLoading(false)
             setRenderdata(res.data.data)
           }
         }
       } catch (error: any) {
+        setLoading(false);
         setIsLoading(false)
         showCustomAlertMessage('Error', error.errors[0], 'danger');
       }
     } catch (error: any) {
+      setLoading(false);
       // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
     }
   };
 
-  async function handleSeeAllContent() {
-    setIsLoading(true);
+
+
+  function handleLoadMore() {
+
+    if (loadingNextPage) {
+      handleSeeAllContent(page)
+      handleList(page)
+    } else {
+      setPage(1)
+    };
+
+  }
+
+
+  async function handleSeeAllContent(page = 1) {
+    page == 1 ? setIsLoading(true) : setLoading(false);
     setLoading(true);
     try {
       const header = {
@@ -98,57 +127,70 @@ const SeeAllView = (props: any) => {
       }
       try {
         if (data?.status == 1) {
-          const res = await apiCall('POST', apiEndPoints.SUGGESTED_FOR_YOU_FILTER, null, header);
+          const res = await apiCall('POST', apiEndPoints.SUGGESTED_FOR_YOU_FILTER + '?page=' + `${page}`, null, header);
           if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr = [...renderdata, ...res?.data?.data];
+            setRenderdata(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
             setIsLoading(false)
-            setRenderdata(res?.data?.data)
-            // setRenderdata([...renderdata, ...res?.data?.data]); // Append new data to existing data
-            // setTotalItems(res?.data?.data?.length);
           }
         } else if (data?.status == 2) {
-          const res = await apiCall('POST', apiEndPoints.RECENT_VIEWED_FILTER, null, header);
+          const res = await apiCall('POST', apiEndPoints.RECENT_VIEWED_FILTER + '?page=' + `${page}`, null, header);
           if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr = [...renderdata, ...res?.data?.data];
+            setRenderdata(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
             setIsLoading(false)
-            setRenderdata(res?.data?.data)
           }
         } else if (data?.status == 3) {
-          const res = await apiCall('POST', apiEndPoints.MOST_LIKED_FILTER, null, header);
+          const res = await apiCall('POST', apiEndPoints.MOST_LIKED_FILTER + '?page=' + `${page}`, null, header);
           if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr = [...renderdata, ...res?.data?.data];
+            setRenderdata(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
             setIsLoading(false)
-            setRenderdata(res?.data?.data)
           }
         } else if (data?.status == 4) {
-          const res = await apiCall('POST', apiEndPoints.MY_LIKED_FILTER, null, header);
+          const res = await apiCall('POST', apiEndPoints.MY_LIKED_FILTER + '?page=' + `${page}`, null, header);
           if (res.status == 200) {
-            setIsLoading(false)
-            setRenderdata(res?.data?.data)
-          }
-        } 
-        // else if (data?.status == 5) {
-        //   const res = await apiCall('GET', apiEndPoints.FOLLOWING_ACTIVE_LISTING, null, header);
-        //   if (res.status == 200) {
-        //     setIsLoading(false)
-        //     setRenderdata(res?.data?.data)
-        //   } else{
-        //     setIsLoading(false)
-        //   }
-        // }
-        else if (data?.status == 6) {
-          const res = await apiCall('GET', apiEndPoints.OTHER_USER_ACTIVE_LISTING + data?.otheruserID +'/active_listings', null, header);
-          console.log("🚀 ~ OTHER_USER_ACTIVE_LISTING ~ res:", res)
-          if (res.status == 200) {
-            setIsLoading(false)
-            setRenderdata(res?.data?.data)
-          } else{
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr = [...renderdata, ...res?.data?.data];
+            setRenderdata(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
             setIsLoading(false)
           }
         }
-        
+        else if (data?.status == 6) {
+          const res = await apiCall('GET', apiEndPoints.OTHER_USER_ACTIVE_LISTING + data?.otheruserID + '/active_listings' + '?page=' + `${page}`, null, header);
+          if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            const dataArr = [...renderdata, ...res?.data?.data];
+            setRenderdata(dataArr);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(page + 1);
+            }
+            setLoading(false);
+            setIsLoading(false)
+          }
+        }
       } catch (error: any) {
         setIsLoading(false)
         // showCustomAlertMessage('Error', error.errors[0], 'danger');
-      } finally {
-        setLoading(false);
       }
     } catch (error: any) {
       setIsLoading(false)
@@ -158,12 +200,6 @@ const SeeAllView = (props: any) => {
     }
   }
 
-  const handleLoadMore = () => {
-    if (renderdata.length < totalItems) {
-      setPage(page + 1); // Increment page number
-      handleSeeAllContent(); // Fetch more data
-    }
-  };
 
   async function handleFilterList() {
     try {
@@ -316,7 +352,6 @@ const SeeAllView = (props: any) => {
     navigation.navigate("CartScreen")
   };
   function handleListData({ item, index }: any) {
-    console.log("🚀 ~ handleListData ~ item:", item)
     return (
       <TouchableOpacity onPress={() => handleDetail(item)} style={styles.listDataView}>
         <ImageBackground imageStyle={{ borderRadius: verticalScale(8) }} style={[styles.mainListHatImageStyle]} source={{ uri: item?.attributes?.picture_url }} >
@@ -536,7 +571,6 @@ const SeeAllView = (props: any) => {
           "q": '',
           "filters": filtersValue
         };
-        console.log("🚀 ~ file: index.tsx:526 ~ handleRemoveFilterItem ~ params:", params)
         if (data?.status == 1) {
           const res = await apiCall('POST', apiEndPoints.SUGGESTED_FOR_YOU_FILTER, params, header);
           console.log("SUGGESTED_FOR_YOU_FILTER ~ res:", res)

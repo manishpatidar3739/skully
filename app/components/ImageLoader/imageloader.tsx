@@ -5,6 +5,7 @@ import { verticalScale } from '../../utils/scale';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
 import FastImage from 'react-native-fast-image'
 import RNFS from 'react-native-fs';
+import ProgressiveFastImage from "@freakycoder/react-native-progressive-fast-image";
 
 interface ImageLoaderInterface {
     mainImageStyle?: any;
@@ -81,6 +82,13 @@ const ImageLoader = (props: ImageLoaderInterface) => {
                 onLoadStart={handleLoadStart}
                 onLoadEnd={handleLoadEnd}
             />
+            {/* <ProgressiveFastImage
+                 onLoadEnd={handleLoadEnd}
+                onLoad={handleLoadStart}
+                style={props?.mainImageStyle}
+                source={props?.source}
+                thumbnailSource={props?.source}
+            /> */}
         </>
     );
 };
