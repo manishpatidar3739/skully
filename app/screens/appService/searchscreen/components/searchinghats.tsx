@@ -116,13 +116,6 @@ const SearchingHats = (props: SearchingHatsInterface) => {
 
           {props?.filteredData ?
             <>
-            {
-                    console.log("🚀 ~ SearchingHats ~ props.filterData:", props.filterData)
-            }
-            {
-                    console.log("🚀 ~ SearchingHats ~ props.peopleFilterData:", props.peopleFilterData)
-
-            }
               <Image style={[styles.borderStyles, { marginVertical: verticalScale(0), marginHorizontal: verticalScale(20), }]} source={LINE_IMAGE} />
                 {props?.filterTabs == 1 ?
               <View style={{ width: '100%',alignItems: props?.filterData?.length > 2 ? 'center' : 'flex-start' }}>

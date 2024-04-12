@@ -14,7 +14,6 @@ import { BASEURL } from "../../../services/config";
 
 const SoldOrderDetailsScreenView = (props: any) => {
   const { userData }: any = useContext(UserContext);
-  console.log("🚀 ~ SoldOrderDetailsScreenView ~ userData:", userData)
   const params = props?.route?.params?.data;
   const [hatArray, setHatArray] = useState([]);
   const [orderDetails, setOrderDetails] = useState<any>(null);

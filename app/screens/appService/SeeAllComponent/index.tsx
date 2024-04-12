@@ -104,14 +104,19 @@ const SeeAllView = (props: any) => {
 
 
   function handleLoadMore() {
-
-    if (loadingNextPage) {
-      handleSeeAllContent(page)
-      handleList(page)
+    if (data?.isFilter) {
+      if (loadingNextPage) {
+        handleList(page)
+      } else {
+        setPage(1)
+      };
     } else {
-      setPage(1)
-    };
-
+      if (loadingNextPage) {
+        handleSeeAllContent(page)
+      } else {
+        setPage(1)
+      };
+    }
   }
 
 

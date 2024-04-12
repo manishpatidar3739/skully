@@ -446,7 +446,6 @@ const SellScreen = (props: any) => {
   };
 
   function handleRecentSales({ item, index }: any) {
-    console.log("🚀 ~ handleRecentSales ~ item:", item)
     return (
       <TouchableOpacity onPress={() => handleSalesData(item, index)} style={styles.recentItemView}>
         <View style={styles.hatRecentSaleView}>

@@ -34,6 +34,7 @@ import DraggableGrid from "../../../components/DragComponent/src";
 import { DimensionsScale } from "../../../theme/Dimensions";
 // import { CropView } from 'react-native-image-crop-tools';
 import RNFS from 'react-native-fs';
+import ImageResizer from '@bam.tech/react-native-image-resizer';
 
 const CreateNewListingScreen = (props: any) => {
   const params = props?.route?.params
@@ -515,11 +516,76 @@ const CreateNewListingScreen = (props: any) => {
     }
   };
 
+
+  const cropImagesSequentially = async () => {
+    const croppedImages = [];
+    for (let index = 0; index < isSelectedImages.length; index++) {
+      try {
+        const image = await ImageCropPicker.openCropper({
+          path: isSelectedImages[index].node.image.uri,
+          width: 800,
+          height: 800,
+          mediaType: 'photo'
+        });
+        
+        croppedImages.push(image); // Collect the cropped image in the array
+
+        // Process the cropped image here
+        
+      } catch (error) {
+        console.error('Error cropping image:', error);
+      }
+    }
+    return croppedImages; // Return the array of cropped images
+  };
+
+
+  const compressImage = async (image:any) => {
+    try {
+      const compressedImg = [];
+      for (let index = 0; index < isSelectedImages.length; index++) {
+        try {
+          const image = await ImageResizer.createResizedImage(
+            isSelectedImages[index].node.image.uri,
+            2000, // Width
+            2000, // Height
+            'JPEG', // Format
+            100, // Quality (0-100)
+            0, // Rotation (0 = no rotation)
+          );
+          
+          compressedImg.push(image); // Collect the cropped image in the array
+          
+        } catch (error) {
+          console.error('Error cropping image:', error);
+        }
+      }
+      return compressedImg; // Return the array of cropped images 
+    } catch (error) {
+      console.log('Error compressing image:', error);
+    }
+  }
+  
   function handleImageData() {
     if (isSelectedImages.length > 4) {
       showCustomAlertMessage('Warning', 'Please select up to 4 images ', 'warning', '', 'top', '', 2500, { height: 110 });
     } else {
-      setCropModal(true)
+            // Usage
+        cropImagesSequentially()
+        .then(async(croppedImages) => {
+
+          // const compressedImage = await compressImage(croppedImages);
+
+          // handleSelectImage(compressedImage);
+          handleSelectImage(croppedImages);
+
+          // Further processing of the array of cropped images
+        })
+        .catch(error => {
+          console.error('Error cropping images:', error);
+        });
+        // setCropModal(true)
+
     }
   };
 
