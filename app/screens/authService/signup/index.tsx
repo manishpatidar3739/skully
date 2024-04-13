@@ -273,7 +273,7 @@ const SignUp = (props: any) => {
             } catch (error: any) {
                 setLoading(false);
                 console.log("error:", error)
-                showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+                showCustomAlertMessage('Error', error?.errors[0], 'danger');
             }
         } else {
             showCustomAlertMessage('Error', 'Select atleast one interest', 'danger');
