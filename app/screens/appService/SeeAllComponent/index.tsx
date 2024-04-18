@@ -238,6 +238,7 @@ const SeeAllView = (props: any) => {
       handleLikeDislike(id, isLiked)
     } else {
       // setIsGuest(true)
+      setPage(1);
       navigation.navigate("Guest")
 
     }
@@ -286,6 +287,7 @@ const SeeAllView = (props: any) => {
 
   function handleDetail(item: any) {
     if (isUploadedByCurrentUser(item, userData)) {
+      setPage(1);
       navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
     } else {
       navigation.push("ContentDetail", { data: item })
@@ -318,6 +320,7 @@ const SeeAllView = (props: any) => {
       }
     } else {
       // setIsGuest(true);
+      setPage(1);
       navigation.navigate("Guest")
 
     }
@@ -338,6 +341,7 @@ const SeeAllView = (props: any) => {
             let data: any = [...renderData];
             data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
             setRenderdata(data);
+            setPage(1);
             navigation.navigate('Checkout', { data: params?.attributes?.uploaded_by })
           }
         } catch (error: any) {
@@ -348,12 +352,14 @@ const SeeAllView = (props: any) => {
       }
     } else {
       // setIsGuest(true)
+      setPage(1);
       navigation.navigate("Guest")
 
     }
   };
 
   function handleGoToCart() {
+    setPage(1);
     navigation.navigate("CartScreen")
   };
   function handleListData({ item, index }: any) {

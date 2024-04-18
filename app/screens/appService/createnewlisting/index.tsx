@@ -523,8 +523,8 @@ const CreateNewListingScreen = (props: any) => {
       try {
         const image = await ImageCropPicker.openCropper({
           path: isSelectedImages[index].node.image.uri,
-          width: 800,
-          height: 800,
+          width: 500,
+          height: 500,
           mediaType: 'photo'
         });
         
@@ -714,8 +714,8 @@ const CreateNewListingScreen = (props: any) => {
         isSelected: true,
         node: {
           image: {
-            uri: item.image,
-            type: item?.type,
+            uri: item?.image ? item?.image : item?.path,
+            type: item?.type ? item?.type : item?.mime,
           },
         },
       }));
@@ -729,7 +729,7 @@ const CreateNewListingScreen = (props: any) => {
         isSelected: true,
         node: {
           image: {
-            uri: item.image,
+            uri: item.path,
             type: item?.type,
           },
         },

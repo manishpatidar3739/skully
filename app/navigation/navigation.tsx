@@ -558,7 +558,7 @@ const Route = () => {
   }, [])
 
   return (
-    isConnected && isInternetReachable ?
+    // isConnected && isInternetReachable ?
       <NavigationContainer ref={navigationRef}>
         {isLoading ?
           <>
@@ -594,13 +594,14 @@ const Route = () => {
               <Stack.Screen name="Auth" component={AuthStackScreen} />
           </Stack.Navigator>
         }
-      </NavigationContainer> :
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Text style={{ paddingVertical: 20, fontFamily: fonts.heavy, color: colors.blackCommonColor }}>No Internet</Text>
-        <TouchableOpacity onPress={() => isNetworkAvailable()}>
-          <Text style={{ fontFamily: fonts.light, color: colors.blackCommonColor }}>Retry</Text>
-        </TouchableOpacity>
-      </View>
+      </NavigationContainer> 
+      // :
+      // <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      //   <Text style={{ paddingVertical: 20, fontFamily: fonts.heavy, color: colors.blackCommonColor }}>No Internet</Text>
+      //   <TouchableOpacity onPress={() => isNetworkAvailable()}>
+      //     <Text style={{ fontFamily: fonts.light, color: colors.blackCommonColor }}>Retry</Text>
+      //   </TouchableOpacity>
+      // </View>
   );
 };
 
