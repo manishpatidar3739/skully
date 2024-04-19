@@ -517,12 +517,30 @@ const CreateNewListingScreen = (props: any) => {
   };
 
 
-  const cropImagesSequentially = async () => {
+  const cropImagesSequentially = async (selectedImg:any) => {
+      //@ts-ignore
+      const sortedList: any = selectedImg.slice().sort((a: any, b: any) => new Date(b.date) - new Date(a.date));
+      const compareDates = (obj1: any, obj2: any) => {
+        const moment1 = moment(obj1.date, 'HH:mm:ss.SSS');
+        const moment2 = moment(obj2.date, 'HH:mm:ss.SSS');
+
+        if (moment1.isAfter(moment2)) {
+          return -1;
+        } else if (moment1.isBefore(moment2)) {
+          return 1;
+        } else {
+          return 0;
+        }
+      };
+      //@ts-ignore
+      const sortedTimeArray = sortedList.sort((a, b) => compareDates(b, a));
+
+
     const croppedImages = [];
-    for (let index = 0; index < isSelectedImages.length; index++) {
+    for (let index = 0; index < sortedTimeArray.length; index++) {
       try {
         const image:any = await ImageCropPicker.openCropper({
-          path: isSelectedImages[index].node.image.uri,
+          path: sortedTimeArray[index].node.image.uri,
           width: 800,
           height: 800,
           mediaType: 'photo'
@@ -568,11 +586,11 @@ const CreateNewListingScreen = (props: any) => {
   }
   
   function handleImageData() {
-    if (isSelectedImages.length > 4) {
+    if (isSelectedImages?.length > 4) {
       showCustomAlertMessage('Warning', 'Please select up to 4 images ', 'warning', '', 'top', '', 2500, { height: 110 });
     } else {
             // Usage
-        cropImagesSequentially()
+        cropImagesSequentially(isSelectedImages)
         .then(async(croppedImages) => {
           croppedImages.forEach((image, index) => {
             image.sequenceNumber = index;
