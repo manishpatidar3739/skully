@@ -204,6 +204,7 @@ const SoldOrderDetailsScreen = (props: SoldOrderDetailsScreenInterface) => {
               <View style={styles.priceDetailContainer}>
                 <Text numberOfLines={1} style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, textTransform: 'capitalize', width: '50%' }]}>{props?.shippingAddress?.fullname}</Text>
                 <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.shippingAddress?.line1}</Text>
+                {props?.shippingAddress?.line2 && <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 0,paddingBottom:5 }]}>{props?.shippingAddress?.line2}</Text>}
                 <Text style={styles.priceDetailTextStyle}>{props?.shippingAddress?.city}  • {props?.shippingAddress?.pincode}  • {props?.shippingAddress?.state}</Text>
                 <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, paddingTop: verticalScale(20) }]}>{props?.shippingAddress?.phone_number}</Text>
               </View>

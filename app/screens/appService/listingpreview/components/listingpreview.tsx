@@ -74,7 +74,7 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
                 <View style={styles.priceNameView}>
                   <View>
                     <Text style={[styles.capNameText, { width: verticalScale(230) }]}>{props?.saleHatDetail?.attributes?.item_title}</Text>
-                    {props?.saleHatDetail?.attributes?.shipping_amount ? <Text style={[styles.sizeTextStyle, { paddingTop: 10 }]}>Shipping Price: {props?.saleHatDetail?.attributes?.shipping_amount}</Text>:null}
+                    {props?.saleHatDetail?.attributes?.shipping_amount ? <Text style={[styles.sizeTextStyle, { paddingTop: 10 }]}>Shipping Price: {props?.saleHatDetail?.attributes?.shipping_amount}</Text> : null}
                   </View>
                   <View>
                     <Text style={[styles.capNameText, { color: colors.greenLabelColor }]}>{props?.saleHatDetail?.attributes?.amount}</Text>
@@ -84,6 +84,16 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
                   <Text style={[styles.currentIndexLabel, { color: colors.secondaryTabColor }]} >
                     {props?.saleHatDetail?.attributes?.item_description}
                   </Text>
+                  {props?.saleHatDetail?.attributes?.shipping_address && <Text style={styles.largeTextStyle}>
+                    {strings.deliveryAddressLabel}
+                  </Text>}
+                  <View style={{}}>
+                    <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.saleHatDetail?.attributes?.shipping_address?.line1}</Text>
+                    {props?.saleHatDetail?.attributes?.shipping_address?.line2 && <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 0, paddingBottom: 5 }]}>{props?.saleHatDetail?.attributes?.shipping_address?.line2}</Text>}
+                    <Text style={styles.priceDetailTextStyle}>{props?.saleHatDetail?.attributes?.shipping_address?.city}  • {props?.saleHatDetail?.attributes?.shipping_address?.pincode}  • {props?.saleHatDetail?.attributes?.shipping_address?.state}</Text>
+                    <Text style={[styles.priceDetailTextStyle, { fontFamily: fonts.heavy, paddingTop: verticalScale(20) }]}>{props?.saleHatDetail?.attributes?.shipping_address?.phone_number}</Text>
+                  </View>
+
                 </View>
                 <FlatList
                   data={props?.hatDetail}

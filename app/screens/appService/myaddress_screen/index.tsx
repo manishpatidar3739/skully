@@ -140,6 +140,7 @@ const MyAddressScreen = (props: any) => {
         </View>
         <View style={{ paddingTop: verticalScale(5), paddingLeft: verticalScale(30) }}>
           <Text numberOfLines={2} style={[styles.dateGreyTextStyle, { width: '60%' }]}>{item?.attributes?.line1}</Text>
+        {item?.attributes?.line2 && <Text numberOfLines={2} style={[styles.dateGreyTextStyle, { width: '60%' }]}>{item?.attributes?.line2}</Text>}
           <Text style={styles.dateGreyTextStyle}>{item?.attributes?.city}  • {item?.attributes?.pincode}  • {item?.attributes?.state}</Text>
           <Text style={styles.dateGreyTextStyle}>{item?.country}</Text>
           <Text style={styles.dateGreyTextStyle}>{item?.attributes?.phone_number}</Text>

@@ -66,7 +66,6 @@ const styles = StyleSheet.create({
     fontFamily: fonts.light,
     color: colors.inputLabelColor,
     fontSize: verticalScale(14),
-    paddingVertical: 2
   },
   listMainContainer: {
     backgroundColor: colors.commonWhiteColor,

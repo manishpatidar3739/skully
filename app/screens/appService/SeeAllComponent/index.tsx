@@ -290,6 +290,7 @@ const SeeAllView = (props: any) => {
       setPage(1);
       navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
     } else {
+      setPage(1);
       navigation.push("ContentDetail", { data: item })
     }
   };

@@ -30,6 +30,11 @@ const styles = StyleSheet.create({
     bottom: verticalScale(0),
     left: 0,
   },
+  priceDetailTextStyle: {
+    fontFamily: fonts.light,
+    fontSize: verticalScale(13),
+    color: colors.blackCommonColor
+  },
   container: {
     height: DimensionsScale.width,
     width: DimensionsScale.width,
