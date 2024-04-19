@@ -717,15 +717,15 @@ const SearchScreen = (props: any) => {
             "q": searchInput ? searchInput : '',
             "filters": filtersValue
           };
-          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY + '?page=' + `${page}`, params, header);
+          const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY, params, header);
           if (res.status == 200) {
             setIsLoading(false);
             setLoadingNextPage(res?.data?.pagination?.has_next_page);
-            const dataArr:any = [...filterData, ...res?.data?.data];
-            setfilterData(dataArr);
-            if (res?.data?.pagination?.has_next_page) {
-              setPage(page + 1);
-            }
+            // const dataArr:any = [...filterData, ...res?.data?.data];
+            setfilterData(res?.data?.data);
+            // if (res?.data?.pagination?.has_next_page) {
+            //   setPage(page + 1);
+            // }
             setLoading(false);
           }
         } catch (error: any) {

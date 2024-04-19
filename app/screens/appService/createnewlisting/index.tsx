@@ -523,8 +523,8 @@ const CreateNewListingScreen = (props: any) => {
       try {
         const image = await ImageCropPicker.openCropper({
           path: isSelectedImages[index].node.image.uri,
-          width: 500,
-          height: 500,
+          width: 800,
+          height: 800,
           mediaType: 'photo'
         });
         
