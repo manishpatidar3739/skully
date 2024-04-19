@@ -521,13 +521,14 @@ const CreateNewListingScreen = (props: any) => {
     const croppedImages = [];
     for (let index = 0; index < isSelectedImages.length; index++) {
       try {
-        const image = await ImageCropPicker.openCropper({
+        const image:any = await ImageCropPicker.openCropper({
           path: isSelectedImages[index].node.image.uri,
           width: 800,
           height: 800,
           mediaType: 'photo'
         });
-        
+        image.sequenceNumber = index; // Assign sequence number to the image
+
         croppedImages.push(image); // Collect the cropped image in the array
 
         // Process the cropped image here
@@ -573,7 +574,9 @@ const CreateNewListingScreen = (props: any) => {
             // Usage
         cropImagesSequentially()
         .then(async(croppedImages) => {
-
+          croppedImages.forEach((image, index) => {
+            image.sequenceNumber = index;
+        });
           // const compressedImage = await compressImage(croppedImages);
 
           // handleSelectImage(compressedImage);
