@@ -33,7 +33,7 @@ const SeeAllView = (props: any) => {
   const [hasNextPage, setHasNextPage] = useState(false);
 
   const [renderdata, setRenderdata] = useState<any>([]);
-  const { userData, setIsGuest }: any = useContext(UserContext);
+  const { userData }: any = useContext(UserContext);
   const [sections, setSections] = useState<any>([]);
   const { authData } = useAuth();
   const [currentFilterItem, setCurrentFilterItem] = useState();
@@ -54,9 +54,65 @@ const SeeAllView = (props: any) => {
     }
     return () => {
       setIsFiltered(false)
+      setRenderdata([]);
     };
-  }, [userData, isFocused])
+  }, [userData])
 
+  useEffect(() => {
+    handleFilterList()
+
+    if (data?.isFilter) {
+      handleLists()
+    }
+    if (data?.status) {
+      handleSeeAllContents()
+    } else {
+      setRenderdata(data?.data)
+    }
+     return () => {
+      setIsFiltered(false)
+      setRenderdata([]);
+    };
+  }, [userData,isFocused])
+
+  async function handleLists(page = 1) {
+    page == 1 ? setIsLoading(true) : setLoading(false);
+    setLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
+      }
+      try {
+        const params = {
+          "q": data?.title,
+        };
+        const res = await apiCall('POST', apiEndPoints.SEARCH_QUERY + '?page=' + `${page}`, params, header);
+        if (res?.status == 200) {
+          setIsLoading(false)
+          if (res?.data?.data?.length > 0) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            setRenderdata(res?.data?.data);
+            setLoading(false);
+            
+          } else {
+            setLoading(false);
+            setIsLoading(false)
+            setRenderdata(res.data.data)
+          }
+        }
+      } catch (error: any) {
+        setLoading(false);
+        setIsLoading(false)
+        showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      setLoading(false);
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    }
+  };
   async function handleList(page = 1) {
     page == 1 ? setIsLoading(true) : setLoading(false);
     setLoading(true);
@@ -120,6 +176,85 @@ const SeeAllView = (props: any) => {
   }
 
 
+  async function handleSeeAllContents(page = 1) {
+    page == 1 ? setIsLoading(true) : setLoading(false);
+    setLoading(true);
+    try {
+      const header = {
+        'Content-Type': 'application/json',
+        'access-token': userData?.headers['access-token'],
+        'client': userData?.headers?.client,
+        'uid': userData?.headers?.uid
+      }
+      try {
+        if (data?.status == 1) {
+          const res = await apiCall('POST', apiEndPoints.SUGGESTED_FOR_YOU_FILTER + '?page=' + `${page}`, null, header);
+          if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            setRenderdata(res?.data?.data);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(1);
+            }
+            setLoading(false);
+            setIsLoading(false)
+          }
+        } else if (data?.status == 2) {
+          const res = await apiCall('POST', apiEndPoints.RECENT_VIEWED_FILTER + '?page=' + `${page}`, null, header);
+          if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            setRenderdata(res?.data?.data);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(1);
+            }
+            setLoading(false);
+            setIsLoading(false)
+          }
+        } else if (data?.status == 3) {
+          const res = await apiCall('POST', apiEndPoints.MOST_LIKED_FILTER + '?page=' + `${page}`, null, header);
+          if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            setRenderdata(res?.data?.data);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(1);
+            }
+            setLoading(false);
+            setIsLoading(false)
+          }
+        } else if (data?.status == 4) {
+          const res = await apiCall('POST', apiEndPoints.MY_LIKED_FILTER + '?page=' + `${page}`, null, header);
+          if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            setRenderdata(res?.data?.data);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(1);
+            }
+            setLoading(false);
+            setIsLoading(false)
+          }
+        }
+        else if (data?.status == 6) {
+          const res = await apiCall('GET', apiEndPoints.OTHER_USER_ACTIVE_LISTING + data?.otheruserID + '/active_listings' + '?page=' + `${page}`, null, header);
+          if (res.status == 200) {
+            setLoadingNextPage(res?.data?.pagination?.has_next_page);
+            setRenderdata(res?.data?.data);
+            if (res?.data?.pagination?.has_next_page) {
+              setPage(1);
+            }
+            setLoading(false);
+            setIsLoading(false)
+          }
+        }
+      } catch (error: any) {
+        setIsLoading(false)
+        // showCustomAlertMessage('Error', error.errors[0], 'danger');
+      }
+    } catch (error: any) {
+      setIsLoading(false)
+      // showCustomAlertMessage('Error', 'Something went wrong', 'danger');
+    } finally {
+      setLoading(false);
+    }
+  }
   async function handleSeeAllContent(page = 1) {
     page == 1 ? setIsLoading(true) : setLoading(false);
     setLoading(true);
@@ -238,6 +373,7 @@ const SeeAllView = (props: any) => {
       handleLikeDislike(id, isLiked)
     } else {
       // setIsGuest(true)
+      setRenderdata([]);
       setPage(1);
       navigation.navigate("Guest")
 
@@ -288,9 +424,11 @@ const SeeAllView = (props: any) => {
   function handleDetail(item: any) {
     if (isUploadedByCurrentUser(item, userData)) {
       setPage(1);
+      setRenderdata([]);
       navigation.navigate("ListPreviewUpdate", { data: item, navType: 'Listings' })
     } else {
       setPage(1);
+      setRenderdata([]);
       navigation.push("ContentDetail", { data: item })
     }
   };
@@ -322,6 +460,7 @@ const SeeAllView = (props: any) => {
     } else {
       // setIsGuest(true);
       setPage(1);
+    setRenderdata([]);
       navigation.navigate("Guest")
 
     }
@@ -343,6 +482,7 @@ const SeeAllView = (props: any) => {
             data[index]["attributes"]['in_cart'] = !data[index]["attributes"]['in_cart']
             setRenderdata(data);
             setPage(1);
+    setRenderdata([]);
             navigation.navigate('Checkout', { data: params?.attributes?.uploaded_by })
           }
         } catch (error: any) {
@@ -354,6 +494,7 @@ const SeeAllView = (props: any) => {
     } else {
       // setIsGuest(true)
       setPage(1);
+    setRenderdata([]);
       navigation.navigate("Guest")
 
     }
@@ -361,6 +502,7 @@ const SeeAllView = (props: any) => {
 
   function handleGoToCart() {
     setPage(1);
+    setRenderdata([]);
     navigation.navigate("CartScreen")
   };
   function handleListData({ item, index }: any) {

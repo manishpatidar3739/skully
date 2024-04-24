@@ -62,7 +62,7 @@ const PurchaseSoldSeeAllView = (props: any) => {
           </View>
           <View style={styles.recentSaleTextContainer}>
             <View style={styles.recentSalesUserView}>
-              <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>{data.status == 'isPurchase' ? 'Buyer' : 'Seller'} - </Text> {item?.attributes?.seller_username}</Text>
+              <Text style={styles.paymentSuccessText}><Text style={{ fontFamily: fonts.light }}>{data.status == 'isPurchase' ? 'Seller' : 'Buyer'} - </Text> {item?.attributes?.seller_username}</Text>
               <View style={styles.seeAllTextView}>
                 <Text style={styles.paymentSuccessText}>{item?.attributes?.total_sell_price}</Text>
                 <Image style={[styles.mainSeeAllImage, { tintColor: colors.blackCommonColor }]} source={SEE_ALL_ARROW} />
@@ -71,7 +71,7 @@ const PurchaseSoldSeeAllView = (props: any) => {
             <View style={styles.statusContainer}>
               <View>
               <Text numberOfLines={1} style={[styles.dateGreyTextStyle,{width:verticalScale(150)}]}>{item?.attributes?.item_title}</Text>
-                <Text style={styles.cardLastDigitNumberStyle}>{moment(item.attributes.sold_at).format('MM/DD/YYYY')}</Text>
+                <Text style={styles.cardLastDigitNumberStyle}>{moment(item?.attributes?.sold_at).format('MM/DD/YYYY')}</Text>
               </View>
               {item?.attributes?.fullfillment_status == "fullfilled" && <View style={styles.statusTextViewStyle}>
                 <Text style={styles.statusTextStyle}>Fullfilled</Text>

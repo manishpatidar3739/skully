@@ -102,6 +102,7 @@ const ListingPreview = (props: any) => {
         if (params?.isSales) {
           const res = await apiCall('GET', apiEndPoints.SALE_HAT_SHOW + `${params?.data?.attributes?.item_id}/sales/${params?.data?.id}`, null, header);
           if (res.status == 200) {
+            console.log("🚀 ~ handleList ~ res:", res)
             setIsLoading(false);
             setImageArray(res?.data?.data?.attributes?.item_picture_urls)
             setSaleHatDetail(res?.data?.data);
@@ -167,7 +168,8 @@ const ListingPreview = (props: any) => {
           "tracking_number": trackingID
         }
       }
-      const res = await apiCall('PUT', apiEndPoints.UPDATE_PROVIDER_TRACKING_ID + saleHatDetail?.attributes?.item_id + "/sales", data, header);
+      ///api/v1/seller/hats/   :hat_id/sales/:id
+      const res = await apiCall('PUT', apiEndPoints.UPDATE_PROVIDER_TRACKING_ID + saleHatDetail?.attributes?.item_id + "/sales/" + params?.data?.id, data, header);
       if (res.status == 200) {
         setIsLoading(false);
         setModalItemFullFilled(false);

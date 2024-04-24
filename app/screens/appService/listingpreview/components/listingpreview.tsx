@@ -88,6 +88,7 @@ const ListingPreviewView = (props: ListingPreviewInterface) => {
                     {strings.deliveryAddressLabel}
                   </Text>}
                   <View style={{}}>
+                    <Text style={[styles.priceDetailTextStyle, { width: '75%',textTransform:'capitalize' }]}>{props?.saleHatDetail?.attributes?.shipping_address?.fullname}</Text>
                     <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 5 }]}>{props?.saleHatDetail?.attributes?.shipping_address?.line1}</Text>
                     {props?.saleHatDetail?.attributes?.shipping_address?.line2 && <Text style={[styles.priceDetailTextStyle, { width: '75%', paddingTop: 0, paddingBottom: 5 }]}>{props?.saleHatDetail?.attributes?.shipping_address?.line2}</Text>}
                     <Text style={styles.priceDetailTextStyle}>{props?.saleHatDetail?.attributes?.shipping_address?.city}  • {props?.saleHatDetail?.attributes?.shipping_address?.pincode}  • {props?.saleHatDetail?.attributes?.shipping_address?.state}</Text>
