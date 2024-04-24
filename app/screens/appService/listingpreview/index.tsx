@@ -169,7 +169,7 @@ const ListingPreview = (props: any) => {
         }
       }
       ///api/v1/seller/hats/   :hat_id/sales/:id
-      const res = await apiCall('PUT', apiEndPoints.UPDATE_PROVIDER_TRACKING_ID + saleHatDetail?.attributes?.item_id + "/sales/" + params?.data?.id, data, header);
+      const res = await apiCall('PUT', apiEndPoints.UPDATE_PROVIDER_TRACKING_ID + saleHatDetail?.attributes?.item_id + "/sales", data, header);
       if (res.status == 200) {
         setIsLoading(false);
         setModalItemFullFilled(false);
