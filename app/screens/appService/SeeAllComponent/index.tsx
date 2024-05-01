@@ -271,7 +271,15 @@ const SeeAllView = (props: any) => {
           if (res.status == 200) {
             setLoadingNextPage(res?.data?.pagination?.has_next_page);
             const dataArr = [...renderdata, ...res?.data?.data];
-            setRenderdata(dataArr);
+               const uniqueIds = new Set();
+            const uniqueDataArray:any = [];
+            dataArr.forEach((item:any) => {
+              if (!uniqueIds.has(item.id)) {
+                uniqueIds.add(item.id);
+                uniqueDataArray.push(item);
+              }
+            });
+            setRenderdata(uniqueDataArray);
             if (res?.data?.pagination?.has_next_page) {
               setPage(page + 1);
             }
@@ -283,7 +291,15 @@ const SeeAllView = (props: any) => {
           if (res.status == 200) {
             setLoadingNextPage(res?.data?.pagination?.has_next_page);
             const dataArr = [...renderdata, ...res?.data?.data];
-            setRenderdata(dataArr);
+               const uniqueIds = new Set();
+            const uniqueDataArray:any = [];
+            dataArr.forEach((item:any) => {
+              if (!uniqueIds.has(item.id)) {
+                uniqueIds.add(item.id);
+                uniqueDataArray.push(item);
+              }
+            });
+            setRenderdata(uniqueDataArray);
             if (res?.data?.pagination?.has_next_page) {
               setPage(page + 1);
             }
@@ -295,7 +311,15 @@ const SeeAllView = (props: any) => {
           if (res.status == 200) {
             setLoadingNextPage(res?.data?.pagination?.has_next_page);
             const dataArr = [...renderdata, ...res?.data?.data];
-            setRenderdata(dataArr);
+            const uniqueIds = new Set();
+            const uniqueDataArray:any = [];
+            dataArr.forEach((item:any) => {
+              if (!uniqueIds.has(item.id)) {
+                uniqueIds.add(item.id);
+                uniqueDataArray.push(item);
+              }
+            });
+            setRenderdata(uniqueDataArray);
             if (res?.data?.pagination?.has_next_page) {
               setPage(page + 1);
             }
@@ -307,7 +331,15 @@ const SeeAllView = (props: any) => {
           if (res.status == 200) {
             setLoadingNextPage(res?.data?.pagination?.has_next_page);
             const dataArr = [...renderdata, ...res?.data?.data];
-            setRenderdata(dataArr);
+            const uniqueIds = new Set();
+            const uniqueDataArray:any = [];
+            dataArr.forEach((item:any) => {
+              if (!uniqueIds.has(item.id)) {
+                uniqueIds.add(item.id);
+                uniqueDataArray.push(item);
+              }
+            });
+            setRenderdata(uniqueDataArray);
             if (res?.data?.pagination?.has_next_page) {
               setPage(page + 1);
             }
@@ -320,7 +352,15 @@ const SeeAllView = (props: any) => {
           if (res.status == 200) {
             setLoadingNextPage(res?.data?.pagination?.has_next_page);
             const dataArr = [...renderdata, ...res?.data?.data];
-            setRenderdata(dataArr);
+            const uniqueIds = new Set();
+            const uniqueDataArray:any = [];
+            dataArr.forEach((item:any) => {
+              if (!uniqueIds.has(item.id)) {
+                uniqueIds.add(item.id);
+                uniqueDataArray.push(item);
+              }
+            });
+            setRenderdata(uniqueDataArray);
             if (res?.data?.pagination?.has_next_page) {
               setPage(page + 1);
             }

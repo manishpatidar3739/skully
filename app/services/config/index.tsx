@@ -2,7 +2,7 @@
 // // local server
 // export const ACTION_CABLE_URL = 'wss://fdd0-122-168-72-84.ngrok-free.app/cable';
 // // local server
-// export const BASEURL = 'https://full-jeans-wink.loca.lt';
+// export const BASEURL = 'https://eztrainermanish.pagekite.me';
 
 // s3 server
 export const ACTION_CABLE_URL = 'wss://www.skullyadmin.com/cable';
