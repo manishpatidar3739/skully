@@ -77,14 +77,14 @@ const styles = StyleSheet.create({
     },
     error: {
         fontSize: verticalScale(15),
-        color: "red",
+        color: colors.commonRedColor,
         marginLeft: 7,
         marginTop: 4,
+        fontFamily : fonts.medium
     },
     itemLabelStyle: {
         fontSize: verticalScale(16),
         fontFamily: fonts.medium,
-
     },
     contentHorizontalStyle: {
         justifyContent: 'space-between',

@@ -11,16 +11,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  welcomeStyle: {
-    fontSize: 25,
-    color: "#000",
-    marginHorizontal: 100,
-    fontWeight: "bold",
-  },
   imageStyle: {
-    tintColor: colors.secondaryGreyColor,
-    width: verticalScale(140),
-    height: verticalScale(140)
+    width: verticalScale(220),
+    height: verticalScale(220)
   },
   Image: {
     width: DimensionsScale.width * 0.8,
@@ -30,24 +23,35 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   signUpContain: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.secondaryThemeColor,
+  },
+  orLineStyle: {
+    color: colors.darkGreyColor,
+    paddingVertical: 10,
+    fontFamily: fonts.medium
   },
   alreadySignInText: {
-    color: colors.commonThemeColor,
+    color: colors.commonWhiteColor,
     paddingVertical: 10,
-    textDecorationLine: "underline",
-    fontFamily: fonts.medium,
+    fontSize: verticalScale(17),
+    fontFamily: fonts.medium
   },
   headerContainer: {
-    flex: 3,
+    flex: 1,
     paddingTop: verticalScale(20),
     justifyContent: "flex-end",
-    alignItems: 'center'
+    alignItems: 'center',
+    backgroundColor: colors.primaryThemeGradient
   },
   secondContainer: {
-    flex: 3,
-    width: "100%",
+    flex: 5,
+    paddingHorizontal: verticalScale(20),
     alignItems: "center",
+    borderTopLeftRadius: verticalScale(20),
+    borderTopRightRadius: verticalScale(20),
+    backgroundColor: colors.secondaryThemeColor,
+    paddingTop: verticalScale(20)
   },
 });
 

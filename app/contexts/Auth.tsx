@@ -14,7 +14,7 @@ type AuthContextData = {
 //and a empty object
 const AuthContext = createContext<AuthContextData>({} as AuthContextData);
 
-const AuthProvider: React.FC = ({children}:any) => {
+const AuthProvider = ({children}:any) => {
   const [authData, setAuthData] = useState<AuthData>();
 
   //the AuthContext start with loading equals true
@@ -73,7 +73,7 @@ const AuthProvider: React.FC = ({children}:any) => {
     //This component will be used to encapsulate the whole App,
     //so all components will have access to the Context
     // @ts-ignore
-    <AuthContext.Provider value={{authData, loading, signIn, signOut}}>
+    <AuthContext.Provider value={{authData, signIn, signOut}}>
       {children}
     </AuthContext.Provider>
   );

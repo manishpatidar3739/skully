@@ -7,16 +7,33 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00E356F31AD99517003FC87E /* skullyTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* skullyTests.m */; };
+		00E356F31AD99517003FC87E /* SkullyTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* SkullyTests.m */; };
+		129EAD8FA7254B4DA69ACE11 /* Roboto-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C7CFE05F78DD4C30B8573D1E /* Roboto-ThinItalic.ttf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		14BAE150C84D46648D24254D /* Roboto-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D1535EA3F429442481DC76FB /* Roboto-Black.ttf */; };
 		182A0DA4B15F4F07B8EF6CB8 /* ArabicMedium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 59747C726BBF46848443B2FE /* ArabicMedium.ttf */; };
-		29A5BD0BCA47ED6B1998D4CE /* libPods-skully-skullyTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 67E49632E8CCA99FBC53583A /* libPods-skully-skullyTests.a */; };
-		7A9FBC8AC6EDF699A27FBDE0 /* libPods-skully.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 51C621FA7B5B39BAB882D8C5 /* libPods-skully.a */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		2822992F9B824F29BDBEC920 /* Roboto-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EBB683C52D4345169B3E6308 /* Roboto-MediumItalic.ttf */; };
+		29A5BD0BCA47ED6B1998D4CE /* libPods-Skully-SkullyTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 67E49632E8CCA99FBC53583A /* libPods-Skully-SkullyTests.a */; };
+		567C533618804032A602AA5A /* Roboto-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 83CE3F2FF61A49F883D84B20 /* Roboto-BoldItalic.ttf */; };
+		5C2B744144BE4087AB56429A /* Roboto-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1D3BB67DFB244C0097BCA1E3 /* Roboto-Italic.ttf */; };
+		7A9FBC8AC6EDF699A27FBDE0 /* libPods-Skully.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 51C621FA7B5B39BAB882D8C5 /* libPods-Skully.a */; };
+		7AD996581CA243D194A608FB /* Roboto-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 08A1842916F941E29A593E0E /* Roboto-Thin.ttf */; };
+		8AEAF7ABC63A44CABE500EE1 /* Roboto-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3780472F4FFD4A7D84B75A39 /* Roboto-Medium.ttf */; };
+		A65B73486A014E659D6E5640 /* LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 28FB8A9E4572475BABA9D57C /* LICENSE.txt */; };
+		B64ECFF999494B6680FDD324 /* Roboto-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7BF2C281F7B3468FAF6B15D2 /* Roboto-Light.ttf */; };
+		BCF40F8FA32147F58853766A /* Roboto-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB0D0B85FAF04F04951BB990 /* Roboto-Bold.ttf */; };
+		CDE5E297FA2C48418CDA5333 /* Roboto-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4A3797DA7B234BC2B3CD2E80 /* Roboto-BlackItalic.ttf */; };
+		DF0E71EB2A85DB9D001AFF1C /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = DF0E71EA2A85DB9D001AFF1C /* Launch Screen.storyboard */; };
+		DF9132AB2A8CEEE00080EC9D /* DIN-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF9132A72A8CEEDF0080EC9D /* DIN-Black.ttf */; };
+		DF9132AC2A8CEEE10080EC9D /* DIN-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF9132A82A8CEEE00080EC9D /* DIN-Medium.ttf */; };
+		DF9132AD2A8CEEE10080EC9D /* DIN.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF9132A92A8CEEE00080EC9D /* DIN.ttf */; };
+		DF9132AE2A8CEEE10080EC9D /* DIN-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF9132AA2A8CEEE00080EC9D /* DIN-Bold.ttf */; };
 		DFA79A0C2A0108BF0040C91B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = DFA79A0B2A0108BF0040C91B /* Settings.bundle */; };
 		DFA9B29E2A77AE9F004F6DCB /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = DFA9B29D2A77AE9F004F6DCB /* GoogleService-Info.plist */; };
+		E49C20FEFFC5439B9EBF6BA3 /* Roboto-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 85F60056489E448899CFAD47 /* Roboto-Regular.ttf */; };
+		F09CD3CD1BF54AE28E30A918 /* Roboto-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F2639EF586CA44EA9D094FF6 /* Roboto-LightItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -25,32 +42,49 @@
 			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
-			remoteInfo = skully;
+			remoteInfo = Skully;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		00E356EE1AD99517003FC87E /* skullyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = skullyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		00E356EE1AD99517003FC87E /* SkullyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SkullyTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		00E356F21AD99517003FC87E /* skullyTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = skullyTests.m; sourceTree = "<group>"; };
-		13B07F961A680F5B00A75B9A /* skully.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = skully.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = skully/AppDelegate.h; sourceTree = "<group>"; };
-		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = skully/AppDelegate.mm; sourceTree = "<group>"; };
-		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = skully/Images.xcassets; sourceTree = "<group>"; };
-		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = skully/Info.plist; sourceTree = "<group>"; };
-		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = skully/main.m; sourceTree = "<group>"; };
-		19DD48523444BB2709DFA82E /* Pods-skully.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-skully.release.xcconfig"; path = "Target Support Files/Pods-skully/Pods-skully.release.xcconfig"; sourceTree = "<group>"; };
-		3E8A6C6D4EA666DD6CB6AAE7 /* Pods-skully.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-skully.debug.xcconfig"; path = "Target Support Files/Pods-skully/Pods-skully.debug.xcconfig"; sourceTree = "<group>"; };
-		51C621FA7B5B39BAB882D8C5 /* libPods-skully.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-skully.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		53F14DD7716B5F809015AC00 /* Pods-skully-skullyTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-skully-skullyTests.release.xcconfig"; path = "Target Support Files/Pods-skully-skullyTests/Pods-skully-skullyTests.release.xcconfig"; sourceTree = "<group>"; };
+		00E356F21AD99517003FC87E /* SkullyTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SkullyTests.m; sourceTree = "<group>"; };
+		08A1842916F941E29A593E0E /* Roboto-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Thin.ttf"; path = "../app/assets/fonts/Roboto-Thin.ttf"; sourceTree = "<group>"; };
+		13B07F961A680F5B00A75B9A /* Skully.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Skully.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = Skully/AppDelegate.h; sourceTree = "<group>"; };
+		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = Skully/AppDelegate.mm; sourceTree = "<group>"; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Skully/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Skully/Info.plist; sourceTree = "<group>"; };
+		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Skully/main.m; sourceTree = "<group>"; };
+		19DD48523444BB2709DFA82E /* Pods-Skully.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Skully.release.xcconfig"; path = "Target Support Files/Pods-Skully/Pods-Skully.release.xcconfig"; sourceTree = "<group>"; };
+		1D3BB67DFB244C0097BCA1E3 /* Roboto-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Italic.ttf"; path = "../app/assets/fonts/Roboto-Italic.ttf"; sourceTree = "<group>"; };
+		28FB8A9E4572475BABA9D57C /* LICENSE.txt */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = LICENSE.txt; path = ../app/assets/fonts/LICENSE.txt; sourceTree = "<group>"; };
+		3780472F4FFD4A7D84B75A39 /* Roboto-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Medium.ttf"; path = "../app/assets/fonts/Roboto-Medium.ttf"; sourceTree = "<group>"; };
+		3E8A6C6D4EA666DD6CB6AAE7 /* Pods-Skully.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Skully.debug.xcconfig"; path = "Target Support Files/Pods-Skully/Pods-Skully.debug.xcconfig"; sourceTree = "<group>"; };
+		4A3797DA7B234BC2B3CD2E80 /* Roboto-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-BlackItalic.ttf"; path = "../app/assets/fonts/Roboto-BlackItalic.ttf"; sourceTree = "<group>"; };
+		51C621FA7B5B39BAB882D8C5 /* libPods-Skully.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Skully.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		53F14DD7716B5F809015AC00 /* Pods-Skully-SkullyTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Skully-SkullyTests.release.xcconfig"; path = "Target Support Files/Pods-Skully-SkullyTests/Pods-Skully-SkullyTests.release.xcconfig"; sourceTree = "<group>"; };
 		59747C726BBF46848443B2FE /* ArabicMedium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = ArabicMedium.ttf; path = ../app/assets/fonts/ArabicMedium.ttf; sourceTree = "<group>"; };
-		67E49632E8CCA99FBC53583A /* libPods-skully-skullyTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-skully-skullyTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = skully/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		8910B2A35743319BFC099D1E /* Pods-skully-skullyTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-skully-skullyTests.debug.xcconfig"; path = "Target Support Files/Pods-skully-skullyTests/Pods-skully-skullyTests.debug.xcconfig"; sourceTree = "<group>"; };
-		DF9750AE2A73B426005CCFE1 /* skully.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = skully.entitlements; path = skully/skully.entitlements; sourceTree = "<group>"; };
+		67E49632E8CCA99FBC53583A /* libPods-Skully-SkullyTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Skully-SkullyTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7BF2C281F7B3468FAF6B15D2 /* Roboto-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Light.ttf"; path = "../app/assets/fonts/Roboto-Light.ttf"; sourceTree = "<group>"; };
+		83CE3F2FF61A49F883D84B20 /* Roboto-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-BoldItalic.ttf"; path = "../app/assets/fonts/Roboto-BoldItalic.ttf"; sourceTree = "<group>"; };
+		85F60056489E448899CFAD47 /* Roboto-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Regular.ttf"; path = "../app/assets/fonts/Roboto-Regular.ttf"; sourceTree = "<group>"; };
+		8910B2A35743319BFC099D1E /* Pods-Skully-SkullyTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Skully-SkullyTests.debug.xcconfig"; path = "Target Support Files/Pods-Skully-SkullyTests/Pods-Skully-SkullyTests.debug.xcconfig"; sourceTree = "<group>"; };
+		C7CFE05F78DD4C30B8573D1E /* Roboto-ThinItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-ThinItalic.ttf"; path = "../app/assets/fonts/Roboto-ThinItalic.ttf"; sourceTree = "<group>"; };
+		CB0D0B85FAF04F04951BB990 /* Roboto-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Bold.ttf"; path = "../app/assets/fonts/Roboto-Bold.ttf"; sourceTree = "<group>"; };
+		D1535EA3F429442481DC76FB /* Roboto-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-Black.ttf"; path = "../app/assets/fonts/Roboto-Black.ttf"; sourceTree = "<group>"; };
+		DF0E71EA2A85DB9D001AFF1C /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
+		DF9132A72A8CEEDF0080EC9D /* DIN-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "DIN-Black.ttf"; path = "fonts/DIN-Black.ttf"; sourceTree = "<group>"; };
+		DF9132A82A8CEEE00080EC9D /* DIN-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "DIN-Medium.ttf"; path = "fonts/DIN-Medium.ttf"; sourceTree = "<group>"; };
+		DF9132A92A8CEEE00080EC9D /* DIN.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = DIN.ttf; path = fonts/DIN.ttf; sourceTree = "<group>"; };
+		DF9132AA2A8CEEE00080EC9D /* DIN-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "DIN-Bold.ttf"; path = "fonts/DIN-Bold.ttf"; sourceTree = "<group>"; };
+		DF9750AE2A73B426005CCFE1 /* Skully.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = Skully.entitlements; path = Skully/Skully.entitlements; sourceTree = "<group>"; };
 		DFA79A0B2A0108BF0040C91B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
-		DFA9B29D2A77AE9F004F6DCB /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "skully/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		DFA9B29D2A77AE9F004F6DCB /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Skully/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		EBB683C52D4345169B3E6308 /* Roboto-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-MediumItalic.ttf"; path = "../app/assets/fonts/Roboto-MediumItalic.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F2639EF586CA44EA9D094FF6 /* Roboto-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Roboto-LightItalic.ttf"; path = "../app/assets/fonts/Roboto-LightItalic.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,7 +92,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				29A5BD0BCA47ED6B1998D4CE /* libPods-skully-skullyTests.a in Frameworks */,
+				29A5BD0BCA47ED6B1998D4CE /* libPods-Skully-SkullyTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -66,20 +100,20 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7A9FBC8AC6EDF699A27FBDE0 /* libPods-skully.a in Frameworks */,
+				7A9FBC8AC6EDF699A27FBDE0 /* libPods-Skully.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		00E356EF1AD99517003FC87E /* skullyTests */ = {
+		00E356EF1AD99517003FC87E /* SkullyTests */ = {
 			isa = PBXGroup;
 			children = (
-				00E356F21AD99517003FC87E /* skullyTests.m */,
+				00E356F21AD99517003FC87E /* SkullyTests.m */,
 				00E356F01AD99517003FC87E /* Supporting Files */,
 			);
-			path = skullyTests;
+			path = SkullyTests;
 			sourceTree = "<group>";
 		};
 		00E356F01AD99517003FC87E /* Supporting Files */ = {
@@ -90,25 +124,38 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		13B07FAE1A68108700A75B9A /* skully */ = {
+		13B07FAE1A68108700A75B9A /* Skully */ = {
 			isa = PBXGroup;
 			children = (
 				DFA9B29D2A77AE9F004F6DCB /* GoogleService-Info.plist */,
-				DF9750AE2A73B426005CCFE1 /* skully.entitlements */,
+				DF9750AE2A73B426005CCFE1 /* Skully.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
-				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
+				DF0E71EA2A85DB9D001AFF1C /* Launch Screen.storyboard */,
 			);
-			name = skully;
+			name = Skully;
 			sourceTree = "<group>";
 		};
 		2C3F76611DCE4943A2770307 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
 				59747C726BBF46848443B2FE /* ArabicMedium.ttf */,
+				D1535EA3F429442481DC76FB /* Roboto-Black.ttf */,
+				4A3797DA7B234BC2B3CD2E80 /* Roboto-BlackItalic.ttf */,
+				CB0D0B85FAF04F04951BB990 /* Roboto-Bold.ttf */,
+				83CE3F2FF61A49F883D84B20 /* Roboto-BoldItalic.ttf */,
+				1D3BB67DFB244C0097BCA1E3 /* Roboto-Italic.ttf */,
+				7BF2C281F7B3468FAF6B15D2 /* Roboto-Light.ttf */,
+				F2639EF586CA44EA9D094FF6 /* Roboto-LightItalic.ttf */,
+				3780472F4FFD4A7D84B75A39 /* Roboto-Medium.ttf */,
+				EBB683C52D4345169B3E6308 /* Roboto-MediumItalic.ttf */,
+				85F60056489E448899CFAD47 /* Roboto-Regular.ttf */,
+				08A1842916F941E29A593E0E /* Roboto-Thin.ttf */,
+				C7CFE05F78DD4C30B8573D1E /* Roboto-ThinItalic.ttf */,
+				28FB8A9E4572475BABA9D57C /* LICENSE.txt */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -117,8 +164,8 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				51C621FA7B5B39BAB882D8C5 /* libPods-skully.a */,
-				67E49632E8CCA99FBC53583A /* libPods-skully-skullyTests.a */,
+				51C621FA7B5B39BAB882D8C5 /* libPods-Skully.a */,
+				67E49632E8CCA99FBC53583A /* libPods-Skully-SkullyTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -133,10 +180,14 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				DF9132A72A8CEEDF0080EC9D /* DIN-Black.ttf */,
+				DF9132AA2A8CEEE00080EC9D /* DIN-Bold.ttf */,
+				DF9132A82A8CEEE00080EC9D /* DIN-Medium.ttf */,
+				DF9132A92A8CEEE00080EC9D /* DIN.ttf */,
 				DFA79A0B2A0108BF0040C91B /* Settings.bundle */,
-				13B07FAE1A68108700A75B9A /* skully */,
+				13B07FAE1A68108700A75B9A /* Skully */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
-				00E356EF1AD99517003FC87E /* skullyTests */,
+				00E356EF1AD99517003FC87E /* SkullyTests */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
@@ -150,8 +201,8 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* skully.app */,
-				00E356EE1AD99517003FC87E /* skullyTests.xctest */,
+				13B07F961A680F5B00A75B9A /* Skully.app */,
+				00E356EE1AD99517003FC87E /* SkullyTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -159,10 +210,10 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				3E8A6C6D4EA666DD6CB6AAE7 /* Pods-skully.debug.xcconfig */,
-				19DD48523444BB2709DFA82E /* Pods-skully.release.xcconfig */,
-				8910B2A35743319BFC099D1E /* Pods-skully-skullyTests.debug.xcconfig */,
-				53F14DD7716B5F809015AC00 /* Pods-skully-skullyTests.release.xcconfig */,
+				3E8A6C6D4EA666DD6CB6AAE7 /* Pods-Skully.debug.xcconfig */,
+				19DD48523444BB2709DFA82E /* Pods-Skully.release.xcconfig */,
+				8910B2A35743319BFC099D1E /* Pods-Skully-SkullyTests.debug.xcconfig */,
+				53F14DD7716B5F809015AC00 /* Pods-Skully-SkullyTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -170,9 +221,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		00E356ED1AD99517003FC87E /* skullyTests */ = {
+		00E356ED1AD99517003FC87E /* SkullyTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "skullyTests" */;
+			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "SkullyTests" */;
 			buildPhases = (
 				F160C6A49C79A69450BD8265 /* [CP] Check Pods Manifest.lock */,
 				00E356EA1AD99517003FC87E /* Sources */,
@@ -186,14 +237,14 @@
 			dependencies = (
 				00E356F51AD99517003FC87E /* PBXTargetDependency */,
 			);
-			name = skullyTests;
-			productName = skullyTests;
-			productReference = 00E356EE1AD99517003FC87E /* skullyTests.xctest */;
+			name = SkullyTests;
+			productName = SkullyTests;
+			productReference = 00E356EE1AD99517003FC87E /* SkullyTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		13B07F861A680F5B00A75B9A /* skully */ = {
+		13B07F861A680F5B00A75B9A /* Skully */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "skully" */;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Skully" */;
 			buildPhases = (
 				C41322BC3AA299BA78CEBB47 /* [CP] Check Pods Manifest.lock */,
 				FD10A7F022414F080027D42C /* Start Packager */,
@@ -209,9 +260,9 @@
 			);
 			dependencies = (
 			);
-			name = skully;
-			productName = skully;
-			productReference = 13B07F961A680F5B00A75B9A /* skully.app */;
+			name = Skully;
+			productName = Skully;
+			productReference = 13B07F961A680F5B00A75B9A /* Skully.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -231,7 +282,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "skully" */;
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Skully" */;
 			compatibilityVersion = "Xcode 12.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -244,8 +295,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				13B07F861A680F5B00A75B9A /* skully */,
-				00E356ED1AD99517003FC87E /* skullyTests */,
+				13B07F861A680F5B00A75B9A /* Skully */,
+				00E356ED1AD99517003FC87E /* SkullyTests */,
 			);
 		};
 /* End PBXProject section */
@@ -262,11 +313,28 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				DFA79A0C2A0108BF0040C91B /* Settings.bundle in Resources */,
 				DFA9B29E2A77AE9F004F6DCB /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				DF9132AC2A8CEEE10080EC9D /* DIN-Medium.ttf in Resources */,
 				182A0DA4B15F4F07B8EF6CB8 /* ArabicMedium.ttf in Resources */,
+				14BAE150C84D46648D24254D /* Roboto-Black.ttf in Resources */,
+				CDE5E297FA2C48418CDA5333 /* Roboto-BlackItalic.ttf in Resources */,
+				BCF40F8FA32147F58853766A /* Roboto-Bold.ttf in Resources */,
+				DF0E71EB2A85DB9D001AFF1C /* Launch Screen.storyboard in Resources */,
+				DF9132AD2A8CEEE10080EC9D /* DIN.ttf in Resources */,
+				DF9132AB2A8CEEE00080EC9D /* DIN-Black.ttf in Resources */,
+				567C533618804032A602AA5A /* Roboto-BoldItalic.ttf in Resources */,
+				5C2B744144BE4087AB56429A /* Roboto-Italic.ttf in Resources */,
+				B64ECFF999494B6680FDD324 /* Roboto-Light.ttf in Resources */,
+				F09CD3CD1BF54AE28E30A918 /* Roboto-LightItalic.ttf in Resources */,
+				8AEAF7ABC63A44CABE500EE1 /* Roboto-Medium.ttf in Resources */,
+				2822992F9B824F29BDBEC920 /* Roboto-MediumItalic.ttf in Resources */,
+				E49C20FEFFC5439B9EBF6BA3 /* Roboto-Regular.ttf in Resources */,
+				7AD996581CA243D194A608FB /* Roboto-Thin.ttf in Resources */,
+				129EAD8FA7254B4DA69ACE11 /* Roboto-ThinItalic.ttf in Resources */,
+				A65B73486A014E659D6E5640 /* LICENSE.txt in Resources */,
+				DF9132AE2A8CEEE10080EC9D /* DIN-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -295,15 +363,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-skully/Pods-skully-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Skully/Pods-Skully-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-skully/Pods-skully-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Skully/Pods-Skully-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-skully/Pods-skully-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Skully/Pods-Skully-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		6464660FE5B768FD75BE41B4 /* [CP] Copy Pods Resources */ = {
@@ -312,15 +380,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-skully-skullyTests/Pods-skully-skullyTests-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Skully-SkullyTests/Pods-Skully-SkullyTests-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-skully-skullyTests/Pods-skully-skullyTests-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Skully-SkullyTests/Pods-Skully-SkullyTests-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-skully-skullyTests/Pods-skully-skullyTests-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Skully-SkullyTests/Pods-Skully-SkullyTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		83CE3745527A99CE434A9368 /* [CP-User] [RNFB] Core Configuration */ = {
@@ -342,15 +410,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-skully/Pods-skully-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Skully/Pods-Skully-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-skully/Pods-skully-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Skully/Pods-Skully-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-skully/Pods-skully-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Skully/Pods-Skully-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		C41322BC3AA299BA78CEBB47 /* [CP] Check Pods Manifest.lock */ = {
@@ -368,7 +436,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-skully-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-Skully-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -381,15 +449,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-skully-skullyTests/Pods-skully-skullyTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Skully-SkullyTests/Pods-Skully-SkullyTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-skully-skullyTests/Pods-skully-skullyTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Skully-SkullyTests/Pods-Skully-SkullyTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-skully-skullyTests/Pods-skully-skullyTests-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Skully-SkullyTests/Pods-Skully-SkullyTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		F160C6A49C79A69450BD8265 /* [CP] Check Pods Manifest.lock */ = {
@@ -407,7 +475,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-skully-skullyTests-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-Skully-SkullyTests-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -440,7 +508,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				00E356F31AD99517003FC87E /* skullyTests.m in Sources */,
+				00E356F31AD99517003FC87E /* SkullyTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -458,7 +526,7 @@
 /* Begin PBXTargetDependency section */
 		00E356F51AD99517003FC87E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 13B07F861A680F5B00A75B9A /* skully */;
+			target = 13B07F861A680F5B00A75B9A /* Skully */;
 			targetProxy = 00E356F41AD99517003FC87E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -466,14 +534,14 @@
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8910B2A35743319BFC099D1E /* Pods-skully-skullyTests.debug.xcconfig */;
+			baseConfigurationReference = 8910B2A35743319BFC099D1E /* Pods-Skully-SkullyTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				INFOPLIST_FILE = skullyTests/Info.plist;
+				INFOPLIST_FILE = SkullyTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -487,17 +555,17 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/skully.app/skully";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Skully.app/Skully";
 			};
 			name = Debug;
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 53F14DD7716B5F809015AC00 /* Pods-skully-skullyTests.release.xcconfig */;
+			baseConfigurationReference = 53F14DD7716B5F809015AC00 /* Pods-Skully-SkullyTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
-				INFOPLIST_FILE = skullyTests/Info.plist;
+				INFOPLIST_FILE = SkullyTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -511,37 +579,38 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/skully.app/skully";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Skully.app/Skully";
 			};
 			name = Release;
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3E8A6C6D4EA666DD6CB6AAE7 /* Pods-skully.debug.xcconfig */;
+			baseConfigurationReference = 3E8A6C6D4EA666DD6CB6AAE7 /* Pods-Skully.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = skully/skully.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				CODE_SIGN_ENTITLEMENTS = Skully/Skully.entitlements;
+				CURRENT_PROJECT_VERSION = 6.4;
+				DEVELOPMENT_TEAM = W7W6U8MBW7;
 				ENABLE_BITCODE = NO;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
 				GCC_NO_COMMON_BLOCKS = YES;
-				INFOPLIST_FILE = skully/Info.plist;
+				INFOPLIST_FILE = Skully/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Skully;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 3.4;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lc++",
 					"-ObjC",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
-				PRODUCT_NAME = skully;
+				PRODUCT_BUNDLE_IDENTIFIER = org.skully;
+				PRODUCT_NAME = Skully;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -551,30 +620,31 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 19DD48523444BB2709DFA82E /* Pods-skully.release.xcconfig */;
+			baseConfigurationReference = 19DD48523444BB2709DFA82E /* Pods-Skully.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = skully/skully.entitlements;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				CODE_SIGN_ENTITLEMENTS = Skully/Skully.entitlements;
+				CURRENT_PROJECT_VERSION = 6.4;
+				DEVELOPMENT_TEAM = W7W6U8MBW7;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
 				GCC_NO_COMMON_BLOCKS = YES;
-				INFOPLIST_FILE = skully/Info.plist;
+				INFOPLIST_FILE = Skully/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = Skully;
 				IPHONEOS_DEPLOYMENT_TARGET = 12.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				MARKETING_VERSION = 3.4;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-lc++",
 					"-ObjC",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
-				PRODUCT_NAME = skully;
+				PRODUCT_BUNDLE_IDENTIFIER = org.skully;
+				PRODUCT_NAME = Skully;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
@@ -614,7 +684,7 @@
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -686,7 +756,7 @@
 				COPY_PHASE_STRIP = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -722,7 +792,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "skullyTests" */ = {
+		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "SkullyTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				00E356F61AD99517003FC87E /* Debug */,
@@ -731,7 +801,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "skully" */ = {
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Skully" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
@@ -740,7 +810,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "skully" */ = {
+		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Skully" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,

@@ -1,43 +1,36 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
   Platform,
   StatusBar,
   View,
-  SafeAreaView
+  LogBox
 } from 'react-native';
 import Navigation from './app/navigation/navigation';
 import { AuthProvider } from './app/contexts/Auth';
-import SplashScreen from 'react-native-splash-screen'
 import { UserProvider } from './app/utils/UserContext';
 import FlashMessage from 'react-native-flash-message';
 import { colors } from './app/theme/colors';
+import { StripeProvider } from '@stripe/stripe-react-native';
+import { stripeConfig } from './app/utils/stripe';
 
 const App = () => {
-
-  useEffect(() => {
-    if (Platform.OS === 'android') {
-      SplashScreen.show();
-    }
-    setTimeout(() => {
-      SplashScreen.hide();
-    }, 4000)
-  }, [])
-
+  LogBox.ignoreLogs(['Warning: ...']); // Ignore log notification by message
+  LogBox.ignoreAllLogs();//Ignore all log notifications
   return (
     <View style={{ flex: 1, backgroundColor: colors.commonWhiteColor }}>
-      <StatusBar
+      {Platform.OS === 'android' && <StatusBar
         translucent
-        backgroundColor={colors.commonWhiteColor}
+        backgroundColor={colors.primaryThemeGradient}
         barStyle="dark-content"
-      />
-      <SafeAreaView style={{ flex: 1, paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0, paddingBottom: Platform.OS === 'android' ? StatusBar.currentHeight : 0 }}>
-        <AuthProvider>
-          <UserProvider>
+      />}
+      <AuthProvider>
+        <UserProvider>
+        <StripeProvider {...stripeConfig}>
             <Navigation />
-            <FlashMessage />
-          </UserProvider>
-        </AuthProvider>
-      </SafeAreaView>
+          </StripeProvider>
+          <FlashMessage />
+        </UserProvider>
+      </AuthProvider>
     </View>
 
   );

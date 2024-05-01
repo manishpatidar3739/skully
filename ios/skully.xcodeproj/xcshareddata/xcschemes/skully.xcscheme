@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "skully.app"
-               BlueprintName = "skully"
-               ReferencedContainer = "container:skully.xcodeproj">
+               BuildableName = "Skully.app"
+               BlueprintName = "Skully"
+               ReferencedContainer = "container:Skully.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "skullyTests.xctest"
-               BlueprintName = "skullyTests"
-               ReferencedContainer = "container:skully.xcodeproj">
+               BuildableName = "SkullyTests.xctest"
+               BlueprintName = "SkullyTests"
+               ReferencedContainer = "container:Skully.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "skully.app"
-            BlueprintName = "skully"
-            ReferencedContainer = "container:skully.xcodeproj">
+            BuildableName = "Skully.app"
+            BlueprintName = "Skully"
+            ReferencedContainer = "container:Skully.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "skully.app"
-            BlueprintName = "skully"
-            ReferencedContainer = "container:skully.xcodeproj">
+            BuildableName = "Skully.app"
+            BlueprintName = "Skully"
+            ReferencedContainer = "container:Skully.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

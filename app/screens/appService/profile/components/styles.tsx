@@ -8,6 +8,259 @@ import { Platform } from "react-native";
 export const windowWidth = Dimensions.get("window").width;
 export const windowHeight = Dimensions.get("window").height;
 const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1
+  },
+  firstContainerStyle: {
+    flex: 0.6,
+    justifyContent: 'flex-end',
+    backgroundColor: colors.primaryThemeGradient,
+    paddingBottom: verticalScale(8),
+    // paddingHorizontal: verticalScale(10),
+  },
+  secondContainer: {
+    flex: 5.4,
+    backgroundColor: colors.primaryThemeGradient,
+  },
+  tabContainerStyle: {
+    flexDirection: 'row',
+    borderBottomWidth: 1,
+    borderBottomColor: colors.darkGreyColor,
+    justifyContent: 'space-between',
+    marginHorizontal: verticalScale(25),
+    paddingTop: verticalScale(10),
+  },
+  profileViewContainer: {
+    borderWidth: 3,
+    borderColor: colors.commonWhiteColor,
+    borderRadius: verticalScale(50),
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  userProfileStyle: {
+    width: verticalScale(90),
+    height: verticalScale(90),
+    borderRadius: verticalScale(50)
+  },
+  reviewProfile: {
+    width: verticalScale(40),
+    height: verticalScale(40),
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  helloUserTextStyle: {
+    fontSize: verticalScale(16),
+    color: colors.blackCommonColor,
+    fontFamily: fonts.heavy
+  },
+  borderStyles: {
+    width: '100%',
+    height: 1,
+    marginHorizontal: verticalScale(15),
+    alignSelf: 'center',
+    marginVertical: verticalScale(10)
+  },
+  userNameTextStyle: {
+    fontSize: verticalScale(20),
+    fontFamily: fonts.heavy,
+    color: colors.commonWhiteColor
+  },
+  userNameReviewTextStyle: {
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(14),
+    fontFamily: fonts.light,
+    paddingTop: verticalScale(4)
+  },
+  tabContain: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 15,
+  },
+  followingViewContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: verticalScale(10),
+    justifyContent: 'center'
+  },
+  profileStyle: {
+    width: verticalScale(37),
+    height: verticalScale(37)
+  },
+  imageBackGroundStyle: {
+    width: '100%',
+    height: verticalScale(200),
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
+  dateOfBirthText: {
+    fontSize: verticalScale(13),
+    color: colors.commonWhiteColor,
+    fontFamily: fonts.light,
+    paddingVertical: verticalScale(10),
+    paddingTop: verticalScale(5)
+  },
+  listContain: {
+    margin: verticalScale(5),
+  },
+  tabTextStyle: {
+    fontSize: verticalScale(17),
+    fontFamily: fonts.light,
+    color: colors.blackCommonColor
+  },
+  imageMainContain: {
+    height: DimensionsScale.width * 0.3 - verticalScale(10),
+  },
+  mainHatImageStyle: {
+    width: DimensionsScale.width * 0.3 - verticalScale(10),
+    height: DimensionsScale.width * 0.3 - verticalScale(10),
+    borderRadius: verticalScale(8)
+  },
+  mainLikesHatImageStyle: {
+    width: DimensionsScale.width * 0.3 - verticalScale(12),
+    height: DimensionsScale.width * 0.3 - verticalScale(12),
+    borderRadius: verticalScale(8)
+  },
+  likeIconStyle: {
+    width: verticalScale(22),
+    height: verticalScale(22),
+    position: 'absolute',
+    right: 10,
+    top: 10
+  },
+  contentMainTitle: {
+    fontSize: verticalScale(13),
+    color: colors.blackCommonColor,
+    fontFamily: fonts.light,
+    lineHeight: 20,
+    paddingTop: verticalScale(5),
+    width: verticalScale(100),
+    textTransform:'capitalize'
+  },
+  hatPriceStyle: {
+    fontSize: verticalScale(15),
+    color: colors.blackCommonColor,
+    fontFamily: fonts.heavy
+  },
+  likesFlatListContentStyle: {
+    paddingHorizontal: verticalScale(15),
+  },
+  flatListContentStyle: {
+    justifyContent: "center",
+    alignItems: "center",
+    paddingBottom: verticalScale(10),
+  },
+  contentTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: verticalScale(10)
+  },
+  seeAllIconStyle: {
+    width: verticalScale(16),
+    height: verticalScale(16),
+    tintColor: colors.primaryRedColor
+  },
+  contentTitleStyle: {
+    fontSize: verticalScale(16),
+    fontFamily: fonts.heavy,
+    color: colors.blackCommonColor,
+  },
+  seeAllContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  seeAllTextStyle: {
+    fontSize: verticalScale(14),
+    color: colors.primaryRedColor,
+    fontFamily: fonts.light
+  },
+  // Reviews
+  reviewMainContainer: {
+    flex: 1,
+    paddingHorizontal: verticalScale(20)
+  },
+  reviewContain: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: verticalScale(20)
+  },
+  ratingTextStyle: {
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(22),
+    fontFamily: fonts.medium
+  },
+  rateProfileView: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  reviewCountContainer: {
+    right: verticalScale(10)
+  },
+  reviewCountText: {
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(21),
+    fontFamily: fonts.medium
+  },
+  reviewTextStyle: {
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(13),
+    fontFamily: fonts.light,
+    paddingTop: verticalScale(4)
+  },
+  rightArrowImage: {
+    width: verticalScale(25),
+    height: verticalScale(25)
+  },
+  mostRecentText: {
+    paddingVertical: verticalScale(10),
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(16),
+    fontFamily: fonts.light,
+    paddingTop: verticalScale(4)
+  },
+  reviewsItemContainer: {
+    flexDirection: 'row',
+    paddingTop: verticalScale(10),
+  },
+  ratingReviewsContain: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  starRatingView: {
+    paddingLeft: verticalScale(10),
+    width: '88%'
+  },
+  dateTextStyle: {
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(12),
+    fontFamily: fonts.light,
+    paddingTop: verticalScale(4),
+  },
+  reviewDescription: {
+    color: colors.blackCommonColor,
+    fontSize: verticalScale(13),
+    fontFamily: fonts.light,
+    paddingTop: verticalScale(10)
+  },
+  mainreviewItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  },
+  touchlikeIconStyle: {
+    width: verticalScale(30),
+    height: verticalScale(30),
+    position: 'absolute',
+    right: 0,
+    top: 0
+  },
+  bioDataText: {
+    fontSize: verticalScale(14),
+    fontFamily: fonts.light,
+    color: colors.blackCommonColor,
+    textAlign: 'center'
+  }
 });
 
 export default styles;

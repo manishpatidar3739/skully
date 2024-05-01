@@ -1,16 +1,36 @@
 
 import React from "react";
-import { Keyboard, ScrollView, Platform, TouchableOpacity, Text, View, KeyboardAvoidingView, TouchableWithoutFeedback, Image } from "react-native";
+import { Keyboard, ScrollView, Platform, TouchableOpacity, Text, View, KeyboardAvoidingView, TouchableWithoutFeedback, Image, GestureResponderEvent } from "react-native";
 import strings from "../../../../components/locales";
 import styles from "./styles";
 import Button from "../../../../components/Button";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
-import { GALLERY_ICON, PASSWORD_HIDE, PASSWORD_SHOW } from "../../../../theme/constantImages";
+import { APPLE_LOGO, APP_LOGO, GOOGLE_LOGO, PASSWORD_HIDE, PASSWORD_SHOW } from "../../../../theme/constantImages";
 import { colors } from "../../../../theme/colors";
 import { verticalScale } from "../../../../utils/scale";
+import { fonts } from "../../../../theme/Fonts";
 
-const SignInView = (props: any) => {
+export interface loginDataOb {
+  username: string,
+  password: string
+}
+interface SignInInterface {
+  handleContactUs(): void;
+  setShowPassword(arg0: boolean): unknown;
+  showPassword: any;
+  loading: any;
+  handleForgotPassword: ((event: GestureResponderEvent) => void) | undefined;
+  handleGoogleLogin: any;
+  handleApplelogin: any;
+  loginData: loginDataOb,
+  loginValidationSchema: any,
+  setLoginData: (value: loginDataOb) => void,
+  handleLogin: any,
+  handleSignUp: any,
+}
+
+const SignInView = (props: SignInInterface) => {
   return (
     <TouchableOpacity
       activeOpacity={1}
@@ -18,20 +38,18 @@ const SignInView = (props: any) => {
       onPress={() => Keyboard.dismiss()}
     >
       <KeyboardAvoidingView
-        keyboardVerticalOffset={50}
+        keyboardVerticalOffset={5}
         behavior={Platform.OS === 'ios' ? "padding" : undefined}
         style={styles.signUpContain}
       >
-        <ScrollView style={styles.signUpContain} showsVerticalScrollIndicator={false}>
-          <View onStartShouldSetResponder={() => true}>
+        <ScrollView bounces={false} style={styles.signUpContain} contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+          <View style={{ flex: 1, backgroundColor: colors.primaryThemeGradient }} onStartShouldSetResponder={() => true}>
             <View style={styles.headerContainer}>
-              <View style={styles.Image}>
-                <Image
-                  style={styles.imageStyle}
-                  source={GALLERY_ICON}
-                />
-              </View>
-              <Text style={styles.welcomeStyle} >{strings.welcome}</Text>
+              <Image
+                resizeMode={'contain'}
+                style={styles.imageStyle}
+                source={APP_LOGO}
+              />
             </View>
             <View style={styles.secondContainer}>
               <Formik
@@ -61,18 +79,18 @@ const SignInView = (props: any) => {
                 }) => (
                   <>
                     <RNTextInput
-                      textName={strings.usernameLabel}
+                      textName={strings.usernameLabel + ' / ' + strings.Email}
                       editable={true}
-                      placeholder="Username"
+                      placeholder="Enter username / email"
                       keyboardType="default"
                       showLeftImage={true}
                       autoCapitalize="none"
                       value={values.username}
                       onChangeText={handleChange('username')}
                       onBlur={handleBlur('username')}
-                      placeholderTextColor={colors.bluePrimary}
                       error={String(errors.username || undefined)}
                       isError={touched.username && errors.username}
+                      textInputContainer={{ color: colors.commonWhiteColor }}
                     />
                     <RNTextInput
                       textName={strings.Password}
@@ -82,35 +100,49 @@ const SignInView = (props: any) => {
                       onChangeText={handleChange('password')}
                       onBlur={handleBlur('password')}
                       value={values.password}
-                      placeholderTextColor={colors.bluePrimary}
                       error={String(errors.password || undefined)}
                       isError={touched.password && errors.password}
                       showRightImage={true}
                       handleRightImage={() => props.setShowPassword(!props.showPassword)}
                       secureTextEntry={!props.showPassword}
-                      textInputContainer={{ paddingRight: verticalScale(50) }}
-                      rightIconStyle={{ tintColor: colors.commonGreyColor }}
+                      textInputContainer={{ paddingRight: verticalScale(50),color: colors.commonWhiteColor }}
+                      rightIconStyle={{ tintColor: colors.commonWhiteColor }}
                       rightImage={!props.showPassword ? PASSWORD_HIDE : PASSWORD_SHOW}
                     />
-                    <TouchableOpacity onPress={props.handleForgotPassword}>
-                    <Text style={styles.alreadySignInText}>{strings.ForgetPassword}</Text>
-                    </TouchableOpacity>
-
                     <Button
-                      buttonText={strings.SignIn}
+                      buttonText={strings.submitLabel}
                       onPress={handleSubmit}
                       loading={props.loading}
+                      buttonType={'primary'}
+                      style={{ marginTop: verticalScale(20) }}
                     />
+                    <TouchableOpacity onPress={props.handleForgotPassword}>
+                      <Text style={[styles.alreadySignInText, { fontFamily: fonts.medium }]}>{strings.ForgetPassword}?</Text>
+                    </TouchableOpacity>
+                    <Text numberOfLines={1} style={styles.orLineStyle}>───────── <Text style={{ color: colors.commonWhiteColor }}>  or  </Text> ─────────</Text>
+                  {Platform.OS == 'ios' &&  <Button
+                      buttonText={strings.continueWithApple}
+                      buttonType={'secondary'}
+                      leftBtnImage={true}
+                      leftIconImage={APPLE_LOGO}
+                      onPress={props.handleApplelogin}
+                    />}
                     <Button
                       buttonText={strings.continueWithGoogle}
                       onPress={props.handleGoogleLogin}
-                      style={{ marginVertical: verticalScale(20) }}
+                      buttonType={'secondary'}
+                      leftBtnImage={true}
+                      leftIconImage={GOOGLE_LOGO}
                     />
                   </>
                 )}
               </Formik>
-              <TouchableOpacity onPress={() => props.navigation.navigate('Signup')}>
-                <Text style={[styles.alreadySignInText,{paddingVertical:0}]}>{strings.DontHaveAccount}</Text>
+              <TouchableOpacity style={{ marginTop: '7%', flexDirection: 'row', alignItems: 'center' }} onPress={props.handleSignUp}>
+                <Text style={[styles.alreadySignInText, { paddingVertical: 0 }]}>{strings.DontHaveAccount}</Text>
+                <Text style={[styles.alreadySignInText, { fontFamily: fonts.heavy, textDecorationLine: 'underline', bottom: Platform.OS == 'ios' ? verticalScale(3) : verticalScale(0) }]}> {strings.SignUp}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => props.handleContactUs()}>
+                <Text style={[styles.alreadySignInText, { paddingVertical: 0, paddingTop: verticalScale(10) }]}>{'Need help signing up?'}</Text>
               </TouchableOpacity>
             </View>
           </View>

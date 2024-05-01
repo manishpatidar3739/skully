@@ -20,6 +20,6 @@ export default StyleSheet.create<Style>({
   },
   actionButtonTextStyle: {
     color: "#fff",
-    fontWeight: "bold",
+    fontFamily: fonts.medium, 
   },
 });

@@ -1,4 +1,4 @@
-package com.skully.newarchitecture;
+package com.Skully.newarchitecture;
 
 import android.app.Application;
 import androidx.annotation.NonNull;
@@ -19,9 +19,9 @@ import com.facebook.react.fabric.CoreComponentsRegistry;
 import com.facebook.react.fabric.FabricJSIModuleProvider;
 import com.facebook.react.fabric.ReactNativeConfig;
 import com.facebook.react.uimanager.ViewManagerRegistry;
-import com.skully.BuildConfig;
-import com.skully.newarchitecture.components.MainComponentsRegistry;
-import com.skully.newarchitecture.modules.MainApplicationTurboModuleManagerDelegate;
+import com.Skully.BuildConfig;
+import com.Skully.newarchitecture.components.MainComponentsRegistry;
+import com.Skully.newarchitecture.modules.MainApplicationTurboModuleManagerDelegate;
 import java.util.ArrayList;
 import java.util.List;
 

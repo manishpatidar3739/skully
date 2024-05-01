@@ -4,7 +4,7 @@ require_relative '../node_modules/@react-native-community/cli-platform-ios/nativ
 platform :ios, '12.4'
 install! 'cocoapods', :deterministic_uuids => false
 
-target 'skully' do
+target 'Skully' do
   config = use_native_modules!
   # right after `use_frameworks! :linkage => :static`]
   pod 'GoogleUtilities', :modular_headers => true
@@ -16,6 +16,9 @@ target 'skully' do
   pod 'FirebaseCore', :modular_headers => true
   pod 'FirebaseCoreInternal', :modular_headers => true
 
+  pod 'RNAppleAuthentication', :path => '../node_modules/@invertase/react-native-apple-authentication'
+
+
   # Flags change depending on the env values.
   flags = get_default_flags()
 
@@ -24,7 +27,7 @@ target 'skully' do
     # Hermes is now enabled by default. Disable by setting this flag to false.
     # Upcoming versions of React Native may rely on get_default_flags(), but
     # we make it explicit here to aid in the React Native upgrade process.
-    :hermes_enabled => true,
+    :hermes_enabled => false,
     :fabric_enabled => flags[:fabric_enabled],
     # Enables Flipper.
     #
@@ -35,7 +38,7 @@ target 'skully' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  target 'skullyTests' do
+  target 'SkullyTests' do
     inherit! :complete
     # Pods for testing
   end
@@ -47,6 +50,12 @@ target 'skully' do
       # necessary for Mac Catalyst builds
       :mac_catalyst_enabled => false
     )
+     # NOTE: Change IPHONEOS_DEPLOYMENT_TARGET to 12.4.
+     installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |config|
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.4'
+      end
+    end
     __apply_Xcode_12_5_M1_post_install_workaround(installer)
   end
 end

@@ -6,21 +6,22 @@ import styles from "./styles";
 import Button from "../../../../components/Button";
 import RNTextInput from "../../../../components/Input/RNTextInput";
 import { Formik } from "formik";
-import { colors } from "../../../../theme/colors";
+import Header from "../../../../components/Header";
+import { BACK_ICON } from "../../../../theme/constantImages";
 import { verticalScale } from "../../../../utils/scale";
-import { RESET_PASSWORD } from "../../../../theme/lottiejson";
-import LottieView from 'lottie-react-native';
+import { colors } from "../../../../theme/colors";
 
 export interface resetPasswordOb {
   newPassword: string,
   confirmPassword: string
 }
 interface ResetPassword {
-  resetPasswordData:resetPasswordOb,
-  setResetPasswordData:(value:resetPasswordOb) => void,
-  handleResetPassword:(value:resetPasswordOb) => void
-  resetPasswordValidationSchema:any
-  loading:boolean
+  resetPasswordData: resetPasswordOb,
+  setResetPasswordData: (value: resetPasswordOb) => void,
+  handleResetPassword: (value: resetPasswordOb) => void
+  handlebackButton: () => void
+  resetPasswordValidationSchema: any
+  loading: boolean
 }
 
 const ResetPasswordView = (props: ResetPassword) => {
@@ -30,84 +31,83 @@ const ResetPasswordView = (props: ResetPassword) => {
       style={styles.signUpContain}
       onPress={() => Keyboard.dismiss()}
     >
-      <KeyboardAvoidingView
-        keyboardVerticalOffset={50}
-        behavior={Platform.OS === 'ios' ? "padding" : undefined}
-        style={styles.signUpContain}
-      >
-        <ScrollView style={styles.signUpContain} showsVerticalScrollIndicator={false}>
-          <View onStartShouldSetResponder={() => true}>
-          <View style={styles.headerContainer}>
-            <LottieView
-              style={styles.Image}
-              source={RESET_PASSWORD}
-              autoPlay
-              loop />
+      <View style={styles.headerContainer}>
+        <Header
+          HeaderText={''}
+          leftImg={false}
+        />
+      </View>
+      <View style={styles.secondContainer}>
+        <View style={styles.backIconContainer}>
+          <View style={styles.headerImageView}>
+            <TouchableOpacity onPress={props.handlebackButton}>
+              <Image style={styles.backIconStyle} source={BACK_ICON} />
+            </TouchableOpacity>
           </View>
-          <View style={styles.secondContainer}>
-            <Formik
-              enableReinitialize
-              initialValues={{
-                newPassword: props.resetPasswordData.newPassword,
-                confirmPassword: props.resetPasswordData.confirmPassword,
-              }}
-              onSubmit={(values, action) => {
-                props.setResetPasswordData({confirmPassword:values.confirmPassword,newPassword:values.newPassword});
-                props.handleResetPassword({confirmPassword:values.confirmPassword,newPassword:values.newPassword});
-              }}
-              validationSchema={props.resetPasswordValidationSchema}
-            >
-              {({
-                handleChange,
-                handleBlur,
-                handleSubmit,
-                values,
-                errors,
-                touched,
-                isValid,
-              }) => (
-                <>
-                  <RNTextInput
-                    textName={strings.newPasswordLabel}
-                    editable={true}
-                    placeholder="New Password"
-                    keyboardType="default"
-                    showLeftImage={true}
-                    autoCapitalize="none"
-                    value={values.newPassword}
-                    onChangeText={handleChange('newPassword')}
-                    onBlur={handleBlur('newPassword')}
-                    placeholderTextColor={colors.bluePrimary}
-                    error={String(errors.newPassword || undefined)}
-                    isError={touched.newPassword && errors.newPassword}
-                  />
-                  <RNTextInput
-                    textName={strings.confirmNewPasswordLabel}
-                    editable={true}
-                    placeholder="Confirm Password"
-                    keyboardType="default"
-                    showLeftImage={true}
-                    autoCapitalize="none"
-                    value={values.confirmPassword}
-                    onChangeText={handleChange('confirmPassword')}
-                    onBlur={handleBlur('confirmPassword')}
-                    placeholderTextColor={colors.bluePrimary}
-                    error={String(errors.confirmPassword || undefined)}
-                    isError={touched.confirmPassword && errors.confirmPassword}
-                  />
-                  <Button
-                    buttonText={strings.continue}
-                    style={{ marginVertical: verticalScale(20) }}
-                    onPress={handleSubmit}
-                    loading={props.loading}
-                  />
-                </>
-              )}
-            </Formik>
+          <View style={styles.headerTextView}>
+            <Text style={styles.headerMainText}>{strings.resetPasswordLabel}</Text>
           </View>
         </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+        <Formik
+          enableReinitialize
+          initialValues={{
+            newPassword: props.resetPasswordData.newPassword,
+            confirmPassword: props.resetPasswordData.confirmPassword,
+          }}
+          onSubmit={(values, action) => {
+            props.setResetPasswordData({ confirmPassword: values.confirmPassword, newPassword: values.newPassword });
+            props.handleResetPassword({ confirmPassword: values.confirmPassword, newPassword: values.newPassword });
+          }}
+          validationSchema={props.resetPasswordValidationSchema}
+        >
+          {({
+            handleChange,
+            handleBlur,
+            handleSubmit,
+            values,
+            errors,
+            touched,
+            isValid,
+          }) => (
+            <>
+              <RNTextInput
+                textName={strings.newPasswordLabel}
+                editable={true}
+                placeholder="New Password"
+                keyboardType="default"
+                showLeftImage={true}
+                autoCapitalize="none"
+                value={values.newPassword}
+                onChangeText={handleChange('newPassword')}
+                onBlur={handleBlur('newPassword')}
+                error={String(errors.newPassword || undefined)}
+                isError={touched.newPassword && errors.newPassword}
+                textInputContainer={{ color: colors.commonWhiteColor }}
+              />
+              <RNTextInput
+                textName={strings.confirmNewPasswordLabel}
+                editable={true}
+                placeholder="Confirm Password"
+                keyboardType="default"
+                showLeftImage={true}
+                autoCapitalize="none"
+                value={values.confirmPassword}
+                onChangeText={handleChange('confirmPassword')}
+                onBlur={handleBlur('confirmPassword')}
+                error={String(errors.confirmPassword || undefined)}
+                isError={touched.confirmPassword && errors.confirmPassword}
+                textInputContainer={{ color: colors.commonWhiteColor }}
+              />
+              <Button
+                buttonText={strings.continue}
+                onPress={handleSubmit}
+                loading={props.loading}
+                style={{ marginTop: verticalScale(20) }}
+              />
+            </>
+          )}
+        </Formik>
+      </View>
     </TouchableOpacity >
   );
 };

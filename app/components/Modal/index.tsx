@@ -67,7 +67,8 @@ const styles = StyleSheet.create({
   text: {
     fontSize: verticalScale(18),
     paddingHorizontal:verticalScale(30),
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    color: colors.blackCommonColor
   },
   body: {
     justifyContent: "center",

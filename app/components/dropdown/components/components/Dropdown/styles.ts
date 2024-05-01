@@ -1,6 +1,7 @@
 import { I18nManager, StyleSheet } from 'react-native';
 import { verticalScale } from '../../../../../utils/scale';
 import { fonts } from '../../../../../theme/Fonts';
+import { colors } from '../../../../../theme/colors';
 
 export const styles = StyleSheet.create({
   mainWrap: {
@@ -41,16 +42,17 @@ export const styles = StyleSheet.create({
     writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
   },
   item: {
-    padding: 17,
-    flexDirection: I18nManager.isRTL ? 'row-reverse' : 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems:'center',
+    justifyContent:'center',
+    padding:15,
+    borderBottomColor: colors.secondaryGreyColor
   },
   textItem: {
     flex: 1,
-    fontSize: verticalScale(12),
-    writingDirection: I18nManager.isRTL ? 'rtl' : 'ltr',
+    fontSize: verticalScale(13),
     fontFamily: fonts.medium,
+    color:colors.blackCommonColor
+
   },
   icon: {
     width: 20,

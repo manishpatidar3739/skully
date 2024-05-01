@@ -6,20 +6,26 @@ export const windowWidth = Dimensions.get('window').width;
 
 const styles = StyleSheet.create({
   textName: {
-    fontWeight: '500',
     fontSize: verticalScale(13),
-    color:'red'
+    paddingTop: verticalScale(8),
+    textTransform:'uppercase'
+  },
+  splashcontainer: {
+    width: verticalScale(210),
+    height: verticalScale(210),
+    alignSelf:'center',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   tabBarContain: {
     marginTop: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingBottom: 10,
-    borderBottomWidth: 4
+    paddingBottom: 2,
   },
   iconStyles: {
-    width:25,
-    height:25
+    width: verticalScale(27),
+    height: verticalScale(27)
   }
 });
 export default styles;

@@ -1,3 +1,19 @@
-//BASE_URL
-// export const BASEURL = 'https://dummyjson.com/';
 
+// // local server
+// export const ACTION_CABLE_URL = 'wss://fdd0-122-168-72-84.ngrok-free.app/cable';
+// // local server
+// export const BASEURL = 'https://eztrainermanish.pagekite.me';
+
+// s3 server
+export const ACTION_CABLE_URL = 'wss://www.skullyadmin.com/cable';
+// s3 server
+export const BASEURL = 'https://www.skullyadmin.com';
+
+
+// ------------------------------------------------
+// terms of services url
+export const TERMS_OF_SERVICES = 'https://www.skullymarketplace.com/terms-of-service';
+// Privacy policy url
+export const PRIVACY_POLICY = 'https://www.skullymarketplace.com/privacy-policy';
+// Contact us url
+export const CONTACT_US = 'https://www.skullymarketplace.com/contact-us';

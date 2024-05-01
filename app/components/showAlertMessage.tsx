@@ -1,3 +1,4 @@
+import { StyleSheet } from "react-native";
 import { showMessage } from "react-native-flash-message";
 
 export function showCustomAlertMessage(
@@ -7,7 +8,8 @@ export function showCustomAlertMessage(
     color?: string,
     position?: 'top' | 'bottom' | 'center',
     backgroundColor?:string,
-    duration?: number
+    duration?: number,
+    mainContainer?: any
   ) {
     showMessage({
       message: message,
@@ -20,12 +22,16 @@ export function showCustomAlertMessage(
       titleStyle: { textAlign: 'left' },
       color: color != undefined ? color : '#FFFFFF',
       animated: true,
-      style: {
+      style: [styles.container,mainContainer]
+    });
+  }
+
+  const styles = StyleSheet.create({
+    container: {
         height: 85,
         // paddingVertical:35,
         // alignContent: 'center',
         // justifyContent: 'center',
         // opacity:0.8
-      }
-    });
-  }
+    }
+  })
